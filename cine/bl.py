@@ -248,5 +248,7 @@ def settings(samples=64, threads=0, look="AgX - Medium High Contrast", ev=0., bl
     s = bpy.context.scene; s.render.engine = "CYCLES"; c = s.cycles; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 3; c.volume_bounces = 0; c.transparent_max_bounces = 10; c.sample_clamp_indirect = 8; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = 1.; s.view_settings.view_transform = "AgX"; s.view_settings.look = look; s.view_settings.exposure = ev; s.render.use_persistent_data = True
     if threads: s.render.threads_mode = "FIXED"; s.render.threads = threads
     if gpu:
-        p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = gpu; p.get_devices(); [setattr(x, "use", x.type != "CPU") for x in p.devices]; c.device = "GPU"; c.denoiser = "OPTIX" if gpu == "OPTIX" else c.denoiser
+        p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = gpu; p.get_devices()
+        if not any(x.type == gpu for x in p.devices): raise SystemExit(f"NO GPU: Blender finds no {gpu} card on this computer")
+        [setattr(x, "use", x.type != "CPU") for x in p.devices]; c.device = "GPU"; c.denoiser = "OPTIX" if gpu == "OPTIX" else c.denoiser
 def clear(): bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear()

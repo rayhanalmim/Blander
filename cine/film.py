@@ -116,5 +116,5 @@ if __name__ == "__main__":
         if os.path.exists(fn): continue
         a = time.time(); t, d, st = frame(i); b = time.time(); raw = None
         if st: raw = f"{OUT}/raw{os.getpid()}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True)
-        c = time.time(); last(raw, fn, d, i, st); print(f"{t:.2f} shot {d['shot']} {st['name'] if st else 'flat'} set {b - a:.0f}s, light {c - b:.0f}s", flush=True)
+        c = time.time(); last(raw, fn, d, i, st); print(f"{t:.2f} shot {d['shot']} {st['name'] if st else 'flat'} set {b - a:.1f}s, light {c - b:.1f}s", flush=True)
     os.path.exists(f"{OUT}/raw{os.getpid()}.png") and os.remove(f"{OUT}/raw{os.getpid()}.png")

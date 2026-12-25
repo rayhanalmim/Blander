@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "What If Wexby: films made by code",
+  "dependencies": {
+    "playwright": "^1.56.0"
+  }
+}

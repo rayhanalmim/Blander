@@ -8,3 +8,6 @@ frames/
 voice/voice.wav
 __pycache__/
 cine/assets/
+node_modules/
+package-lock.json
+.venv/
