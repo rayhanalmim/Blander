@@ -13,3 +13,8 @@
 10. **Your reflection quits its job.** Used: many, up to 130. Twist: he is the reflection.
 
 Before a script is written, check every fact in it again.
+
+## Decisions (25 December 2026)
+- Hero: **Ace** (black suit, black hair, long red tie), picked by the owner.
+- First video: long, 8 minutes, 16:9. The story is not chosen yet. Research prompt: `docs/story-prompt.md`.
+- Tools to copy from marketing-promo (never change that repo): `engine/film.sh` and `engine/render.js` (render that can stop and continue), `blender/sound.py`, `tools/vo.py`, `thumbs/long/`, and the rules in `docs/NEVER-AGAIN.md`.
