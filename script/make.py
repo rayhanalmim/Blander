@@ -1,15 +1,15 @@
-"""Builds the script files from one table: time | voice | picture. Lines starting with # are part titles. JUNE: and ACE: are spoken by them."""
+"""Builds the script files from one table: time | voice | picture. Lines starting with # are part titles. JUNE: and WEXBY: are spoken by them."""
 import re, pathlib
 T = r'''
 # 1. The hook (0:00)
-This rock is one second away from your island. | Burning rock fills the sky. Ace, tiny, black suit, red tie pointing straight up at it.
-You have one hammer. | Close: a very small hammer. Ace looks at it. Calm.
+This rock is one second away from your island. | Burning rock fills the sky. Wexby, tiny, black suit, red tie pointing straight up at it.
+You have one hammer. | Close: a very small hammer. Wexby looks at it. Calm.
 And you have been hitting that rock for one thousand years. | Very fast cuts: hammer, sparks, a wall with thousands of marks.
 Because today is Friday. And Friday was deleted. | Calendar: Thursday, a torn hole, Saturday. He stands at the top of the endless chair stairs. The clock clicks from 8:00:00 to 8:00:01. The rock moves. He swings. CUT before the hit.
 This part is real. In 2011, the country of Samoa skipped a whole Friday. | Bright cartoon map. Thursday, then Saturday. One calendar page flies away.
-People even got paid for it. | A pay slip that says FRIDAY. Ace nods with respect.
+People even got paid for it. | A pay slip that says FRIDAY. Wexby nods with respect.
 Now your island does the same. Everyone goes to sleep. Everyone jumps to Saturday. | Our invented island at night. Windows go dark one by one. Empty beds, small pops.
-Everyone... except you. | Morning. Ace alone in the middle of the street. One small sound: his shoe.
+Everyone... except you. | Morning. Wexby alone in the middle of the street. One small sound: his shoe.
 It is eight in the morning. It will always be eight in the morning. | Town clock: 8:00:00. Birds hang still in the air.
 You pour a coffee. It never gets cold. | Steam stands like glass. He pokes it.
 Best day of your life. | He pours a second coffee.
@@ -24,13 +24,13 @@ Only one thing bothers you. Your tie. | He pushes the tie down. It floats up aga
 There is no wind. But it keeps pointing up. | He looks up slowly. We do NOT see what he sees. Only his eyes get small.
 # 3. What is above you (1:23)
 It is a rock. As wide as three football fields. | Reveal: the frozen burning rock over the whole town. Wide shot from the ground.
-And it is not a cloud, and it is not a dream. It is one second away. | Ace, the clock tower and the rock in one line.
+And it is not a cloud, and it is not a dream. It is one second away. | Wexby, the clock tower and the rock in one line.
 In 2013, a real space rock came down over Russia at eleven miles a second. Yours is eleven miles up. | Simple drawing: a small rock, a trail, 11 miles. Then our huge rock, and one tick of the clock. No damage or people shown.
 So if Friday starts, you do not get a day. You get one tick. | Clock hand shakes, does not move.
 Suddenly, the note makes sense. | He takes the note out of his pocket again.
 You could stay here. Safe. Forever. | He looks at the empty beach, one chair.
 But on the cafe counter there is a paper cup. June wrote on it on Thursday. | Close: a cup with a smile drawn on it.
-"See you tomorrow, Ace." | Flash of Thursday, warm light: June waves. Then the empty cafe again.
+"See you tomorrow, Wexby." | Flash of Thursday, warm light: June waves. Then the empty cafe again.
 Tomorrow is Friday. | He looks at the cup, then at the rock. He picks a hammer from a kitchen drawer.
 # 4. Year one to one hundred (2:05)
 First problem. The rock is up there. You are down here. | He jumps. Very small jump.
@@ -44,10 +44,10 @@ So you do not need to make it disappear. You need to make it many small rocks. |
 One crack. Straight to the middle. Hit by hit. | Tink. Tink. Tink. The marks on the wall begin.
 By year fifty, you have a routine. Hammer. Coffee. Hammer. Cake. | Fast loop, a little different every time.
 By year eighty, you have a best friend. His name is Kevin. | A coconut with a small red tie.
-By year one hundred, Kevin has stopped answering. | Ace waits for an answer. The coconut looks away.
+By year one hundred, Kevin has stopped answering. | Wexby waits for an answer. The coconut looks away.
 # 5. The long years (3:06)
 Nobody tells you this about forever. It is very quiet. | Wide shot. One small man on a burning rock over an empty town.
-You read every book in the library. Then you read them again, as different characters. | Ace reading, with a false beard, then a crown.
+You read every book in the library. Then you read them again, as different characters. | Wexby reading, with a false beard, then a crown.
 You learn eleven languages. There is nobody to speak them to. | He gives a speech to four hundred empty seats. Kevin sits in the front row.
 And you forget things. Your street number. Your favorite song. | Pictures on a wall fade to white, one by one.
 In year three hundred, you try to remember June's voice. | He stands in the cafe. He holds the cup.
@@ -60,7 +60,7 @@ And the next day, which is the same day, you hit the rock. And the rock sounds h
 Inside the rock, there is a room. | The wall falls in. Clear wide shot: a cave cut by hand. He lights a match; the flame stands still.
 On the floor are six hammers. All of them are yours. | Six hammers in a row, the same scratch on each. He holds up his own: number seven.
 And six coconuts. | Six Kevins with six red ties. Our Kevin looks shocked.
-This is not your first try. It is your seventh. | On the wall: TRY 1 to TRY 6, each with endless marks. Ace's face. No joke.
+This is not your first try. It is your seventh. | On the wall: TRY 1 to TRY 6, each with endless marks. Wexby's face. No joke.
 Six times, you got lonely. Six times, you rang the bell too early. | Six quick bells. Six white flashes. No people, no harm shown.
 And six times, you started again, and forgot everything. | He touches the wall. Four seconds of silence. He sits down next to the six Kevins.
 Then you see the last words on the wall. In your handwriting. | He lifts the match.
@@ -72,8 +72,8 @@ The government only wanted to change the calendar. Boring. You were the man with
 But then you looked out of the window. | The first Friday, eight o'clock. People in the street. All of them look up.
 One second left. So you stamped it. And Friday stopped, with the rock still in the sky. | Everything slow. STAMP. The world stops. The people fade out gently, safe, into Saturday.
 But there is a rule at the bottom of the form. "One person must stay inside." | Very small print. The camera goes close.
-And next to it, a name. Yours. | ACE.
-Nobody left you behind. You stayed. | Same shot as minute one: Ace alone in the street. Now it means something else.
+And next to it, a name. Yours. | WEXBY.
+Nobody left you behind. You stayed. | Same shot as minute one: Wexby alone in the street. Now it means something else.
 And here is the best part. The stamp puts everything on the island back. The chairs. The cake. Your memory. | Quick rewind in the town: chairs fly home, the cake is whole. Only the form and the stamp in his hand stay. He writes the note fast, his face goes blank, the pen slides off the paper.
 But the rock is not on the island. Not yet. | He looks up. All around him, old cracks.
 So the rock remembers every hit. | The cracks of six tries light up, one try after another, and join.
@@ -92,15 +92,15 @@ But your tie can. | The red tie points through the smoke, straight as an arrow.
 For a thousand years, it was never just pointing up. It was pointing at the one weak spot. | He looks along the tie like an arrow. He lifts the hammer.
 A thousand years of cracks. One small hammer. One hit. | The swing from the first shot. Now we see it finish. Black. Silence. One small, clear: tink.
 | A line of light. It runs through every crack from every try. The whole rock opens like a flower. Hold four seconds, music only.
-And on a Friday that nobody will ever see, a million shooting stars burn out over an empty island. | No piece is bigger than a coconut. Soft gold lines, all gone high above the roofs. Ace sits on the last chair, Kevin beside him.
+And on a Friday that nobody will ever see, a million shooting stars burn out over an empty island. | No piece is bigger than a coconut. Soft gold lines, all gone high above the roofs. Wexby sits on the last chair, Kevin beside him.
 You are the only one watching. | He holds up the cup, to nobody. The day goes by in one shot: sun, evening, night.
 # 10. Saturday (7:11)
 Saturday. | Alarm clocks. Doors. Voices. People everywhere. He stands in the crowd and cannot move.
-Someone bumps into you and says sorry. It is the best word you have ever heard. | A stranger. Ace's eyes get wet. He nods.
+Someone bumps into you and says sorry. It is the best word you have ever heard. | A stranger. Wexby's eyes get wet. He nods.
 You go to the cafe. | The door bell rings. June turns around. Her voice at last.
-JUNE: Morning, Ace. You look tired. Long night? | She gives him a new cup. The smile is drawn the same way.
+JUNE: Morning, Wexby. You look tired. Long night? | She gives him a new cup. The smile is drawn the same way.
 For one thousand years, you have practiced what to say. In eleven languages. | He opens his mouth. Closes it. Fixes his tie.
-ACE: Long Friday. | The first and only words he says in the whole film. She laughs.
+WEXBY: Long Friday. | The first and only words he says in the whole film. She laughs.
 On the table is the newspaper. You look for the rock. For the stars. For anything. | He turns page after page.
 "Friday: nothing happened." | Close on the small line in the paper. He smiles.
 And your pay slip. "Friday: one day." | He looks at it for a long time. June fills his cup. They sit together. Hold three seconds.
@@ -113,7 +113,7 @@ def close():
     part = 0
 for l in T.strip().splitlines():
     if l.startswith('#'): close(); out.append([l[2:], 0]); md += ['', '## ' + l[2:], '| Voice | Picture |', '|---|---|']; read += ['', l[2:].upper()]; continue
-    v, p = [x.strip() for x in l.split('|')]; k = len(re.sub(r'^(JUNE|ACE):', '', v).split()); n += k; part += k; md.append(f'| {v or "(no voice)"} | {p} |'); v and read.append(v)
+    v, p = [x.strip() for x in l.split('|')]; k = len(re.sub(r'^(JUNE|WEXBY):', '', v).split()); n += k; part += k; md.append(f'| {v or "(no voice)"} | {p} |'); v and read.append(v)
 close(); (here / 'deleted-day.md').write_text('\n'.join(md) + '\n'); (here / 'deleted-day-voice-only.txt').write_text('\n'.join(read).strip() + '\n')
 t = [0, 52, 83, 125, 186, 237, 276, 342, 377, 431, 480]; print('words', n, 'average per minute', round(n / 8))
 for (a, k), x, y in zip(out, t, t[1:]): print(f'{a:45s} {k:4d} words {y - x:3d} s = {k / (y - x) * 60:4.0f} a minute')

@@ -12,3 +12,6 @@ No downloaded models, textures, fonts, music or sounds so far.
 |---|---|---|
 | `toon/lib/three.module.js` | three.js | MIT, text in `toon/lib/three.LICENSE` |
 | Everything else in `toon/` (heroes, world, shading, outlines) | Written for this project | Our own |
+
+## Narrator voice (`voice/`)
+Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid plans include a commercial licence, except Beta Services: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform

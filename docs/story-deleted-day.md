@@ -6,7 +6,7 @@ Status: my pick, waiting for the owner's yes.
 - Everything after that is FANTASY and happens on an invented island. The real Samoa is only named in the opening fact.
 
 ## Rule
-The world jumps from Thursday to Saturday. Ace stays in the Friday between. Nobody is there, nothing ages, the clock stands still. To leave, Friday must be allowed to happen.
+The world jumps from Thursday to Saturday. Wexby stays in the Friday between. Nobody is there, nothing ages, the clock stands still. To leave, Friday must be allowed to happen.
 
 > Updated in `docs/opening-research.md`: the wave is replaced by a frozen space rock.
 

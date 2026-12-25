@@ -3,7 +3,7 @@ You are a strict YouTube story editor. Review my script. Do not be polite and do
 ABOUT THE VIDEO
 - Title: What If You Were Trapped in a Deleted Day for 1,000 Years?
 - 8 minutes, wide 16:9, bright 3D cartoon with dark outlines. For viewers aged 16-35, mainly in the USA. First video of a new channel.
-- One narrator speaks to "you". "You" is the hero, ACE: white round head, black hair, black suit, long red tie. He is calm and never panics. He speaks only once, at the end.
+- One narrator speaks to "you". "You" is the hero, WEXBY: white round head, black hair, black suit, long red tie. He is calm and never panics. He speaks only once, at the end.
 - The slow pace (977 words) is on purpose, to leave room for pictures and silence.
 
 DO THESE STEPS IN ORDER
@@ -19,7 +19,7 @@ DO THESE STEPS IN ORDER
 10. FINAL WORD: "Make it", "Fix it first" or "Drop it", with 3 reasons.
 
 RULES
-- Keep the main idea, Ace, the red tie, Kevin and the last lines, unless you can prove they hurt the video.
+- Keep the main idea, Wexby, the red tie, Kevin and the last lines, unless you can prove they hurt the video.
 - Do not rewrite the full script.
 - Keep it near 8 minutes. If you add words, say what to cut.
 - Simple English, short sentences, spoken style.

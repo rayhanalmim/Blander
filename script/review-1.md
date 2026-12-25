@@ -4,7 +4,7 @@
 | Make the reset rule clear | YES, but our rule: the stamp puts the island back, the rock keeps every hit |
 | "The bell resets Friday" | NO. The bell starts Friday. The stamp stops it again |
 | Form inside the rock is confusing | YES. The form is now the back of the note, in his pocket from minute one |
-| Government deleted the day because of the rock | NO. Then Ace only follows an order. It must be his own choice |
+| Government deleted the day because of the rock | NO. Then Wexby only follows an order. It must be his own choice |
 | "Hold the door" is unclear | YES. Now a rule on the form: one person must stay inside |
 | Early clue for the office | YES. Office sign, stamp and printed lines in part 2 |
 | Space between the two twists | YES. A quiet moment, and an easier first twist |
