@@ -295,7 +295,7 @@ def make(name, e, pose, loc=(0, 0, 0), turn=0):
 # ---------- light, camera, places ----------
 def light(kind, loc, power, col, size, at=(0, 0, .9)):
     d = bpy.data.lights.new(kind, kind); d.energy = power; d.color = lin(col)[:3]
-    if kind == 'AREA': d.size = size
+    if kind == 'AREA': d.size = size; d.shape = 'DISK'
     if kind == 'SUN': d.angle = size
     o = bpy.data.objects.new(kind, d); bpy.context.collection.objects.link(o); o.location = loc
     o.rotation_euler = (V(at) - V(loc)).to_track_quat('-Z', 'Y').to_euler(); return o

@@ -4,6 +4,9 @@
 |---|---|
 | `src/heroes.py` | Three hero designs, built only from code |
 | `src/stick.py` | Round 2: the same kind of heroes in stickman style, with an ink outline |
+| `src/pick.py` | Six more stickman heroes (not chosen) |
+| `src/premium.py` | Film-style tools: sculpted shapes, real hair, cloth, eyes |
+| `src/hero.py` | Heroic designs: Vela, Ember, Seer |
 | `concepts/` | Pictures of the heroes, and Cycles against EEVEE |
 | `docs/research.md` | What works in "What if" shorts, with links and what is not proven |
 | `LICENSES.md` | The licence of everything we use |
