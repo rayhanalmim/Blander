@@ -22,3 +22,9 @@ Many "What if" stickman channels exist, for example https://www.youtube.com/@Wha
 - Which narrator voice works best. No data found.
 - Views and subscribers of the competing channels.
 - I read pages and studies. I did not watch the videos.
+
+## Heroes of the stickman channels (thumbnails only, 25 December 2026)
+- "What If 3D Animations": shiny black ball head, black stick body, no clothes. The page showed 78 and 167 views on its videos.
+- "What If? Stickman Stories": black head with a cap, or blocky people. About 8 to 1,300 views on the newest Shorts.
+- "Rick's Clip" style: plain white ball head, thick ink outline, sleepy eyes, small bean body in a costume, black stick limbs, rich 3D set. YouTube search showed 36 million views on "Why Perfect Railroads Don't Work". Many tutorials teach how to copy it.
+- We take the general style (outline, simple face, stick limbs, costumes, 3D sets). We do not take the white head or any character, costume or story.

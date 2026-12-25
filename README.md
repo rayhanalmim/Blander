@@ -3,6 +3,7 @@
 | Place | What it is |
 |---|---|
 | `src/heroes.py` | Three hero designs, built only from code |
+| `src/stick.py` | Round 2: the same kind of heroes in stickman style, with an ink outline |
 | `concepts/` | Pictures of the heroes, and Cycles against EEVEE |
 | `docs/research.md` | What works in "What if" shorts, with links and what is not proven |
 | `LICENSES.md` | The licence of everything we use |
@@ -16,7 +17,7 @@ Heroes: `quirk`, `lidd`, `orbo`. Pictures: `scene` or `sheet`. Engines: `eevee` 
 
 ## Steps
 - [x] 1 Research
-- [ ] 2 Hero: three designs made, waiting for the pick
+- [ ] 2 Hero: three designs made, then three more in stickman style, waiting for the pick
 - [ ] 3 Idea and channel name
 - [ ] 4 Script
 - [ ] 5 Voice
