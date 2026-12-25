@@ -6,3 +6,9 @@
 | Blender 5.3.1 (`bpy`) | GPL program. What you make with it is yours: https://www.blender.org/support/faq/ | rendering |
 
 No downloaded models, textures, fonts, music or sounds so far.
+
+## Cartoon engine (`toon/`)
+| Item | Where from | Licence |
+|---|---|---|
+| `toon/lib/three.module.js` | three.js | MIT, text in `toon/lib/three.LICENSE` |
+| Everything else in `toon/` (heroes, world, shading, outlines) | Written for this project | Our own |

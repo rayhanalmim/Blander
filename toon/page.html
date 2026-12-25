@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}canvas{display:block}</style><script type=importmap>{"imports":{"three":"./lib/three.module.js"}}</script><script type=module>
+import * as THREE from "three"; import {V,sun,setRes} from "./kit.js"; import {hero} from "./hero.js"; import {LOOKS} from "./looks.js"; import {cliff} from "./world.js";
+const q=new URLSearchParams(location.search),W=+q.get("w"),H=+q.get("h"),who=q.get("who"),view=q.get("view")||"full"; try{
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement); setRes(W,H); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap;
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(view=="face"?24:30,W/H,.1,60); if(view=="face"){cam.position.set(.35,1.62,2.1);cam.lookAt(.05,1.50,0)}else{cam.position.set(.55,.78,4.35);cam.lookAt(.06,1.04,0)}
+const l=new THREE.DirectionalLight(0xffffff,1); l.position.copy(sun).multiplyScalar(6); l.castShadow=true; l.shadow.mapSize.set(4096,4096); Object.assign(l.shadow.camera,{left:-2.6,right:2.6,top:2.6,bottom:-2.6,near:.1,far:14}); l.shadow.bias=-.0006; l.shadow.normalBias=.012; l.shadow.radius=1.2; s.add(l);
+cliff(s,cam,W/H); const h=hero(LOOKS[who]); s.add(h); r.render(s,cam); window.done="ok "+Math.round(performance.now())+"ms "+r.info.render.triangles; }catch(e){window.done="ERR "+e.stack}
+window.addEventListener("error",e=>window.done="ERR "+e.message);
+</script>
