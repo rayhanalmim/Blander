@@ -8,6 +8,8 @@ Status: my pick, waiting for the owner's yes.
 ## Rule
 The world jumps from Thursday to Saturday. Ace stays in the Friday between. Nobody is there, nothing ages, the clock stands still. To leave, Friday must be allowed to happen.
 
+> Updated in `docs/opening-research.md`: the wave is replaced by a frozen space rock.
+
 ## Twist
 Friday was deleted to save the island: a giant wave was coming. The note "DO NOT LET FRIDAY START" is in his own handwriting. After 1,000 years of preparing he starts Friday and stops the wave alone. For everyone else no time has passed. Saturday's newspaper says: "Friday: nothing happened."
 
