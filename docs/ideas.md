@@ -25,6 +25,6 @@ YouTube search and channel pages, read 25 December 2026. Titles and counts only,
 - Other channels on the weights topic: 313K (IFNation), 312K (MAXED), 255K (Neki), 202K (Iffy Days), 142K (master lab); shoes 532K (What1fy); backpack 241K. Some copies got almost nothing.
 - Soft "feelings" ideas are weaker on Miko's own channel: Regrets 13K, Hidden Talent 32K, Real Friends 27K. Exception: Crush counter 2.1M, Lie Count 1.0M.
 1. **What If You Secretly Wore a 10,000-Pound Suit for 10 Years?** Twist: the suit was never training. It was holding him down. Clue: his tie always floats, even indoors.
-2. **What If Every Handshake Gave You Their Skill?** Twist: the other person loses it.
+2. DROPPED: handshake that gives a skill. At least 8 channels made it; the best found had 453 views.
 3. **What If Death Hired You for 100 Years?** Twist: his own name is the first one on the old list.
 4. **What If You Guarded One Door for 1,000 Years?** Twist: he is on the wrong side; the door keeps him in.
