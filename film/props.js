@@ -33,7 +33,7 @@ export const SIT = { ...STAND, pelvis: V(0, .545, -.02), hands: [{ at: V(-.16, .
 SIT.feet.forEach(f => f.pole = V(0, 1, 1));
 export const FL = { ...SIT, pelvis: V(0, .14, 0), feet: [foot(-.15, .52, -.2), foot(.15, .50, .2)], hands: SIT.hands.map(h => ({ ...h, at: V(h.at.x * 1.2, .52, .34) })) }; FL.feet.forEach(f => f.pole = V(0, 1, .3));
 // put a person: id, scene, place, turn, pose, more
-export function put(s, id, at, ry, p, o = {}) { if (o.face?.angle < 0 && o.face.slant === undefined) o = { ...o, face: { ...o.face, slant: o.face.angle * .7 } }; const a = who(id); a.visible = true; if (a.parent !== s) s.add(a); a.position.copy(at); a.rotation.set(0, ry, 0); a.scale.setScalar(o.s ?? 1); const t = o.t ?? 0; a.set(p, { tie: id === "wexby" ? o.tie ?? (o.calm ? DOWN(t) : tieUp(tw(t), o.wind ?? 1)) : undefined, face: o.face, hold: o.hold, hand: o.hand }); return a; }
+export function put(s, id, at, ry, p, o = {}) { if (o.face?.angle < 0 && o.face.slant === undefined) o = { ...o, face: { ...o.face, slant: o.face.angle * .7 } }; const a = who(id); a.visible = true; if (a.parent !== s) s.add(a); a.position.copy(at); a.rotation.set(0, ry, 0); a.scale.setScalar(o.s ?? 1); const t = o.t ?? 0; a.set(p, { tie: id === "wexby" ? o.tie ?? (o.calm ? DOWN(t) : tieUp(tw(t), o.wind ?? 1)) : undefined, face: o.face, hold: o.hold, hand: o.hand, vq: o.vq ?? (id.startsWith("folk") ? 1.5 : 1) }); return a; }
 export const DOWN = t => [[0, .290, .100], [.0, .235, .128], [.002, .170, .140], [.004, .110, .140], [.004, .050, .125]];
 export const hide = s => { for (const k in people) if (people[k].parent === s) people[k].visible = false; };
 export const ham = hammer();
