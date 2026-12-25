@@ -18,3 +18,13 @@ Before a script is written, check every fact in it again.
 - Hero: **Ace** (black suit, black hair, long red tie), picked by the owner.
 - First video: long, 8 minutes, 16:9. The story is not chosen yet. Research prompt: `docs/story-prompt.md`.
 - Tools to copy from marketing-promo (never change that repo): `engine/film.sh` and `engine/render.js` (render that can stop and continue), `blender/sound.py`, `tools/vo.py`, `thumbs/long/`, and the rules in `docs/NEVER-AGAIN.md`.
+
+## Round 2 ideas for the 8-minute film (ChatGPT's ten ideas were not liked)
+YouTube search and channel pages, read 25 December 2026. Titles and counts only, videos not watched.
+- What wins now: hidden strength + big number + long time. Miko: 1,000-Pound Weights for 10 Years 9.4M; Bermuda Triangle 7.8M; 100x Gravity 5.4M; 100 Years of Training 3.3M.
+- Other channels on the weights topic: 313K (IFNation), 312K (MAXED), 255K (Neki), 202K (Iffy Days), 142K (master lab); shoes 532K (What1fy); backpack 241K. Some copies got almost nothing.
+- Soft "feelings" ideas are weaker on Miko's own channel: Regrets 13K, Hidden Talent 32K, Real Friends 27K. Exception: Crush counter 2.1M, Lie Count 1.0M.
+1. **What If You Secretly Wore a 10,000-Pound Suit for 10 Years?** Twist: the suit was never training. It was holding him down. Clue: his tie always floats, even indoors.
+2. **What If Every Handshake Gave You Their Skill?** Twist: the other person loses it.
+3. **What If Death Hired You for 100 Years?** Twist: his own name is the first one on the old list.
+4. **What If You Guarded One Door for 1,000 Years?** Twist: he is on the wrong side; the door keeps him in.
