@@ -1,0 +1,741 @@
+{
+"dur": 492.0,
+"lines": [
+{
+"i": 0,
+"part": 1,
+"who": "NARRATOR",
+"text": "This rock is one second away from your island.",
+"start": 1.2,
+"end": 4.376
+},
+{
+"i": 1,
+"part": 1,
+"who": "NARRATOR",
+"text": "You have one hammer.",
+"start": 4.826,
+"end": 6.121
+},
+{
+"i": 2,
+"part": 1,
+"who": "NARRATOR",
+"text": "And you have been hitting that rock for one thousand years.",
+"start": 6.571,
+"end": 9.643
+},
+{
+"i": 3,
+"part": 1,
+"who": "NARRATOR",
+"text": "Because today is Friday. And Friday was deleted.",
+"start": 10.093,
+"end": 13.994
+},
+{
+"i": 4,
+"part": 1,
+"who": "NARRATOR",
+"text": "This part is real. In 2011, the country of Samoa skipped a whole Friday.",
+"start": 15.369,
+"end": 20.678
+},
+{
+"i": 5,
+"part": 1,
+"who": "NARRATOR",
+"text": "People even got paid for it.",
+"start": 21.128,
+"end": 22.869
+},
+{
+"i": 6,
+"part": 1,
+"who": "NARRATOR",
+"text": "Now your island does the same. Everyone goes to sleep. Everyone jumps to Saturday.",
+"start": 23.319,
+"end": 28.615
+},
+{
+"i": 7,
+"part": 1,
+"who": "NARRATOR",
+"text": "Everyone... except you.",
+"start": 29.065,
+"end": 30.958
+},
+{
+"i": 8,
+"part": 1,
+"who": "NARRATOR",
+"text": "It is eight in the morning. It will always be eight in the morning.",
+"start": 32.405,
+"end": 36.355
+},
+{
+"i": 9,
+"part": 1,
+"who": "NARRATOR",
+"text": "You pour a coffee. It never gets cold.",
+"start": 36.805,
+"end": 39.875
+},
+{
+"i": 10,
+"part": 1,
+"who": "NARRATOR",
+"text": "Best day of your life.",
+"start": 40.815,
+"end": 42.064
+},
+{
+"i": 11,
+"part": 1,
+"who": "NARRATOR",
+"text": "Then you find a note on your own door. \"Do not let Friday start.\"",
+"start": 43.222,
+"end": 47.93
+},
+{
+"i": 12,
+"part": 1,
+"who": "NARRATOR",
+"text": "And it is in your handwriting.",
+"start": 48.38,
+"end": 49.984
+},
+{
+"i": 13,
+"part": 2,
+"who": "NARRATOR",
+"text": "So you do what anyone would do. You ignore it.",
+"start": 51.865,
+"end": 54.599
+},
+{
+"i": 14,
+"part": 2,
+"who": "NARRATOR",
+"text": "No boss. No bills. No line at the bakery.",
+"start": 55.539,
+"end": 58.814
+},
+{
+"i": 15,
+"part": 2,
+"who": "NARRATOR",
+"text": "You sleep in the mayor's bed. You drive the fire truck. You win every race, because nobody else is running.",
+"start": 59.264,
+"end": 66.1
+},
+{
+"i": 16,
+"part": 2,
+"who": "NARRATOR",
+"text": "You eat cake for a week. Nothing ages in here. Not even you.",
+"start": 67.113,
+"end": 72.191
+},
+{
+"i": 17,
+"part": 2,
+"who": "NARRATOR",
+"text": "Only one thing bothers you. Your tie.",
+"start": 72.641,
+"end": 76.156
+},
+{
+"i": 18,
+"part": 2,
+"who": "NARRATOR",
+"text": "There is no wind. But it keeps pointing up.",
+"start": 77.313,
+"end": 79.954
+},
+{
+"i": 19,
+"part": 3,
+"who": "NARRATOR",
+"text": "It is a rock. As wide as three football fields.",
+"start": 82.269,
+"end": 86.186
+},
+{
+"i": 20,
+"part": 3,
+"who": "NARRATOR",
+"text": "And it is not a cloud, and it is not a dream. It is one second away.",
+"start": 87.633,
+"end": 93.092
+},
+{
+"i": 21,
+"part": 3,
+"who": "NARRATOR",
+"text": "In 2013, a real space rock came down over Russia at eleven miles a second. Yours is eleven miles up.",
+"start": 93.542,
+"end": 101.387
+},
+{
+"i": 22,
+"part": 3,
+"who": "NARRATOR",
+"text": "So if Friday starts, you do not get a day. You get one tick.",
+"start": 101.837,
+"end": 106.267
+},
+{
+"i": 23,
+"part": 3,
+"who": "NARRATOR",
+"text": "Suddenly, the note makes sense.",
+"start": 107.57,
+"end": 109.517
+},
+{
+"i": 24,
+"part": 3,
+"who": "NARRATOR",
+"text": "You could stay here. Safe. Forever.",
+"start": 109.967,
+"end": 113.332
+},
+{
+"i": 25,
+"part": 3,
+"who": "NARRATOR",
+"text": "But on the cafe counter there is a paper cup. June wrote on it on Thursday.",
+"start": 114.779,
+"end": 120.199
+},
+{
+"i": 26,
+"part": 3,
+"who": "NARRATOR",
+"text": "\"See you tomorrow, Wexby.\"",
+"start": 120.649,
+"end": 122.339
+},
+{
+"i": 27,
+"part": 3,
+"who": "NARRATOR",
+"text": "Tomorrow is Friday.",
+"start": 123.931,
+"end": 125.37
+},
+{
+"i": 28,
+"part": 4,
+"who": "NARRATOR",
+"text": "First problem. The rock is up there. You are down here.",
+"start": 127.251,
+"end": 130.983
+},
+{
+"i": 29,
+"part": 4,
+"who": "NARRATOR",
+"text": "So you build stairs. Eleven miles of stairs. Out of chairs.",
+"start": 132.285,
+"end": 136.891
+},
+{
+"i": 30,
+"part": 4,
+"who": "NARRATOR",
+"text": "Year two, they fall down. Year three, they fall down.",
+"start": 137.341,
+"end": 142.037
+},
+{
+"i": 31,
+"part": 4,
+"who": "NARRATOR",
+"text": "Year nine, you touch the rock.",
+"start": 143.412,
+"end": 145.608
+},
+{
+"i": 32,
+"part": 4,
+"who": "NARRATOR",
+"text": "Second problem. You own one hammer, and it was made for hanging pictures.",
+"start": 146.838,
+"end": 152.087
+},
+{
+"i": 33,
+"part": 4,
+"who": "NARRATOR",
+"text": "You cannot remove a whole mountain. But you do not have to.",
+"start": 153.389,
+"end": 157.681
+},
+{
+"i": 34,
+"part": 4,
+"who": "NARRATOR",
+"text": "Most space rocks smaller than a football field break apart on the way down. Yours is bigger.",
+"start": 158.131,
+"end": 164.593
+},
+{
+"i": 35,
+"part": 4,
+"who": "NARRATOR",
+"text": "So you do not need to make it disappear. You need to make it many small rocks.",
+"start": 165.043,
+"end": 169.727
+},
+{
+"i": 36,
+"part": 4,
+"who": "NARRATOR",
+"text": "One crack. Straight to the middle. Hit by hit.",
+"start": 170.177,
+"end": 173.452
+},
+{
+"i": 37,
+"part": 4,
+"who": "NARRATOR",
+"text": "By year fifty, you have a routine. Hammer. Coffee. Hammer. Cake.",
+"start": 173.902,
+"end": 179.579
+},
+{
+"i": 38,
+"part": 4,
+"who": "NARRATOR",
+"text": "By year eighty, you have a best friend. His name is Kevin.",
+"start": 180.029,
+"end": 184.794
+},
+{
+"i": 39,
+"part": 4,
+"who": "NARRATOR",
+"text": "By year one hundred, Kevin has stopped answering.",
+"start": 186.241,
+"end": 189.136
+},
+{
+"i": 40,
+"part": 5,
+"who": "NARRATOR",
+"text": "Nobody tells you this about forever. It is very quiet.",
+"start": 191.161,
+"end": 195.357
+},
+{
+"i": 41,
+"part": 5,
+"who": "NARRATOR",
+"text": "You read every book in the library. Then you read them again, as different characters.",
+"start": 196.948,
+"end": 202.375
+},
+{
+"i": 42,
+"part": 5,
+"who": "NARRATOR",
+"text": "You learn eleven languages. There is nobody to speak them to.",
+"start": 203.46,
+"end": 208.008
+},
+{
+"i": 43,
+"part": 5,
+"who": "NARRATOR",
+"text": "And you forget things. Your street number. Your favorite song.",
+"start": 209.31,
+"end": 215.104
+},
+{
+"i": 44,
+"part": 5,
+"who": "NARRATOR",
+"text": "In year three hundred, you try to remember June's voice.",
+"start": 216.406,
+"end": 220.461
+},
+{
+"i": 45,
+"part": 5,
+"who": "NARRATOR",
+"text": "And you can't.",
+"start": 221.618,
+"end": 222.716
+},
+{
+"i": 46,
+"part": 5,
+"who": "NARRATOR",
+"text": "So you sit next to the big bell in the clock tower. One pull, and Friday starts.",
+"start": 225.32,
+"end": 232.169
+},
+{
+"i": 47,
+"part": 5,
+"who": "NARRATOR",
+"text": "One tick, and you would not be alone anymore.",
+"start": 233.471,
+"end": 236.737
+},
+{
+"i": 48,
+"part": 5,
+"who": "NARRATOR",
+"text": "You let go.",
+"start": 239.052,
+"end": 240.079
+},
+{
+"i": 49,
+"part": 5,
+"who": "NARRATOR",
+"text": "And the next day, which is the same day, you hit the rock. And the rock sounds hollow.",
+"start": 241.815,
+"end": 247.46
+},
+{
+"i": 50,
+"part": 6,
+"who": "NARRATOR",
+"text": "Inside the rock, there is a room.",
+"start": 249.196,
+"end": 251.296
+},
+{
+"i": 51,
+"part": 6,
+"who": "NARRATOR",
+"text": "On the floor are six hammers. All of them are yours.",
+"start": 252.742,
+"end": 257.17
+},
+{
+"i": 52,
+"part": 6,
+"who": "NARRATOR",
+"text": "And six coconuts.",
+"start": 258.328,
+"end": 260.062
+},
+{
+"i": 53,
+"part": 6,
+"who": "NARRATOR",
+"text": "This is not your first try. It is your seventh.",
+"start": 261.364,
+"end": 265.721
+},
+{
+"i": 54,
+"part": 6,
+"who": "NARRATOR",
+"text": "Six times, you got lonely. Six times, you rang the bell too early.",
+"start": 267.312,
+"end": 274.202
+},
+{
+"i": 55,
+"part": 6,
+"who": "NARRATOR",
+"text": "And six times, you started again, and forgot everything.",
+"start": 274.652,
+"end": 279.218
+},
+{
+"i": 56,
+"part": 6,
+"who": "NARRATOR",
+"text": "Then you see the last words on the wall. In your handwriting.",
+"start": 282.256,
+"end": 286.902
+},
+{
+"i": 57,
+"part": 6,
+"who": "NARRATOR",
+"text": "\"Turn the note over.\"",
+"start": 287.987,
+"end": 289.457
+},
+{
+"i": 58,
+"part": 7,
+"who": "NARRATOR",
+"text": "Three hundred years in your pocket. And you never looked at the back.",
+"start": 291.627,
+"end": 295.713
+},
+{
+"i": 59,
+"part": 7,
+"who": "NARRATOR",
+"text": "It is a form, from your office. \"Request to delete one day.\"",
+"start": 297.015,
+"end": 302.253
+},
+{
+"i": 60,
+"part": 7,
+"who": "NARRATOR",
+"text": "The government only wanted to change the calendar. Boring. You were the man with the stamp.",
+"start": 302.703,
+"end": 308.576
+},
+{
+"i": 61,
+"part": 7,
+"who": "NARRATOR",
+"text": "But then you looked out of the window.",
+"start": 309.661,
+"end": 311.429
+},
+{
+"i": 62,
+"part": 7,
+"who": "NARRATOR",
+"text": "One second left. So you stamped it. And Friday stopped, with the rock still in the sky.",
+"start": 312.587,
+"end": 319.159
+},
+{
+"i": 63,
+"part": 7,
+"who": "NARRATOR",
+"text": "But there is a rule at the bottom of the form. \"One person must stay inside.\"",
+"start": 320.895,
+"end": 326.687
+},
+{
+"i": 64,
+"part": 7,
+"who": "NARRATOR",
+"text": "And next to it, a name. Yours.",
+"start": 327.845,
+"end": 331.273
+},
+{
+"i": 65,
+"part": 7,
+"who": "NARRATOR",
+"text": "Nobody left you behind. You stayed.",
+"start": 332.864,
+"end": 335.804
+},
+{
+"i": 66,
+"part": 7,
+"who": "NARRATOR",
+"text": "And here is the best part. The stamp puts everything on the island back. The chairs. The cake. Your memory.",
+"start": 337.685,
+"end": 345.699
+},
+{
+"i": 67,
+"part": 7,
+"who": "NARRATOR",
+"text": "But the rock is not on the island. Not yet.",
+"start": 346.149,
+"end": 349.148
+},
+{
+"i": 68,
+"part": 7,
+"who": "NARRATOR",
+"text": "So the rock remembers every hit.",
+"start": 350.306,
+"end": 352.582
+},
+{
+"i": 69,
+"part": 7,
+"who": "NARRATOR",
+"text": "You did not fail six times. You are six times closer.",
+"start": 353.667,
+"end": 358.61
+},
+{
+"i": 70,
+"part": 8,
+"who": "NARRATOR",
+"text": "This time, you do not count the days. You count the cracks.",
+"start": 360.635,
+"end": 364.837
+},
+{
+"i": 71,
+"part": 8,
+"who": "NARRATOR",
+"text": "Year five hundred. Ten thousand cracks. Year nine hundred. Ten million.",
+"start": 365.287,
+"end": 371.466
+},
+{
+"i": 72,
+"part": 8,
+"who": "NARRATOR",
+"text": "And in year one thousand, only one place is still holding it together.",
+"start": 371.916,
+"end": 376.427
+},
+{
+"i": 73,
+"part": 8,
+"who": "NARRATOR",
+"text": "You are not lonely. You are not angry. You are ready.",
+"start": 377.439,
+"end": 380.909
+},
+{
+"i": 74,
+"part": 8,
+"who": "NARRATOR",
+"text": "You leave the stamp behind. No try eight.",
+"start": 382.5,
+"end": 385.689
+},
+{
+"i": 75,
+"part": 8,
+"who": "NARRATOR",
+"text": "The bell is eleven miles below you. So, you have a very long rope.",
+"start": 386.991,
+"end": 391.837
+},
+{
+"i": 76,
+"part": 9,
+"who": "NARRATOR",
+"text": "Eight o'clock... and one second.",
+"start": 395.598,
+"end": 398.051
+},
+{
+"i": 77,
+"part": 9,
+"who": "NARRATOR",
+"text": "The rock falls. The stairs break. There is smoke everywhere. You cannot see where to hit.",
+"start": 399.642,
+"end": 406.284
+},
+{
+"i": 78,
+"part": 9,
+"who": "NARRATOR",
+"text": "But your tie can.",
+"start": 407.586,
+"end": 409.142
+},
+{
+"i": 79,
+"part": 9,
+"who": "NARRATOR",
+"text": "For a thousand years, it was never just pointing up. It was pointing at the one weak spot.",
+"start": 410.733,
+"end": 416.352
+},
+{
+"i": 80,
+"part": 9,
+"who": "NARRATOR",
+"text": "A thousand years of cracks. One small hammer. One hit.",
+"start": 417.51,
+"end": 422.001
+},
+{
+"i": 81,
+"part": 9,
+"who": "NARRATOR",
+"text": "And on a Friday that nobody will ever see, a million shooting stars burn out over an empty island.",
+"start": 429.596,
+"end": 435.862
+},
+{
+"i": 82,
+"part": 9,
+"who": "NARRATOR",
+"text": "You are the only one watching.",
+"start": 437.743,
+"end": 439.286
+},
+{
+"i": 83,
+"part": 10,
+"who": "NARRATOR",
+"text": "Saturday.",
+"start": 444.35,
+"end": 445.186
+},
+{
+"i": 84,
+"part": 10,
+"who": "NARRATOR",
+"text": "Someone bumps into you and says sorry. It is the best word you have ever heard.",
+"start": 447.501,
+"end": 452.896
+},
+{
+"i": 85,
+"part": 10,
+"who": "NARRATOR",
+"text": "You go to the cafe.",
+"start": 454.488,
+"end": 455.848
+},
+{
+"i": 86,
+"part": 10,
+"who": "JUNE",
+"text": "Morning, Wexby. You look tired. Long night?",
+"start": 457.439,
+"end": 459.895
+},
+{
+"i": 87,
+"part": 10,
+"who": "NARRATOR",
+"text": "For one thousand years, you have practiced what to say. In eleven languages.",
+"start": 461.053,
+"end": 466.18
+},
+{
+"i": 88,
+"part": 10,
+"who": "WEXBY",
+"text": "Long Friday.",
+"start": 467.916,
+"end": 468.976
+},
+{
+"i": 89,
+"part": 10,
+"who": "NARRATOR",
+"text": "On the table is the newspaper. You look for the rock. For the stars. For anything.",
+"start": 471.146,
+"end": 477.081
+},
+{
+"i": 90,
+"part": 10,
+"who": "NARRATOR",
+"text": "\"Friday: nothing happened.\"",
+"start": 478.094,
+"end": 479.873
+},
+{
+"i": 91,
+"part": 10,
+"who": "NARRATOR",
+"text": "And your paycheck. \"Friday: one day.\"",
+"start": 481.754,
+"end": 485.49
+}
+]
+}

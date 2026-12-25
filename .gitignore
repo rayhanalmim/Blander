@@ -5,3 +5,5 @@ frames/
 *.part.png
 .env
 *.key
+voice/voice.wav
+__pycache__/

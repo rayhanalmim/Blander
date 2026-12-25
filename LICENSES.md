@@ -15,3 +15,9 @@ No downloaded models, textures, fonts, music or sounds so far.
 
 ## Narrator voice (`voice/`)
 Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid plans include a commercial licence, except Beta Services: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+
+## Sound of the film (`sound/`)
+| Item | Where from | Licence |
+|---|---|---|
+| 13 pieces of music | Kevin MacLeod, incompetech.com, list in `sound/MUSIC-CREDITS.md` | CC BY 4.0, credit needed in the description |
+| Hammer, clock, bell, stamp, wind, boom | Made in code, `sound/mix.py` | Our own |

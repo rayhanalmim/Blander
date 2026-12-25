@@ -10,7 +10,7 @@ Draft 2. Waiting for approval. Voice = narrator unless a name is written.
 | And you have been hitting that rock for one thousand years. | Very fast cuts: hammer, sparks, a wall with thousands of marks. |
 | Because today is Friday. And Friday was deleted. | Calendar: Thursday, a torn hole, Saturday. He stands at the top of the endless chair stairs. The clock clicks from 8:00:00 to 8:00:01. The rock moves. He swings. CUT before the hit. |
 | This part is real. In 2011, the country of Samoa skipped a whole Friday. | Bright cartoon map. Thursday, then Saturday. One calendar page flies away. |
-| People even got paid for it. | A pay slip that says FRIDAY. Wexby nods with respect. |
+| People even got paid for it. | A paycheck that says FRIDAY. Wexby nods with respect. |
 | Now your island does the same. Everyone goes to sleep. Everyone jumps to Saturday. | Our invented island at night. Windows go dark one by one. Empty beds, small pops. |
 | Everyone... except you. | Morning. Wexby alone in the middle of the street. One small sound: his shoe. |
 | It is eight in the morning. It will always be eight in the morning. | Town clock: 8:00:00. Birds hang still in the air. |
@@ -133,5 +133,5 @@ Draft 2. Waiting for approval. Voice = narrator unless a name is written.
 | WEXBY: Long Friday. | The first and only words he says in the whole film. She laughs. |
 | On the table is the newspaper. You look for the rock. For the stars. For anything. | He turns page after page. |
 | "Friday: nothing happened." | Close on the small line in the paper. He smiles. |
-| And your pay slip. "Friday: one day." | He looks at it for a long time. June fills his cup. They sit together. Hold three seconds. |
+| And your paycheck. "Friday: one day." | He looks at it for a long time. June fills his cup. They sit together. Hold three seconds. |
 | (no voice) | He puts Kevin on the table, turns to the last page, and stops smiling. Headline: GOVERNMENT TO DELETE MONDAY. The tie slowly rises. CUT TO BLACK. |
