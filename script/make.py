@@ -53,10 +53,10 @@ You learn piano. Violin. Eleven languages. | Concert for four hundred empty seat
 And you forget things. Your street number. Your favorite song. | Pictures on a wall fade to white, one by one.
 In year three hundred, you try to remember June's voice. | He stands in the cafe. He holds the cup.
 And you can't. | Silence. The smile on the cup is almost gone. He draws it again, very carefully.
-That night you sit next to the big bell in the clock tower. One pull, and Friday starts. | The rope. His hand on it.
+So you sit next to the big bell in the clock tower. One pull, and Friday starts. | The rope. His hand on it.
 One tick, and you would not be alone anymore. | His fingers close. The tie points up. Hold.
 You let go. | He breathes. He picks up the hammer.
-And the next morning, which is the same morning, you hit the rock. And the rock sounds hollow. | TOK instead of tink. He stops.
+And the next day, which is the same day, you hit the rock. And the rock sounds hollow. | TOK instead of tink. He stops.
 # 6. Someone was here (4:12)
 Behind the stone, there is a room. | The wall falls in. Dark. He lights a match; the flame stands still.
 There is a hammer on the floor. It is your hammer. But old. And broken. | He holds both. The same scratch on both.
