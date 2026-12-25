@@ -41,9 +41,26 @@ FX = [(at('Because today', 'end', .5), tick(.4)), (at('So if Friday', 'end', .35
  (at('You did not fail', 'end', .95), tink(.25)), (bell, bong(.5)), (at("Eight o'clock", 'start', -.12), tick(.4)), (hit, tink(.35)), (hit + 1.15, boom(.55)), (0, wind(at('Because today', 'end', .3), .05)), (at("Eight o'clock", 'start', .1), wind(hit - at("Eight o'clock", 'start', .1) - .1, .06)), (at('And your paycheck', 'end', 3.2), tick(.12))]
 def rip(p=.3): x = noise(.42, 900, 9000) * (.4 + .6 * np.abs(np.sin(T(.42) * 95))) * np.interp(T(.42), [0, .05, .3, .42], [0, 1, .8, 0]); return nm(x, p)
 def whoosh(p=.12, d=.35): x = noise(d, 300, 2600) * np.sin(np.pi * T(d) / d) ** 2; return nm(x, p)
-FX += [(h - .22, whoosh()) for h in (6.88, 7.56, 8.10, 15.22)] + [(6.88, tink(.30)), (7.56, tink(.34)), (8.10, tink(.38)), (13.12, rip())]   # the opening
+# ---- the opening: big, deep and wide. A third value is the place: -1 left, 0 middle, 1 right, or (from, to)
+def mixup(*a): y = np.zeros(max(int(t * SR) + len(x) for t, x in a)); [y.__setitem__(slice(int(t * SR), int(t * SR) + len(x)), y[int(t * SR):int(t * SR) + len(x)] + x) for t, x in a]; return y
+def clang(p=.4, k=1): return nm(mixup((0, modes([412 * k, 934 * k, 1580 * k, 2470 * k, 3920 * k, 5630 * k], [.30, .42, .30, .20, .10, .05], [.5, 1, .8, .55, .35, .2], 1.6)), (0, 1.5 * modes([62, 118], [.13, .07], [1, .6], .7)), (0, .8 * noise(.09, 1500, 9000) * np.exp(-T(.09) / .012)), *[(.10 + rng.random() * .5, .22 * rng.random() * modes([900 + 2600 * rng.random()], [.015], [1], .08)) for _ in range(16)]), p)
+def growl(d, p, lo, hi): x = noise(d, lo, hi); t = T(d); x = x * (.62 + .38 * np.sin(2 * np.pi * t * .7 + rng.random() * 6) * np.sin(2 * np.pi * t * .23)); k = int(.4 * SR); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); return nm(x, p)
+def riser(d, p):
+    n = int(d * SR); x = rng.standard_normal(n + 4096); y = np.zeros(n + 4096); w = 2048; hn = np.hanning(w); f = np.fft.rfftfreq(w, 1 / SR)
+    for i in range(0, n, w // 2): u = i / n; c = 180 * 14 ** u; y[i:i + w] += np.fft.irfft(np.fft.rfft(x[i:i + w] * hn) * np.exp(-(np.log2((f + 1) / c) / .55) ** 2)) * u ** 1.6
+    return nm(y[:n], p)
+def crackle(d, n, p): y = np.zeros(int(d * SR)); [y.__setitem__(slice(i, i + len(c)), y[i:i + len(c)] + c) for i, c in ((int(rng.random() * (d - .1) * SR), rng.random() ** 2 * noise(.03, 1200, 9000) * np.exp(-T(.03) / .004)) for _ in range(n))]; return nm(y, p)
+FX += [(0, boom(.50, 3)), (.05, riser(2.05, .20), (-.5, .5)), (2.10, boom(.42, 3)), (0, growl(9.9, .16, 28, 95), -.7), (0, growl(9.9, .16, 28, 95), .7), (0, growl(6.5, .045, 110, 420), -1), (0, growl(6.5, .045, 110, 420), 1), (0, crackle(9.9, 170, .10), -.9), (0, crackle(9.9, 170, .10), .9)]
+FX += [(t, whoosh(.13, .30), pan) for t, pan in ((.42, (-1, .2)), (.78, (1, -.2)), (1.12, (-1, .3)), (1.44, (1, -.3)), (1.72, (-1, 1)))] + [(3.0, whoosh(.09, .8), (-.8, .8)), (4.60, whoosh(.10, .3), (-.6, .3))]
+FX += [(h - .24, whoosh(.17, .32), (-.8, .5)) for h in (6.88, 7.56, 8.10, 15.22)] + [(6.88, clang(.42, 1), .25), (7.56, clang(.46, 1.06), .3), (8.10, clang(.52, .94), .2)] + [(h, clang(p, 1.02), pan) for h, p, pan in ((8.62, .20, .1), (9.02, .15, .0), (9.42, .11, -.1), (9.82, .07, 0))]
+FX += [(9.86, whoosh(.10, .4), (.8, -.6)), (13.12, rip(.34), (.1, -.9)), (13.20, boom(.30, 2)), (at('Because today', 'end', .5), tok(.30))]
+def place(y, pan):
+    a, b = pan if isinstance(pan, tuple) else (pan, pan); q = np.linspace(a, b, len(y)) * .8; o = np.stack([y * np.cos((q + 1) * np.pi / 4), y * np.sin((q + 1) * np.pi / 4)], 1) * 2 ** .5; k = int(abs(a + b) / 2 * .8 * .0006 * SR)   # the far ear hears it a moment later
+    if k: j = 0 if a + b > 0 else 1; o[k:, j] = o[:-k, j].copy(); o[:k, j] = 0
+    return o
 def main(src):
-    fx = np.zeros(N); [fx.__setitem__(slice(int(t * SR), int(t * SR) + len(y)), fx[int(t * SR):int(t * SR) + len(y)] + y[:max(0, N - int(t * SR))]) for t, y in FX]
+    fx = np.zeros((N, 2))
+    for t, y, *pan in FX: i = max(0, int(t * SR)); y = place(y, pan[0] if pan else 0)[:N - i]; fx[i:i + len(y)] += y
     vo = rd(R.parent / 'voice/voice.wav', 1)[:, 0]; vo = np.pad(vo, (0, N))[:N]; vo = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), vo); vo *= 10 ** (-20 / 20) / np.sqrt((vo[np.abs(vo) > .01] ** 2).mean())
     mu = np.zeros((N, 2)); C = {}; last = 0; log = []
     for a, b, name, s, g, fi, fo in CUES:
@@ -57,11 +74,11 @@ def main(src):
     # music steps back while someone speaks
     e = np.convolve(np.abs(vo)[::441], np.ones(25) / 25, 'same') > .012; e = np.convolve(e.astype(float), np.ones(45) / 45, 'same'); duck = 10 ** (-11.5 * np.interp(np.arange(N), np.arange(len(e)) * 441, np.clip(e * 1.4, 0, 1)) / 20)
     ir = rng.standard_normal((int(1.6 * SR), 2)) * np.exp(-T(1.6) / .35)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); m = mu * duck[:, None] * .9
-    dry = fx[:, None] * np.ones(2); wet = np.stack([fftconvolve(fx + .10 * vo, ir[:, c])[:N] for c in (0, 1)], 1) * .16
+    dry = fx; wet = np.stack([fftconvolve(.7 * fx[:, c] + .3 * fx[:, 1 - c] + .10 * vo, ir[:, c])[:N] for c in (0, 1)], 1) * .16
     len(sys.argv) > 2 and np.savez_compressed(sys.argv[2], vo=vo[::4].astype(np.float32), m=m[::4].mean(1).astype(np.float32)); room = np.stack([noise(D, 90, 1400)[:N] for _ in (0, 1)], 1); X = vo[:, None] + m + dry + wet + room * 10 ** (-52 / 20) / room.std()
     # one fixed gain, so quiet moments stay quiet; only the highest peaks are held back
     o = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=X.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); gain = -14.3 - float(o.split('I:')[-1].split()[0])
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'volume={gain:.2f}dB,aresample=176400,alimiter=limit=0.8:attack=4:release=90:level=0,aresample=44100', '-b:a', '192k', str(R / 'deleted-day.mp3')], input=X.astype(np.float32).tobytes(), check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'volume={gain:.2f}dB,aresample=176400,alimiter=limit=0.76:attack=4:release=90:level=0,aresample=44100', '-b:a', '192k', str(R / 'deleted-day.mp3')], input=X.astype(np.float32).tobytes(), check=True)
     for l in log: print(*l)
     print('music on', round(100 * sum(b - a for a, b, _ in log) / D), '% of the time')
 main(sys.argv[1])

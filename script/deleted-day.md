@@ -6,7 +6,7 @@ Draft 2. Waiting for approval. Voice = narrator unless a name is written.
 | Voice | Picture |
 |---|---|
 | This rock is one second away from your island. | Burning rock fills the sky. Wexby, tiny, black suit, red tie pointing straight up at it. |
-| You have one hammer. | Close: a very small hammer. Wexby looks at it. Calm. |
+| You have one hammer. | Close: one worn hammer with a red grip. Wexby looks at it. Calm. |
 | And you have been hitting that rock for one thousand years. | Very fast cuts: hammer, sparks, a wall with thousands of marks. |
 | Because today is Friday. And Friday was deleted. | Calendar: Thursday, a torn hole, Saturday. He stands at the top of the endless chair stairs. The clock clicks from 8:00:00 to 8:00:01. The rock moves. He swings. CUT before the hit. |
 | This part is real. In 2011, the country of Samoa skipped a whole Friday. | Bright cartoon map. Thursday, then Saturday. One calendar page flies away. |
