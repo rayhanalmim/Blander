@@ -18,7 +18,7 @@ Heroes: `quirk`, `lidd`, `orbo`. Pictures: `scene` or `sheet`. Engines: `eevee` 
 ## Steps
 - [x] 1 Research
 - [ ] 2 Hero: three designs made, then three more in stickman style, waiting for the pick
-- [ ] 3 Idea and channel name
+- [ ] 3 Idea and channel name: 10 ideas in `docs/ideas.md`, waiting for the pick
 - [ ] 4 Script
 - [ ] 5 Voice
 - [ ] 6 Demo, 6-10 seconds
