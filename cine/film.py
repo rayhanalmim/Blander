@@ -109,12 +109,15 @@ def last(raw, fn, d, i, st):   # light effects, then the words on top: they stay
     Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(fn + ".tmp.jpg", quality=95); os.replace(fn + ".tmp.jpg", fn)
 settings(SM, look="AgX - High Contrast", ev=.35, gpu=GPU); sc.render.image_settings.file_format = "PNG"
 if __name__ == "__main__":
+    made = 0; more = int(os.environ.get("CINE_MORE", 0))   # make.py starts this again after so many pictures: the memory stays small
     for i in range(len(fm.ts)):
         if i % PART[1] != PART[0]: continue
         if ONLY and min(abs(fm.ts[i] - x) for x in ONLY) > .021: continue
         fn = f"{OUT}/{round(fm.ts[i] * 24):06d}.jpg"
         if os.path.exists(fn): continue
-        a = time.time(); t, d, st = frame(i); b = time.time(); raw = None
+        if more and made >= more: made = -1; break
+        made += 1; a = time.time(); t, d, st = frame(i); b = time.time(); raw = None
         if st: raw = f"{OUT}/raw{os.getpid()}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True)
         c = time.time(); last(raw, fn, d, i, st); print(f"{t:.2f} shot {d['shot']} {st['name'] if st else 'flat'} set {b - a:.1f}s, light {c - b:.1f}s", flush=True)
     os.path.exists(f"{OUT}/raw{os.getpid()}.png") and os.remove(f"{OUT}/raw{os.getpid()}.png")
+    if made < 0: sys.exit(75)

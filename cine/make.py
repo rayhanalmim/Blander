@@ -10,7 +10,7 @@ if len(A) > 5 and A[5] == "film":
     with open(OUT + "/list.txt", "w") as f: f.writelines(f"file '{os.path.basename(name(i))}'\nduration {1 / FPS}\n" for i in range(n))
     sys.exit(subprocess.call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-i", "sound/deleted-day.mp3", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", A[6]]))
 gpu = A[5] if len(A) > 5 else "-"; lo, hi = (float(A[6]), float(A[7])) if len(A) > 7 else (0, END)
-L = [(k, a, b) for k, (a, b) in enumerate(LIST) if b > lo and a < hi]; t0 = time.time(); done = 0
+L = [(k, a, b) for k, (a, b) in enumerate(LIST) if b > lo and a < hi]; t0 = time.time(); done = bad = 0; os.environ["CINE_MORE"] = os.environ.get("CINE_MORE", "60")
 def run(cmd, log, lock):   # a step of the work; shows the others that this shot is taken
     p = subprocess.Popen(cmd, stdout=open(log, "a"), stderr=subprocess.STDOUT)
     try:
@@ -25,7 +25,11 @@ for k, a, b in L:
     except FileExistsError: continue   # another worker is on it
     try:
         shutil.rmtree(tmp, ignore_errors=True); os.path.exists(log) and os.remove(log); r = run(["node", "cine/dump.js", "all", tmp, "range", str(a), str(b), str(FPS)], log, lock)
-        if r == 0: r = run([sys.executable, "cine/film.py", tmp, OUT, str(W), str(H), str(SM), "0/1", gpu], log, lock)
+        if r == 0:
+            r = 75
+            while r == 75: r = run([sys.executable, "-u", "cine/film.py", tmp, OUT, str(W), str(H), str(SM), "0/1", gpu], log, lock)
     except KeyboardInterrupt: shutil.rmtree(tmp, ignore_errors=True); os.path.exists(lock) and os.remove(lock); print("Stopped. Start it again to go on."); sys.exit(0)
     shutil.rmtree(tmp, ignore_errors=True); os.path.exists(lock) and os.remove(lock); left = len(todo(a, b)); done += len(m) - left; s = (time.time() - t0) / max(1, done); left = max(left, 0); rest = sum(len(todo(x, y)) for _, x, y in L)
     print(f"shot {k + 1} of {len(LIST)}: {'ok' if not left else str(left) + ' pictures FAILED, see ' + OUT + '/shot' + str(k) + '.log'} | {s:.1f} s for a picture | {rest} pictures left", flush=True)
+    bad = bad + 1 if left else 0
+    if bad == 3: print("Three shots in a row failed, so I stop. The end of the last report:\n" + open(log, errors="ignore").read()[-1200:]); sys.exit(1)

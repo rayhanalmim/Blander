@@ -150,7 +150,7 @@ def paint(m, night=0.):   # material for a painted surface, and if it needs a la
     if c == "#f5b428": return once("gold", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.95, .52, .10, 1), Metallic=1., Roughness=.28)))(N("gold"))), 0
     return m_paint(c, wear=.22), 0
 FIRE = {"#ff5a24": 1.6, "#ff9a2b": 2.6, "#ffe06a": 4., "#ffb02e": 3.}; SMOKE = {"#5a4a80", "#8a5a86"}
-LEAF = {"#4fae4a": ("#1f5a1c", "#6fae34"), "#2f8f5a": ("#154a2a", "#3f8f4a"), "#3fae5a": ("#1c5a22", "#6aa83a")}
+LEAF = {"#4fae4a": ("#1f5a1c", "#6fae34"), "#2f8f5a": ("#154a2a", "#3f8f4a"), "#3fae5a": ("#1c5a22", "#6aa83a"), "#5fb84a": ("#2a6a1c", "#7ab83a")}
 def _tree(L):
     from mathutils.bvhtree import BVHTree; k = 0; V_, F_ = [], []
     for W, T in L: V_.append(W); F_.append(T + k); k += len(W)
@@ -224,6 +224,10 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
             if o.get("tag") in ("win", "winN"): mesh("view", P, tri=I.reshape(-1, 3), mat=m_view(1 if o["tag"] == "winN" else 0), M=M, smooth=False).visible_shadow = False; return
             if "png" in m and fm.geo[o["g"]][2] is not None: mesh("pic", P, tri=I.reshape(-1, 3), mat=m_picture(m), uv=fm.geo[o["g"]][2], M=M, smooth=False)
             return
+        if "inst" in o and c == "#7a5568":   # the burst: every piece is its own burning rock
+            Q = f32(o["inst"]).reshape(-1, 4, 4); P0, T0 = weld(P, I, 1e-4); R0 = np.linalg.norm(P0 - P0.mean(0), axis=1).max(); b0 = mesh("piece", P0, tri=T0, mat=m_lava(.9 / R0, 1., wid=1.5, deep=.10, base=1.4))
+            for i, q in enumerate(Q): b = b0 if not i else bpy.data.objects.new("piece", b0.data); i and bpy.context.scene.collection.objects.link(b); b.matrix_world = Matrix(np.array(M) @ q.T)
+            return
         if "inst" in o: Q = f32(o["inst"]).reshape(-1, 4, 4); P0 = P; P = np.concatenate([P0 @ q[:3, :3] + q[3, :3] for q in Q]); I = np.concatenate([I + n * i for i in range(len(Q))])
         if "inst" in o and c in ("#5cbd45", "#a8e06a") : return
         P, T = weld(P, I, 1e-4)
@@ -244,7 +248,7 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
             if m["k"] == "flat": mesh("fire", P, tri=T, mat=m_blaze(1., FIRE[c]), M=M).visible_shadow = False
             else: mesh("smoke", P, tri=T, mat=m_soot(size=.25 if camp else 1.), M=M)
             return
-        if n > 9000 and c in ("#ffffff", "#ffd9c8", "#c9b4ee") and pat in (0, 1) and m["k"] == "toon" and not st.get("snow"): return   # the real sky has its own clouds
+        if n > 9000 and c in ("#ffffff", "#ffd9c8", "#c9b4ee") and pat in (0, 1) and m["k"] == "toon" and not st.get("snow") and np.ptp(W(), axis=0).max() > 10: return   # the real sky has its own clouds
         if m.get("haze", 0) > 0: mesh("hill", W(), tri=T, mat=m_hill((.25 if camp else .08) + m["haze"] * .55, st["air"], snow=st.get("snow", 0)))["free"] = 1; return
         if m["k"] == "flat":
             if m["o"] < .98: mt = m_veil(c, m["o"], 2. if c in GLOW else .8)
@@ -257,7 +261,8 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
             else: mt = m_matte(c)
             mesh("f", P, tri=T, mat=mt, M=M, smooth=n > 40); return
         if room and st.get("shot") in (66, 67, 68) and pat == 5: mesh("s", P, tri=T, mat=m_paint(c, wear=.05), M=M); return   # the lands on the globe
-        if pat == 5 and c in LEAF:
+        if room and pat == 0 and (st.get("shot"), c) in BEDS: mesh("bed", P, tri=T, mat=m_quilt(c), M=M); return
+        if (pat == 5 or c == "#5fb84a") and c in LEAF:
             w = W(); g = parts(P, T); ce = np.stack([np.bincount(g, w[:, i]) / np.bincount(g) for i in range(3)], 1); r = np.sqrt(np.maximum.reduceat(((w - ce[g]) ** 2).sum(1)[np.argsort(g, kind="stable")], np.r_[0, np.cumsum(np.bincount(g))[:-1]])); bad = nearest(ce, cam) - r < st.get("trim", .35); T = T[~bad[g[T[:, 0]]]]   # no bush in the face of the camera
             if not len(T): return
             if c != "#3fae5a": leaves(w, T, cam, m_leaf(*LEAF[c])); w = w - normals(w, T) * .05; mesh("core", w, tri=T, mat=m_leaf("#0c2a0e", "#1c4a18"))
@@ -279,6 +284,13 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
         ob = mesh("s", P, tri=T, mat=mt, M=M, sharp=38, proj=local(M) if pr else False)
         if n < 25000 and not pr: b = ob.modifiers.new("b", "BEVEL"); b.width = .006 if camp or room else .012; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = .7
         return ("road", W(), T) if pat == 4 else None
+BEDS = {(13, "#5a86e0"), (13, "#ee6b5b"), (13, "#7ac74f"), (24, "#7a3fb0")}
+def m_quilt(c):   # a soft blanket: sewn squares, folds and threads
+    def f():
+        n = N("quilt"); p = n.obj(); x, y, z = n.xyz(p); k = 13.; s = n.math("MULTIPLY", n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", n.math("ADD", x, z), k))), n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", n.math("SUBTRACT", x, z), k)))); s = n.math("POWER", s, .35); w = n("TexNoise", Vector=p, Scale=3.2, Detail=5., Distortion=.8).outputs[0]
+        col = n.mix(n.rng(s, .35, .8), tuple(v * .45 for v in lin(c)[:3]) + (1,), lin(c)); b = n("Bump", Strength=.9, Distance=.035, Height=n.math("ADD", s, n.math("MULTIPLY", w, .9))); b = n("Bump", Strength=.35, Distance=.003, Height=n("TexNoise", Vector=p, Scale=160., Detail=2.).outputs[0], Normal=b)
+        return n.end(n("BsdfPrincipled", Base_Color=col, Roughness=.95, Sheen_Weight=.5, Sheen_Roughness=.5, Normal=b))
+    return once("quilt" + c, f)
 def _held(m):
     if m.get("map"): return m_picture(m) if "png" in m else None
     return m_glow(m["c"], 9.) if m["c"] in FIRE or m["c"] in GLOW else None
