@@ -1,0 +1,24 @@
+# What makes "What if" shorts work (checked 25 December 2026)
+
+## Strong sources
+- **Pay rule, new.** YouTube, 10 Aug 2026: from 1 Feb 2027 a channel needs 10 million qualified Shorts views in the last 90 days to get Shorts ad money. New channels need 8,000 watch hours in 365 days, or 20 million Shorts views in 90 days, to join ad sharing. https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
+- **Watch hours from the Shorts feed do not count** toward the watch-hour target. https://support.google.com/youtube/answer/72851
+- **Sameness is not paid.** Not allowed: "characters are put in the same situation over and over again with the same outcome". Allowed: a series with the same characters, if each video has its own story. https://support.google.com/youtube/answer/1311392
+- **Facebook** pays for original content. The program is by invitation, with an interest form. Read through search summaries, not in full. https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/
+
+## Medium sources (real counts, but only of winners, so no proof of cause)
+- 1,178 Shorts with over 1M views: hook is 11 words in the middle case; half are 9-13. Questions are not better: 10.8% of Shorts and 10.6% of long videos on the same channels. https://www.overseeros.com/blog/youtube-shorts-hooks-study
+- 46 animated Shorts with over 60M views: the picture was already moving in the first second in 43 of 46. In explainers with a voice, 9 of 13 began with "If" or "When". The site blocked a full read; this is from search summaries. https://cleancapture.co.uk/animated-shorts-hook-study
+
+## Weak sources (companies selling tools; they disagree)
+- Length: 15-30 s (https://www.opus.pro/blog/ideal-youtube-shorts-length-format-retention), 30-60 s (https://piktochart.com/blog/how-long-youtube-shorts/), 30-52 s (https://youtop.ai/blog/10000-viral-shorts-analysis).
+
+## Competition
+Many "What if" stickman channels exist, for example https://www.youtube.com/@WhatIf3DAnimation and https://www.youtube.com/@WhatIfStick-man . Free kits also make this style by code: https://github.com/tarhanalaam/cartoon-3d-short
+
+## Not proven
+- Best length for this niche.
+- "Something new every 2-3 seconds". No data found; it is a craft rule.
+- Which narrator voice works best. No data found.
+- Views and subscribers of the competing channels.
+- I read pages and studies. I did not watch the videos.
