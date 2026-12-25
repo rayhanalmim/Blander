@@ -7,3 +7,4 @@ frames/
 *.key
 voice/voice.wav
 __pycache__/
+cine/assets/
