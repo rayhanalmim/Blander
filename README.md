@@ -29,6 +29,6 @@ Heroes: `quirk`, `lidd`, `orbo`. Pictures: `scene` or `sheet`. Engines: `eevee` 
 - [ ] 8 Final render on the laptop (only after permission)
 
 ## Cartoon look (newest)
-`toon/` draws the heroes Kade, Zuno and Jolt with three.js: two-tone light, ink outline, sunny world.
-`bash toon/all.sh concepts/cartoon 1080 1440 full` makes the pictures (`face` instead of `full` for close-ups).
+`toon/` draws the heroes (newest: Ace, Vale and Rook in black suits; before: Kade, Zuno, Jolt) with three.js: two-tone light, ink outline, sunny world.
+`bash toon/all.sh concepts/formal 1080 1440 full` makes the pictures (`face` instead of `full` for close-ups).
 The film-style heroes in `src/hero.py` were not chosen.

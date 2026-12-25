@@ -85,9 +85,12 @@ export function sweep(pts, w, h, up = V(0, 1, 0), n = 60, m = 20) {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
 }
 const flat = new THREE.MeshBasicMaterial({ color: INK });
-export function stroke(parent, geo, pts, w = .0032) {   // an ink line lying on a soft shape
+export function onto(geo, p, up = 0) {   // nearest point on a soft shape, lifted a little
+  const f = geo.f, e = .002; p = p.clone(); let n; for (let i = 0; i < 14; i++) { n = V(f(V(p.x + e, p.y, p.z)) - f(V(p.x - e, p.y, p.z)), f(V(p.x, p.y + e, p.z)) - f(V(p.x, p.y - e, p.z)), f(V(p.x, p.y, p.z + e)) - f(V(p.x, p.y, p.z - e))).normalize(); p.addScaledVector(n, -f(p) * .9); } return p.addScaledVector(n, up);
+}
+export function stroke(parent, geo, pts, w = .0032, col) {   // an ink line lying on a soft shape
   const f = geo.f, e = .002, q = new THREE.CatmullRomCurve3(pts).getPoints(16).map(p => { for (let i = 0; i < 12; i++) { const n = V(f(V(p.x + e, p.y, p.z)) - f(V(p.x - e, p.y, p.z)), f(V(p.x, p.y + e, p.z)) - f(V(p.x, p.y - e, p.z)), f(V(p.x, p.y, p.z + e)) - f(V(p.x, p.y, p.z - e))).normalize(); p.addScaledVector(n, -f(p)); } return p; });
-  const o = new THREE.Mesh(sweep(q, t => w * Math.sin(Math.PI * Math.min(1, t * .9 + .08)) + 1e-4, t => w * Math.sin(Math.PI * Math.min(1, t * .9 + .08)) + 1e-4, V(.31, .3, .9), 30, 8), flat); parent.add(o);
+  const o = new THREE.Mesh(sweep(q, t => w * Math.sin(Math.PI * Math.min(1, t * .9 + .08)) + 1e-4, t => w * Math.sin(Math.PI * Math.min(1, t * .9 + .08)) + 1e-4, V(.31, .3, .9), 30, 8), col ? new THREE.MeshBasicMaterial({ color: col }) : flat); parent.add(o);
 }
 export function ik(a, c, l1, l2, pole) {   // where the elbow or knee goes; also pulls the end in if it is too far
   const d = V().subVectors(c, a); let L = d.length(); if (L > (l1 + l2) * .995) { L = (l1 + l2) * .995; c.copy(a).addScaledVector(d.clone().normalize(), L); } d.normalize(); const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), p = pole.clone().addScaledVector(d, -pole.dot(d)).normalize(); return a.clone().addScaledVector(d, x).addScaledVector(p, h);
