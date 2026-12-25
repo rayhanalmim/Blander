@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style><script type=importmap>{"imports":{"three":"/toon/lib/three.module.js"}}</script><script type=module>
+import * as THREE from "three"; import {setRes} from "/toon/kit.js";
+const q=new URLSearchParams(location.search),W=+q.get("w"),H=+q.get("h"); window.addEventListener("error",e=>window.err=e.message); try{
+const {SHOTS}=await import("/film/"+q.get("scene")+".js");
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement); setRes(W,H); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap;
+window.draw=(t,quality=.93)=>{ const s=SHOTS.find(s=>t>=s.a-1e-6&&t<s.b-1e-6); s.c??=s.cam(W/H); const sc=s.draw(s.c,t); s.c.updateMatrixWorld(true); r.render(sc,s.c); return quality?r.domElement.toDataURL("image/jpeg",quality):0; }; window.done="ok"; }catch(e){window.done="ERR "+e.stack}
+</script>

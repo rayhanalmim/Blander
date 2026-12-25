@@ -43,7 +43,13 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float d=dot(n,sun);
 const hulls = {};
 export function hullMat(px) {
   return hulls[px] ??= new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { px: { value: px }, res, ink: { value: INK } },
-    vertexShader: `uniform float px; uniform vec2 res; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normal); vec4 c=projectionMatrix*p; vec2 s=(projectionMatrix*vec4(n,0.)).xy*vec2(res.x/res.y,1.); float l=length(s); s=l>1e-5?s/l:vec2(0.); c.xy+=s*vec2(res.y/res.x,1.)*px/960.*c.w*min(1.,length(n.xy)*1.6); c.z+=.00025*c.w; gl_Position=c; }`,
+    vertexShader: `uniform float px; uniform vec2 res; void main(){ 
+#ifdef USE_INSTANCING
+ vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*mat3(instanceMatrix)*normal);
+#else
+ vec4 p=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normal);
+#endif
+  vec4 c=projectionMatrix*p; vec2 s=(projectionMatrix*vec4(n,0.)).xy*vec2(res.x/res.y,1.); float l=length(s); s=l>1e-5?s/l:vec2(0.); c.xy+=s*vec2(res.y/res.x,1.)*px/960.*c.w*min(1.,length(n.xy)*1.6); c.z+=.00025*c.w; gl_Position=c; }`,
     fragmentShader: `uniform vec3 ink; void main(){ gl_FragColor=vec4(ink,1.);
  #include <colorspace_fragment>
 }` });

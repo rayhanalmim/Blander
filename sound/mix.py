@@ -39,6 +39,9 @@ hit = at('A thousand years of cracks', 'end', 1.9); bell = at("Eight o'clock", '
 six = at('And six times, you', 'start', -.35) - .3
 FX = [(at('Because today', 'end', .5), tick(.4)), (at('So if Friday', 'end', .35), tick(.3)), (at('Second problem', 'end', .3), tink()), (at('One crack', 'start', -.02), tink(.12)), (at('And the next day', 'end', .45), tok()), (at('One second left', 'start', 2.15), stamp()),
  (at('You did not fail', 'end', .95), tink(.25)), (bell, bong(.5)), (at("Eight o'clock", 'start', -.12), tick(.4)), (hit, tink(.35)), (hit + 1.15, boom(.55)), (0, wind(at('Because today', 'end', .3), .05)), (at("Eight o'clock", 'start', .1), wind(hit - at("Eight o'clock", 'start', .1) - .1, .06)), (at('And your paycheck', 'end', 3.2), tick(.12))]
+def rip(p=.3): x = noise(.42, 900, 9000) * (.4 + .6 * np.abs(np.sin(T(.42) * 95))) * np.interp(T(.42), [0, .05, .3, .42], [0, 1, .8, 0]); return nm(x, p)
+def whoosh(p=.12, d=.35): x = noise(d, 300, 2600) * np.sin(np.pi * T(d) / d) ** 2; return nm(x, p)
+FX += [(h - .22, whoosh()) for h in (6.88, 7.56, 8.10, 15.22)] + [(6.88, tink(.30)), (7.56, tink(.34)), (8.10, tink(.38)), (13.12, rip())]   # the opening
 def main(src):
     fx = np.zeros(N); [fx.__setitem__(slice(int(t * SR), int(t * SR) + len(y)), fx[int(t * SR):int(t * SR) + len(y)] + y[:max(0, N - int(t * SR))]) for t, y in FX]
     vo = rd(R.parent / 'voice/voice.wav', 1)[:, 0]; vo = np.pad(vo, (0, N))[:N]; vo = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), vo); vo *= 10 ** (-20 / 20) / np.sqrt((vo[np.abs(vo) > .01] ** 2).mean())
