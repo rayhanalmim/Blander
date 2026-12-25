@@ -256,6 +256,7 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
             elif min(lin(c)) > .5: mt = paint(m)[0]
             else: mt = m_matte(c)
             mesh("f", P, tri=T, mat=mt, M=M, smooth=n > 40); return
+        if room and st.get("shot") in (66, 67, 68) and pat == 5: mesh("s", P, tri=T, mat=m_paint(c, wear=.05), M=M); return   # the lands on the globe
         if pat == 5 and c in LEAF:
             w = W(); g = parts(P, T); ce = np.stack([np.bincount(g, w[:, i]) / np.bincount(g) for i in range(3)], 1); r = np.sqrt(np.maximum.reduceat(((w - ce[g]) ** 2).sum(1)[np.argsort(g, kind="stable")], np.r_[0, np.cumsum(np.bincount(g))[:-1]])); bad = nearest(ce, cam) - r < st.get("trim", .35); T = T[~bad[g[T[:, 0]]]]   # no bush in the face of the camera
             if not len(T): return

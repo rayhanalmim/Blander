@@ -32,5 +32,6 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 - Blender 5.3 (bpy), GPL: a tool. Pictures made with it are ours.
 - From polyhaven.com, all CC0 (free for any use, no credit needed). Fetched once into cine/assets by cine/bl.py:
   skies kloppenheim_06_puresky, kloofendal_48d_partly_cloudy_puresky, belfast_sunset_puresky (look test only);
+  skies qwantani_night_puresky, qwantani_dusk_2_puresky, kloofendal_43d_clear_puresky;
   surfaces dark_rock_02, weathered_brown_planks, oak_wood_planks, white_rough_plaster, red_brick_03, clay_roof_tiles_03, cobblestone_floor_04, coast_sand_01, leafy_grass, clay_plaster.
 - Hair, suit, leaves, grass, lava, fire, smoke, sea and all shapes: our own code.
