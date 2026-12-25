@@ -1,36 +1,35 @@
 # What If You Were Trapped in a Deleted Day for 1,000 Years?
-Draft 1. Waiting for approval. Voice = narrator unless a name is written.
+Draft 2. Waiting for approval. Voice = narrator unless a name is written.
 
 
 ## 1. The hook (0:00)
 | Voice | Picture |
 |---|---|
-| This rock is about to hit your island. | Burning rock fills the sky. Ace, tiny, black suit, red tie pointing straight up at it. |
+| This rock is one second away from your island. | Burning rock fills the sky. Ace, tiny, black suit, red tie pointing straight up at it. |
 | You have one hammer. | Close: a very small hammer. Ace looks at it. Calm. |
 | And you have been hitting that rock for one thousand years. | Very fast cuts: hammer, sparks, a wall with thousands of marks. |
 | Because today is Friday. And Friday was deleted. | Calendar: Thursday, a torn hole, Saturday. He stands at the top of the endless chair stairs. The clock clicks from 8:00:00 to 8:00:01. The rock moves. He swings. CUT before the hit. |
-| This part is real. In 2011, the country of Samoa deleted a Friday. | Bright cartoon map. A calendar page flies away. |
-| People went to bed on Thursday, and woke up on Saturday. | House lights off, house lights on. |
-| They even got paid for the day that never happened. | A pay slip that says FRIDAY. Ace nods with respect. |
+| This part is real. In 2011, the country of Samoa skipped a whole Friday. | Bright cartoon map. Thursday, then Saturday. One calendar page flies away. |
+| People even got paid for it. | A pay slip that says FRIDAY. Ace nods with respect. |
 | Now your island does the same. Everyone goes to sleep. Everyone jumps to Saturday. | Our invented island at night. Windows go dark one by one. Empty beds, small pops. |
 | Everyone... except you. | Morning. Ace alone in the middle of the street. One small sound: his shoe. |
 | It is eight in the morning. It will always be eight in the morning. | Town clock: 8:00:00. Birds hang still in the air. |
 | You pour a coffee. It never gets cold. | Steam stands like glass. He pokes it. |
 | Best day of your life. | He pours a second coffee. |
-| Then you find a note on your own door. "Do not let Friday start." | Slow push-in. The bottom of the paper is torn off. |
-| And it is in your handwriting. | His face. A huge shadow slides over the street. There is no cloud. |
+| Then you find a note on your own door. "Do not let Friday start." | Slow push-in. The last letter ends in a long pen line, as if the writer had to stop. |
+| And it is in your handwriting. | His face. The camera goes up and back: he is standing in a huge, still shadow. There is no cloud. |
 
-## 2. The best day ever (1:00)
+## 2. The best day ever (0:52)
 | Voice | Picture |
 |---|---|
-| So you do what anyone would do. You ignore it. | He folds the note and puts it in his pocket. |
-| No boss. No bills. No line at the bakery. | Office empty, bakery empty. He serves himself, then leaves a coin. |
+| So you do what anyone would do. You ignore it. | He folds the note into his pocket, next to an old rubber stamp. For one moment we see printed lines on the back of the note. |
+| No boss. No bills. No line at the bakery. | He walks past his office (small sign: CALENDAR DEPARTMENT). Bakery empty. He serves himself, then leaves a coin. |
 | You sleep in the mayor's bed. You drive the fire truck. You win every race, because nobody else is running. | Three quick jokes. He stands on the winner's step, alone. |
-| You eat cake for a week. You do not get fat. You do not get older. Nothing ages in here. | Cake boxes pile up. Same face in the mirror. |
+| You eat cake for a week. Nothing ages in here. Not even you. | Cake boxes pile up. Same face in the mirror. |
 | Only one thing bothers you. Your tie. | He pushes the tie down. It floats up again. |
 | There is no wind. But it keeps pointing up. | He looks up slowly. We do NOT see what he sees. Only his eyes get small. |
 
-## 3. What is above you (1:34)
+## 3. What is above you (1:23)
 | Voice | Picture |
 |---|---|
 | It is a rock. As wide as three football fields. | Reveal: the frozen burning rock over the whole town. Wide shot from the ground. |
@@ -43,7 +42,7 @@ Draft 1. Waiting for approval. Voice = narrator unless a name is written.
 | "See you tomorrow, Ace." | Flash of Thursday, warm light: June waves. Then the empty cafe again. |
 | Tomorrow is Friday. | He looks at the cup, then at the rock. He picks a hammer from a kitchen drawer. |
 
-## 4. Year one to one hundred (2:18)
+## 4. Year one to one hundred (2:05)
 | Voice | Picture |
 |---|---|
 | First problem. The rock is up there. You are down here. | He jumps. Very small jump. |
@@ -59,72 +58,71 @@ Draft 1. Waiting for approval. Voice = narrator unless a name is written.
 | By year eighty, you have a best friend. His name is Kevin. | A coconut with a small red tie. |
 | By year one hundred, Kevin has stopped answering. | Ace waits for an answer. The coconut looks away. |
 
-## 5. The long years (3:20)
+## 5. The long years (3:06)
 | Voice | Picture |
 |---|---|
 | Nobody tells you this about forever. It is very quiet. | Wide shot. One small man on a burning rock over an empty town. |
 | You read every book in the library. Then you read them again, as different characters. | Ace reading, with a false beard, then a crown. |
-| You learn piano. Violin. Eleven languages. | Concert for four hundred empty seats. Kevin sits in the front row. |
+| You learn eleven languages. There is nobody to speak them to. | He gives a speech to four hundred empty seats. Kevin sits in the front row. |
 | And you forget things. Your street number. Your favorite song. | Pictures on a wall fade to white, one by one. |
 | In year three hundred, you try to remember June's voice. | He stands in the cafe. He holds the cup. |
-| And you can't. | Silence. The smile on the cup is almost gone. He draws it again, very carefully. |
+| And you can't. | Silence. His thumb has rubbed the smile off the cup. He draws it again, very carefully. |
 | So you sit next to the big bell in the clock tower. One pull, and Friday starts. | The rope. His hand on it. |
-| One tick, and you would not be alone anymore. | His fingers close. The tie points up. Hold. |
+| One tick, and you would not be alone anymore. | His fingers close. His other hand is already on the stamp in his pocket. He does not know why. Hold. |
 | You let go. | He breathes. He picks up the hammer. |
 | And the next day, which is the same day, you hit the rock. And the rock sounds hollow. | TOK instead of tink. He stops. |
 
-## 6. Someone was here (4:12)
+## 6. Someone was here (3:57)
 | Voice | Picture |
 |---|---|
-| Behind the stone, there is a room. | The wall falls in. Dark. He lights a match; the flame stands still. |
-| There is a hammer on the floor. It is your hammer. But old. And broken. | He holds both. The same scratch on both. |
-| And on the wall, there are marks. Not hundreds. Not thousands. | Light moves over the wall. It does not end. |
-| And above them, in your handwriting: "Try one. Try two. Try three." | The camera climbs. Try six is the last. |
-| This is not your first Friday. | Ace's face. No joke. The tie goes stiff. |
-| Six times you built the stairs. Six times you made friends with a coconut. | Six old coconuts in a row. Kevin looks shocked. |
-| And every time you got lonely, and rang the bell too early. | Six quick bells. Six white flashes. No people, no harm shown. |
-| Under the marks is a small piece of paper. The bottom half of the note. | He takes the note from his pocket. The two torn edges fit. |
-| "Do not let Friday start... until you are ready." | The two halves together. Full screen. |
-| But one question is left. If you failed six times, why is there still an island? | He turns the paper over. On the back: a stamp. |
+| Inside the rock, there is a room. | The wall falls in. Clear wide shot: a cave cut by hand. He lights a match; the flame stands still. |
+| On the floor are six hammers. All of them are yours. | Six hammers in a row, the same scratch on each. He holds up his own: number seven. |
+| And six coconuts. | Six Kevins with six red ties. Our Kevin looks shocked. |
+| This is not your first try. It is your seventh. | On the wall: TRY 1 to TRY 6, each with endless marks. Ace's face. No joke. |
+| Six times, you got lonely. Six times, you rang the bell too early. | Six quick bells. Six white flashes. No people, no harm shown. |
+| And six times, you started again, and forgot everything. | He touches the wall. Four seconds of silence. He sits down next to the six Kevins. |
+| Then you see the last words on the wall. In your handwriting. | He lifts the match. |
+| "Turn the note over." | Hold. His hand goes slowly to his pocket. |
 
-## 7. The form (5:02)
+## 7. The other side (4:36)
 | Voice | Picture |
 |---|---|
-| It is a form. From your office. From your desk. | Flash: Ace at work, the most boring desk in the world. A sign: CALENDAR DEPARTMENT. |
-| "Request to delete one day." | The form. The word FRIDAY. A red stamp: DELETED. |
-| The government wanted it for business. You were only the man with the stamp. | Thursday. A pile of paper. He yawns, stamp in the air. |
-| But on Friday, at eight in the morning, you looked out of the window. | The first Friday. People in the street. All of them look up. |
-| And you had one second, one stamp, and one form on your desk. | Everything slow. His hand comes down. |
-| So you deleted the day. With the rock still inside it. | STAMP. The world stops. The people fade out gently, safe, into Saturday. |
-| And someone had to stay inside, to hold the door. | He is alone. Exactly like the start of the film. |
-| Every time you failed, you stamped it again. And every time, you forgot. | Six quick stamps, one after another. The ink on his fingers. It was there since minute one. |
-| So nobody left you behind. You stayed. | Same shot as minute one: Ace alone in the street. Now it means something else. |
-| You look at your hammer. You look at Kevin. | Kevin nods. (He rolls a little.) |
-| Try seven. | He writes it on the wall. Tink. |
+| Three hundred years in your pocket. And you never looked at the back. | The note turns in his fingers, very slowly. |
+| It is a form, from your office. "Request to delete one day." | The form fills the screen. FRIDAY. Seven red stamps. |
+| The government only wanted to change the calendar. Boring. You were the man with the stamp. | Thursday. A pile of paper. He yawns. |
+| But then you looked out of the window. | The first Friday, eight o'clock. People in the street. All of them look up. |
+| One second left. So you stamped it. And Friday stopped, with the rock still in the sky. | Everything slow. STAMP. The world stops. The people fade out gently, safe, into Saturday. |
+| But there is a rule at the bottom of the form. "One person must stay inside." | Very small print. The camera goes close. |
+| And next to it, a name. Yours. | ACE. |
+| Nobody left you behind. You stayed. | Same shot as minute one: Ace alone in the street. Now it means something else. |
+| And here is the best part. The stamp puts everything on the island back. The chairs. The cake. Your memory. | Quick rewind in the town: chairs fly home, the cake is whole. Only the form and the stamp in his hand stay. He writes the note fast, his face goes blank, the pen slides off the paper. |
+| But the rock is not on the island. Not yet. | He looks up. All around him, old cracks. |
+| So the rock remembers every hit. | The cracks of six tries light up, one try after another, and join. |
+| You did not fail six times. You are six times closer. | He puts Kevin back on his shoulder. He picks up the hammer. Tink. |
 
-## 8. The rest of the thousand years (5:54)
+## 8. The rest of the thousand years (5:42)
 | Voice | Picture |
 |---|---|
 | This time, you do not count the days. You count the cracks. | Music grows. Hammer in rhythm. |
-| Year five hundred, one hit makes a hole. Year seven hundred, one hit makes a tunnel. | Same swing, bigger result every time. |
-| Year nine hundred, you hit it once, and the whole sky rings. | Rings of sound over the frozen sea. The birds shake but stay. |
-| And in year one thousand, you put the hammer against the last stone. And you stop. | Lines of light run through the whole rock. |
+| Year five hundred. Ten thousand cracks. Year nine hundred. Ten million. | Lines spread through the rock like roots, all going to one point. |
+| And in year one thousand, only one place is still holding it together. | A small bright point deep in the rock. |
 | You are not lonely. You are not angry. You are ready. | He drinks one coffee. He washes the cup. He fixes his tie. |
+| You leave the stamp behind. No try eight. | He puts the stamp in the room, next to the six hammers. He looks back once. |
 | The bell is eleven miles below you. So, you have a very long rope. | The rope goes down, past every chair, to the clock tower. He pulls. Wait. Wait. BONG. |
 
-## 9. Friday (6:32)
+## 9. Friday (6:17)
 | Voice | Picture |
 |---|---|
 | Eight o'clock... and one second. | The clock clicks. Sound comes back: wind, sea, birds, fire. Same picture as the first shot. |
-| The rock falls. The stairs break. There is smoke everywhere. You cannot see the crack. | Chairs fly. Grey. He is blind. |
+| The rock falls. The stairs break. There is smoke everywhere. You cannot see where to hit. | Chairs fly. Grey. He is blind. |
 | But your tie can. | The red tie points through the smoke, straight as an arrow. |
-| For a thousand years, it was never pointing at the rock. It was pointing at the middle. | He looks along the tie like an arrow. He lifts the hammer. |
-| One man. One hammer. One hit. | The swing from the first shot. Now we see it finish. Black. Silence. One small, clear: tink. |
-| (no voice) | A line of light. Then the whole rock opens like a flower. Hold four seconds, music only. |
-| And on a Friday that nobody will ever see, ten thousand shooting stars fall over an empty island. | Morning sky full of soft gold lines. Ace sits on the last chair, Kevin beside him. |
+| For a thousand years, it was never just pointing up. It was pointing at the one weak spot. | He looks along the tie like an arrow. He lifts the hammer. |
+| A thousand years of cracks. One small hammer. One hit. | The swing from the first shot. Now we see it finish. Black. Silence. One small, clear: tink. |
+| (no voice) | A line of light. It runs through every crack from every try. The whole rock opens like a flower. Hold four seconds, music only. |
+| And on a Friday that nobody will ever see, a million shooting stars burn out over an empty island. | No piece is bigger than a coconut. Soft gold lines, all gone high above the roofs. Ace sits on the last chair, Kevin beside him. |
 | You are the only one watching. | He holds up the cup, to nobody. The day goes by in one shot: sun, evening, night. |
 
-## 10. Saturday (7:20)
+## 10. Saturday (7:11)
 | Voice | Picture |
 |---|---|
 | Saturday. | Alarm clocks. Doors. Voices. People everywhere. He stands in the crowd and cannot move. |
@@ -135,4 +133,5 @@ Draft 1. Waiting for approval. Voice = narrator unless a name is written.
 | ACE: Long Friday. | The first and only words he says in the whole film. She laughs. |
 | On the table is the newspaper. You look for the rock. For the stars. For anything. | He turns page after page. |
 | "Friday: nothing happened." | Close on the small line in the paper. He smiles. |
+| And your pay slip. "Friday: one day." | He looks at it for a long time. June fills his cup. They sit together. Hold three seconds. |
 | (no voice) | He puts Kevin on the table, turns to the last page, and stops smiling. Headline: GOVERNMENT TO DELETE MONDAY. The tie slowly rises. CUT TO BLACK. |
