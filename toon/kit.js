@@ -7,13 +7,13 @@ const shade = { value: new THREE.Color("#8f8fd8") }, res = { value: new THREE.Ve
 export const setRes = (w, h) => res.value.set(w, h);
 export const setShade = c => shade.value.set(c);
 // the mood of a shot: colour of the shadows, fire light from one side, coloured air far away
-const fire = { value: V(0, 1, 0) }, fireC = { value: new THREE.Color("#ff7a2a") }, fireK = { value: 0 }, fogC = { value: new THREE.Color("#8fb4ff") }, fogD = { value: 0 };
-export function mood(o = {}) { shade.value.set(o.shade ?? "#8f8fd8"); fire.value.copy(o.fire ?? V(0, 1, 0)).normalize(); fireC.value.set(o.fireC ?? "#ff7a2a"); fireK.value = o.fireK ?? 0; fogC.value.set(o.fogC ?? "#8fb4ff"); fogD.value = o.fog ?? 0; }
+const fire = { value: V(0, 1, 0) }, fireC = { value: new THREE.Color("#ff7a2a") }, fireK = { value: 0 }, fogC = { value: new THREE.Color("#8fb4ff") }, fogD = { value: 0 }, tint = { value: new THREE.Color("#ffffff") };
+export function mood(o = {}) { shade.value.set(o.shade ?? "#8f8fd8"); fire.value.copy(o.fire ?? V(0, 1, 0)).normalize(); fireC.value.set(o.fireC ?? "#ff7a2a"); fireK.value = o.fireK ?? 0; fogC.value.set(o.fogC ?? "#8fb4ff"); fogD.value = o.fog ?? 0; tint.value.set(o.tint ?? "#ffffff"); }
 
 export function toon(col, o = {}) {
   return new THREE.ShaderMaterial({
     lights: true, side: o.side ?? THREE.FrontSide,
-    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), col: { value: new THREE.Color(col) }, sh: shade, amt: { value: o.shade ?? .62 }, cut: { value: o.cut ?? .12 }, rim: { value: o.rim ?? .0 }, face: { value: o.face ?? null }, useFace: { value: o.face ? 1 : 0 }, R: { value: o.R ?? 1 }, col2: { value: new THREE.Color(o.col2 ?? col) }, sun: { value: sun }, haze: { value: o.haze ?? 0 }, hazeC: { value: new THREE.Color(o.hazeC ?? "#cfeaff") }, fire, fireC, fireK, fogC, fogD, streak: { value: o.streak ?? 0 }, lines: { value: o.lines ?? 0 } },
+    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), col: { value: new THREE.Color(col) }, sh: shade, amt: { value: o.shade ?? .62 }, cut: { value: o.cut ?? .12 }, rim: { value: o.rim ?? .0 }, face: { value: o.face ?? null }, useFace: { value: o.face ? 1 : 0 }, R: { value: o.R ?? 1 }, col2: { value: new THREE.Color(o.col2 ?? col) }, sun: { value: sun }, haze: { value: o.haze ?? 0 }, hazeC: { value: new THREE.Color(o.hazeC ?? "#cfeaff") }, fire, fireC, fireK, fogC, fogD, tint, streak: { value: o.streak ?? 0 }, lines: { value: o.lines ?? 0 } },
     vertexShader: `#include <common>
 #include <shadowmap_pars_vertex>
 varying vec3 vN,vP,vW,vV; attribute float crease,edge; varying float vC,vE; void main(){ vP=position; vC=crease; vE=edge;
@@ -30,14 +30,14 @@ varying vec3 vN,vP,vW,vV; attribute float crease,edge; varying float vC,vE; void
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
-uniform vec3 col,col2,sh,sun,hazeC,fire,fireC,fogC; uniform float fireK,fogD; uniform float amt,cut,rim,useFace,R,haze,streak,lines; uniform sampler2D face; varying float vC,vE; varying vec3 vN,vP,vW,vV;
+uniform vec3 col,col2,sh,sun,hazeC,fire,fireC,fogC; uniform vec3 tint; uniform float fireK,fogD; uniform float amt,cut,rim,useFace,R,haze,streak,lines; uniform sampler2D face; varying float vC,vE; varying vec3 vN,vP,vW,vV;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float d=dot(n,sun); float w=fwidth(d)*.8+.004; float lit=smoothstep(cut-w,cut+w,d)*smoothstep(.45,.55,getShadowMask());
  vec3 c=col; if(streak>0.) c=mix(col,col2,smoothstep(.52,.56,vn(vW.xz*vec2(.9,2.2)*streak)));
  if(useFace>.5&&vP.z>0.) c=texture2D(face,vP.xy/(2.*R)+.5).rgb;
  vec3 dark=c*mix(vec3(1.),sh,amt); vec3 o=mix(dark,c,lit);
  float f=1.-max(dot(n,normalize(vV)),0.); float r=smoothstep(.72,.76,f)*step(.0,dot(n,normalize(vec3(.9,.35,-.6)))); o=mix(o,mix(c,vec3(1.,.97,.86),.75),r*rim);
- if(fireK>0.){ float q=dot(n,fire), e=smoothstep(.42,.50,f)*step(.05,q), a=smoothstep(.40,.46,q)*.42+e*.45; o=mix(o,min(o*.45+fireC*(.10+.32*e+.95*c),vec3(1.)),clamp(a*fireK,0.,.92)); }
+ o*=tint; if(fireK>0.){ float q=dot(n,fire), e=smoothstep(.42,.50,f)*step(.05,q), a=smoothstep(.40,.46,q)*.42+e*.45; o=mix(o,min(o*.45+fireC*(.10+.32*e+.95*c),vec3(1.)),clamp(a*fireK,0.,.92)); }
  if(lines>0.) o=mix(o,vec3(.0086,.007,.024),smoothstep(lines,lines+.10,vC));
  if(vE>.0) o=mix(o,vec3(.0086,.007,.024),smoothstep(.40,.52,vE));
  o=mix(o,hazeC,haze); if(fogD>0.) o=mix(o,fogC,1.-exp(-fogD*max(0.,distance(cameraPosition,vW)-6.))); gl_FragColor=vec4(o,1.);

@@ -18,7 +18,7 @@ const roundCurl = c => Array.isArray(c) ? c.map(x => Math.round(x * 8) / 8) : Ma
 export function actor(look = "wexby") {
   const g = new THREE.Group(); let last = "";
   g.set = (pose, o = {}) => { const f = { ...LOOKS[look].face, ...o.face }; for (const k of ["lid", "slant", "angle", "brow"]) if (f[k] !== undefined) f[k] = Math.round(f[k] * 20) / 20; if (f.look) f.look = f.look.map(x => Math.round(x * 50) / 50);
-    const H = { ...LOOKS[look], pose: { ...pose, hands: pose.hands.map(h => ({ ...h, curl: roundCurl(h.curl) })) }, face: f, tie: o.tie, vq: o.vq ?? 1 }, key = JSON.stringify([H.pose, f, H.tie, H.vq]); if (key === last) return g.body; last = key;
+    const H = { ...LOOKS[look], pose: { ...pose, hands: pose.hands.map(h => ({ ...h, curl: roundCurl(h.curl) })) }, face: f, tie: o.tie, vq: o.vq ?? 1 }, key = JSON.stringify([H.pose, f, H.tie, H.vq]); if (key === last && g.body.head.parent === g.body) return g.body; last = key;
     if (g.body) { g.body.children.forEach(c => { if (c.isMesh) c.geometry.dispose(); }); g.remove(g.body); } g.body = hero(H); g.add(g.body); if (o.hold) { const h = g.body.hands[o.hand ?? 0]; o.hold.position.copy(h.grip); o.hold.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(h.x, h.d), h.x, h.d)); g.body.add(o.hold); } g.updateMatrixWorld(true); return g.body; };
   return g;
 }

@@ -5,7 +5,7 @@
 | Heroes, meadow and rooftop | Our own, made in `src/heroes.py` and `src/stick.py` | all pictures |
 | Blender 5.3.1 (`bpy`) | GPL program. What you make with it is yours: https://www.blender.org/support/faq/ | rendering |
 
-No downloaded models, textures, fonts, music or sounds so far.
+No downloaded models, textures or sound effects. Fonts and music are listed below.
 
 ## Cartoon engine (`toon/`)
 | Item | Where from | Licence |
@@ -21,3 +21,9 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 |---|---|---|
 | 13 pieces of music | Kevin MacLeod, incompetech.com, list in `sound/MUSIC-CREDITS.md` | CC BY 4.0, credit needed in the description |
 | Hammer, clock, bell, stamp, wind, boom | Made in code, `sound/mix.py` | Our own |
+
+## Fonts (`toon/fonts/`)
+| Item | Where from | Licence |
+|---|---|---|
+| Caveat (handwriting) | https://github.com/googlefonts/caveat | SIL Open Font License 1.1: free for commercial use |
+| Fredoka (labels) | https://github.com/hafontia/Fredoka-One | SIL Open Font License 1.1: free for commercial use |
