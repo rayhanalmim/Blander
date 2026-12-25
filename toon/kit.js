@@ -7,13 +7,14 @@ const shade = { value: new THREE.Color("#8f8fd8") }, res = { value: new THREE.Ve
 export const setRes = (w, h) => res.value.set(w, h);
 export const setShade = c => shade.value.set(c);
 // the mood of a shot: colour of the shadows, fire light from one side, coloured air far away
-const fire = { value: V(0, 1, 0) }, fireC = { value: new THREE.Color("#ff7a2a") }, fireK = { value: 0 }, fogC = { value: new THREE.Color("#8fb4ff") }, fogD = { value: 0 }, tint = { value: new THREE.Color("#ffffff") };
-export function mood(o = {}) { shade.value.set(o.shade ?? "#8f8fd8"); fire.value.copy(o.fire ?? V(0, 1, 0)).normalize(); fireC.value.set(o.fireC ?? "#ff7a2a"); fireK.value = o.fireK ?? 0; fogC.value.set(o.fogC ?? "#8fb4ff"); fogD.value = o.fog ?? 0; tint.value.set(o.tint ?? "#ffffff"); }
+const fire = { value: V(0, 1, 0) }, fireC = { value: new THREE.Color("#ff7a2a") }, fireK = { value: 0 }, fogC = { value: new THREE.Color("#8fb4ff") }, fogD = { value: 0 }, tint = { value: new THREE.Color("#ffffff") }, warm = { value: 1 };
+export const farC = new THREE.Color("#9fd4f5");   // colour of the air far away
+export function mood(o = {}) { shade.value.set(o.shade ?? "#8f8fd8"); fire.value.copy(o.fire ?? V(0, 1, 0)).normalize(); fireC.value.set(o.fireC ?? "#ff7a2a"); fireK.value = o.fireK ?? 0; fogC.value.set(o.fogC ?? "#8fb4ff"); fogD.value = o.fog ?? 0; tint.value.set(o.tint ?? "#ffffff"); warm.value = o.warm ?? 1; }
 
 export function toon(col, o = {}) {
   return new THREE.ShaderMaterial({
     lights: true, side: o.side ?? THREE.FrontSide,
-    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), col: { value: new THREE.Color(col) }, sh: shade, amt: { value: o.shade ?? .62 }, cut: { value: o.cut ?? .12 }, rim: { value: o.rim ?? .0 }, face: { value: o.face ?? null }, useFace: { value: o.face ? 1 : 0 }, R: { value: o.R ?? 1 }, col2: { value: new THREE.Color(o.col2 ?? col) }, sun: { value: sun }, haze: { value: o.haze ?? 0 }, hazeC: { value: new THREE.Color(o.hazeC ?? "#cfeaff") }, fire, fireC, fireK, fogC, fogD, tint, streak: { value: o.streak ?? 0 }, lines: { value: o.lines ?? 0 } },
+    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), col: { value: new THREE.Color(col) }, sh: shade, amt: { value: o.shade ?? .62 }, cut: { value: o.cut ?? .12 }, rim: { value: o.rim ?? .0 }, face: { value: o.face ?? null }, useFace: { value: o.face ? 1 : 0 }, R: { value: o.R ?? 1 }, col2: { value: new THREE.Color(o.col2 ?? col) }, sun: { value: sun }, haze: { value: o.haze ?? 0 }, hazeC: { value: o.hazeC?.isColor ? o.hazeC : new THREE.Color(o.hazeC ?? "#cfeaff") }, fire, fireC, fireK, fogC, fogD, tint, streak: { value: o.streak ?? 0 }, lines: { value: o.lines ?? 0 }, pat: { value: o.pat ?? 0 }, ps: { value: o.ps ?? 1 }, pc: { value: new THREE.Color(o.pc ?? o.col2 ?? col) }, warm },
     vertexShader: `#include <common>
 #include <shadowmap_pars_vertex>
 varying vec3 vN,vP,vW,vV; attribute float crease,edge; varying float vC,vE; void main(){ vP=position; vC=crease; vE=edge;
@@ -30,12 +31,30 @@ varying vec3 vN,vP,vW,vV; attribute float crease,edge; varying float vC,vE; void
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
-uniform vec3 col,col2,sh,sun,hazeC,fire,fireC,fogC; uniform vec3 tint; uniform float fireK,fogD; uniform float amt,cut,rim,useFace,R,haze,streak,lines; uniform sampler2D face; varying float vC,vE; varying vec3 vN,vP,vW,vV;
+uniform vec3 col,col2,sh,sun,hazeC,fire,fireC,fogC; uniform vec3 tint; uniform float fireK,fogD; uniform float amt,cut,rim,useFace,R,haze,streak,lines; uniform sampler2D face; uniform float pat,ps,warm; uniform vec3 pc; varying float vC,vE; varying vec3 vN,vP,vW,vV;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){ return vn(p)*.5+vn(p*2.1+7.)*.3+vn(p*4.3+3.)*.2; }
+vec3 vo2(vec2 p){ vec2 i=floor(p),f=fract(p); float a=8.,b=8.; vec2 id=vec2(0.); for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){ vec2 g=vec2(x,y),o=vec2(h2(i+g),h2(i+g+31.7))*.8+.1; float d=length(g+o-f); if(d<a){b=a;a=d;id=i+g;}else if(d<b)b=d; } return vec3(b-a,h2(id+5.3),a); }
+// painted surfaces. 1 plaster 2 roof tiles 3 boards 4 cobbles 5 grass and leaves 6 wallpaper 7 square tiles 8 wood 9 bricks 10 glass 11 sand 12 rug
+vec3 paint(vec3 c, vec3 P, vec3 N){ vec3 a=abs(N); vec2 q=a.y>.75?P.xz:(a.x>a.z?P.zy:P.xy); vec2 u=q*ps; float px=max(length(dFdx(u)),length(dFdy(u))), far=1.-smoothstep(.12,.55,px); vec3 o=c;
+ if(pat<1.5){ o*=.95+.10*fb(u*1.3); float m=fb(u*.55+3.); vec2 b=u*vec2(2.4,5.2); b.x+=.5*mod(floor(b.y),2.); vec2 e=min(fract(b),1.-fract(b))/vec2(2.4,5.2); float g=smoothstep(.012,.030+px,min(e.x,e.y)); vec3 br=mix(pc*.80,pc*(.86+.28*h2(floor(b))),g); float k=smoothstep(.655,.665+px*.3,m)*step(a.y,.5); o=mix(o,o*.80,smoothstep(.63,.645,m)*step(a.y,.5)*.6); o=mix(o,br,k); if(a.y<.5) o*=mix(.86,1.,smoothstep(0.,1.1,P.y+.35*vn(u*2.))); }
+ else if(pat<2.5){ float h=(a.x>a.z?P.z:P.x)*ps*2.3, y=P.y*ps*3.6, w=floor(y); h+=.5*mod(w,2.); vec2 f=vec2(fract(h)-.5,fract(y)); float z=f.y-.42*(1.-sqrt(max(0.,1.-4.*f.x*f.x))); vec2 id=vec2(floor(h),w); if(z<0.){ id=vec2(floor(h+.5),w-1.); z+=1.; } float v=h2(id+2.); o=c*(.84+.28*v); o*=mix(1.12,.80,smoothstep(0.,1.,z)); o=mix(o,c*.42,(1.-smoothstep(.05,.10+px*1.4,z))*.75); o=mix(c*.93,o,far*.95+.05); }
+ else if(pat<3.5){ vec2 b=vec2(q.x*ps*4.,q.y*ps*.55); float i=floor(b.x); b.y+=h2(vec2(i,3.)); float j=floor(b.y), v=h2(vec2(i,j)); o=mix(c,pc,v)*(.90+.18*h2(vec2(i+9.,j))); float gr=vn(vec2(b.x*5.+v*30.,b.y*2.2)); o*=.93+.13*smoothstep(.45,.55,gr); vec2 e=vec2(min(fract(b.x),1.-fract(b.x))/4.,min(fract(b.y),1.-fract(b.y))/.55); o=mix(o,c*.42,(1.-smoothstep(.006,.012+px*.6,min(e.x,e.y)))*.85*far); }
+ else if(pat<4.5){ vec3 v=vo2(u*1.7); o=mix(c,pc,v.y*.75)*(.92+.16*fract(v.y*7.)); o*=1.08-.22*smoothstep(.1,.7,v.z); o=mix(o,c*.58,(1.-smoothstep(.05,.09+px*1.2,v.x))*.8); o=mix(mix(c,pc,.35)*.94,o,far); o*=.90+.18*fb(u*.16); }
+ else if(pat<5.5){ float m=fb(u*.5); o=mix(c*.86,c,smoothstep(.36,.40,m)); o=mix(o,pc,smoothstep(.56,.60,m)); vec2 g=u*vec2(5.,3.4); vec2 i=floor(g),f=fract(g)-.5; f.x+=(h2(i)-.5)*.5; float t=smoothstep(.11+px,.06,abs(f.x+f.y*.35*(h2(i+4.)-.5)))*step(abs(f.y),.34)*step(.55,h2(i+8.)); o=mix(o,h2(i+2.)>.5?pc*1.12:c*.70,t*far*.75); }
+ else if(pat<6.5){ vec2 g=u*3.; float st=step(.5,fract(g.x*.5)); o=mix(c,c*.95,st); vec2 i=floor(g+.5*vec2(mod(floor(g.y),2.),0.)), f=fract(g+.5*vec2(mod(floor(g.y),2.),0.))-.5; float an=atan(f.y,f.x), r=length(f); float fl=smoothstep(.02+px,0.,r-.15-.055*cos(an*5.))-smoothstep(.02+px,0.,r-.05)*.7; o=mix(o,pc,clamp(fl,0.,1.)*.65*far); o*=.97+.06*fb(q*1.2); }
+ else if(pat<7.5){ vec2 g=u*3.2,i=floor(g),e=min(fract(g),1.-fract(g)); o=mix(c,pc,mod(i.x+i.y,2.))*(.95+.10*h2(i)); o=mix(o,o*1.10,smoothstep(.02,.0,abs(fract(g.x)-fract(g.y)-.0)-.10)*.5); o=mix(o,vec3(1.)*.92*mix(c,vec3(1.),.6),(1.-smoothstep(.018,.034+px,min(e.x,e.y)))*far); }
+ else if(pat<8.5){ vec2 g=a.y>.75?P.zx:(a.x>a.z?P.yz:P.yx); g*=ps; float w=fb(g*vec2(1.2,7.)+vn(g*2.)*1.4); o=c*(.90+.18*smoothstep(.42,.50,w)); o=mix(o,c*.70,smoothstep(.60,.66,w)*.55*far); }
+ else if(pat<9.5){ vec2 b=u*vec2(2.2,5.); b.x+=.5*mod(floor(b.y),2.); vec2 e=min(fract(b),1.-fract(b))/vec2(2.2,5.); o=mix(c,pc,h2(floor(b)))*(.90+.2*h2(floor(b)+3.)); o=mix(o,mix(c,vec3(1.),.45)*.86,(1.-smoothstep(.012,.026+px,min(e.x,e.y)))*far); }
+ else if(pat<10.5){ o=mix(c*.62,mix(c,vec3(1.),.35),clamp(fract(P.y*.31+.05)*1.1,0.,1.)); float s=fract((q.x*.7+q.y)*.62); o=mix(o,vec3(.93,.98,1.),(step(.30,s)*step(s,.44)+step(.50,s)*step(s,.55))*.62); }
+ else if(pat<11.5){ o*=.95+.09*fb(u); float w=sin(u.y*5.+3.*vn(u*.8)*2.); o=mix(o,pc,smoothstep(.80,.92,w)*.55*far); o=mix(o,c*.8,step(.965,h2(floor(u*9.)))*.5*far); }
+ else { float r=length(P.xz)*ps; o=mix(c,pc,step(.5,fract(r*3.))); o=mix(o,vec3(1.,.95,.85),smoothstep(.06,.04,abs(fract(r*3.)-.5))); float an=atan(P.z,P.x); o=mix(o,vec3(1.,.95,.85),step(.62,sin(an*24.))*step(.5,fract(r*3.))*step(fract(r*3.),.9)*step(.7,fract(r*3.))); }
+ return o; }
 void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float d=dot(n,sun); float w=fwidth(d)*.8+.004; float lit=smoothstep(cut-w,cut+w,d)*smoothstep(.45,.55,getShadowMask());
  vec3 c=col; if(streak>0.) c=mix(col,col2,smoothstep(.52,.56,vn(vW.xz*vec2(.9,2.2)*streak)));
+ if(pat>.5) c=paint(c,vP,n);
  if(useFace>.5&&vP.z>0.) c=texture2D(face,vP.xy/(2.*R)+.5).rgb;
- vec3 dark=c*mix(vec3(1.),sh,amt); vec3 o=mix(dark,c,lit);
+ vec3 dark=c*mix(vec3(1.),sh,amt); if(pat>.5) dark*=1.+.16*n.y; vec3 o=mix(dark,c,lit); if(pat>.5) o*=mix(vec3(1.),vec3(1.07,1.02,.92),lit*warm*smoothstep(.0,.9,d));
  float f=1.-max(dot(n,normalize(vV)),0.); float r=smoothstep(.72,.76,f)*step(.0,dot(n,normalize(vec3(.9,.35,-.6)))); o=mix(o,mix(c,vec3(1.,.97,.86),.75),r*rim);
  o*=tint; if(fireK>0.){ float q=dot(n,fire), e=smoothstep(.42,.50,f)*step(.05,q), a=smoothstep(.40,.46,q)*.42+e*.45; o=mix(o,min(o*.45+fireC*(.10+.32*e+.95*c),vec3(1.)),clamp(a*fireK,0.,.92)); }
  if(lines>0.) o=mix(o,vec3(.0086,.007,.024),smoothstep(lines,lines+.10,vC));
