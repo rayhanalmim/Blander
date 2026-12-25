@@ -28,3 +28,11 @@ Many "What if" stickman channels exist, for example https://www.youtube.com/@Wha
 - "What If? Stickman Stories": black head with a cap, or blocky people. About 8 to 1,300 views on the newest Shorts.
 - "Rick's Clip" style: plain white ball head, thick ink outline, sleepy eyes, small bean body in a costume, black stick limbs, rich 3D set. YouTube search showed 36 million views on "Why Perfect Railroads Don't Work". Many tutorials teach how to copy it.
 - We take the general style (outline, simple face, stick limbs, costumes, 3D sets). We do not take the white head or any character, costume or story.
+
+## Miko, @MikoIf (channel page read 25 December 2026)
+- Joined 28 Feb 2026, 149k subscribers (owner's screenshot), 43 videos, about 38 million views in total.
+- Long 16:9 videos carry it: the 30 newest are mostly 9-25 minutes. Best: "Wore 1,000-Pound Weights for 10 Years" 9.4M, "Bermuda Triangle for 10 Years" 7.7M, "100x Gravity" 5.4M, "100 YEARS of Training in 1 Day" 3.3M. Its four Shorts have 10-37 thousand views.
+- Hits: one body or strength idea with a big number or a long time. Most famous-anime titles got 20-420 thousand; one got 2M.
+- Hero: round pale lilac head, purple curl on top, sleepy eyes, yellow vest.
+- **Our Quirk is too close to this** (curl on a round pale head, sleepy eyes, yellow coat). Do not use Quirk as drawn, and do not use Lidd in lilac.
+- Only covers, titles and numbers were checked. The videos were not watched.
