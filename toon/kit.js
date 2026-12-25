@@ -10,6 +10,7 @@ export const setShade = c => shade.value.set(c);
 const fire = { value: V(0, 1, 0) }, fireC = { value: new THREE.Color("#ff7a2a") }, fireK = { value: 0 }, fogC = { value: new THREE.Color("#8fb4ff") }, fogD = { value: 0 }, tint = { value: new THREE.Color("#ffffff") }, warm = { value: 1 };
 export const farC = new THREE.Color("#9fd4f5");   // colour of the air far away
 export function mood(o = {}) { shade.value.set(o.shade ?? "#8f8fd8"); fire.value.copy(o.fire ?? V(0, 1, 0)).normalize(); fireC.value.set(o.fireC ?? "#ff7a2a"); fireK.value = o.fireK ?? 0; fogC.value.set(o.fogC ?? "#8fb4ff"); fogD.value = o.fog ?? 0; tint.value.set(o.tint ?? "#ffffff"); warm.value = o.warm ?? 1; }
+export const moodNow = () => ({ shade: "#" + shade.value.getHexString(), tint: "#" + tint.value.getHexString(), fireK: fireK.value, fireC: "#" + fireC.value.getHexString(), fire: fire.value.toArray(), fog: fogD.value, fogC: "#" + fogC.value.getHexString(), warm: warm.value });
 
 export function toon(col, o = {}) {
   return new THREE.ShaderMaterial({

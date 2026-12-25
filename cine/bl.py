@@ -16,8 +16,8 @@ def ph(name, kind="Diffuse", res="2k", ext="jpg"):
     f = os.path.join(AS, f"{name}_{kind}_{res}.{ext}")
     if not os.path.exists(f):
         d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.polyhaven.com/files/{name}", headers={"User-Agent": "film-tool"}))); u = d["hdri"][res][ext]["url"] if kind == "hdri" else d[kind][res][ext]["url"]
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "film-tool"})) as r, open(f + ".part", "wb") as o: o.write(r.read())
-        os.replace(f + ".part", f)
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "film-tool"})) as r, open(f + f".{os.getpid()}", "wb") as o: o.write(r.read())
+        os.replace(f + f".{os.getpid()}", f)
     return f
 def img(path, data=False):
     i = bpy.data.images.load(path, check_existing=True); i.colorspace_settings.name = "Non-Color" if data else i.colorspace_settings.name; return i
@@ -73,7 +73,7 @@ def mesh(name, P, F=None, tri=None, mat=None, M=None, smooth=True, uv=None, shar
     me = bpy.data.meshes.new(name); P = np.asarray(P, np.float32).reshape(-1, 3); I = np.asarray(tri if tri is not None else F, np.int32); k = I.shape[1] if I.ndim == 2 else 3; I = I.reshape(-1)
     me.vertices.add(len(P)); me.vertices.foreach_set("co", P.ravel()); me.loops.add(len(I)); me.loops.foreach_set("vertex_index", I); n = len(I) // k; me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(n) * k)
     if uv is not None: u = me.uv_layers.new(name="u"); u.data.foreach_set("uv", np.asarray(uv, np.float32)[I].ravel())
-    if proj: u = me.uv_layers.new(name="u"); u.data.foreach_set("uv", lay(P, I.reshape(-1, k), M).ravel())
+    if proj is not False: u = me.uv_layers.new(name="u"); u.data.foreach_set("uv", lay(P, I.reshape(-1, k), M if proj is True else proj).ravel())
     me.update(calc_edges=True); me.polygons.foreach_set("use_smooth", np.full(n, smooth)); sharp and me.set_sharp_from_angle(angle=math.radians(sharp)); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     if mat: me.materials.append(mat)
     if M is not None: o.matrix_world = M
@@ -134,7 +134,7 @@ def m_paint(col, rough=.45, wear=.35):   # painted thing with small worn spots
     return once("paint" + col + str(wear), f)
 def m_cloth(col): return once("cl" + col, lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=lin(col), Roughness=.8, Sheen_Weight=.4, Subsurface_Weight=.2, Subsurface_Radius=(1, 1, 1), Subsurface_Scale=.05, Normal=n("Bump", Strength=.4, Distance=.004, Height=n("TexNoise", Vector=n.obj(), Scale=26., Detail=5.)))))(N("cloth")))
 def m_glow(col, k): return once(f"glow{col}{k}", lambda: (lambda n: n.end(n("Emission", Color=lin(col), Strength=k)))(N("glow")))
-def head(h, M, R=.212):
+def head(h, M, R=.212, bc=None):
     fp = h["face"]; g = lambda k, d: fp.get(k) if fp.get(k) is not None else d; fn = h["maps"]
     MK = np.asarray(Image.open(fn[1]).convert("RGB"), np.float32)[::-1] / 255; S = MK.shape[0]; br = ndimage.gaussian_filter(MK[..., 1], 11); mo = ndimage.gaussian_filter(MK[..., 2], 7); smp = lambda A, u, v: ndimage.map_coordinates(A, [(v * .5 + .5) * S, (u * .5 + .5) * S], order=1, mode="nearest")
     nr, ns = 420, 720; a = (np.linspace(0, 1, nr + 1)[1:] ** 1.0) * math.pi; b = np.arange(ns) / ns * 2 * math.pi; A_, B_ = np.meshgrid(a, b, indexing="ij"); D = np.stack([np.sin(A_) * np.cos(B_), np.sin(A_) * np.sin(B_), np.cos(A_)], -1).reshape(-1, 3); D = np.concatenate([[[0, 0, 1]], D]); u, v, z = D.T; F = (z > 0) * np.clip(z * 4, 0, 1); H = .040 * smp(br, u, v) - .055 * smp(mo, u, v)
@@ -147,7 +147,7 @@ def head(h, M, R=.212):
     o = mesh("head", P, tri=T, mat=n.o, M=M, uv=uv)
     # brows: short real hairs
     rg = np.random.default_rng(4); ys, xs = np.nonzero(MK[..., 1] > .5); sel = rg.integers(0, len(xs), 1500); ux, vy = xs[sel] / S * 2 - 1, ys[sel] / S * 2 - 1; zz = np.sqrt(np.clip(1 - ux ** 2 - vy ** 2, .01, 1)); n0 = np.stack([ux, vy, zz], 1); sd = np.sign(ux - lx); f = np.stack([sd * .9, np.full_like(ux, .32 + .25 * g("angle", .38)), np.zeros_like(ux)], 1); f -= n0 * (f * n0).sum(1)[:, None]; f /= np.linalg.norm(f, axis=1)[:, None]; L = (.010 + .008 * rg.random(len(ux)))[:, None]; t = np.linspace(0, 1, 5)[None, :, None]
-    base = n0 * (R * (1 + .040 * smp(br, ux, vy)))[:, None]; Sx = base[:, None] + f[:, None] * L[:, None] * t + n0[:, None] * (.0045 * np.sin(t * 2.2) + .0005) + rg.normal(0, .0006, (len(ux), 1, 3)) * t; curves("brows", Sx, np.broadcast_to(.00075 * (1 - .8 * np.linspace(0, 1, 5)), Sx.shape[:2]).copy(), m_hair(), M); return o
+    base = n0 * (R * (1 + .040 * smp(br, ux, vy)))[:, None]; Sx = base[:, None] + f[:, None] * L[:, None] * t + n0[:, None] * (.0045 * np.sin(t * 2.2) + .0005) + rg.normal(0, .0006, (len(ux), 1, 3)) * t; curves("brows", Sx, np.broadcast_to(.00075 * (1 - .8 * np.linspace(0, 1, 5)), Sx.shape[:2]).copy(), m_hair(*([bc] if bc else [])), M); return o
 LOCKS = [[(-.10, .17, .10), (.0, .285, .13), (.17, .330, .07), .055], [(-.04, .19, .04), (.08, .300, .02), (.27, .315, -.06), .062], [(.08, .16, .08), (.17, .225, .05), (.275, .225, -.02), .048], [(.10, .13, -.06), (.21, .175, -.12), (.32, .150, -.20), .056], [(-.13, .13, .07), (-.15, .215, .09), (-.07, .270, .11), .042]]
 def hair(M, n=2600, ncap=15000, thick=1.):
     rg = np.random.default_rng(7); m = 14; t = np.linspace(0, 1, m); ALL, RR = [], []
@@ -179,11 +179,44 @@ def camera(d, W, H, f=None, focus=None):
     c = bpy.data.cameras.new("cam"); o = bpy.data.objects.new("cam", c); bpy.context.scene.collection.objects.link(o); c.sensor_fit = "VERTICAL"; c.angle = math.radians(d["cam"]["fov"]); o.matrix_world = UP @ mat4(d["cam"]["m"]); c.clip_start = .02; c.clip_end = 6000; s = bpy.context.scene; s.camera = o; s.render.resolution_x, s.render.resolution_y = W, H
     if f: c.dof.use_dof = True; c.dof.aperture_fstop = f; c.dof.focus_distance = (Vector(focus) - o.matrix_world.translation).length; c.dof.aperture_blades = 7
     return o
+def fuzz(P, T, M, col, n, L, r, seed=5, curl=0.):   # short hair that grows on a drawn hair shape and falls down
+    rg = np.random.default_rng(seed); a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]; nn = np.cross(b - a, c - a); A = np.linalg.norm(nn, axis=1); i = rg.choice(len(T), n, p=A / A.sum()); u, v = rg.random(n), rg.random(n); f = u + v > 1; u[f], v[f] = 1 - u[f], 1 - v[f]; q = a[i] + (b - a)[i] * u[:, None] + (c - a)[i] * v[:, None]; k = nn[i] / (A[i][:, None] + 1e-12)
+    d = np.stack([.35 * np.sin(q[:, 1] * 30), np.full(n, -1.), .25 * np.cos(q[:, 0] * 25) - .35], 1) + rg.normal(0, .16, (n, 3)); d -= k * (d * k).sum(1)[:, None]; d /= np.linalg.norm(d, axis=1)[:, None] + 1e-6; s = np.cross(k, d); m = 7; t = np.linspace(0, 1, m)[None, :, None]; ln = (L * (.6 + .7 * rg.random(n)))[:, None, None]; ph_ = rg.random(n)[:, None, None] * 6.283
+    S = q[:, None] + d[:, None] * ln * t + k[:, None] * (.10 * L * np.sin(t * 3.0) + .0012) + curl * (s[:, None] * np.sin(t * 9 + ph_) + k[:, None] * (1 + np.cos(t * 9 + ph_)) * .7) * t; return curves("hair", S, np.broadcast_to(r * (1 - .7 * t[..., 0] ** 2), (n, m)), m_hair(col), M)
+def m_weave(col, k=420., rough=.85):   # cotton or linen clothes in one colour
+    return once(f"weave{col}{k}", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n.math("MULTIPLY", n("TexNoise", Vector=n.obj(), Scale=9., Detail=5.).outputs[0], .35), lin(col), tuple(v * .55 for v in lin(col)[:3]) + (1,)), Roughness=rough, Sheen_Weight=.35, Sheen_Roughness=.4, Normal=n("Bump", Strength=.28, Distance=.0012, Height=n("TexWave", {"bands_direction": "DIAGONAL"}, Vector=n.obj(), Scale=k, Distortion=1.).outputs[1], Normal=n("Bump", Strength=.45, Distance=.012, Height=n("TexNoise", Vector=n.obj(), Scale=7., Detail=4., Distortion=.8).outputs[0])))))(N("weave")))
+HELD = {}   # filled by sets.py: how to paint pictures and flames in a hand
+def held(fm, d):   # papers, cups with a face, the burning match
+    HELD["lit"] = []
+    for o in d["obj"]:
+        m = o["mat"]
+        if not o.get("act") or m["k"] != "flat" or m.get("nd"): continue
+        mt = HELD["mat"](m)
+        if mt is None: continue
+        P, I = fm.shape(o); M = UP @ mat4(o["m"]); q = mesh("held", P, tri=I.reshape(-1, 3), mat=mt, M=M, uv=fm.geo[o["g"]][2] if m.get("map") else None, smooth=not m.get("map")); KEYS.append((q, o["g"]))
+        if not m.get("map"): q.visible_shadow = False; HELD["lit"].append((m["c"], q.matrix_world @ Vector(P.mean(0).tolist())))
+def person(fm, d, skip):   # June and the people of the town
+    for h in d["head"]:
+        if h["id"] in skip: continue
+        L = [o for o in d["obj"] if (o.get("act") or {}).get("id") == h["id"] and o["mat"]["k"] == "toon"]; f = next((i for i, o in enumerate(L) if o["mat"].get("face")), None)
+        if f is None: continue
+        sk = L[f]["mat"]["c"]; hc = None; june = h["look"] == "june"
+        for i, o in enumerate(L):
+            if i == f: continue
+            c = o["mat"]["c"]; P, I = fm.shape(o); P, T = weld(P, I); M = UP @ mat4(o["m"])
+            if i == f + 1 and len(P) > 2000:
+                hc = lin(c); col = (*[max(.004, v * .55) for v in hc[:3]], 1); hc = col; P = relax(P, T, 3); ob = mesh("a", shrink(P, T, .006), tri=T, mat=once("scalp" + c, lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=col, Roughness=.6)))(N("scalp"))), M=M); KEYS.append((ob, o["g"])); q = fuzz(P, T, M, col, 26000 if june else 11000, .045, .0007 if june else .0010, curl=.006 if june or h["look"] == "folk1" else 0.); KEYS.append((q, o["g"])); continue
+            if c == sk: mt = m_skin(c); P = relax(P, T, 2)
+            elif i < 5 or len(P) < 700: mt = m_weave(c); P = relax(P, T, 4) if len(P) > 4000 else P
+            elif c == "#fffaf0": mt = m_leather("#d8d2c4")
+            else: mt = m_leather(c)
+            KEYS.append((mesh("a", P, tri=T, mat=mt, M=M), o["g"]))
+        n0 = set(bpy.data.objects); head(h, UP @ mat4(h["m"]), bc=hc); KEYS.extend((q, "head" + h["id"]) for q in set(bpy.data.objects) - n0)
 def actor(fm, d):
-    KEYS.clear()
+    KEYS.clear(); W_ = {h["id"] for h in d["head"] if h["look"] == "wexby"}; person(fm, d, W_); held(fm, d)
     for o in d["obj"]:
         a = o.get("act"); m = o["mat"]
-        if not a: continue
+        if not a or a["id"] not in W_: continue
         if m["k"] != "toon" or m.get("face"): continue
         P, I = fm.shape(o); P, T = weld(P, I); M = UP @ mat4(o["m"]); c = m["c"]; big = len(P) > 1500
         if c == "#2a2c3d":
@@ -204,11 +237,11 @@ def actor(fm, d):
         KEYS.append((ob, o["g"]))
         if hard: b = ob.modifiers.new("b", "BEVEL"); b.width = .0035; b.segments = 3; b.limit_method = "ANGLE"
         if c == "#41455f": q = ob.modifiers.new("s", "SOLIDIFY"); q.thickness = .004; q.offset = 1
-    for h in d["head"]: M = UP @ mat4(h["m"]); n0 = set(bpy.data.objects); head(h, M); h["look"] in ("wexby",) and hair(M); KEYS.extend((q, "head" + h["look"]) for q in set(bpy.data.objects) - n0)
+    for h in [h for h in d["head"] if h["id"] in W_]: M = UP @ mat4(h["m"]); n0 = set(bpy.data.objects); head(h, M); h["look"] in ("wexby",) and hair(M); KEYS.extend((q, "head" + h["id"]) for q in set(bpy.data.objects) - n0)
 def area(name, at, to, size, col, W, spread=None, shape="DISK"):
     l = bpy.data.lights.new(name, "AREA"); l.shape = shape; l.size = size; l.color = col; l.energy = W; o = bpy.data.objects.new(name, l); bpy.context.scene.collection.objects.link(o); o.location = at; o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     if spread: l.spread = spread
-    return o
+    o.visible_camera = False; return o
 def world(hdri, rot=0, light=1., show=1., res="2k", tint=(1, 1, 1, 1), sat=1.):
     w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); mp = n("Mapping", Vector=n("TexCoord").outputs["Generated"], Rotation=(0, 0, rot)); e = n("TexEnvironment", {"image": img(ph(hdri, "hdri", res, "hdr"))}, Vector=mp); c = n("HueSaturation", Saturation=sat, Color=n.mix(1., e.outputs[0], tint, "MULTIPLY")); lp = n("LightPath").outputs["Is Camera Ray"]; n.end(n("Background", Color=c, Strength=n.math("ADD", light, n.math("MULTIPLY", lp, show - light)))); return n
 def settings(samples=64, threads=0, look="AgX - Medium High Contrast", ev=0., bloom=.5, gpu=None):
