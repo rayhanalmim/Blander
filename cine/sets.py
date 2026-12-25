@@ -80,6 +80,7 @@ def m_tile(col, tex, k, dist, rough=.7, lo=.35, hi=1.4, keep=.12, coat=0.):
 def m_glass(night=0.):
     def f(): n = N("glass"); U = UVn(n); room = n.mix(n.rng(n("TexNoise", Vector=n.scale(U, .8), Scale=1.), .35, .65), (.05, .08, .12, 1), (.30, .24, .18, 1)); return n.end(n("BsdfPrincipled", Base_Color=room, Roughness=.04, Specular_IOR_Level=1., Coat_Weight=1., Coat_Roughness=.02, Emission_Color=(1, .62, .25, 1), Emission_Strength=night, Normal=n("Bump", Strength=.06, Distance=.02, Height=n("TexNoise", Vector=U, Scale=1.6))))
     return once(f"glass{night}", f)
+def m_core(): return once("core", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=lin("#123812"), Roughness=.9)))(N("core")))   # the dark inside of a bush
 def m_leaf(c1, c2):
     def f():
         n = N("leaf"); rn = n("NewGeometry").outputs["Random Per Island"]; c = n.mix(rn, lin(c1), lin(c2)); c = n.mix(n.math("GREATER_THAN", rn, .93), c, lin("#c9b545")); b = n("BsdfPrincipled", Base_Color=c, Roughness=.42, Specular_IOR_Level=.45); return n.end(n("MixShader", i0=.35, i1=b, i2=n("BsdfTranslucent", Color=n.mix(1., c, (1.5, 1.7, .6, 1), "MULTIPLY"))))
@@ -265,7 +266,7 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
         if (pat == 5 or c == "#5fb84a") and c in LEAF:
             w = W(); g = parts(P, T); ce = np.stack([np.bincount(g, w[:, i]) / np.bincount(g) for i in range(3)], 1); r = np.sqrt(np.maximum.reduceat(((w - ce[g]) ** 2).sum(1)[np.argsort(g, kind="stable")], np.r_[0, np.cumsum(np.bincount(g))[:-1]])); bad = nearest(ce, cam) - r < st.get("trim", .35); T = T[~bad[g[T[:, 0]]]]   # no bush in the face of the camera
             if not len(T): return
-            if c != "#3fae5a": leaves(w, T, cam, m_leaf(*LEAF[c])); w = w - normals(w, T) * .05; mesh("core", w, tri=T, mat=m_leaf("#0c2a0e", "#1c4a18"))
+            if c != "#3fae5a": leaves(w, T, cam, m_leaf(*LEAF[c])); w = w - normals(w, T) * .05; mesh("core", w, tri=T, mat=m_core())
             else: mesh("palm", w, tri=T, mat=m_leaf(*LEAF[c]))
             [q.__setitem__("free", 1) for q in bpy.data.objects if q.name.startswith(("leaves", "core", "palm"))]; return
         if pat == 5: mesh("ground", P, tri=T, mat=m_tile("#4f8a2c", "leafy_grass", .35, .04, .9, .4, 1.4, .25), proj=M, M=M); return ("grass", W(), T)
@@ -281,6 +282,7 @@ class Stage:   # everything in a shot that is not a person. Things stay from pic
         if room and pat == 1: mt, pr = m_paint(c, wear=.05), 0
         elif camp and pat not in (1, 2, 4, 9, 10, 11): mt, pr = toy(o), 0
         else: mt, pr = paint(m, st.get("night", 0))
+        g = parts(P, T); cnt = np.bincount(g); ce = np.stack([np.bincount(g, P[:, i]) for i in range(3)], 1) / np.maximum(cnt, 1)[:, None]; e = np.where(cnt[g] <= 30, (g % 7) * .0006, 0)[:, None]; D = P - ce[g]; P = ce[g] + np.sign(D) * np.maximum(np.abs(D) - e, np.abs(D) * .5)   # two blocks in the very same plane give black squares: each gets a hair smaller
         ob = mesh("s", P, tri=T, mat=mt, M=M, sharp=38, proj=local(M) if pr else False)
         if n < 25000 and not pr: b = ob.modifiers.new("b", "BEVEL"); b.width = .006 if camp or room else .012; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = .7
         return ("road", W(), T) if pat == 4 else None
