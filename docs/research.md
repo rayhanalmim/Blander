@@ -36,3 +36,11 @@ Many "What if" stickman channels exist, for example https://www.youtube.com/@Wha
 - Hero: round pale lilac head, purple curl on top, sleepy eyes, yellow vest.
 - **Our Quirk is too close to this** (curl on a round pale head, sleepy eyes, yellow coat). Do not use Quirk as drawn, and do not use Lidd in lilac.
 - Only covers, titles and numbers were checked. The videos were not watched.
+
+## Which tool do the big channels use? (25 December 2026)
+- Zack D. Films: mostly Blender for at least one artist. Chris Reilly says he made 100+ of its shorts, over 3 billion views, with Blender as the "workhorse", plus Cascadeur, After Effects and EmberGen. http://supersets.chrisreillyportfolio.com/zackdfilms.php
+- Miko: tool not stated by the channel. Frames from four videos show 3D-looking scenes in flat cartoon shading with ink lines, not realistic light. A fan project copies the style with three.js or Blender: https://github.com/vanzaradarshan051-gif/what-if-miko-animation
+- Rick's Clips: tool not stated. Copies are made with three.js + Remotion, and with Blender.
+- Kurzgesagt: 2D, After Effects by secondary sources.
+- Our old three.js engine (marketing-promo/engine/3d) already has ink lines, lens blur and colour grading. Parts are MIT, (c) 2026 Mr omi: keep the licence text if copied.
+- Not measured yet: three.js against Blender speed on the laptop.
