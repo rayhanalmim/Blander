@@ -139,12 +139,12 @@ def m_glow(col, k): return once(f"glow{col}{k}", lambda: (lambda n: n.end(n("Emi
 _MP = {}
 def _map(f):   # the painted face: kept while it stays the same
     if f not in _MP:
-        if len(_MP) > 40: _MP.clear()
-        MK = np.asarray(Image.open(f).convert("RGB"), np.float32)[::-1] / 255; _MP[f] = MK, ndimage.gaussian_filter(MK[..., 1], 11, truncate=3.), ndimage.gaussian_filter(MK[..., 2], 7, truncate=3.)
+        if len(_MP) > 5: _MP.clear()
+        MK = np.asarray(Image.open(f).convert("RGB"), np.float32)[::-1] / 255; _MP[f] = MK, ndimage.gaussian_filter(MK[::2, ::2, 1], 5.5, truncate=3.), ndimage.gaussian_filter(MK[::2, ::2, 2], 3.5, truncate=3.)
     return _MP[f]
 def head(h, M, R=.212, bc=None):
     fp = h["face"]; g = lambda k, d: fp.get(k) if fp.get(k) is not None else d; fn = h["maps"]
-    MK, br, mo = _map(fn[1]); S = MK.shape[0]; smp = lambda A, u, v: ndimage.map_coordinates(A, [(v * .5 + .5) * S, (u * .5 + .5) * S], order=1, mode="nearest")
+    MK, br, mo = _map(fn[1]); S = MK.shape[0]; smp = lambda A, u, v: ndimage.map_coordinates(A, [(v * .5 + .5) * len(A), (u * .5 + .5) * len(A)], order=1, mode="nearest")
     nr, ns = 420, 720; a = (np.linspace(0, 1, nr + 1)[1:] ** 1.0) * math.pi; b = np.arange(ns) / ns * 2 * math.pi; A_, B_ = np.meshgrid(a, b, indexing="ij"); D = np.stack([np.sin(A_) * np.cos(B_), np.sin(A_) * np.sin(B_), np.cos(A_)], -1).reshape(-1, 3); D = np.concatenate([[[0, 0, 1]], D]); u, v, z = D.T; F = (z > 0) * np.clip(z * 4, 0, 1); H = .040 * smp(br, u, v) - .055 * smp(mo, u, v)
     lx, ly = g("look", [0, 0]); W, Hh = g("ew", .118), g("eh", .195)
     for s in (-1, 1):

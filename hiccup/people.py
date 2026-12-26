@@ -9,22 +9,26 @@ def start(zip_file):   # puts the builder into Blender once
         except Exception: pass
         if not any(k.endswith("mpfb") for k in bpy.context.preferences.addons.keys()): bpy.ops.extensions.package_install_files(filepath=zip_file, repo="user_default", enable_on_install=True)
 CAST = {   # age .5 = 25 years, .75 = about 60. paint: new colours for clothes (part of the name: hue, saturation, brightness)
-    "june": dict(gender=0, age=.47, muscle=.45, weight=.50, height=.46, race=(0, .15, .85), skin="toigo_light_skin_female_bronze", hair="long01", brows="eyebrow001", clothes=["female_elegantsuit01", "toigo_flats"], paint={"elegantsuit": (None, .0, 2.4), "long01": (.045, 1.5, 1.35)}, apron="#1f7f78", mood={"mouth-corner-puller": .7}, shape={"mouth-scale-horiz-incr": .4}),
-    "farmer": dict(gender=1, age=.60, muscle=.5, weight=.42, height=.55, race=(0, 0, 1), skin="middleage_caucasian_male", hair="short02", brows="eyebrow010", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.6, 1.5)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .5}),
+    "june": dict(gender=0, age=.42, muscle=.45, weight=.50, height=.46, race=(0, .15, .85), skin="young_caucasian_female2", hair="elvs_unkempt_french_braid", brows="eyebrow001", clothes=["female_elegantsuit01", "toigo_flats"], paint={"elegantsuit": (None, .0, 2.4), "braid": (.05, 1.5, 2.2)}, apron="#1f7f78", eyes=.34, mood={"mouth-corner-puller": .8}),
+    "farmer": dict(eyes=.16, gender=1, age=.68, muscle=.5, weight=.42, height=.55, race=(0, 0, 1), skin="middleage_caucasian_male", hair="short02", brows="eyebrow010", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.6, 1.5)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .5}),
     "tom": dict(gender=1, age=.70, muscle=.35, weight=.72, height=.42, race=(0, 1, .2), skin="middleage_asian_male", hair="short04", brows="eyebrow012", clothes=["male_casualsuit05", "shoes02"], shape={"chin-width-incr": .7, "nose-volume-incr": .4}),
     "ella": dict(gender=0, age=.48, muscle=.45, weight=.45, height=.52, race=(0, 0, 1), skin="young_caucasian_female", hair="toigo_blunt_bob_with_bangs", brows="eyebrow002", clothes=["toigo_dress_with_tiered_skirt", "toigo_ballet_flats"], paint={"bob": (.06, 1.4, 3.)}),
-    "leo": dict(gender=1, age=.52, muscle=.45, weight=.40, height=.56, race=(0, .1, .9), skin="young_caucasian_male2", hair="cortu_short_messy_hair", brows="eyebrow005", clothes=["male_casualsuit06", "shoes04"], paint={"messy": (.07, 1.2, 1.6)}),
+    "leo": dict(gender=1, age=.52, muscle=.45, weight=.40, height=.56, race=(0, .1, .9), skin="young_caucasian_male2", hair="cortu_short_messy_hair", brows="eyebrow005", clothes=["male_casualsuit01", "shoes04"], paint={"messy": (.07, 1.2, 1.6), "casualsuit01": (.03, 1.3, 1.9)}),
     "mia": dict(gender=0, age=.46, muscle=.4, weight=.42, height=.44, race=(0, .8, .2), skin="young_asian_female", hair="toigo_blunt_bob", brows="eyebrow002", clothes=["female_elegantsuit01", "toigo_ballet_flats"], paint={"elegantsuit": (.95, .9, 1.6), "bob": (.05, .5, .35)}),
     "rosa": dict(gender=0, age=.86, muscle=.4, weight=.66, height=.36, race=(0, .3, .7), skin="old_caucasian_female", hair="toigo_curled_under_bob", brows="eyebrow011", clothes=["toigo_dress_with_tiered_skirt", "toigo_flats"], paint={"tiered": (.6, 1.1, .8), "bob": (None, 0., 2.2)}, shape={"nose-volume-incr": .6}),
     "ben": dict(gender=1, age=.45, muscle=.5, weight=.42, height=.55, race=(0, .2, .8), skin="young_caucasian_male", hair="short01", brows="eyebrow008", clothes=["male_casualsuit01", "shoes05"], shape={"nose-scale-vert-incr": .4})}
-FILMLOOK = {"nose-scale-horiz-decr": .35, "nose-volume-decr": .45, "mouth-scale-horiz-decr": .15, "neck-scale-horiz-decr": .7, "neck-scale-depth-decr": .5, "head-round": .35, "chin-height-decr": .25, "eyebrows-trans-up": .3, "l-cheek-volume-incr": .45, "r-cheek-volume-incr": .45, "forehead-scale-vert-incr": .3}   # from a computer person to a film character
+FILMLOOK = {"nose-scale-horiz-decr": .35, "nose-volume-decr": .45, "mouth-scale-horiz-decr": .15, "neck-scale-horiz-decr": .7, "neck-scale-depth-decr": .5, "head-round": .35, "chin-height-decr": .25, "eyebrows-trans-up": .7, "l-cheek-volume-incr": .2, "r-cheek-volume-incr": .2, "forehead-scale-vert-incr": .3}   # from a computer person to a film character
 def person(id, **more):
     c = {**CAST[id], **more}; HS = tool("humanservice", "HumanService"); a, b, w = c["race"]; r = a + b + w; X = "caucasian" if w >= max(a, b) else "african" if a >= b else "asian"
     T = lambda f, n, v: {"target": n, "value": v}; big = c.get("eye", .6); t = [T(0, f"{s}-eye-scale-incr", big) for s in "lr"] + [T(0, f"{s}-eye-height2-incr", .35) for s in "lr"] + [T(0, k, v) for k, v in {**FILMLOOK, **c.get("shape", {})}.items()]
     info = HS._create_default_human_info_dict(); info["name"] = id; info["phenotype"].update(gender=c["gender"], age=c["age"], muscle=c["muscle"], weight=c["weight"], height=c["height"], proportions=.6, cupsize=.4, firmness=.6); info["phenotype"]["race"] = dict(african=a / r, asian=b / r, caucasian=w / r)
     info.update(rig="default", eyes="high-poly.mhclo", eyebrows=c["brows"] + ".mhclo", eyelashes="eyelashes02.mhclo", teeth="teeth_base.mhclo", tongue="tongue01.mhclo", hair=c["hair"] + ".mhclo", clothes=[k + ".mhclo" for k in c["clothes"]], skin_mhmat=c["skin"] + ".mhmat", skin_material_type="ENHANCED_SSS", targets=t)
     if not hasattr(HS, "film0"): HS.film0 = HS._load_targets
-    HS._load_targets = staticmethod(lambda h, b: (HS.film0(h, b), filmface(b, c))); st = HS.get_default_deserialization_settings(); st.update(subdiv_levels=1); before = set(bpy.data.objects); body = HS.deserialize_from_dict(info, st); new = [o for o in bpy.data.objects if o not in before]; rig = next(o for o in new if o.type == "ARMATURE"); rig.name = id; P = dict(rig=rig, body=body, all=new, c=c); rig.pose.bones["head"].scale = (c.get("head", 1.42),) * 3; looks(P); "apron" in c and apron(P, c["apron"]); face(P, **c.get("mood", {})); return P
+    HS._load_targets = staticmethod(lambda h, b: (HS.film0(h, b), filmface(b, c))); st = HS.get_default_deserialization_settings(); st.update(subdiv_levels=1); before = set(bpy.data.objects); body = HS.deserialize_from_dict(info, st); new = [o for o in bpy.data.objects if o not in before]; small(); rig = next(o for o in new if o.type == "ARMATURE"); rig.name = id; P = dict(rig=rig, body=body, all=new, c=c); rig.pose.bones["head"].scale = (c.get("head", 1.42),) * 3; looks(P); "apron" in c and apron(P, c["apron"]); face(P, **c.get("mood", {"mouth-corner-puller": .45})); return P
+def small():   # nobody is that close: smaller pictures, so that the memory of the graphics card is enough
+    for i in bpy.data.images:
+        m = 2048 if "diffuse" in i.name and ("skin" in i.filepath or "suit" in i.name) else 1024
+        if i.size[0] > m: i.scale(m, max(1, i.size[1] * m // i.size[0])); i.pack()
 def filmface(body, c):   # my own face shaper, made before hair, brows, lashes and clothes are put on, so they all follow
     import numpy as np; n = len(body.data.vertices); base = np.empty(n * 3); body.data.vertices.foreach_get("co", base); base = base.reshape(-1, 3); X = base.copy(); K = body.data.shape_keys
     if K:
@@ -37,8 +41,8 @@ def filmface(body, c):   # my own face shaper, made before hair, brows, lashes a
     E = [np.mean(v, 0) for v in J.values()]; ez = E[0][2]; ey = E[0][1]; half = abs(E[0][0]); sm = lambda d, a, b: 1 - (lambda t: t * t * (3 - 2 * t))(np.clip((d - a) / (b - a), 0, 1)); Y = X.copy(); u = half / .031
     up = np.clip((X[:, 2] - ez + .02 * u) / (.07 * u), 0, 1); Y[:, 0] *= 1 + .07 * up * (X[:, 2] > ez - .1 * u) * c.get("skull", 1)
     f = (np.abs(X[:, 0]) < .012 * u) & (X[:, 2] < ez - .022 * u) & (X[:, 2] > ez - .06 * u) & (X[:, 1] < ey); tip = X[f][np.argmin(X[f][:, 1])]; N = tip + np.array([0, .016 * u, .004 * u]); d = np.linalg.norm((X - N) * [1, 1, .85], axis=1); Y += (N + (0, .012 * u, 0) - X) * (sm(d, .010 * u, .036 * u) * c.get("nose", .18))[:, None]
-    k = c.get("eyes", .42)
-    for e in E: d = np.linalg.norm((X - e) * [1, .8, 1.08], axis=1); w = sm(d, .021 * u, .050 * u); C = e + np.array([np.sign(e[0]) * -.0, .0145 * u * .55, .0]); Y += (X - C) * (w * k)[:, None] * [.92, 1, 1.05] + np.array([np.sign(e[0]) * .0025 * u, 0, 0]) * w[:, None]
+    k = c.get("eyes", .36)
+    for e in E: d = np.linalg.norm((X - e) * [1, .8, 1.08], axis=1); w = sm(d, .021 * u, c.get("eyer", .085) * u); C = e + np.array([np.sign(e[0]) * -.0, .0145 * u * .55, .0]); Y += (X - C) * (w * k)[:, None] * [.92, 1, 1.05] + np.array([np.sign(e[0]) * .0025 * u, 0, 0]) * w[:, None]
     if not K: body.shape_key_add(name="Basis")
     s_ = body.shape_key_add(name="film", from_mix=False); q = np.empty(n * 3); body.data.shape_keys.key_blocks[0].data.foreach_get("co", q); s_.data.foreach_set("co", q + (Y - X).ravel()); s_.value = 1.
 def recol(m, h=None, s=1., v=1.):   # another colour for the picture of a cloth
@@ -78,6 +82,7 @@ def mood(P, k):   # a new face: what is not named goes back to calm
     k = {a.replace("_", "-"): v for a, v in k.items()}; K = P["body"].data.shape_keys.key_blocks
     for u in P["units"] - set(k):
         if u in K: K[u].value = 0.
+    if "mouth-open" in k: k.setdefault("mouth-corner-puller", .15)
     P["units"] |= set(k); face(P, **k)
 def face(P, **k):   # muscles of the face: name of the unit = how strong
     TS = tool("targetservice", "TargetService"); LS = tool("locationservice", "LocationService"); root = LS.get_mpfb_data("targets"); a, b, w = P["c"]["race"]; X = "caucasian" if w >= max(a, b) else "african" if a >= b else "asian"

@@ -301,7 +301,7 @@ STAR = lambda o, st: st.get("camp") and st.get("shot", 0) >= 130 and o["mat"]["k
 def drop(L):
     for o in L:
         d = o.data; ty = o.type; bpy.data.objects.remove(o)
-        if d is not None and d.users == 0: {"MESH": bpy.data.meshes, "CURVES": bpy.data.hair_curves, "LIGHT": bpy.data.lights, "CAMERA": bpy.data.cameras}[ty].remove(d)
+        if d is not None and d.users == 0: {"MESH": bpy.data.meshes, "CURVES": bpy.data.hair_curves, "LIGHT": bpy.data.lights, "CAMERA": bpy.data.cameras, "FONT": bpy.data.curves, "CURVE": bpy.data.curves}[ty].remove(d)
 def sun(to, W=4., col=(1, .90, .74), ang=2.): l = bpy.data.lights.new("sun", "SUN"); l.energy = W; l.color = col; l.angle = math.radians(ang); o = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(o); o.rotation_euler = Vector(to).to_track_quat("-Z", "Y").to_euler(); return o
 
 def beauty(cam, head, key=(1, .80, .62), rim=(.36, .50, 1), W=1., side=-1, fire=0., from_=None):   # film light on the hero: warm key, cool rim, soft fill. side: which side of the camera the key stands

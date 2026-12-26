@@ -2,7 +2,7 @@
 import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, HERE + "/../cine")
 from sets import *; from bl import _m; import people as pp, bmesh
 from PIL import Image as Im, ImageDraw, ImageFont, ImageFilter
-PH = os.environ.get("HIC_MODELS", "ph"); TX = HERE + "/../cine/assets/"; LIB = {}
+PH = os.environ.get("HIC_MODELS", "ph"); TX = HERE + "/../cine/assets/"; HERE_ = os.path.dirname(os.path.abspath(__file__)); LIB = {}
 def put(name, at=(0, 0, 0), rz=0., s=1., part=None, rx=0., ry=0.):   # one scanned model. The shapes are loaded once and used many times
     if name not in LIB:
         b = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{PH}/{name}/{name}.gltf"); new = [o for o in bpy.data.objects if o not in b]; bpy.context.view_layer.update(); LIB[name] = [(o.name, o.data, o.matrix_world.copy()) for o in new if o.type == "MESH"]; [setattr(d, "use_fake_user", True) for _, d, _ in LIB[name]]; [bpy.data.objects.remove(o) for o in new]
@@ -41,9 +41,9 @@ def spin(at, prof, mat, seg=48):   # a turned shape from a profile [(radius, hei
     o = mesh("spin", P, F=F_, mat=mat, smooth=True); o.location = at; return o
 def board(at, w, h, mat, X=(1, 0, 0), Z=(0, 0, 1)): at, X, Z = Vector(at), Vector(X) * w / 2, Vector(Z) * h / 2; o = mesh("board", [tuple(at - X - Z), tuple(at + X - Z), tuple(at + X + Z), tuple(at - X + Z)], F=[[0, 1, 2, 3]], mat=mat, uv=[[0, 0], [1, 0], [1, 1], [0, 1]], smooth=False); return o
 def pic_mat(im, rough=.7, emit=0.):
-    f = f"/tmp/hic_{os.getpid()}_{len(bpy.data.images)}.png"; im.save(f); i = bpy.data.images.load(f); i.pack(); os.remove(f); n = N("pic"); t = n("TexImage", {"image": i}, Vector=n("TexCoord").outputs["UV"]).outputs[0]; return n.end(n("BsdfPrincipled", Base_Color=t, Roughness=rough, Emission_Color=t, Emission_Strength=emit))
+    f = f"{tempfile.gettempdir()}/hic_{os.getpid()}_{len(bpy.data.images)}.png"; im.save(f); i = bpy.data.images.load(f); i.pack(); os.remove(f); n = N("pic"); t = n("TexImage", {"image": i}, Vector=n("TexCoord").outputs["UV"]).outputs[0]; return n.end(n("BsdfPrincipled", Base_Color=t, Roughness=rough, Emission_Color=t, Emission_Strength=emit))
 def font(z, hand=False): return ImageFont.truetype(next(p for p in FONTS if ("Caveat" in p) == hand), z)
-import glob as _g; FONTS = sorted(_g.glob(os.path.dirname(os.path.abspath(__file__)) + "/art/*.ttf"))
+import glob as _g, tempfile; FONTS = sorted(_g.glob(os.path.dirname(os.path.abspath(__file__)) + "/art/*.ttf"))
 def letters(txt, at, size, depth, mat, rz=0., rx=90.):
     c = bpy.data.curves.new("txt", "FONT"); c.body = txt; c.size = size; c.extrude = depth; c.bevel_depth = size * .012; c.bevel_resolution = 2; c.align_x = "CENTER"; c.align_y = "CENTER"
     f = [p for p in FONTS if "Caveat" not in p]; 
@@ -66,7 +66,7 @@ def p_walk(P, k):
     w = math.sin(k * 6.283); a = [max(0, -math.cos(k * 6.283)), max(0, math.cos(k * 6.283))]
     for (sd, q), s_, b in zip((("L", 1), ("R", -1)), (w, -w), a): pp.leg(P, sd, (.04 * q, -.42 * s_ - .12 * b, -1), (.02 * q, .30 + .75 * b - .20 * s_, -1)); pp.arm(P, sd, (.2 * q, .40 * s_, -1), (.1 * q, -.30 + .35 * s_, -1), None, 35)
 def p_shout(P, k): legs(P, .12, .05); two(P, (.55, -.80, -.42), (-.62, -.62, .72), (-.15, -.25, 1), 14); pp.turn(P, "spine03", 8 + 2 * math.sin(k * 13), 0, 0); pp.turn(P, "head", -10, 0, 0)
-def p_boo(P, k): w = .05 * math.sin(k * 6); legs(P, .13, .10); two(P, (.90, -.45, .10 + w), (.28, -.62, .85), (-.05, -.85, .45), 48); pp.turn(P, "spine03", 9 + 2 * math.sin(k * 3), 0, 4 * math.sin(k * 2.2)); pp.turn(P, "head", 2, 0, 5 * math.sin(k * 2.2))
+def p_boo(P, k): w = .05 * math.sin(k * 6); legs(P, .13, .10); two(P, (.80, -.55, .30 + w), (-.10, -.50, .95), (-.05, -.75, .60), 42); pp.turn(P, "spine03", 9 + 2 * math.sin(k * 3), 0, 4 * math.sin(k * 2.2)); pp.turn(P, "head", 2, 0, 5 * math.sin(k * 2.2))
 def p_scream(P, k): w = .10 * math.sin(k * 31); legs(P, .20, .06); two(P, (.95, -.25, .30 + w), (.25, -.25, 1), (.2 + w, -.1, 1), 4); pp.turn(P, "spine03", -9, 0, 0); pp.turn(P, "head", -10, 0, 0)
 def p_gasp(P, k): legs(P, .08); w = .04 * math.sin(k * 5); pp.arm(P, "R", (-.30, -.42, -.80), (.62, -.62, .42 + w), (.8, -.1, .25), 10); pp.arm(P, "L", (.30, .02, -1), (.12, -.30, -1), None, 20); pp.turn(P, "head", 6, 0, 0)
 def p_hips(P, k): legs(P, .14, .05); two(P, (.72, .34, -.72), (-.72, -.42, -.46), (-.6, -.65, -.3), 40); pp.turn(P, "head", 4 + 3 * math.sin(k * 7), 6 * math.sin(k * 2.7), 5)
@@ -153,7 +153,9 @@ def cafe(people=True):
     seats = [("painted_wooden_chair_01", -3.55, .15, 128), ("painted_wooden_chair_01", -2.30, -.62, -65), ("dining_chair_02", 3.58, -.32, 215), ("dining_chair_02", 2.45, -1.05, 60)]; [put(n_, (x, y, 0), r + 180) for n_, x, y, r in seats]
     for x, y in ((-3.05, -.25), (-2.80, -.45), (2.95, -.65), (3.2, -.85)): spin((x, y, .75), [(0, 0), (.05, 0), (.075, .010), (.075, .014), (0, .008)], dish, 32); spin((x, y, .76), mugp[:1] + [(r * .95, z * .75) for r, z in mugp[1:]], plain_("#1f7f78", .2, 0., 1.), 28); cyl((x, y, .80), (x, y, .818), .034, plain_("#2a120a", .15), seg=28)
     spin((-2.92, -.10, .75), plate, dish); put("croissant", (-2.92, -.10, .765), 20); put("potted_plant_04", (3.12, -.62, .75), 0, .8); put("pachira_aquatica_01", (-4.05, 2.85, 0), 40, 1.15, ["bark_a", "leaves_a"]); put("planter_pot_clay", (-4.05, 2.85, 0), 0, 1.9); put("potted_plant_01", (4.1, .55, 0), 200, 1.15); put("potted_plant_02", (4.15, 1.3, 0), 100, 1.2)
-    for n_, y, z, k in (("hanging_picture_frame_02", -1.2, 2.05, 1.1), ("hanging_picture_frame_01", -.35, 2.05, .9), ("hanging_picture_frame_03", .35, 1.95, 1.), ("hanging_picture_frame_02", -2.4, 2.0, 1.2)): put(n_, (X1 - .005, y, z), 90 + 180, k)
+    for i_, (n_, y, z, k) in enumerate((("hanging_picture_frame_02", -1.2, 2.05, 1.1), ("hanging_picture_frame_01", -.35, 2.05, .9), ("hanging_picture_frame_03", .35, 1.95, 1.), ("hanging_picture_frame_02", -2.4, 2.0, 1.2))):   # the pictures on the wall already show where he will go
+        L = put(n_, (X1 - .005, y, z), 90 + 180, k); f = HERE_ + "/art/old-" + ("moon", "", "galaxy", "dino")[i_] + ".jpg"; bpy.context.view_layer.update(); q = [o.matrix_world @ Vector(c) for o in L for c in o.bound_box]; a, b = [Vector([g(v[j] for v in q) for j in range(3)]) for g in (min, max)]
+        if os.path.isfile(f): board(((a.x + .012), (a.y + b.y) / 2, (a.z + b.z) / 2), (b.y - a.y) * .80, (b.z - a.z) * .72, once("wall" + f, lambda: pic_mat(Im.open(f).convert("RGB").crop((240, 90, 1040, 630)).resize((512, 346)), .5)), (0, 1, 0))
     put("vintage_telephone_wall_clock", (1.62, 3.38, 1.75), 0, 1.) 
     # light: low morning sun through the windows, soft sky, a little dust in the air
     world("kloofendal_48d_partly_cloudy_puresky", rot=2.2, light=.9, show=1.6, sat=1.1); s_ = sun((.80, .30, -.46), 26., (1, .80, .55), .8)
