@@ -18,6 +18,8 @@ gpu = A[5] if len(A) > 5 else "-"; lo, hi = (float(A[6]), float(A[7])) if len(A)
 WORK, by = [], {}
 for i in range(round(END * FPS)): p = next((s[2] for s in LIST if s[0] <= tm(i) < s[1]), LIST[-1][2]); by.setdefault(p, []).append(i)
 for p, L in by.items(): WORK += [(f"{p}{k // BIG}", L[k:k + BIG]) for k in range(0, len(L), BIG)]
+for v, keep in (("HIC_ONLY", True), ("HIC_SKIP", False)):   # e.g. HIC_ONLY=cafe,street for one worker and HIC_SKIP=cafe,street for the other: the big places never load twice
+    if os.environ.get(v): WORK = [w for w in WORK if (w[0].rstrip("0123456789") in os.environ[v].split(",")) == keep]
 todo = lambda L: [i for i in L if lo <= tm(i) < hi and not has(i)]; t0 = time.time(); done = bad = 0; nxt = {}
 def lock_(k): return f"{OUT}/{k}.lock"
 def take(k):
