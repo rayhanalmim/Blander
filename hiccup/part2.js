@@ -26,9 +26,9 @@ export const PART2 = [
   // so turn around
   sh(83.25, 85.3, 30, (c, t, u) => { const s = sp("earth", t, {}), k = seg(t, 83.8, 84.7, "io"); wex(s, t, { turn: .15, wt: slow(t), tw: 1.0 * k, head: [-.05, 1.0 * k, 0], l: { ...HOLDB, at: V(.26, .55, -.12) }, face: k > .5 ? sure : calm }); go(c, u, V(-.3, 1.25, 4.4), V(.3, .92, 0), V(-.7, 1.3, 4.1), V(.4, .95, 0)); return s; }),
   // his idea, drawn on paper. It is his mistake, so no numbers
-  sh(85.3, 88.55, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", seg(t, 86.6, 87.6, "io"), 0, 0); go(c, u, V(-.1, 1.1, 3.3), V(.05, 1, 0), V(.06, 1.02, 2.95), V(.04, 1, 0), .02, -.01); return s; }),
-  sh(88.55, 92.2, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", 1, .5 * seg(t, 90.6, 91.6, "io"), 0); go(c, u, V(.06, 1.02, 2.95), V(.04, 1, 0), V(0, 1, 3.0), V(0, 1, 0), -.01, .01); return s; }),
-  sh(92.2, 96.1, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", 1, .5 + .5 * seg(t, 92.5, 94.2, "io"), seg(t, 94.2, 94.7, "back")); go(c, u, V(0, 1, 3.0), V(0, 1, 0), V(-.35, 1, 2.75), V(-.35, 1, 0), .01, -.01); return s; }),
+  sh(85.3, 88.55, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", seg(t, 86.6, 87.6, "io"), 0, 0); go(c, u, V(-.1, 1.1, 3.3), V(.05, 1, 0), V(.12, 1.02, 3.1), V(.10, 1, 0), .02, -.01); return s; }),
+  sh(88.55, 92.2, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", 1, .5 * seg(t, 90.6, 91.6, "io"), 0); go(c, u, V(.12, 1.02, 3.1), V(.10, 1, 0), V(.08, 1, 3.05), V(.08, 1, 0), -.01, .01); return s; }),
+  sh(92.2, 96.1, 34, (c, t, u) => { const s = sp("paper", t, {}); doodle(s, "past", 1, .5 + .5 * seg(t, 92.5, 94.2, "io"), seg(t, 94.2, 94.7, "back")); go(c, u, V(.08, 1, 3.05), V(.08, 1, 0), V(.05, 1, 3.2), V(.03, 1, 0), .01, -.01); return s; }),
   sh(96.1, 97.9, 28, (c, t, u) => { const s = sp("earth", t, {}), k = seg(t, 96.4, 97.1, "io"); wex(s, t, { turn: .1, wt: slow(t), tw: .9 * (1 - k), head: [0, .8 * (1 - k), 0], face: k > .7 ? { lid: .55, mouth: "flat", angle: .3 } : sad }); go(c, u, V(.2, 1.15, 3.9), V(.18, .98, 0), V(.15, 1.15, 3.2), V(.12, 1.02, 0)); return s; }),
   sh(97.9, T[23], 36, (c, t, u) => { const s = sp("earth", t, {}); wex(s, t, { turn: 0, wt: slow(t), head: [-.05, 0, 0], face: calm }); go(c, seg(u, 0, 1, "i"), V(-.9, 1.5, 4.8), V(.6, .9, 0), V(-2.2, 2.4, 11.5), V(1.8, 1.1, 0)); HIC(s, c, t, 1090, 300, 160); return s; }),
   // ---- 3 three cures

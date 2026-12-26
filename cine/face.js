@@ -14,7 +14,7 @@ export function faceMaps(o) {
   const mth = { flat: [[-.10, 0], [.02, .005], [.13, .0]], sad: [[-.11, -.05], [.02, .035], [.14, -.045]], grin: [[-.17, .03], [.01, -.12], [.19, .05]], wob: [[-.12, 0], [-.04, .045], [.04, -.03], [.13, .02]] }[o.mouth];
   if (mth) line(g => { g.moveTo(mx + mth[0][0], my + mth[0][1]); mth.length === 3 ? g.quadraticCurveTo(mx + mth[1][0], my + mth[1][1], mx + mth[2][0], my + mth[2][1]) : g.bezierCurveTo(...mth.slice(1).flatMap(([a, b]) => [mx + a, my + b])); });
   else if (o.mouth === "oh") hole(g => g.ellipse(mx + .02, my - .03, .060, .085, 0, 0, 7)); else if (o.mouth === "talk") hole(g => g.ellipse(mx + .02, my, .10, .055, 0, 0, 7));
-  else if (o.mouth === "open") hole(g => { g.moveTo(mx - .17, my + .06); g.quadraticCurveTo(mx, my + .02, mx + .19, my + .09); g.quadraticCurveTo(mx + .12, my - .17, mx - .02, my - .16); g.quadraticCurveTo(mx - .14, my - .12, mx - .17, my + .06); }, 1);
+  else if (o.mouth === "scream") hole(g => g.ellipse(mx + .01, my - .07, .115, .165, 0, 0, 7), 1); else if (o.mouth === "open") hole(g => { g.moveTo(mx - .17, my + .06); g.quadraticCurveTo(mx, my + .02, mx + .19, my + .09); g.quadraticCurveTo(mx + .12, my - .17, mx - .02, my - .16); g.quadraticCurveTo(mx - .14, my - .12, mx - .17, my + .06); }, 1);
   else line(g => { g.moveTo(mx - .10, my); g.quadraticCurveTo(mx + .05, my - .055, mx + .16, my + .05); g.quadraticCurveTo(mx + .180, my + .055, mx + .182, my + .035); });
   return [C.canvas.toDataURL("image/png"), M.canvas.toDataURL("image/png")];
 }
