@@ -1,6 +1,7 @@
 // Film 2: tools for every shot. The places and the other people are made in Blender (hiccup/world.py, hiccup/places.py); here are Wexby, the camera, the words and where everybody stands.
 import { V, THREE, put, pose, H, mir, SIT, chair, cup, look, go, jolt, mood, toon, add, box, seg, lerp, clamp, D2, foot, sheet, HAND, INK, PAPER, set } from "../film/props.js";
 import { extra } from "../film/a.js"; import { label } from "../film/b.js"; import { steam } from "../film/props.js";
+globalThis.TIDY = true;
 export { label, V, THREE, put, pose, H, mir, SIT, look, go, jolt, seg, lerp, clamp, D2, foot, sheet, extra, HAND, INK, PAPER };
 const loose = o => { o.traverse(m => m.frustumCulled = false); return o; }, C = loose(cup()), SEAT = "#e0a01c", ST = loose(steam());
 export const T = { 89: .18, 90: 9.91, 1: 24.49, 2: 26.69, 3: 28.39, 4: 32.88, 5: 33.94, 6: 41.06, 8: 41.76, 11: 42.34, 14: 42.82, 17: 43.22, 21: 43.58, 22: 58.37, 23: 101.27, 29: 117.22, 43: 120.47, 45: 129.32, 57: 143.66, 61: 144.13, 66: 144.60, 67: 183.51, 70: 185.53, 75: 207.42, 80: 213.63, 86: 220.81, 87: 226.29, 88: 226.71, 189: 227.13, 190: 243.75, 91: 348.55 };
