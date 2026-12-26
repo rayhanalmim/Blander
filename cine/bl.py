@@ -134,9 +134,15 @@ def m_paint(col, rough=.45, wear=.35):   # painted thing with small worn spots
     return once("paint" + col + str(wear), f)
 def m_cloth(col): return once("cl" + col, lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=lin(col), Roughness=.8, Sheen_Weight=.4, Subsurface_Weight=.2, Subsurface_Radius=(1, 1, 1), Subsurface_Scale=.05, Normal=n("Bump", Strength=.4, Distance=.004, Height=n("TexNoise", Vector=n.obj(), Scale=26., Detail=5.)))))(N("cloth")))
 def m_glow(col, k): return once(f"glow{col}{k}", lambda: (lambda n: n.end(n("Emission", Color=lin(col), Strength=k)))(N("glow")))
+_MP = {}
+def _map(f):   # the painted face: kept while it stays the same
+    if f not in _MP:
+        if len(_MP) > 40: _MP.clear()
+        MK = np.asarray(Image.open(f).convert("RGB"), np.float32)[::-1] / 255; _MP[f] = MK, ndimage.gaussian_filter(MK[..., 1], 11, truncate=3.), ndimage.gaussian_filter(MK[..., 2], 7, truncate=3.)
+    return _MP[f]
 def head(h, M, R=.212, bc=None):
     fp = h["face"]; g = lambda k, d: fp.get(k) if fp.get(k) is not None else d; fn = h["maps"]
-    MK = np.asarray(Image.open(fn[1]).convert("RGB"), np.float32)[::-1] / 255; S = MK.shape[0]; br = ndimage.gaussian_filter(MK[..., 1], 11); mo = ndimage.gaussian_filter(MK[..., 2], 7); smp = lambda A, u, v: ndimage.map_coordinates(A, [(v * .5 + .5) * S, (u * .5 + .5) * S], order=1, mode="nearest")
+    MK, br, mo = _map(fn[1]); S = MK.shape[0]; smp = lambda A, u, v: ndimage.map_coordinates(A, [(v * .5 + .5) * S, (u * .5 + .5) * S], order=1, mode="nearest")
     nr, ns = 420, 720; a = (np.linspace(0, 1, nr + 1)[1:] ** 1.0) * math.pi; b = np.arange(ns) / ns * 2 * math.pi; A_, B_ = np.meshgrid(a, b, indexing="ij"); D = np.stack([np.sin(A_) * np.cos(B_), np.sin(A_) * np.sin(B_), np.cos(A_)], -1).reshape(-1, 3); D = np.concatenate([[[0, 0, 1]], D]); u, v, z = D.T; F = (z > 0) * np.clip(z * 4, 0, 1); H = .040 * smp(br, u, v) - .055 * smp(mo, u, v)
     lx, ly = g("look", [0, 0]); W, Hh = g("ew", .118), g("eh", .195)
     for s in (-1, 1):
@@ -250,5 +256,5 @@ def settings(samples=64, threads=0, look="AgX - Medium High Contrast", ev=0., bl
     if gpu:
         p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = gpu; p.get_devices()
         if not any(x.type == gpu for x in p.devices): raise SystemExit(f"NO GPU: Blender finds no {gpu} card on this computer")
-        [setattr(x, "use", x.type != "CPU") for x in p.devices]; c.device = "GPU"; c.denoiser = "OPTIX" if gpu == "OPTIX" else c.denoiser
+        [setattr(x, "use", x.type != "CPU") for x in p.devices]; c.device = "GPU"; c.denoising_use_gpu = True   # the better cleaner, on the card: needed when there are few samples
 def clear(): bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear()

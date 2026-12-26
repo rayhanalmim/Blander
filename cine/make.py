@@ -10,7 +10,7 @@ if len(A) > 5 and A[5] == "film":
     with open(OUT + "/list.txt", "w") as f: f.writelines(f"file '{os.path.basename(name(i))}'\nduration {1 / FPS}\n" for i in range(n))
     sys.exit(subprocess.call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-i", "sound/deleted-day.mp3", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", A[6]]))
 gpu = A[5] if len(A) > 5 else "-"; lo, hi = (float(A[6]), float(A[7])) if len(A) > 7 else (0, END)
-L = [(k, a, b) for k, (a, b) in enumerate(LIST) if b > lo and a < hi]; t0 = time.time(); done = bad = 0; os.environ["CINE_MORE"] = os.environ.get("CINE_MORE", "60")
+L = [(k, a, b) for k, (a, b) in enumerate(LIST) if b > lo and a < hi]; t0 = time.time(); done = bad = 0; os.environ.setdefault("CINE_MORE", "60"); os.environ.setdefault("CINE_SIZE", "83")   # the 3D picture is made at 83 % and enlarged: a third less work, no visible loss. Words stay in full size
 def run(cmd, log, lock):   # a step of the work; shows the others that this shot is taken
     p = subprocess.Popen(cmd, stdout=open(log, "a"), stderr=subprocess.STDOUT)
     try:

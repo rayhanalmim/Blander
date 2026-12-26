@@ -99,16 +99,17 @@ def frame(i):
     sc.frame_set(10); return t, d, st
 def last(raw, fn, d, i, st):   # light effects, then the words on top: they stay sharp
     p = d["post"]; sh = p.get("shock"); e = math.exp(-sh[1] * 12) if st and st.get("camp") and sh and sh[1] >= 0 else 0
-    a = np.asarray(Image.open(raw).convert("RGB"), np.float32) / 255 if raw else np.zeros((H, W, 3), np.float32)
+    a = np.asarray(Image.open(raw).convert("RGB").resize((W, H), Image.LANCZOS), np.float32) / 255 if raw else np.zeros((H, W, 3), np.float32)
     if d.get("star"):   # the last crack: a small white star with a wide warm glow
         x, y, r = d["star"]; yy, xx = np.mgrid[0:H, 0:W]; e2 = np.hypot((xx - (x * .5 + .5) * W), (yy - (.5 - y * .5) * H)) / (H * .5) / r; an = np.arctan2(yy - (.5 - y * .5) * H, xx - (x * .5 + .5) * W); ry = (np.cos(an * 2) ** 40 + .5 * np.cos(an * 2 + 1.571) ** 40) * np.exp(-e2 / 2.2) * .9; fl = 1 + .08 * math.sin(d["t"] * 19); g = (np.exp(-e2 ** 2 * 3)[..., None] * np.array([1.6, 1.5, 1.3]) + np.exp(-e2 / 1.3)[..., None] * np.array([.95, .62, .24]) + ry[..., None] * np.array([1, .8, .45]) + np.exp(-e2 / 5)[..., None] * np.array([.42, .20, .05])) * fl; a = 1 - (1 - np.clip(a, 0, 1)) * np.exp(-g * 1.3)
     if raw: a = post.finish(a, grain=.004, bloom=.55 + .5 * e, seed=i, vig=.25 + .30 * p.get("vig", .5)) + p.get("flash", 0)
     for o in d["obj"]:
         m = o["mat"]
         if (m.get("ov") or d["cam"].get("board")) and "png" in m and os.path.exists(m["png"]): b = np.asarray(Image.open(m["png"]).convert("RGBA").resize((W, H), Image.LANCZOS), np.float32) / 255; k = b[..., 3:] * m.get("o", 1); a = np.clip(a, 0, 1) * (1 - k) + b[..., :3] * k
-    Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(fn + ".tmp.jpg", quality=95); os.replace(fn + ".tmp.jpg", fn)
-settings(SM, look="AgX - High Contrast", ev=.35, gpu=GPU); sc.render.image_settings.file_format = "PNG"
+    Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(fn + ".tmp.jpg", quality=95); os.replace(fn + ".tmp.jpg", fn); raw and os.remove(raw)
+settings(SM, look="AgX - High Contrast", ev=.35, gpu=GPU); sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.compression = 0; sc.render.resolution_percentage = int(os.environ.get("CINE_SIZE", 100))   # smaller 3D picture, the words stay in full size
 if __name__ == "__main__":
+    from concurrent.futures import ThreadPoolExecutor; pool = ThreadPoolExecutor(2); jobs = []   # the last touch is made while the card is already on the next picture
     made = 0; more = int(os.environ.get("CINE_MORE", 0))   # make.py starts this again after so many pictures: the memory stays small
     for i in range(len(fm.ts)):
         if i % PART[1] != PART[0]: continue
@@ -117,7 +118,7 @@ if __name__ == "__main__":
         if os.path.exists(fn): continue
         if more and made >= more: made = -1; break
         made += 1; a = time.time(); t, d, st = frame(i); b = time.time(); raw = None
-        if st: raw = f"{OUT}/raw{os.getpid()}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True)
-        c = time.time(); last(raw, fn, d, i, st); print(f"{t:.2f} shot {d['shot']} {st['name'] if st else 'flat'} set {b - a:.1f}s, light {c - b:.1f}s", flush=True)
-    os.path.exists(f"{OUT}/raw{os.getpid()}.png") and os.remove(f"{OUT}/raw{os.getpid()}.png")
+        if st: raw = f"{OUT}/raw{os.getpid()}_{made}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True)
+        c = time.time(); jobs.append(pool.submit(last, raw, fn, d, i, st)); len(jobs) > 3 and jobs.pop(0).result(); print(f"{t:.2f} shot {d['shot']} {st['name'] if st else 'flat'} set {b - a:.1f}s, light {c - b:.1f}s", flush=True)
+    [j.result() for j in jobs]
     if made < 0: sys.exit(75)
