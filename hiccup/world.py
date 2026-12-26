@@ -5,7 +5,7 @@ from PIL import Image as Im, ImageDraw, ImageFont, ImageFilter
 PH = os.environ.get("HIC_MODELS", "ph"); TX = HERE + "/../cine/assets/"; LIB = {}
 def put(name, at=(0, 0, 0), rz=0., s=1., part=None, rx=0., ry=0.):   # one scanned model. The shapes are loaded once and used many times
     if name not in LIB:
-        b = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{PH}/{name}/{name}.gltf"); new = [o for o in bpy.data.objects if o not in b]; bpy.context.view_layer.update(); LIB[name] = [(o.name, o.data, o.matrix_world.copy()) for o in new if o.type == "MESH"]; [bpy.data.objects.remove(o) for o in new]
+        b = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{PH}/{name}/{name}.gltf"); new = [o for o in bpy.data.objects if o not in b]; bpy.context.view_layer.update(); LIB[name] = [(o.name, o.data, o.matrix_world.copy()) for o in new if o.type == "MESH"]; [setattr(d, "use_fake_user", True) for _, d, _ in LIB[name]]; [bpy.data.objects.remove(o) for o in new]
     M = Matrix.Translation(at) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(ry), 4, "Y") @ Matrix.Rotation(math.radians(rx), 4, "X") @ Matrix.Scale(s, 4); out = []
     for n, d, m in LIB[name]:
         if part and not any(p in n for p in ([part] if isinstance(part, str) else part)): continue
@@ -49,14 +49,34 @@ def letters(txt, at, size, depth, mat, rz=0., rx=90.):
     f = [p for p in FONTS if "Caveat" not in p]; 
     if f: c.font = bpy.data.fonts.load(f[0], check_existing=True)
     o = bpy.data.objects.new("txt", c); bpy.context.scene.collection.objects.link(o); o.location = at; o.rotation_euler = (math.radians(rx), 0, math.radians(rz)); c.materials.append(mat); return o
-def folk(id, at, rz=0., sit=None, pose=None, s=1., **mood):   # a person: standing, or sitting on a chair of height sit
-    P = pp.person(id); r = P["rig"]
-    if sit is None:
-        for sd, k in (("L", 1), ("R", -1)): pp.arm(P, sd, (.26 * k, .02, -1), (.12 * k, -.22, -1), (.05 * k, -.15, -1), 25); pp.leg(P, sd, (.05 * k, 0, -1), (.02 * k, .02, -1))
-    else:
-        for sd, k in (("L", 1), ("R", -1)): pp.leg(P, sd, (.16 * k, -1, -.04), (.02 * k, .05, -1)); pp.aim(P, f"foot.{sd}", (.10 * k, -1, -.28)); pp.arm(P, sd, (.22 * k, -.35, -1), (-.22 * k, -1, .12), (-.2 * k, -1, -.05), 25)
-    if pose: pose(P)
-    bpy.context.view_layer.update(); z = 0. if sit is None else sit + .10 - (r.matrix_world @ r.pose.bones["upperleg01.L"].head).z; r.scale = (s, s, s); r.rotation_euler = (0, 0, math.radians(rz)); r.location = Vector(at) + Vector((0, 0, z)); mood and pp.face(P, **mood); return P
+def folk(id, at, rz=0., sit=None, pose=None, s=1., k=0., **mood):   # a person: standing, or sitting on a chair of height sit
+    P = pp.get(id); r = P["rig"]; pp.rest(P); r.location = (0, 0, 0); r.rotation_euler = (0, 0, 0); r.scale = (1, 1, 1)
+    if sit is not None:
+        for sd, q in (("L", 1), ("R", -1)): pp.leg(P, sd, (.16 * q, -1, -.04), (.02 * q, .05, -1)); pp.aim(P, f"foot.{sd}", (.10 * q, -1, -.28)); pp.arm(P, sd, (.22 * q, -.35, -1), (-.22 * q, -1, .12), (-.2 * q, -1, -.05), 25)
+    if pose or sit is None: (pose or POSE["stand"])(P, k)
+    bpy.context.view_layer.update(); z = 0. if sit is None else sit + .10 - (r.matrix_world @ r.pose.bones["upperleg01.L"].head).z; r.scale = (s, s, s); r.rotation_euler = (0, 0, math.radians(rz)); r.location = Vector(at) + Vector((0, 0, z)); pp.mood(P, mood); return P
+def legs(P, a=.05, k=0.): [pp.leg(P, sd, (a * q, -.02 + k * q, -1), (.02 * q, .02 + abs(k) * .4, -1)) for sd, q in (("L", 1), ("R", -1))]
+def two(P, up, low, hand, curl=20): [pp.arm(P, sd, (up[0] * q, *up[1:]), (low[0] * q, *low[1:]), (hand[0] * q, *hand[1:]), curl) for sd, q in (("L", 1), ("R", -1))]
+def mixv(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
+def p_stand(P, k): two(P, (.26, .02, -1), (.12, -.22, -1), (.05, -.15, -1), 25); legs(P)
+def p_lean(P, k): legs(P); two(P, (.42, -.45, -1), (.10, -1, -.18), (0, -1, -.35), 15); pp.turn(P, "head", 4 + 2 * math.sin(k * 1.3), 5 * math.sin(k * .7), 3 * math.sin(k * .9))
+def p_write(P, k): legs(P); q = .05 * math.sin(k * 17); pp.arm(P, "L", (.42, -.45, -1), (-.10, -1, -.18), (-.2, -1, -.35), 15); pp.arm(P, "R", (-.38, -.55, -1), (.10 + q, -1, -.22 + q * .4), (.25 + q, -1, -.45), 55); pp.turn(P, "head", 20 + 2 * math.sin(k * 5), 4, 0)
+def p_wow(P, k): legs(P); two(P, mixv((.26, .02, -1), (.45, -.55, -.75), k), mixv((.12, -.3, -1), (-.25, -.35, .95), k), mixv((.05, -.15, -1), (-.1, -.2, 1), k), 12)
+def p_walk(P, k):
+    w = math.sin(k * 6.283); a = [max(0, -math.cos(k * 6.283)), max(0, math.cos(k * 6.283))]
+    for (sd, q), s_, b in zip((("L", 1), ("R", -1)), (w, -w), a): pp.leg(P, sd, (.04 * q, -.42 * s_ - .12 * b, -1), (.02 * q, .30 + .75 * b - .20 * s_, -1)); pp.arm(P, sd, (.2 * q, .40 * s_, -1), (.1 * q, -.30 + .35 * s_, -1), None, 35)
+def p_shout(P, k): legs(P, .12, .05); two(P, (.55, -.80, -.42), (-.62, -.62, .72), (-.15, -.25, 1), 14); pp.turn(P, "spine03", 8 + 2 * math.sin(k * 13), 0, 0); pp.turn(P, "head", -10, 0, 0)
+def p_boo(P, k): w = .05 * math.sin(k * 6); legs(P, .13, .10); two(P, (.90, -.45, .10 + w), (.28, -.62, .85), (-.05, -.85, .45), 48); pp.turn(P, "spine03", 9 + 2 * math.sin(k * 3), 0, 4 * math.sin(k * 2.2)); pp.turn(P, "head", 2, 0, 5 * math.sin(k * 2.2))
+def p_scream(P, k): w = .10 * math.sin(k * 31); legs(P, .20, .06); two(P, (.95, -.25, .30 + w), (.25, -.25, 1), (.2 + w, -.1, 1), 4); pp.turn(P, "spine03", -9, 0, 0); pp.turn(P, "head", -10, 0, 0)
+def p_gasp(P, k): legs(P, .08); w = .04 * math.sin(k * 5); pp.arm(P, "R", (-.30, -.42, -.80), (.62, -.62, .42 + w), (.8, -.1, .25), 10); pp.arm(P, "L", (.30, .02, -1), (.12, -.30, -1), None, 20); pp.turn(P, "head", 6, 0, 0)
+def p_hips(P, k): legs(P, .14, .05); two(P, (.72, .34, -.72), (-.72, -.42, -.46), (-.6, -.65, -.3), 40); pp.turn(P, "head", 4 + 3 * math.sin(k * 7), 6 * math.sin(k * 2.7), 5)
+def p_drink(P, k): legs(P, .07); pp.arm(P, "L", (.30, .02, -1), (.12, -.30, -1), None, 25); pp.arm(P, "R", mixv((-.34, -.40, -1), (-.52, -.72, -.36), k), mixv((.18, -1, -.02), (.52, -.46, .74), k), mixv((.25, -1, .05), (.62, -.28, .52), k), 62); pp.turn(P, "head", 8 - 24 * max(0., k - .4), 0, 0)
+def p_wide(P, k): legs(P, .24, .10); pp.arm(P, "R", (-.55, -.45, -.8), (-.10, -1, .22), (.1, -1, .2), 62); pp.arm(P, "L", (.95, -.2, -.25), (.75, -.6, .25), (.8, -.5, .4), 6); pp.turn(P, "head", -4, 0, 0)
+def p_feet(P, k): legs(P, .20, .06); pp.arm(P, "R", (-.55, -.45, -.8), (-.10, -1, .10), (.1, -1, .1), 62); pp.arm(P, "L", (.75, -.1, -.6), (.50, -.6, -.4), None, 10); pp.turn(P, "head", 34, 0, 0); pp.turn(P, "spine03", 8, 0, 0)
+def p_hand(P, k): legs(P, .07); pp.arm(P, "L", (.28, .02, -1), (.10, -.30, -1), None, 25); pp.arm(P, "R", mixv((-.28, .02, -1), (-.52, -.10, -.86), k), mixv((-.12, -.3, -1), (-.62, -.34, -.10), k), mixv((-.05, -.2, -1), (-.9, -.2, -.1), k), 30); pp.turn(P, "head", 6, -22 * k, 0)
+def p_farmer(P, k):   # k: how strong the hiccup is now
+    legs(P, .09); two(P, (.34, .05 - .2 * k, -1 + .35 * k), (.02, -.62, -1 + .5 * k), (0, -.6, -1), 45); pp.turn(P, "spine03", -9 * k, 0, 0); pp.turn(P, "head", 4 - 18 * k, 0, 0)
+POSE = {n[2:]: f for n, f in list(globals().items()) if n.startswith("p_")}
 # ------------------------------------------------------------ the cafe
 def espresso(at, rz=0.):   # our own big Italian coffee machine
     b = set(bpy.data.objects); ch = plain_("#d9dde2", .10, 1.); red = plain_("#8c1f1a", .22, 0., 1.); dk = plain_("#17171a", .35); br = plain_("#c9963f", .2, 1.); wd = plain_("#5a3018", .4, 0., .5)
@@ -75,7 +95,7 @@ def menu():
     d.text((450, 120), "Today", font=font(170, True), fill="#f4efe2", anchor="mm"); d.line([(170, 225), (730, 215)], fill="#e8b04a", width=8)
     for i, (a_, b_) in enumerate((("coffee", "2"), ("too hot coffee", "2"), ("cappuccino", "3"), ("croissant", "3"), ("berry cake", "4"), ("carrot cake", "4"), ("a glass of water", "free"))): d.text((90, 340 + i * 118), a_, font=font(98, True), fill="#f4efe2", anchor="lm"); d.text((810, 340 + i * 118), b_, font=font(98, True), fill="#e8b04a", anchor="rm")
     return im
-def cafe(people=True, front=True):
+def cafe(people=True):
     teal = pbr("oak_wood_planks", .55, "#2f9a90", .25, 1.6, (.30, .62), .30, .004); wood = pbr("oak_wood_planks", .42, "#b8875a", .9, 1., (.22, .5), .35, .004, .35); dark = pbr("oak_wood_planks", .5, "#6a432a", .9, .9, (.22, .5), .3, .004, .4); floor = pbr("oak_wood_planks", .30, "#e6cfae", .62, .95, (.12, .45), .35, .004, .25, (0, 0, math.pi / 2)); brick = pbr("red_brick_03", .42, "#ffe2cc", .8, 1.45, (.55, .95), .8, .02); plaster = pbr("clay_plaster", .35, "#fbeed2", .35, 1.5, (.6, .95), .25, .004); brass = plain_("#c9963f", .22, 1.); iron = plain_("#1c1d20", .45, .6); cream = plain_("#f3ead6", .45)
     X0, X1, Y0, Y1, Z1 = -4.6, 4.6, -7.4, 3.4, 3.7; box_((X0, Y0, -.1), (X1, Y1, 0), floor, 0); box_((X0 - .2, Y1, 0), (X1 + .2, Y1 + .2, Z1), brick, 0); box_((X1, Y0, 0), (X1 + .2, Y1, Z1), plaster, 0); box_((X0 - .2, Y0, Z1), (X1 + .2, Y1 + .2, Z1 + .1), pbr("white_rough_plaster", .5, "#d8c3a0"), 0)
     for y in np.arange(-6.6, 3.3, 1.35): box_((X0, y - .09, Z1 - .24), (X1, y + .09, Z1), dark, .01)
@@ -128,6 +148,7 @@ def cafe(people=True, front=True):
     box_((-1.62, 3.26, 2.86), (1.02, 3.34, 3.36), dark, .02); letters("JUNE'S CAFE", (-.30, 3.235, 3.11), .36, .012, glow("#ffc56e", 5.)); im = pic_mat(menu(), .85); box_((-3.32, 3.30, 1.28), (-2.30, 3.395, 2.72), wood, .012); board((-2.81, 3.296, 2.0), .90, 1.32, im)
     for x in (-1.35, .35, 2.05): cyl((x, 1.30, 2.62), (x, 1.30, Z1), .006, iron, seg=8); spin((x, 1.30, 2.36), [(.20, 0), (.195, .012), (.15, .10), (.075, .19), (.045, .25), (.03, .27), (0, .27)], plain_("#1f6f68", .3, .2, 1.)); spin((x, 1.30, 2.358), [(.190, .004), (.14, .10), (.07, .18), (0, .20)], plain_("#fff1d6", .6)); bpy.ops.mesh.primitive_uv_sphere_add(radius=.045, location=(x, 1.30, 2.44)); bpy.context.object.data.materials.append(glow("#ffcf8a", 22.)); area("lamp", (x, 1.30, 2.40), (x, 1.2, 0), .16, (1, .72, .42), 45, spread=2.4)
     # tables, chairs, guests
+    put("round_wooden_table_02", (-1.06, -1.12, 0), 35, .92)   # his table
     for x, y, r in ((-2.95, -.35, 10), (3.05, -.75, -20), (-3.1, -3.3, 0)): put("round_wooden_table_02", (x, y, 0), r, 1.)
     seats = [("painted_wooden_chair_01", -3.55, .15, 128), ("painted_wooden_chair_01", -2.30, -.62, -65), ("dining_chair_02", 3.58, -.32, 215), ("dining_chair_02", 2.45, -1.05, 60)]; [put(n_, (x, y, 0), r + 180) for n_, x, y, r in seats]
     for x, y in ((-3.05, -.25), (-2.80, -.45), (2.95, -.65), (3.2, -.85)): spin((x, y, .75), [(0, 0), (.05, 0), (.075, .010), (.075, .014), (0, .008)], dish, 32); spin((x, y, .76), mugp[:1] + [(r * .95, z * .75) for r, z in mugp[1:]], plain_("#1f7f78", .2, 0., 1.), 28); cyl((x, y, .80), (x, y, .818), .034, plain_("#2a120a", .15), seg=28)
@@ -141,9 +162,6 @@ def cafe(people=True, front=True):
     v = box_((X0 + .02, Y0 + .02, .01), (X1 - .02, Y1 - .02, Z1 - .02), (lambda n: (n.t.links.new(n("VolumeScatter", Color=(1, .93, .82, 1), Density=.0025, Anisotropy=.55).outputs[0], n.out.inputs["Volume"]), n.o)[1])(N("dust")), 0); v.visible_shadow = False
     if people:
         folk("tom", (-3.50, .10, 0), 52, .47, mouth_corner_puller=.5); folk("ella", (-2.36, -.58, 0), -115, .47, mouth_corner_puller=.9); folk("rosa", (3.52, -.36, 0), -48, .48, mouth_corner_puller=.6); folk("ben", (2.52, -1.00, 0), 118, .48, mouth_corner_puller=.3)
-def june_(at=(1.0, 2.0, 0), rz=0., **m):
-    def P_(P): pp.arm(P, "L", (.42, -.45, -1), (.10, -1, -.18), (0, -1, -.35), 15); pp.arm(P, "R", (-.45, -.50, -1), (-.15, -1, -.18), (0, -1, -.35), 15); pp.turn(P, "head", 4, 0, 0)
-    return folk("june", at, rz, None, P_, **(m or dict(mouth_corner_puller=1.)))
 # ------------------------------------------------------------ the city
 class Kit:   # many boxes in one wall frame: u along the wall, d out of the wall, z up. One shape for each material
     def __init__(s, M): s.M = M; s.b = {}
@@ -231,10 +249,7 @@ def street(people=True, z=.14):   # the cafe stands at the end; the street comes
             if "tree" in n_: put(n_, (s_ * 4.3, q + s_, z + .1), q * 9, k)
     for q in (-21.5, -27, -33, -39, -45): bulbs((-5, q, 5.6 + (q % 2) * .3), (5, q - .8, 5.8), .8, 15)
     front(z); world("kloofendal_48d_partly_cloudy_puresky", rot=2.2, light=2.6, show=1.25, sat=1.1); sun((.40, .80, -.62), 6.0, (1, .84, .62), .7)
-    if people:
-        def wow(P): [pp.arm(P, sd, (.45 * k, -.55, -.75), (-.25 * k, -.35, .95), (-.1 * k, -.2, 1), 12) for sd, k in (("L", 1), ("R", -1))]
-        def walk(P): pp.leg(P, "L", (.04, -.35, -1), (.02, .10, -1)); pp.leg(P, "R", (-.04, .30, -1), (-.02, .65, -1)); pp.arm(P, "L", (.2, .4, -1), (.1, .05, -1), None, 30); pp.arm(P, "R", (-.2, -.35, -1), (-.1, -.65, -1), None, 30)
-        S_ = dict(eyebrows_left_up=.7, eyebrows_right_up=.7, eyebrows_left_inner_up=.8, eyebrows_right_inner_up=.8, mouth_open=.55, eye_left_opened_up=.7, eye_right_opened_up=.7); folk("mia", (-2.0, -17.6, z), 58, None, wow, **S_); folk("tom", (2.35, -16.4, z), -60, None, None, **S_); folk("leo", (3.0, -21.5, z), 200, None, walk); folk("rosa", (-3.0, -26, z), 10, None, walk, mouth_corner_puller=.7)
+    if people: folk("rosa", (-3.0, -26, z), 10, None, POSE["walk"], k=.12, mouth_corner_puller=.7)
 def front(z):   # June's cafe from outside, between the houses
     M = Matrix(((1, 0, 0, -4.6), (0, -1, 0, -12.6), (0, 0, 1, z), (0, 0, 0, 1))); k = Kit(M); w = 9.2; teal = plain_("#1f6f68", .38, 0., .4); wall = pbr("clay_plaster", .30, "#f6e2c0", .5, 1.8, (.7, .98), .45, .008); brass = plain_("#c9963f", .22, 1.); stone = pbr("white_rough_plaster", .8, "#e4d8c4", .5, 1.1, (.6, .9), .6, .01); dark = pbr("oak_wood_planks", .5, "#6a432a", .9, .9)
     k.box((0, -.3, 3.55), (w, 0, 6.9), wall); k.box((0, -.3, 0), (.5, 0, 3.55), wall); k.box((w - .5, -.3, 0), (w, 0, 3.55), wall)
@@ -283,10 +298,10 @@ def steam(at, cam, t, k=1.):   # soft real steam: thin veils that climb and turn
     n = N("steam"); uv = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(uv); v = n("Mapping", Vector=uv, Location=(0, -t * .55, t * .12), Scale=(2.4, 1.25, 1)).outputs[0]; a = n("TexNoise", Vector=v, Scale=1.6, Detail=4., Distortion=1.6).outputs[0]; w = n.math("POWER", n.math("SUBTRACT", 1., n.math("MULTIPLY", n.math("ABSOLUTE", n.math("SUBTRACT", a, .5)), 7.)), 2., clamp=True); g = n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), .48, .08), n.math("MULTIPLY", n.rng(y, 0., .12), n.rng(y, 1., .35))); al = n.math("MULTIPLY", n.math("MULTIPLY", w, g), .75 * k); m = n.end(n("MixShader", i0=al, i1=n("BsdfTransparent"), i2=n("Emission", Color=(1, .95, .88, 1), Strength=.95)))
     rt = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); o = board(Vector(at) + Vector((0, 0, .17)), .17, .36, m, tuple(rt)); o.visible_shadow = False
 def wexby(fm, d, cam, t):
-    _m["wool#12131b"] = _m.get("suit") or suit(); _m["suit"] = _m["wool#12131b"]; k = "skin#fbf7f4"; _m[k] = _m.get("face_skin") or face_skin(); _m["face_skin"] = _m[k]
+    _m["wool#12131b"] = once("suit", suit); _m["skin#fbf7f4"] = once("face_skin", face_skin)
     st = [o for o in d["obj"] if o["mat"].get("c") == "#eaf7ff"]; d["obj"] = [o for o in d["obj"] if o["mat"].get("c") != "#eaf7ff"]; actor(fm, d); st and steam((UP @ mat4(st[0]["m"])).translation - Vector((0, 0, .03)), cam, t)
     ch = [o for o in d["obj"] if not o.get("act") and o["mat"].get("c") == "#e0a01c"]
     if ch:   # a real old chair, painted yellow
         q = put("painted_wooden_chair_01")[0]; q.matrix_world = UP @ mat4(ch[0]["m"]) @ UP.inverted()
-        if "yellow" not in _m: me = q.data.copy(); me.materials[0] = m_paint("#e0a01c", .42, .45); _m["yellow"] = me
+        if "yellow" not in _m: me = q.data.copy(); me.materials[0] = m_paint("#e0a01c", .42, .45); me.use_fake_user = True; _m["yellow"] = me
         q.data = _m["yellow"]

@@ -66,7 +66,9 @@ class N:
         return s.o
 _m = {}
 def once(k, f):
-    if k not in _m: _m[k] = f()
+    if k not in _m:
+        _m[k] = f()
+        if hasattr(_m[k], "use_fake_user"): _m[k].use_fake_user = True   # stays when nothing uses it for a moment
     return _m[k]
 # ---------- shapes
 def mesh(name, P, F=None, tri=None, mat=None, M=None, smooth=True, uv=None, sharp=None, proj=False):

@@ -9,7 +9,7 @@ def start(zip_file):   # puts the builder into Blender once
         except Exception: pass
         if not any(k.endswith("mpfb") for k in bpy.context.preferences.addons.keys()): bpy.ops.extensions.package_install_files(filepath=zip_file, repo="user_default", enable_on_install=True)
 CAST = {   # age .5 = 25 years, .75 = about 60. paint: new colours for clothes (part of the name: hue, saturation, brightness)
-    "june": dict(gender=0, age=.47, muscle=.45, weight=.50, height=.46, race=(0, .15, .85), skin="toigo_light_skin_female_bronze", hair="rehmanpolanski_hair_bun_brown", brows="eyebrow001", clothes=["female_elegantsuit01", "toigo_flats"], paint={"elegantsuit": (None, .0, 2.4), "bun": (.05, 1.3, 1.5)}, apron="#1f7f78", mood={"mouth-corner-puller": .7}, shape={"mouth-scale-horiz-incr": .4}),
+    "june": dict(gender=0, age=.47, muscle=.45, weight=.50, height=.46, race=(0, .15, .85), skin="toigo_light_skin_female_bronze", hair="long01", brows="eyebrow001", clothes=["female_elegantsuit01", "toigo_flats"], paint={"elegantsuit": (None, .0, 2.4), "long01": (.045, 1.5, 1.35)}, apron="#1f7f78", mood={"mouth-corner-puller": .7}, shape={"mouth-scale-horiz-incr": .4}),
     "farmer": dict(gender=1, age=.60, muscle=.5, weight=.42, height=.55, race=(0, 0, 1), skin="middleage_caucasian_male", hair="short02", brows="eyebrow010", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.6, 1.5)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .5}),
     "tom": dict(gender=1, age=.70, muscle=.35, weight=.72, height=.42, race=(0, 1, .2), skin="middleage_asian_male", hair="short04", brows="eyebrow012", clothes=["male_casualsuit05", "shoes02"], shape={"chin-width-incr": .7, "nose-volume-incr": .4}),
     "ella": dict(gender=0, age=.48, muscle=.45, weight=.45, height=.52, race=(0, 0, 1), skin="young_caucasian_female", hair="toigo_blunt_bob_with_bangs", brows="eyebrow002", clothes=["toigo_dress_with_tiered_skirt", "toigo_ballet_flats"], paint={"bob": (.06, 1.4, 3.)}),
@@ -64,6 +64,21 @@ def apron(P, col):   # cut from the front of the clothes, a little bigger: it mo
     nb = [[e.other_vert(v).index for e in v.link_edges] for v in b.verts]
     for _ in range(12): q[:, 1] = .5 * q[:, 1] + .5 * np.array([q[n, 1].mean() if n else q[i, 1] for i, n in enumerate(nb)])
     [setattr(v, "co", Vector(p)) for v, p in zip(b.verts, q)]; b.to_mesh(o.data); b.free(); m = bpy.data.materials.new("apron"); m.use_nodes = True; q = m.node_tree.nodes["Principled BSDF"]; q.inputs["Base Color"].default_value = lin(col); q.inputs["Roughness"].default_value = .85; q.inputs["Sheen Weight"].default_value = .35; o.data.materials.append(m); s_ = o.modifiers.new("thick", "SOLIDIFY"); s_.thickness = .006; s_.offset = 1; P["all"].append(o); P["apron"] = o
+ALL = {}   # everybody who was made; a person is made once and then only moves
+def get(id):
+    if id not in ALL: ALL[id] = person(id); ALL[id]["units"] = set(); ALL[id]["key"] = None
+    P = ALL[id]; show(P, True); return P
+def show(P, on):
+    for o in P["all"]: o.hide_render = not on
+    P["on"] = on
+def rest(P):   # back to the first stand, before a new pose
+    for b in P["rig"].pose.bones: b.matrix_basis = Matrix.Identity(4)
+    P["rig"].pose.bones["head"].scale = (P["c"].get("head", 1.42),) * 3
+def mood(P, k):   # a new face: what is not named goes back to calm
+    k = {a.replace("_", "-"): v for a, v in k.items()}; K = P["body"].data.shape_keys.key_blocks
+    for u in P["units"] - set(k):
+        if u in K: K[u].value = 0.
+    P["units"] |= set(k); face(P, **k)
 def face(P, **k):   # muscles of the face: name of the unit = how strong
     TS = tool("targetservice", "TargetService"); LS = tool("locationservice", "LocationService"); root = LS.get_mpfb_data("targets"); a, b, w = P["c"]["race"]; X = "caucasian" if w >= max(a, b) else "african" if a >= b else "asian"
     for n, v in k.items():
