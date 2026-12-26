@@ -60,7 +60,7 @@ def frame(i):
         st = [o for o in d["obj"] if o["mat"].get("c") == "#eaf7ff"]; wd.wexby(fm, d, cam, t); wh = (UP @ mat4(d["head"][0]["m"])).translation; bpy.context.view_layer.update()
         ff = ((UP @ mat4(d["head"][0]["m"])).to_3x3() @ Vector((0, 0, 1))).normalized()
         if (wh - C.translation).length < .95 and ff.dot(-Vector(C.col[2][:3])) > .3:   # we look with his eyes: his own head must not be in the way
-            cam.data.dof.use_dof = False
+            cam.data.dof.use_dof = False; p["pov"] = 1
             for o in [o for o in bpy.data.objects if o not in NOW["keep"] and o not in folks() and o.type in ("MESH", "CURVES")]:
                 q = o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8); m_ = o.data.materials[0].name if o.data.materials and o.data.materials[0] else ""
                 if o.name.split(".")[0] in ("head", "brows", "hair") or ((q - wh).length < .33 and o.name.split(".")[0] == "a") or "silk" in m_: o.hide_render = True
@@ -79,13 +79,13 @@ def frame(i):
     else:
         fw = -Vector(C.col[2][:3]); rt = Vector(C.col[0][:3]); up = Vector(C.col[1][:3]); moving(p, UP @ mat4(d["cam"]["m"]), tn, W / H, t)
         f = hd if hd is not None else (heads[-1][0] if heads else Vector((.1, 0, 1.08))); side = -1 if pl == "hole" and p.get("hx", 1) < -.1 else 1
-        for j, ((a, b, c), col, w, sz) in enumerate(LIGHT[pl]): area(f"l{j}", f + rt * a * side + up * b - fw * c, f - up * (.25 if j else 0), sz, col, w)
+        for j, ((a, b, c), col, w, sz) in enumerate(LIGHT[pl]): area(f"l{j}", f + rt * a * side + up * b - fw * c, f - up * (.25 if j else 0), sz, col, w * (.38 if p.get("pov") and pl == "earth2" else 1.))
         body = Vector((0 if p.get("nob") else f.x * .5, 0, .74)); b = p.get("bub") or [1.22, .8 if pl != "edge" else 3.]
         if (d["head"] or p.get("nob")) and pl != "clouds" and b[1] > .01: bubble(body if len(b) < 3 else Vector((f.x * .5, 0, b[2])), b[0], round(b[1], 1))
         if d["head"] and pl != "clouds" and b[1] > .01 and dist < 9:   # dust and crumbs of the cafe still hang in his air
             rg = np.random.default_rng(12); mt = once("mote", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.85, .62, .36, 1), Roughness=.7, Emission_Color=(1, .74, .42, 1), Emission_Strength=.35)))(N("mote"))); c_ = body if len(b) < 3 else Vector((f.x * .5, 0, b[2]))
             for j in range(54): v = Vector(rg.normal(size=3)).normalized() * b[0] * .94 * rg.random() ** .4; w = rg.uniform(.1, .5); v = v + Vector((math.sin(t * w + j), math.cos(t * w * .8 + 2 * j), math.sin(t * w * .6 + 3 * j))) * .05; ball("mote", c_ + v, (.0022, .0034, .0060)[j % 3 if j % 9 else 2], mt, 8)
-        if pl == "edge": n = N("lamp"); hidden(ball("lamp", body, .8, n.end(n("AddShader", i0=n("BsdfTransparent"), i1=n("Emission", Color=(1, .66, .34, 1), Strength=n.math("MULTIPLY", n.math("POWER", n.math("SUBTRACT", 1., n("LayerWeight", Blend=.5).outputs["Facing"]), 2.), .10)))), 48))
+        if pl == "edge": n = N("lamp"); hidden(ball("lamp", body, 1.2, n.end(n("AddShader", i0=n("BsdfTransparent"), i1=n("Emission", Color=(1, .66, .34, 1), Strength=n.math("MULTIPLY", n.math("POWER", n.math("SUBTRACT", 1., n("LayerWeight", Blend=.5).outputs["Facing"]), 3.), .06)))), 48))
         k = p.get("trail")
         if k:   # his way: straight behind the chair, every step double
             g = m_glow("#ffd23f", 3.); y, s_ = .55, .5; j = 0

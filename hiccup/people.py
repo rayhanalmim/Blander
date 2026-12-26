@@ -10,7 +10,8 @@ def start(zip_file):   # puts the builder into Blender once
         if not any(k.endswith("mpfb") for k in bpy.context.preferences.addons.keys()): bpy.ops.extensions.package_install_files(filepath=zip_file, repo="user_default", enable_on_install=True)
 CAST = {   # age .5 = 25 years, .75 = about 60. paint: new colours for clothes (part of the name: hue, saturation, brightness)
     "june": dict(gender=0, age=.42, muscle=.45, weight=.50, height=.46, race=(0, .15, .85), skin="young_caucasian_female2", hair="elvs_unkempt_french_braid", brows="eyebrow001", clothes=["female_elegantsuit01", "toigo_flats"], paint={"elegantsuit": (None, .0, 2.4), "braid": (.05, 1.5, 2.2)}, apron="#1f7f78", eyes=.34, mood={"mouth-corner-puller": .8}),
-    "farmer": dict(eyes=.16, gender=1, age=.68, muscle=.5, weight=.42, height=.55, race=(0, 0, 1), skin="middleage_caucasian_male", hair="short02", brows="eyebrow010", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.6, 1.5)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .5}),
+    "farmer": dict(eyes=.16, gender=1, age=.56, muscle=.72, weight=.42, height=.55, race=(0, 0, 1), skin="young_caucasian_male", hair="short02", brows="eyebrow012", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.6, 1.5)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .9, "nose-volume-decr": 0, "chin-width-incr": .9, "neck-scale-horiz-decr": 0, "neck-scale-depth-decr": 0, "head-round": .1, "eyebrows-trans-up": .2}),
+    "oldfarmer": dict(eyes=.16, gender=1, age=.93, muscle=.72, weight=.52, height=.55, race=(0, 0, 1), skin="old_caucasian_male", hair="short02", brows="eyebrow012", clothes=["male_worksuit01", "shoes03", "fedora01"], paint={"worksuit": (None, .55, .55), "fedora": (.08, 1.2, 1.9), "short02": (None, 0., 3.)}, shape={"chin-jaw-drop-incr": .5, "nose-volume-incr": .9, "nose-volume-decr": 0, "chin-width-incr": .9, "neck-scale-horiz-decr": 0, "neck-scale-depth-decr": 0, "head-round": .1, "eyebrows-trans-up": .2}),
     "tom": dict(gender=1, age=.70, muscle=.35, weight=.72, height=.42, race=(0, 1, .2), skin="middleage_asian_male", hair="short04", brows="eyebrow012", clothes=["male_casualsuit05", "shoes02"], shape={"chin-width-incr": .7, "nose-volume-incr": .4}),
     "ella": dict(gender=0, age=.48, muscle=.45, weight=.45, height=.52, race=(0, 0, 1), skin="young_caucasian_female", hair="toigo_blunt_bob_with_bangs", brows="eyebrow002", clothes=["toigo_dress_with_tiered_skirt", "toigo_ballet_flats"], paint={"bob": (.06, 1.4, 3.)}),
     "leo": dict(gender=1, age=.52, muscle=.45, weight=.40, height=.56, race=(0, .1, .9), skin="young_caucasian_male2", hair="cortu_short_messy_hair", brows="eyebrow005", clothes=["male_casualsuit01", "shoes04"], paint={"messy": (.07, 1.2, 1.6), "casualsuit01": (.03, 1.3, 1.9)}),
@@ -68,9 +69,37 @@ def apron(P, col):   # cut from the front of the clothes, a little bigger: it mo
     nb = [[e.other_vert(v).index for e in v.link_edges] for v in b.verts]
     for _ in range(12): q[:, 1] = .5 * q[:, 1] + .5 * np.array([q[n, 1].mean() if n else q[i, 1] for i, n in enumerate(nb)])
     [setattr(v, "co", Vector(p)) for v, p in zip(b.verts, q)]; b.to_mesh(o.data); b.free(); m = bpy.data.materials.new("apron"); m.use_nodes = True; q = m.node_tree.nodes["Principled BSDF"]; q.inputs["Base Color"].default_value = lin(col); q.inputs["Roughness"].default_value = .85; q.inputs["Sheen Weight"].default_value = .35; o.data.materials.append(m); s_ = o.modifiers.new("thick", "SOLIDIFY"); s_.thickness = .006; s_.offset = 1; P["all"].append(o); P["apron"] = o
+def cap(P):   # no hair through the cap, and no long lashes
+    import bmesh; hat = next(o for o in P["all"] if "fedora" in o.name); z = [v.co.z for v in hat.data.vertices]; lo = min(z) + .06 * (max(z) - min(z))
+    for o in P["all"]:
+        if "short0" in o.name: b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z > lo], context="VERTS"); b.to_mesh(o.data); b.free()
+        if "eyelash" in o.name: o.scale = (0, 0, 0)
+def beard(P, col="#eceae4", full=True):   # our own white beard: grown from the skin of the chin, so it moves with the face
+    import bmesh; from mathutils import noise; src = P["body"]; o = src.copy(); o.data = src.data.copy(); o.name = "beard"; bpy.context.scene.collection.objects.link(o); o.data.materials.clear(); X = [v.co.copy() for v in src.data.vertices]
+    if src.data.shape_keys: k = src.shape_key_add(name="now", from_mix=True); X = [d.co.copy() for d in k.data]; src.shape_key_remove(k)
+    g = {v.index: v.name for v in src.vertex_groups}; J = {}
+    for v in src.data.vertices:
+        for e in v.groups:
+            if g[e.group] in ("joint-mouth", "joint-l-eye", "joint-r-eye", "joint-jaw", "joint-head-2"): J.setdefault(g[e.group], []).append(X[v.index])
+    mid = lambda k: sum(J[k], Vector()) / len(J[k]); eye = (mid("joint-l-eye") + mid("joint-r-eye")) / 2; m = mid("joint-mouth"); w = abs(mid("joint-l-eye").x - eye.x); h = 2.35 * (eye.z - m.z); m = Vector((m.x, m.y, eye.z - h))   # the mark of the mouth lies too high for our faces
+    if o.data.shape_keys: o.shape_key_clear()
+    b = bmesh.new(); b.from_mesh(o.data); b.verts.ensure_lookup_table(); [setattr(v, "co", X[v.index]) for v in b.verts]; b.normal_update()
+    def k_(c):   # how long the hair is here, 0 = none
+        x, u = abs(c.x) / w, (c.z - m.z) / h
+        if c.y > eye.y + 2.2 * w or u < -.95 or u > .62 or x > 3.: return 0.
+        if not full: return .7 if .06 < u < .36 and x < 1.05 and c.y < m.y + w else 0.   # only a moustache
+        lip = x < .62 and -.17 < u < .07; side = u > .30 and x < 1.45 + .5 * u
+        return 0. if lip or side else 1. - .55 * min(1., max(0., (u + .1) / .8))
+    skin = {v.index for v in b.verts if any(g[i].startswith(("helper", "joint", "Helper", "Joint")) for i in v[b.verts.layers.deform.active].keys())} if b.verts.layers.deform.active else set()
+    bmesh.ops.delete(b, geom=[f for f in b.faces if any(v.index in skin for v in f.verts) or not all(k_(v.co) > 0 for v in f.verts)], context="FACES"); bmesh.ops.subdivide_edges(b, edges=b.edges[:], cuts=2, use_grid_fill=True); b.normal_update()
+    for v in b.verts:
+        if v.is_boundary: continue
+        k = k_(v.co); q = v.co / w; v.co += v.normal * w * k * (.20 + .16 * noise.noise(Vector((q.x * 7, q.y * 7, q.z * 2.2)))) + Vector((0, -.10, -.34)) * w * k * max(0., 1 - abs(q.x) / 1.6) * (1 if v.co.z < m.z else .1)
+    b.to_mesh(o.data); b.free(); mt = bpy.data.materials.new("beard"); mt.use_nodes = True; q = mt.node_tree.nodes["Principled BSDF"]; q.inputs["Base Color"].default_value = lin(col); q.inputs["Roughness"].default_value = .8; q.inputs["Sheen Weight"].default_value = .6; o.data.materials.append(mt)
+    [o.modifiers.remove(x) for x in list(o.modifiers) if x.type not in ("ARMATURE",)]; [setattr(f, "use_smooth", True) for f in o.data.polygons]; P["all"].append(o)
 ALL = {}   # everybody who was made; a person is made once and then only moves
 def get(id):
-    if id not in ALL: ALL[id] = person(id); ALL[id]["units"] = set(); ALL[id]["key"] = None
+    if id not in ALL: ALL[id] = person(id); id in ("farmer", "oldfarmer") and (cap(ALL[id]), beard(ALL[id], *(("#eceae4", True) if id == "oldfarmer" else ("#4a2c17", False)))); ALL[id]["units"] = set(); ALL[id]["key"] = None
     P = ALL[id]; show(P, True); return P
 def show(P, on):
     for o in P["all"]: o.hide_render = not on
