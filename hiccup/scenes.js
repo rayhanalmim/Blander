@@ -1,0 +1,15 @@
+// Film 2: moments for the look. One second for each picture.
+import { V, THREE, put, pose, H, mir, SIT, chair, cup, look, mood, toon, add } from "../film/props.js"; import { cafe, theCup, at, extra } from "../film/a.js";
+const loose = o => o.traverse(m => m.frustumCulled = false), C = cup(); loose(C);
+const seat = () => { const s = new THREE.Scene(); s.background = new THREE.Color("#000000"); return s; };
+const shot = (i, fov, draw) => ({ a: i, b: i + 1, cam: A => new THREE.PerspectiveCamera(fov, A, .05, 900), draw });
+const GRIP = H.grip(-.13, .80, .34, V(.35, .1, 1));
+const wex = (s, o, f, tie, turn = 0) => { const st = s.st ??= s.add(chair("#f5b428")) && s.children.at(-1); st.rotation.y = turn; const a = put(s, "wexby", V(0, 0, .02), turn, { ...SIT, ...o }, { t: 0, face: f, tie }); a.body.add(C); C.visible = true; C.scale.setScalar(1.1); C.position.copy(a.body.hands[0].grip).add(V(.045, -.06, .01)); C.rotation.set(0, -.3, 0); return a; };
+let S0, S1, S2;
+export const SHOTS = [
+  shot(0, 30, (c, t) => { const s = S0 ??= seat(); wex(s, { hands: [GRIP, SIT.hands[1]], head: [-.02, -.10, 0] }, { lid: .60, mouth: "wob", angle: -.05, look: [.0, -.01] }, undefined, .25); look(c, V(.3, 1.0, 5.3), V(.42, .86, 0)); mood({}); s.post = { t, place: "nowhere" }; return s; }),
+  shot(1, 34, (c, t) => { const s = S1 ??= seat(); wex(s, { hands: [GRIP, { ...SIT.hands[1], at: V(.25, .52, .12), curl: .9 }], head: [-.02, .30, -.06], lean: -.10 }, { lid: 1.05, slant: 0, angle: -.18, brow: .36, pu: .45, mouth: "oh" }, [[0, .290, .100], [.04, .268, .16], [.12, .262, .20], [.25, .290, .21], [.41, .330, .20], [.59, .345, .20], [.79, .372, .19], [1.02, .378, .19], [1.28, .400, .18]], .35); look(c, V(-.45, 1.12, 4.7), V(.80, .98, 0)); mood({}); s.post = { t, place: "hole" }; return s; }),
+  shot(2, 38, (c, t) => { const s = S2 ??= seat(); wex(s, { hands: [GRIP, SIT.hands[1]], head: [-.16, .15, 0] }, { lid: 1.0, slant: 0, angle: -.1, brow: .32, mouth: "grin" }, undefined, 2.55); look(c, V(-1.5, .55, 5.9), V(-.30, 1.40, 0)); mood({}); s.post = { t, place: "galaxy" }; return s; }),
+  shot(3, 40, (c, t) => { const s = cafe(); theCup.visible = false; const st = extra(s, "hseat", () => chair("#d9921f")); st.position.set(-.75, .42, 1.35); st.rotation.set(-.30, .55, .10); const a = put(s, "wexby", V(-.75, .42, 1.37), .55, { ...SIT, hands: [H.grip(-.24, .84, .38, V(.35, .1, 1)), { ...mir(H.up(-.30, 1.25, .10)), at: V(.46, 1.14, .10), curl: .15 }], head: [-.10, .10, 0] }, { t, face: { lid: 1.05, slant: 0, angle: -.18, brow: .36, pu: .45, mouth: "oh" } }); a.rotation.set(-.30, .55, .10); a.body.add(C); C.visible = true; C.position.copy(a.body.hands[0].grip).add(V(.045, -.06, .01));
+    put(s, "june", V(.75, 0, -.55), -.25, pose({ r: { ...H.up(-.40, 1.42, .28), dir: V(-.35, .5, 1), palm: V(0, 1, .2), curl: .12 }, l: mir(H.open(-.30, 1.12, .34, V(0, -.2, 1), V(0, -1, 0))), head: [0, -.2, 0] }), { t, face: { lid: 1.05, slant: 0, angle: -.18, brow: .36, mouth: "open" } }); look(c, V(-.1, 1.25, 5.0), V(0, 1.28, 0)); mood({}); s.post = { t, vig: .5 }; return s; }),
+];

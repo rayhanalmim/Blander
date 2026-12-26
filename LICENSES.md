@@ -35,3 +35,8 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
   skies qwantani_night_puresky, qwantani_dusk_2_puresky, kloofendal_43d_clear_puresky;
   surfaces dark_rock_02, weathered_brown_planks, oak_wood_planks, white_rough_plaster, red_brick_03, clay_roof_tiles_03, cobblestone_floor_04, coast_sand_01, leafy_grass, clay_plaster.
 - Hair, suit, leaves, grass, lava, fire, smoke, sea and all shapes: our own code.
+
+## Film 2 (hiccup)
+- Black hole, galaxy and stars: calculated by our own code (`hiccup/sky.py`, `hiccup/space.py`), no photos.
+- Music: list and credit line in `script/hiccup.md` (Kevin MacLeod, CC BY 4.0).
+- Voices and hiccups: made with our own ElevenLabs account.
