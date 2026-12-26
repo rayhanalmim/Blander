@@ -1,6 +1,6 @@
 """The places of film 2 with real, scanned models (Poly Haven, CC0) and our own building parts. Blender space: x right, y away, z up."""
 import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, HERE + "/../cine")
-from sets import *; import people as pp, bmesh
+from sets import *; from bl import _m; import people as pp, bmesh
 from PIL import Image as Im, ImageDraw, ImageFont, ImageFilter
 PH = os.environ.get("HIC_MODELS", "ph"); TX = HERE + "/../cine/assets/"; LIB = {}
 def put(name, at=(0, 0, 0), rz=0., s=1., part=None, rx=0., ry=0.):   # one scanned model. The shapes are loaded once and used many times
@@ -137,7 +137,7 @@ def cafe(people=True, front=True):
     # light: low morning sun through the windows, soft sky, a little dust in the air
     world("kloofendal_48d_partly_cloudy_puresky", rot=2.2, light=.9, show=1.6, sat=1.1); s_ = sun((.80, .30, -.46), 26., (1, .80, .55), .8)
     for a, b in W_: area("win", (X0 + .05, (a + b) / 2, 1.9), (0, (a + b) / 2 - .2, 1.0), 1.9, (.86, .92, 1), 110)
-    area("bounce", (0, -3.5, 3.3), (0, 0, .8), 3.2, (1, .88, .70), 170); area("june", (1.9, .6, 2.6), (1.0, 2.0, 1.4), .7, (1, .84, .66), 38); area("back", (-.3, 2.3, 3.4), (-.3, 3.4, 1.6), 1.6, (1, .80, .56), 60)
+    area("bounce", (0, -3.5, 3.3), (0, 0, .8), 3.2, (1, .88, .70), 170); area("june", (1.9, .6, 2.6), (1.0, 2.0, 1.4), .7, (1, .84, .70), 7); area("back", (-.3, 2.3, 3.4), (-.3, 3.4, 1.6), 1.6, (1, .80, .56), 60)
     v = box_((X0 + .02, Y0 + .02, .01), (X1 - .02, Y1 - .02, Z1 - .02), (lambda n: (n.t.links.new(n("VolumeScatter", Color=(1, .93, .82, 1), Density=.0025, Anisotropy=.55).outputs[0], n.out.inputs["Volume"]), n.o)[1])(N("dust")), 0); v.visible_shadow = False
     if people:
         folk("tom", (-3.50, .10, 0), 52, .47, mouth_corner_puller=.5); folk("ella", (-2.36, -.58, 0), -115, .47, mouth_corner_puller=.9); folk("rosa", (3.52, -.36, 0), -48, .48, mouth_corner_puller=.6); folk("ben", (2.52, -1.00, 0), 118, .48, mouth_corner_puller=.3)
@@ -234,7 +234,7 @@ def street(people=True, z=.14):   # the cafe stands at the end; the street comes
     if people:
         def wow(P): [pp.arm(P, sd, (.45 * k, -.55, -.75), (-.25 * k, -.35, .95), (-.1 * k, -.2, 1), 12) for sd, k in (("L", 1), ("R", -1))]
         def walk(P): pp.leg(P, "L", (.04, -.35, -1), (.02, .10, -1)); pp.leg(P, "R", (-.04, .30, -1), (-.02, .65, -1)); pp.arm(P, "L", (.2, .4, -1), (.1, .05, -1), None, 30); pp.arm(P, "R", (-.2, -.35, -1), (-.1, -.65, -1), None, 30)
-        S_ = dict(eyebrows_left_up=.9, eyebrows_right_up=.9, mouth_open=.8, eye_left_opened_up=.8, eye_right_opened_up=.8); folk("mia", (-2.0, -17.6, z), 58, None, wow, **S_); folk("tom", (2.35, -16.4, z), -60, None, None, **S_); folk("leo", (3.0, -21.5, z), 200, None, walk); folk("rosa", (-3.0, -26, z), 10, None, walk, mouth_corner_puller=.7)
+        S_ = dict(eyebrows_left_up=.7, eyebrows_right_up=.7, eyebrows_left_inner_up=.8, eyebrows_right_inner_up=.8, mouth_open=.55, eye_left_opened_up=.7, eye_right_opened_up=.7); folk("mia", (-2.0, -17.6, z), 58, None, wow, **S_); folk("tom", (2.35, -16.4, z), -60, None, None, **S_); folk("leo", (3.0, -21.5, z), 200, None, walk); folk("rosa", (-3.0, -26, z), 10, None, walk, mouth_corner_puller=.7)
 def front(z):   # June's cafe from outside, between the houses
     M = Matrix(((1, 0, 0, -4.6), (0, -1, 0, -12.6), (0, 0, 1, z), (0, 0, 0, 1))); k = Kit(M); w = 9.2; teal = plain_("#1f6f68", .38, 0., .4); wall = pbr("clay_plaster", .30, "#f6e2c0", .5, 1.8, (.7, .98), .45, .008); brass = plain_("#c9963f", .22, 1.); stone = pbr("white_rough_plaster", .8, "#e4d8c4", .5, 1.1, (.6, .9), .6, .01); dark = pbr("oak_wood_planks", .5, "#6a432a", .9, .9)
     k.box((0, -.3, 3.55), (w, 0, 6.9), wall); k.box((0, -.3, 0), (.5, 0, 3.55), wall); k.box((w - .5, -.3, 0), (w, 0, 3.55), wall)
@@ -273,3 +273,20 @@ def tower(z):   # the old clock tower behind the roofs
     box_((x - 2.1, y - 2.1, z + 20), (x + 2.1, y + 2.1, z + 20.4), stone, .05); cyl((x, y, z + 20.4), (x, y, z + 24), 2.7, pbr("clay_roof_tiles_03", .5, "#ffd2b8", 1., 1.3), .05, 4); cyl((x, y - 2.0, z + 14), (x, y - 2.15, z + 14), 1.5, plain_("#c9963f", .25, 1.), seg=64, bev=.03); cyl((x, y - 2.14, z + 14), (x, y - 2.18, z + 14), 1.32, plain_("#fbf5e6", .5), seg=64); ink = plain_("#1a1a20", .5)
     for i in range(12): a = i * math.pi / 6; o = box_((-.04, -.02, .98), (.04, .02, 1.2), ink, 0); o.matrix_world = Matrix.Translation((x, y - 2.19, z + 14)) @ Matrix.Rotation(a, 4, "Y")
     for a, l, w in ((5.31, .75, .07), (1.05, 1.05, .045)): o = box_((-w, -.02, -.15), (w, .02, l), ink, .01); o.matrix_world = Matrix.Translation((x, y - 2.21, z + 14)) @ Matrix.Rotation(a, 4, "Y")
+# ------------------------------------------------------------ Wexby, dressed for this world
+def suit():
+    n = N("suit"); o = n.obj(); a = n("TexWave", {"bands_direction": "DIAGONAL"}, Vector=o, Scale=210., Distortion=.3).outputs[1]; b = n("TexWave", {"bands_direction": "DIAGONAL"}, Vector=n("Mapping", Vector=o, Scale=(-1, 1, 1)), Scale=210., Distortion=.3).outputs[1]; x = n.xyz(o)[0]; tw = n.mix(n.math("GREATER_THAN", n.math("SINE", n.math("MULTIPLY", x, 700.)), 0.), a, b); fold = n("TexNoise", Vector=n("Mapping", Vector=o, Scale=(1.6, 1.6, .7)), Scale=8., Detail=1.5, Distortion=.6).outputs[0]
+    c = n.mix(n.math("MULTIPLY", tw, .5), lin("#0e0f15"), lin("#23252f")); return n.end(n("BsdfPrincipled", Base_Color=c, Roughness=.72, Sheen_Weight=.30, Sheen_Roughness=.45, Sheen_Tint=(.70, .80, 1, 1), Specular_IOR_Level=.35, Normal=n("Bump", Strength=.25, Distance=.0008, Height=tw, Normal=n("Bump", Strength=.30, Distance=.014, Height=fold))))
+def face_skin():
+    n = N("skin"); return n.end(n("BsdfPrincipled", Base_Color=lin("#f3e9e2"), Roughness=.40, Subsurface_Weight=.55, Subsurface_Radius=(1, .42, .30), Subsurface_Scale=.03, Coat_Weight=.10, Coat_Roughness=.3, Specular_IOR_Level=.4, Normal=n("Bump", Strength=.10, Distance=.0006, Height=n("TexNoise", Vector=n.obj(), Scale=380.))))
+def steam(at, cam, t, k=1.):   # soft real steam: thin veils that climb and turn
+    n = N("steam"); uv = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(uv); v = n("Mapping", Vector=uv, Location=(0, -t * .55, t * .12), Scale=(2.4, 1.25, 1)).outputs[0]; a = n("TexNoise", Vector=v, Scale=1.6, Detail=4., Distortion=1.6).outputs[0]; w = n.math("POWER", n.math("SUBTRACT", 1., n.math("MULTIPLY", n.math("ABSOLUTE", n.math("SUBTRACT", a, .5)), 7.)), 2., clamp=True); g = n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), .48, .08), n.math("MULTIPLY", n.rng(y, 0., .12), n.rng(y, 1., .35))); al = n.math("MULTIPLY", n.math("MULTIPLY", w, g), .75 * k); m = n.end(n("MixShader", i0=al, i1=n("BsdfTransparent"), i2=n("Emission", Color=(1, .95, .88, 1), Strength=.95)))
+    rt = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); o = board(Vector(at) + Vector((0, 0, .17)), .17, .36, m, tuple(rt)); o.visible_shadow = False
+def wexby(fm, d, cam, t):
+    _m["wool#12131b"] = _m.get("suit") or suit(); _m["suit"] = _m["wool#12131b"]; k = "skin#fbf7f4"; _m[k] = _m.get("face_skin") or face_skin(); _m["face_skin"] = _m[k]
+    st = [o for o in d["obj"] if o["mat"].get("c") == "#eaf7ff"]; d["obj"] = [o for o in d["obj"] if o["mat"].get("c") != "#eaf7ff"]; actor(fm, d); st and steam((UP @ mat4(st[0]["m"])).translation - Vector((0, 0, .03)), cam, t)
+    ch = [o for o in d["obj"] if not o.get("act") and o["mat"].get("c") == "#e0a01c"]
+    if ch:   # a real old chair, painted yellow
+        q = put("painted_wooden_chair_01")[0]; q.matrix_world = UP @ mat4(ch[0]["m"]) @ UP.inverted()
+        if "yellow" not in _m: me = q.data.copy(); me.materials[0] = m_paint("#e0a01c", .42, .45); _m["yellow"] = me
+        q.data = _m["yellow"]

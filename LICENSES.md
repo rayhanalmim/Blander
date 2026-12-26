@@ -40,3 +40,10 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 - Black hole, galaxy and stars: calculated by our own code (`hiccup/sky.py`, `hiccup/space.py`), no photos.
 - Music: list and credit line in `script/hiccup.md` (Kevin MacLeod, CC BY 4.0).
 - Voices and hiccups: made with our own ElevenLabs account.
+
+## Film 2: the new world (people, cafe, city)
+- **People**: built with MPFB / MakeHuman. Everything it makes may be used freely (CC0). The program itself is GPL; we only use it as a tool and do not put it in this repo. Only these packs, all marked CC0 on static.makehumancommunity.org: makehuman_system_assets, skins01, skins02, shirts01, pants01, hair01, shoes01, suits02, hats01, hats02, dress01. The CC-BY packs are NOT used, and nothing that looks like a brand or a film figure.
+- **Scanned models** from polyhaven.com, all CC0: CashRegister_01, brass_pot_01, carrot_cake, ceramic_vase_01, croissant, dining_chair_02, food_apple_01, hanging_picture_frame_01, hanging_picture_frame_02, hanging_picture_frame_03, island_tree_01, jug_01, mantel_clock_01, outdoor_table_chair_set_01, pachira_aquatica_01, painted_wooden_chair_01, planter_pot_clay, pot_enamel_01, potted_plant_01, potted_plant_02, potted_plant_04, round_wooden_table_02, shrub_03, standing_chalkboard_01, strawberry_chocolate_cake, vintage_cabinet_01, vintage_telephone_wall_clock, wicker_basket_01, wine_barrel_01, wine_bottles_01, wooden_crate_01.
+- **Face shape, espresso machine, houses, shutters, balconies, roofs, flowers, lamps, clock tower, menu board**: our own code (hiccup/people.py, hiccup/world.py).
+- **Letters**: Fredoka and Caveat (hiccup/art/*.ttf), SIL Open Font License: free, also commercially.
+- **Earth picture** hiccup/art/earth.jpg: NASA Blue Marble, public domain (copy from the npm package three-globe).
