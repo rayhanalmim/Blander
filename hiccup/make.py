@@ -1,9 +1,13 @@
 # Makes the whole of film 2, place by place. Stop it any time (Ctrl+C) and start it again: finished pictures are kept.
 #   python hiccup/make.py out_folder width height samples fps [GPU: OPTIX or CUDA, - for none] [from_second to_second]      two can run side by side
 #   python hiccup/make.py out_folder width height samples fps film out.mp4 [end_second]      puts pictures and sound together
-#   needs: HIC_MODELS, HIC_MPFB, HIC_SKY (see hiccup/film.py), node with playwright (chromium)
+#   needs: python hiccup/setup.py FOLDER once, then HIC_DATA=FOLDER; node with playwright (chromium); ffmpeg
 import sys, os, json, subprocess, shutil, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); os.chdir(ROOT); A = sys.argv[1:]; OUT, W, H, SM, FPS = os.path.abspath(A[0]), int(A[1]), int(A[2]), int(A[3]), int(A[4]); LIST = [s for s in json.load(open(HERE + "/shots.json")) if s[0] < 900]; END = 395.0
+if (d := os.environ.get("HIC_DATA")):   # the folder of hiccup/setup.py
+    for k, v in (("HIC_MODELS", "ph"), ("HIC_MPFB", "mpfb.zip"), ("HIC_SKY", "sky"), ("BLENDER_USER_RESOURCES", "bcfg")): os.environ.setdefault(k, os.path.join(os.path.abspath(d), v))
+os.environ.setdefault("MALLOC_ARENA_MAX", "2")
+assert FPS <= 24, "24 pictures a second is the most: the names of the pictures count in 24ths"
 os.makedirs(OUT, exist_ok=True); tm = lambda i: round(i / FPS + 1e-4, 4); name = lambda i: f"{OUT}/{round(tm(i) * 24):06d}.jpg"; has = lambda i: os.path.exists(name(i))
 if len(A) > 5 and A[5] == "film":
     n = round((float(A[7]) if len(A) > 7 else END) * FPS); miss = [i for i in range(n) if not has(i)]
