@@ -1,5 +1,5 @@
 {
-"dur": 408.06,
+"dur": 395.03,
 "lines": [
 {
 "part": 1,
@@ -298,842 +298,758 @@
 {
 "part": 2,
 "start": 76.44,
-"end": 80.68,
+"end": 83.14,
 "who": "N",
-"text": "Easy. A hiccup always throws you the way you are facing."
+"text": "Easy. A hiccup throws you the way YOU are facing. Not the chair. You."
 },
 {
 "part": 2,
-"start": 81.03,
-"end": 82.36,
+"start": 83.49,
+"end": 84.83,
 "who": "N",
 "text": "So turn around."
 },
 {
 "part": 2,
-"start": 82.96,
-"end": 85.0,
+"start": 85.43,
+"end": 88.35,
 "who": "N",
-"text": "Earth is eight hundred miles away."
+"text": "But every hiccup is twice as big as the last one."
 },
 {
 "part": 2,
-"start": 85.4,
-"end": 88.02,
+"start": 88.75,
+"end": 92.06,
 "who": "N",
-"text": "But the next hiccup is two and a half thousand."
+"text": "The last one brought you here. The next one is double."
 },
 {
 "part": 2,
-"start": 88.52,
-"end": 92.01,
+"start": 92.46,
+"end": 95.79,
 "who": "N",
-"text": "You would not land at home. You would go right through it."
+"text": "You would fly right past home, and out on the other side."
 },
 {
 "part": 2,
-"start": 92.71,
-"end": 94.34,
+"start": 96.49,
+"end": 97.62,
 "who": "N",
-"text": "So you do not turn around."
+"text": "So you keep going."
 },
 {
 "part": 2,
-"start": 95.34,
-"end": 96.48,
+"start": 98.22,
+"end": 100.74,
 "who": "N",
-"text": "Remember this moment."
+"text": "And you have no idea what that just cost you."
 },
 {
 "part": 2,
-"start": 96.98,
-"end": 99.18,
-"who": "N",
-"text": "It is the biggest mistake of your life."
-},
-{
-"part": 2,
-"start": 99.58,
-"end": 100.0,
+"start": 101.14,
+"end": 101.56,
 "who": "HIC",
 "text": "23"
 },
 {
 "part": 3,
-"start": 100.8,
-"end": 103.55,
+"start": 102.36,
+"end": 105.1,
 "who": "N",
 "text": "Fine. Then you stop the hiccups."
 },
 {
 "part": 3,
-"start": 103.9,
-"end": 106.05,
+"start": 105.45,
+"end": 107.61,
 "who": "N",
 "text": "Everybody knows three cures."
 },
 {
 "part": 3,
-"start": 106.45,
-"end": 108.81,
+"start": 107.96,
+"end": 111.08,
 "who": "N",
-"text": "Cure one. Hold your breath."
+"text": "Cure one. Hold your breath. You tried that."
 },
 {
 "part": 3,
-"start": 109.11,
-"end": 110.1,
-"who": "N",
-"text": "You tried that."
-},
-{
-"part": 3,
-"start": 110.6,
-"end": 113.13,
+"start": 111.48,
+"end": 114.01,
 "who": "N",
 "text": "Cure two. Drink upside down."
 },
 {
 "part": 3,
-"start": 113.63,
-"end": 115.83,
+"start": 114.51,
+"end": 116.29,
 "who": "N",
-"text": "Good. Which way is down?"
+"text": "Wait. Which way is down?"
 },
 {
 "part": 3,
-"start": 116.73,
-"end": 117.15,
-"who": "HIC",
-"text": "28"
-},
-{
-"part": 3,
-"start": 117.35,
-"end": 117.77,
+"start": 117.09,
+"end": 117.51,
 "who": "HIC",
 "text": "29"
 },
 {
 "part": 3,
-"start": 118.07,
-"end": 120.2,
+"start": 117.81,
+"end": 119.94,
 "who": "N",
 "text": "That was the Moon. You missed it."
 },
 {
 "part": 3,
-"start": 120.7,
-"end": 124.06,
-"who": "N",
-"text": "You drink with your head down. You drink with your feet down."
-},
-{
-"part": 3,
-"start": 124.36,
-"end": 126.29,
-"who": "N",
-"text": "Out here, it is the same thing."
-},
-{
-"part": 3,
-"start": 126.59,
-"end": 127.01,
-"who": "HIC",
-"text": "38"
-},
-{
-"part": 3,
-"start": 127.11,
-"end": 127.53,
+"start": 120.34,
+"end": 120.76,
 "who": "HIC",
 "text": "43"
 },
 {
 "part": 3,
-"start": 127.93,
-"end": 130.86,
+"start": 121.06,
+"end": 123.99,
 "who": "N",
 "text": "Behind you, the Sun is only a bright star now."
 },
 {
 "part": 3,
-"start": 131.36,
-"end": 135.82,
+"start": 124.39,
+"end": 128.84,
 "who": "N",
 "text": "The farthest machine we ever built has been flying for almost fifty years."
 },
 {
 "part": 3,
-"start": 136.22,
-"end": 136.64,
+"start": 129.19,
+"end": 129.61,
 "who": "HIC",
 "text": "45"
 },
 {
 "part": 3,
-"start": 136.94,
-"end": 137.94,
+"start": 129.91,
+"end": 130.91,
 "who": "N",
 "text": "You just passed it."
 },
 {
 "part": 3,
-"start": 138.44,
-"end": 142.23,
+"start": 131.41,
+"end": 135.21,
 "who": "N",
 "text": "And your chair never turns. It goes straight on, like an arrow."
 },
 {
-"part": 3,
-"start": 142.73,
-"end": 146.22,
-"who": "N",
-"text": "You keep score on June's napkin. Somebody should."
-},
-{
 "part": 4,
-"start": 147.02,
-"end": 148.59,
+"start": 135.71,
+"end": 137.28,
 "who": "N",
 "text": "That leaves cure three."
 },
 {
 "part": 4,
-"start": 148.99,
-"end": 150.33,
+"start": 137.68,
+"end": 139.01,
 "who": "N",
 "text": "A very good scare."
 },
 {
 "part": 4,
-"start": 150.83,
-"end": 154.54,
+"start": 139.51,
+"end": 143.23,
 "who": "N",
 "text": "But what is scary out here? There is nothing out here."
 },
 {
 "part": 4,
-"start": 154.84,
-"end": 155.26,
+"start": 143.53,
+"end": 143.95,
 "who": "HIC",
 "text": "57"
 },
 {
 "part": 4,
-"start": 155.31,
-"end": 155.73,
+"start": 144.0,
+"end": 144.42,
 "who": "HIC",
 "text": "61"
 },
 {
 "part": 4,
-"start": 155.78,
-"end": 156.2,
+"start": 144.47,
+"end": 144.89,
 "who": "HIC",
 "text": "66"
 },
 {
 "part": 4,
-"start": 157.5,
-"end": 157.97,
+"start": 146.19,
+"end": 146.66,
 "who": "N",
 "text": "Oh."
 },
 {
 "part": 4,
-"start": 158.87,
-"end": 159.9,
+"start": 147.56,
+"end": 148.59,
 "who": "N",
 "text": "A black hole."
 },
 {
 "part": 4,
-"start": 160.5,
-"end": 164.42,
+"start": 149.19,
+"end": 153.1,
 "who": "N",
 "text": "No wider than a big city. Heavier than ten Suns."
 },
 {
 "part": 4,
-"start": 165.12,
-"end": 167.14,
+"start": 153.7,
+"end": 155.73,
 "who": "N",
 "text": "Your spoon goes first."
 },
 {
 "part": 4,
-"start": 167.94,
-"end": 169.12,
+"start": 156.53,
+"end": 157.71,
 "who": "N",
 "text": "Then your tie."
 },
 {
 "part": 4,
-"start": 169.92,
-"end": 172.59,
+"start": 158.51,
+"end": 161.18,
 "who": "N",
 "text": "Now would be a very good time to hiccup."
 },
 {
 "part": 4,
-"start": 174.19,
-"end": 174.62,
+"start": 162.68,
+"end": 163.11,
 "who": "N",
 "text": "Nothing."
 },
 {
 "part": 4,
-"start": 176.02,
-"end": 176.98,
-"who": "N",
-"text": "Still nothing."
-},
-{
-"part": 4,
-"start": 177.98,
-"end": 179.54,
+"start": 164.41,
+"end": 165.97,
 "who": "N",
 "text": "Cure three works."
 },
 {
 "part": 4,
-"start": 180.64,
-"end": 184.16,
+"start": 166.47,
+"end": 167.56,
+"who": "N",
+"text": "Congratulations."
+},
+{
+"part": 4,
+"start": 168.36,
+"end": 171.89,
 "who": "N",
 "text": "For the first time today, you do not want to be cured."
 },
 {
 "part": 4,
-"start": 184.86,
-"end": 187.71,
+"start": 172.49,
+"end": 175.34,
 "who": "N",
 "text": "Think. How do you GET the hiccups?"
 },
 {
 "part": 4,
-"start": 188.21,
-"end": 190.07,
+"start": 175.74,
+"end": 177.6,
 "who": "N",
 "text": "The same way you got them this morning."
 },
 {
 "part": 4,
-"start": 190.37,
-"end": 192.52,
+"start": 177.9,
+"end": 180.43,
 "who": "N",
-"text": "Hot coffee. Too fast."
+"text": "June's coffee. Hot. Too fast."
 },
 {
 "part": 4,
-"start": 192.92,
-"end": 193.82,
+"start": 180.83,
+"end": 181.73,
 "who": "N",
 "text": "One second."
 },
 {
 "part": 4,
-"start": 194.42,
-"end": 194.97,
+"start": 182.23,
+"end": 182.78,
 "who": "N",
 "text": "Two."
 },
 {
 "part": 4,
-"start": 195.67,
-"end": 196.09,
+"start": 183.38,
+"end": 183.8,
 "who": "HIC",
 "text": "67"
 },
 {
 "part": 5,
-"start": 197.69,
-"end": 198.11,
+"start": 185.4,
+"end": 185.82,
 "who": "HIC",
 "text": "70"
 },
 {
 "part": 5,
-"start": 199.71,
-"end": 200.75,
+"start": 187.42,
+"end": 188.46,
 "who": "N",
 "text": "Look behind you."
 },
 {
 "part": 5,
-"start": 201.55,
-"end": 204.58,
+"start": 189.26,
+"end": 192.29,
 "who": "N",
 "text": "That is our galaxy. All of it."
 },
 {
 "part": 5,
-"start": 205.38,
-"end": 210.25,
+"start": 192.89,
+"end": 197.87,
 "who": "N",
-"text": "Nobody has ever seen this. Every picture you know is a drawing."
+"text": "No human has ever seen this. Every picture you know is a drawing."
 },
 {
 "part": 5,
-"start": 210.95,
-"end": 213.57,
+"start": 198.47,
+"end": 203.31,
 "who": "N",
-"text": "Everyone you ever met is in there somewhere."
+"text": "Everyone you ever met is somewhere in that light. June, too."
 },
 {
 "part": 5,
-"start": 214.27,
-"end": 215.5,
+"start": 204.01,
+"end": 206.09,
 "who": "N",
-"text": "June is in there."
+"text": "And nobody knows where you are."
 },
 {
 "part": 5,
-"start": 216.8,
-"end": 217.22,
+"start": 207.29,
+"end": 207.71,
 "who": "HIC",
 "text": "75"
 },
 {
 "part": 5,
-"start": 217.72,
-"end": 220.04,
-"who": "N",
-"text": "And from here, it gets strange."
-},
-{
-"part": 5,
-"start": 220.44,
-"end": 225.23,
+"start": 208.21,
+"end": 213.0,
 "who": "N",
 "text": "Light is slow. So when you look far away, you look into the past."
 },
 {
 "part": 5,
-"start": 225.73,
-"end": 226.15,
+"start": 213.5,
+"end": 213.92,
 "who": "HIC",
 "text": "80"
 },
 {
 "part": 5,
-"start": 226.65,
-"end": 232.31,
+"start": 214.42,
+"end": 220.08,
 "who": "N",
 "text": "Look back at Earth now, and there is no cafe. There are dinosaurs."
 },
 {
 "part": 5,
-"start": 232.91,
-"end": 233.33,
+"start": 220.68,
+"end": 221.1,
 "who": "HIC",
 "text": "86"
 },
 {
 "part": 5,
-"start": 233.83,
-"end": 235.94,
+"start": 221.6,
+"end": 225.36,
 "who": "N",
-"text": "Now there is no Earth."
+"text": "Now there is no Earth. It is not made yet."
 },
 {
 "part": 5,
-"start": 236.44,
-"end": 237.93,
-"who": "N",
-"text": "It is not made yet."
-},
-{
-"part": 5,
-"start": 238.83,
-"end": 239.25,
+"start": 226.16,
+"end": 226.58,
 "who": "HIC",
 "text": "87"
 },
 {
 "part": 5,
-"start": 239.25,
-"end": 239.67,
+"start": 226.58,
+"end": 227.0,
 "who": "HIC",
 "text": "88"
 },
 {
 "part": 5,
-"start": 239.67,
-"end": 240.09,
+"start": 227.0,
+"end": 227.42,
 "who": "HIC",
 "text": "89"
 },
 {
 "part": 6,
-"start": 241.49,
-"end": 244.92,
+"start": 228.82,
+"end": 232.25,
 "who": "N",
 "text": "So. This is where we started."
 },
 {
 "part": 6,
-"start": 245.62,
-"end": 250.23,
+"start": 232.95,
+"end": 237.85,
 "who": "N",
-"text": "No light from home has ever reached this place. It never will."
+"text": "This far out, no light from home has ever come. And it never will."
 },
 {
 "part": 6,
-"start": 250.93,
-"end": 255.3,
+"start": 238.55,
+"end": 243.02,
 "who": "N",
-"text": "Your cup is empty. The air does not smell of toast anymore."
+"text": "Your cup is empty. Your air does not smell of toast anymore."
 },
 {
 "part": 6,
-"start": 256.0,
-"end": 256.42,
+"start": 243.62,
+"end": 244.04,
 "who": "HIC",
 "text": "90"
 },
 {
 "part": 6,
-"start": 257.52,
-"end": 258.68,
+"start": 245.14,
+"end": 248.22,
 "who": "N",
-"text": "You look at the napkin."
+"text": "You look at the napkin. You kept score."
 },
 {
 "part": 6,
-"start": 259.08,
-"end": 263.51,
+"start": 248.62,
+"end": 252.45,
 "who": "N",
-"text": "On the left, the next hiccup. On the right, the way home."
+"text": "How far is home. How big is the next hiccup."
 },
 {
 "part": 6,
-"start": 264.01,
-"end": 267.24,
+"start": 253.05,
+"end": 256.31,
 "who": "N",
-"text": "Next, two. Home, one."
+"text": "Home, one. Next, two."
 },
 {
 "part": 6,
-"start": 267.64,
-"end": 270.94,
+"start": 256.81,
+"end": 260.48,
 "who": "N",
-"text": "Next, four. Home, three."
+"text": "Home, three. Next, four."
 },
 {
 "part": 6,
-"start": 271.24,
-"end": 274.29,
+"start": 260.98,
+"end": 264.44,
 "who": "N",
-"text": "Next, eight. Home, seven."
+"text": "Home, seven. Next, eight."
 },
 {
 "part": 6,
-"start": 274.59,
-"end": 278.27,
+"start": 264.94,
+"end": 269.08,
 "who": "N",
-"text": "Next, sixteen. Home, fifteen."
+"text": "Home, fifteen. Next, sixteen."
 },
 {
 "part": 6,
-"start": 279.17,
-"end": 279.71,
+"start": 270.28,
+"end": 270.83,
 "who": "N",
 "text": "Wait."
 },
 {
 "part": 6,
-"start": 280.81,
-"end": 285.28,
+"start": 271.93,
+"end": 276.31,
 "who": "N",
-"text": "The next one is always the whole way home. Plus one step."
+"text": "The next hiccup is always exactly one step longer than the way home."
 },
 {
 "part": 6,
-"start": 286.08,
-"end": 289.51,
+"start": 277.21,
+"end": 283.28,
 "who": "N",
-"text": "Not too far. Never too far. One step."
+"text": "Always. At the black hole. At the Moon. In the very first minute."
 },
 {
 "part": 6,
-"start": 290.41,
-"end": 296.23,
-"who": "N",
-"text": "You could have turned around at the black hole. At the Moon. In the very first minute."
-},
-{
-"part": 6,
-"start": 296.93,
-"end": 299.38,
+"start": 283.98,
+"end": 286.43,
 "who": "N",
 "text": "You were always one hiccup from home."
 },
 {
 "part": 7,
-"start": 300.58,
-"end": 303.83,
+"start": 287.63,
+"end": 290.88,
 "who": "N",
 "text": "So turn around. But where is home?"
 },
 {
 "part": 7,
-"start": 304.18,
-"end": 305.82,
+"start": 291.23,
+"end": 292.87,
 "who": "N",
 "text": "Every direction is black."
 },
 {
 "part": 7,
-"start": 306.37,
-"end": 308.46,
+"start": 293.42,
+"end": 296.87,
 "who": "N",
-"text": "Then you feel the chair in your back."
+"text": "If you turn the chair now, you will never find the way again."
 },
 {
 "part": 7,
-"start": 308.86,
-"end": 311.54,
+"start": 297.37,
+"end": 300.39,
 "who": "N",
-"text": "It has not turned once since the cafe."
+"text": "But the chair has not turned once since the cafe."
 },
 {
 "part": 7,
-"start": 311.94,
-"end": 313.64,
+"start": 300.79,
+"end": 302.54,
 "who": "N",
-"text": "Home is right behind it."
+"text": "So home is right behind it."
 },
 {
 "part": 7,
-"start": 314.14,
-"end": 319.07,
+"start": 303.14,
+"end": 306.61,
 "who": "N",
-"text": "You sit on it backwards. One more hiccup. That is all you need."
+"text": "You do not turn the chair. You turn yourself."
 },
 {
 "part": 7,
-"start": 320.17,
-"end": 320.32,
+"start": 307.21,
+"end": 310.02,
+"who": "N",
+"text": "One more hiccup. That is all you need."
+},
+{
+"part": 7,
+"start": 311.12,
+"end": 311.27,
 "who": "HALF",
 "text": ""
 },
 {
 "part": 7,
-"start": 321.62,
-"end": 322.2,
+"start": 312.57,
+"end": 313.15,
 "who": "N",
 "text": "Nothing."
 },
 {
 "part": 7,
-"start": 323.0,
-"end": 328.56,
+"start": 313.95,
+"end": 319.72,
 "who": "N",
-"text": "You hold your breath. You drink from an empty cup. You try to scare yourself."
+"text": "You hold your breath. You shake the empty cup. You even try to scare yourself."
 },
 {
 "part": 7,
-"start": 328.91,
-"end": 329.44,
+"start": 320.07,
+"end": 320.6,
 "who": "W",
 "text": "Boo."
 },
 {
 "part": 7,
-"start": 330.14,
-"end": 330.29,
+"start": 321.3,
+"end": 321.45,
 "who": "HALF",
 "text": ""
 },
 {
 "part": 7,
-"start": 331.19,
-"end": 333.15,
+"start": 322.35,
+"end": 324.83,
 "who": "N",
-"text": "And there is not much air left."
+"text": "Your little ball of air is almost gone."
 },
 {
 "part": 7,
-"start": 333.75,
-"end": 337.98,
+"start": 325.43,
+"end": 329.66,
 "who": "N",
 "text": "You turn the napkin over. June wrote something there."
 },
 {
 "part": 7,
-"start": 338.43,
-"end": 342.86,
+"start": 330.11,
+"end": 334.54,
 "who": "N",
 "text": "One coffee. Two dollars. Don't run away."
 },
 {
 "part": 7,
-"start": 343.66,
-"end": 345.71,
+"start": 335.34,
+"end": 339.89,
 "who": "N",
-"text": "You are at the end of everything."
+"text": "You flew past every star you know. You survived a black hole."
 },
 {
 "part": 7,
-"start": 346.11,
-"end": 347.49,
+"start": 340.29,
+"end": 342.52,
 "who": "N",
-"text": "And you did not pay."
+"text": "And you still owe June two dollars."
 },
 {
 "part": 7,
-"start": 348.09,
-"end": 353.29,
+"start": 343.22,
+"end": 348.42,
 "who": "LAUGH",
 "text": ""
 },
 {
 "part": 7,
-"start": 353.29,
-"end": 353.71,
+"start": 348.42,
+"end": 348.84,
 "who": "HIC",
 "text": "91"
 },
 {
 "part": 7,
-"start": 354.11,
-"end": 357.61,
+"start": 349.24,
+"end": 352.74,
 "who": "RUSH",
 "text": ""
 },
 {
 "part": 8,
-"start": 358.21,
-"end": 360.01,
+"start": 353.34,
+"end": 355.14,
 "who": "N",
 "text": "One step behind your table."
 },
 {
 "part": 8,
-"start": 360.81,
-"end": 364.75,
+"start": 355.94,
+"end": 359.88,
 "who": "N",
 "text": "June knows cure three. She is waiting to scare you."
 },
 {
 "part": 8,
-"start": 365.25,
-"end": 366.87,
+"start": 360.38,
+"end": 362.0,
 "who": "N",
 "text": "She is looking the wrong way."
 },
 {
 "part": 8,
-"start": 367.77,
-"end": 368.22,
+"start": 362.9,
+"end": 363.35,
 "who": "W",
 "text": "June?"
 },
 {
 "part": 8,
-"start": 368.37,
-"end": 370.24,
+"start": 363.5,
+"end": 365.37,
 "who": "SCREAM",
 "text": ""
 },
 {
 "part": 8,
-"start": 371.64,
-"end": 373.25,
+"start": 366.77,
+"end": 368.38,
 "who": "N",
 "text": "And the hiccups stop."
 },
 {
 "part": 8,
-"start": 374.85,
-"end": 375.41,
+"start": 369.78,
+"end": 370.34,
 "who": "N",
 "text": "Really."
 },
 {
 "part": 8,
-"start": 376.41,
-"end": 379.02,
+"start": 371.24,
+"end": 373.85,
 "who": "J",
 "text": "You were gone five minutes. And you didn't pay!"
 },
 {
 "part": 8,
-"start": 379.72,
-"end": 380.46,
+"start": 374.45,
+"end": 376.42,
 "who": "N",
-"text": "You pay."
+"text": "Now June needs a coffee, too."
 },
 {
 "part": 8,
-"start": 380.76,
-"end": 382.35,
+"start": 376.72,
+"end": 379.62,
 "who": "N",
-"text": "You leave a very big tip."
+"text": "The same coffee. Hot. Too fast."
 },
 {
 "part": 8,
-"start": 383.05,
-"end": 388.79,
-"who": "N",
-"text": "She brings you a new coffee. It is still hot. This time, you drink it slowly."
-},
-{
-"part": 8,
-"start": 389.99,
-"end": 390.41,
+"start": 380.42,
+"end": 380.84,
 "who": "JHIC",
 "text": "1"
 },
 {
 "part": 8,
-"start": 391.51,
-"end": 392.61,
+"start": 381.94,
+"end": 383.04,
 "who": "N",
 "text": "That was not you."
 },
 {
 "part": 8,
-"start": 393.51,
-"end": 393.93,
-"who": "JHIC",
-"text": "2"
-},
-{
-"part": 8,
-"start": 394.73,
-"end": 395.33,
-"who": "J",
-"text": "Wexby...?"
-},
-{
-"part": 8,
-"start": 396.03,
-"end": 398.22,
+"start": 384.04,
+"end": 386.31,
 "who": "N",
-"text": "A hiccup takes everything you can reach."
+"text": "But a hiccup takes everything you can reach."
 },
 {
 "part": 8,
-"start": 398.82,
-"end": 399.91,
+"start": 386.81,
+"end": 387.9,
 "who": "W",
 "text": "Want to see the galaxy?"
 },
 {
 "part": 8,
-"start": 400.71,
-"end": 401.13,
+"start": 388.6,
+"end": 389.02,
 "who": "JHIC",
-"text": "3"
+"text": "2"
 },
 {
 "part": 8,
-"start": 402.93,
-"end": 405.86,
+"start": 390.62,
+"end": 392.83,
 "who": "N",
-"text": "Eighty-nine hiccups from now, they will turn around."
+"text": "Don't worry. You know the way home."
 }
 ]
 }

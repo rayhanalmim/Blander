@@ -1,4 +1,4 @@
-"""Voices for film 2, from story.txt. python3 hiccup/say.py [part number | JW | FX ...]   (costs credits; the proxy adds the key, no key is kept here)"""
+"""Voices for film 2, from story.txt. python3 hiccup/say.py = count the new lines (free), python3 hiccup/say.py record = record them (costs credits; the proxy adds the key, no key is kept here)"""
 import json, base64, pathlib, urllib.request, sys
 from concurrent.futures import ThreadPoolExecutor
 R = pathlib.Path(__file__).parent; V = dict(N='N2lVS1w4EtoT3dr4eOWO', J='cgSgspJ2msm6clMCkdW9', W='bIHbv24MWmeRgasZH58o')
@@ -21,8 +21,16 @@ def fx(j):   # laugh and screams: the newer voice model understands [notes]
     try: d = post(f'{V[v]}?output_format=mp3_44100_128', dict(text=t, model_id='eleven_v3', seed=21, voice_settings=dict(stability=.0))).read()
     except urllib.error.HTTPError as e: return f'{k}: ERROR {e.code} {e.read()[:200]}'
     (R / f'raw/{k}.mp3').write_bytes(d); return f'{k}: {len(d) / 16000:.1f} s'
-if __name__ == '__main__':
-    a = sys.argv[1:]; J = [(f'p{n}', 'N', lines(n), *MOOD[n]) for n in MOOD if not a or str(n) in a]
-    if not a or 'JW' in a: J += [(f'{w}{n}', w, lines(n, w), *((.34, .45, 1.0) if w == 'J' else (.45, .2, .92))) for n in (7, 8) for w in 'JW' if lines(n, w)] + [(f'jhic{i}', 'J', [t], .3, .6, 1.1) for i, t in enumerate(['Hic!', 'Hhic!', 'Hic-up!'])]
-    F = [('laugh', 'W', "[chuckles] Heh... [starts laughing] haha... [laughing hard] hahahaha!"), ('scrJ', 'J', '[screaming] AAAAAH!'), ('scrW', 'W', '[screaming] AAAAAH!')] if not a or 'FX' in a else []
-    with ThreadPoolExecutor(3) as x: print(*x.map(ask, J), *x.map(fx, F), sep='\n')
+def have():   # narrator lines that are recorded already, in any part
+    return {l for f in [*R.glob('raw/p*.json'), *R.glob('raw/[ABCD].json')] for l in json.loads(f.read_text())['lines']}
+if __name__ == '__main__':   # only NEW lines are recorded, never a line twice. Without the word "record" it only counts (free).
+    J = []
+    for n in MOOD:
+        L = [l for l in lines(n) if l not in have()]
+        if L: J.append((f"p{n}_{len(list(R.glob(f'raw/p{n}*.json')))}", 'N', L, *MOOD[n])); print(n, len(L), 'new of', len(lines(n)), '|', sum(map(len, L)) + 2 * len(L) - 2, 'letters'); print('    ' + '\n    '.join(L))
+    old = {l for f in R.glob('raw/[JW]?.json') for l in json.loads(f.read_text())['lines']}
+    for w in 'JW':
+        for n in range(2, 9): assert all(l in old for l in lines(n, w)), ('new line for', w, n)
+    print('all:', sum(sum(map(len, j[2])) + 2 * len(j[2]) - 2 for j in J), 'letters')
+    if sys.argv[1:] == ['record']:
+        with ThreadPoolExecutor(3) as x: print(*x.map(ask, J), sep='\n')

@@ -10,11 +10,11 @@ def lp(x, f): return sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x, axis=0
 def smooth(x, k): c = np.cumsum(np.pad(x, (k // 2 + 1, k - k // 2 - 1), 'edge')); return np.append(c[k:] - c[:-k], 0)[:len(x)] / k
 def trim(x): e = np.sqrt(smooth(x ** 2, 441) + 1e-12); k = np.where(e > e.max() * .03)[0]; y = x[max(0, k[0] - 900):k[-1] + 3000].copy(); y[:200] *= np.linspace(0, 1, 200); y[-1200:] *= np.linspace(1, 0, min(1200, len(y))); return y
 S = {}
-for k in [*'ABCD', *(f'p{i}' for i in range(2, 9)), 'J8', 'W7', 'W8']:   # one recording -> its lines, cut in the quietest place
+for k in [*'ABCD', *sorted(f.stem for f in R.glob('raw/p*.json')), 'J8', 'W7', 'W8']:   # one recording -> its lines, cut in the quietest place
     x = rd(R / f'raw/{k}.mp3')[:, 0]; d = json.loads((R / f'raw/{k}.json').read_text()); env = np.sqrt(np.convolve(x ** 2, np.ones(441) / 441, 'same')); pos = 0; b = []
     for l in d['lines']: b.append((d['s'][pos], d['e'][pos + len(l) - 1])); pos += len(l) + 2
     E = [0] + [(lambda a, c: a + int(np.argmin(env[a:max(c, a + 10)])))(int(SR * (b[i][1] - .05)), int(SR * (b[i + 1][0] + .05))) for i in range(len(b) - 1)] + [len(x)]
-    for i, l in enumerate(d['lines']): S[k + l if (k + l).startswith('p') and l == 'Nothing.' else l] = trim(x[E[i]:E[i + 1]])
+    for i, l in enumerate(d['lines']): S[k[:2] + l if l == 'Nothing.' else l] = trim(x[E[i]:E[i + 1]])
 S['Wexby! Hold your breath!'] = trim(rd(R / 'raw/June.mp3')[:, 0]); lv = lambda y: np.sqrt((y[np.abs(y) > .01] ** 2).mean()); r0 = np.median([lv(y) for y in S.values()]); S = {k: y * (r0 / lv(y)) ** .7 for k, y in S.items()}
 raw = lambda k: trim(rd(R / f'raw/{k}.mp3')[:, 0]); H = [raw(f'hic{i}') for i in range(3)]; JH = [raw(f'jhic{i}') for i in range(3)]
 def hic(i, H=H):   # a little different each time, with a small jump of the throat under it
@@ -40,7 +40,9 @@ for n in P:
         elif k == 'SCREAM': add(nm(raw('scrJ'), .5), t, fx, 1, -.3); add(nm(raw('scrW'), .5), t + .35, fx, 1, .3); t += max(len(raw('scrJ')), len(raw('scrW')) + .35 * SR) / SR
         A.setdefault(f'{k} {x}'.strip()[:40], s0); LOG.append(dict(part=n, start=round(s0, 2), end=round(t, 2), who=k, text=x)); t += gap
 D = t + 1.2
-def a(key): q = [v for k, v in A.items() if k.startswith(key)]; assert q, key; return q[0]
+def a(key):   # start of a line: the exact line, or the only one that begins like this
+    if key in A: return A[key]
+    q = [v for k, v in A.items() if k.startswith(key)]; assert len(q) == 1, (key, len(q)); return q[0]
 def music(name, a0, b, st, db, fi, fo, far=None):
     x = rd(f'{MUS}/m_{name}.mp3', 2)[int(st * SR):int((st + b - a0) * SR)]; assert len(x) > (b - a0 - .1) * SR, (name, len(x) / SR, b - a0); x = x / np.sqrt((x ** 2).mean()) * 10 ** ((db - 30) / 20)
     if far:   # every jump puts the cafe farther away: quieter and duller
@@ -55,12 +57,12 @@ music('FloatingCities', h('HIC21') + 1.6, h('HIC23'), 60, 3, 1.5, .1)
 music('LocalForecastSlower', a('N Fine. Then'), h('HIC66'), 8, 4, .05, .03)          # lift music in space: he thinks this is easy
 music('LongNoteTwo', a('N Oh.') - .8, a('N One second'), 30, 5, 2.5, .15)          # then nothing while he waits
 music('EtherealRelaxation', h('HIC67') + 1.2, h('last HIC89'), 20, 4, 1.5, .3)
-music('LongNoteTwo', a('N So. This is where'), a('N Next, two') - .2, 90, 1, 1.5, 1.)
+music('LongNoteTwo', a('N So. This is where'), a('N Home, one') - .2, 90, 1, 1.5, 1.)
 music('DespairandTriumph', a('N Wait.') + .8, a('HALF') - .5, 30, 4, 1.5, .1)
-music('DreamyFlashback', a('N And there is not much'), a('LAUGH') + 3, 12, 2, 2., 1.5)
+music('DreamyFlashback', a('N Your little ball'), a('LAUGH') + 3, 12, 2, 2., 1.5)
 music('LocalForecastElevator', a('N One step behind'), a('N She is looking'), 20, 2, .2, .6)
-music('LocalForecastElevator', a('N You pay.'), h('JHIC1'), 45, 3, .3, .03)
-music('FloatingCities', [l['start'] for l in LOG if l['text'].startswith('A hiccup takes')][-1], D, 20, 4, 1., .8)
+music('LocalForecastElevator', a('J You were gone'), h('JHIC1'), 45, 2, .3, .03)
+music('FloatingCities', [l['start'] for l in LOG if l['text'].startswith('But a hiccup takes')][-1], D, 20, 4, 1., .8)
 def wind(x0, b, p): x = bp(rng.standard_normal(int((b - x0) * SR)), 200, 1100); q = np.arange(len(x)) / SR; x *= .6 + .4 * np.sin(q * 1.7); k = int(.15 * SR); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); add(nm(x, p), x0, fx)
 wind(h('HIC8'), h('HIC11'), .05); wind(h('HIC11'), h('HIC17'), .10); wind(h('HIC17'), h('HIC21'), .22)   # then space: nothing at all
 q = T(h('HIC67') - a('N Then your tie')); add(nm(np.sin(2 * np.pi * np.cumsum(34 + 14 * (q / q[-1])) / SR) * (q / q[-1]) ** 1.3, .11), a('N Then your tie'), fx)   # the pull gets stronger

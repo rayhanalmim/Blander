@@ -1,5 +1,5 @@
 # What If Every Hiccup Threw You 2x Farther?
-Film 2, story version 2, after the ChatGPT review. Waiting for the owner's yes. `hiccup/story.mp3` is still version 1. *[brackets]* = what the viewer sees.
+Film 2, story version 2, after the ChatGPT review. Approved by the owner on 26 December 2026. Voices recorded: `hiccup/story.mp3`, 6 min 35 s. *[brackets]* = what the viewer sees.
 
 ## 1. HOOK
 
