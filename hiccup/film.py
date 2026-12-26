@@ -60,6 +60,7 @@ def frame(i):
         st = [o for o in d["obj"] if o["mat"].get("c") == "#eaf7ff"]; wd.wexby(fm, d, cam, t); wh = (UP @ mat4(d["head"][0]["m"])).translation; bpy.context.view_layer.update()
         ff = ((UP @ mat4(d["head"][0]["m"])).to_3x3() @ Vector((0, 0, 1))).normalized()
         if (wh - C.translation).length < .95 and ff.dot(-Vector(C.col[2][:3])) > .3:   # we look with his eyes: his own head must not be in the way
+            cam.data.dof.use_dof = False
             for o in [o for o in bpy.data.objects if o not in NOW["keep"] and o not in folks() and o.type in ("MESH", "CURVES")]:
                 q = o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8); m_ = o.data.materials[0].name if o.data.materials and o.data.materials[0] else ""
                 if o.name.split(".")[0] in ("head", "brows", "hair") or ((q - wh).length < .33 and o.name.split(".")[0] == "a") or "silk" in m_: o.hide_render = True
