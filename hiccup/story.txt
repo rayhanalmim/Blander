@@ -48,39 +48,33 @@ N Your chair. Your coffee. And a small ball of cafe air. | .35
 N It still smells of toast. | .5
 N It will not last forever. | .7
 N So. Go home. | .5
-N Easy. A hiccup always throws you the way you are facing. | .35
+N Easy. A hiccup throws you the way YOU are facing. Not the chair. You. | .35
 N So turn around. | .6
-He twists in the chair and looks back. Earth is there. A long red arrow goes from him, through Earth, and out of the other side.
-N Earth is eight hundred miles away. | .4
-N But the next hiccup is two and a half thousand. | .5
-N You would not land at home. You would go right through it. | .7
-N So you do not turn around. | 1.0
-N Remember this moment. | .5
-N It is the biggest mistake of your life. | .4
+He twists in the chair and looks back at Earth. The last hiccup is a yellow arrow. The next one is a red arrow, twice as long.
+N But every hiccup is twice as big as the last one. | .4
+N The last one brought you here. The next one is double. | .4
+N You would fly right past home, and out on the other side. | .7
+He believes it. He turns back to the front. No numbers on the screen here.
+N So you keep going. | .6
+N And you have no idea what that just cost you. | .4
 HIC 23 | .8
 # 3 | THREE CURES
 He turns June's napkin over and draws three boxes. On the other side are two rows of numbers. We see it for one second.
 N Fine. Then you stop the hiccups. | .35
-N Everybody knows three cures. | .4
-N Cure one. Hold your breath. | .3
-N You tried that. | .5
+N Everybody knows three cures. | .35
+N Cure one. Hold your breath. You tried that. | .4
 N Cure two. Drink upside down. | .5
-N Good. Which way is down? | .9
-The coffee floats out of the cup as a wobbly brown ball. He chases it with his mouth.
-HIC 28 | .2
+N Wait. Which way is down? | .8
+The coffee floats out of the cup as a wobbly brown ball. He chases it with his mouth, head up, then head down.
 HIC 29 | .3
-N That was the Moon. You missed it. | .5
-N You drink with your head down. You drink with your feet down. | .3
-N Out here, it is the same thing. | .3
-HIC 38 | .1
-HIC 43 | .4
-N Behind you, the Sun is only a bright star now. | .5
-N The farthest machine we ever built has been flying for almost fifty years. | .4
+N That was the Moon. You missed it. | .4
+HIC 43 | .3
+N Behind you, the Sun is only a bright star now. | .4
+N The farthest machine we ever built has been flying for almost fifty years. | .35
 A small old space machine, dish and long arm, flies by.
 HIC 45 | .3
 N You just passed it. | .5
 N And your chair never turns. It goes straight on, like an arrow. | .5
-N You keep score on June's napkin. Somebody should. | .8
 # 4 | THE CURE THAT WORKS
 N That leaves cure three. | .4
 N A very good scare. | .5
@@ -91,83 +85,84 @@ HIC 66 | 1.3
 A black circle in front of him with a burning ring. The light of the ring is on his white face.
 N Oh. | .9
 N A black hole. | .6
-N No wider than a big city. Heavier than ten Suns. | .7
+N No wider than a big city. Heavier than ten Suns. | .6
 N Your spoon goes first. | .8
 The spoon floats away, gets long and thin like a noodle, and is gone.
 N Then your tie. | .8
 His long red tie lifts and points at the black hole. Then the chair starts to slide.
-N Now would be a very good time to hiccup. | 1.6
-N Nothing. | 1.4
-N Still nothing. | 1.0
-N Cure three works. | 1.1
-N For the first time today, you do not want to be cured. | .7
-N Think. How do you GET the hiccups? | .5
+N Now would be a very good time to hiccup. | 1.5
+N Nothing. | 1.3
+N Cure three works. | .5
+N Congratulations. | .8
+N For the first time today, you do not want to be cured. | .6
+N Think. How do you GET the hiccups? | .4
 N The same way you got them this morning. | .3
-N Hot coffee. Too fast. | .4
-He drinks the whole cup in one go. The rocks around him are already turning into noodles.
-N One second. | .6
-N Two. | .7
+N June's coffee. Hot. Too fast. | .4
+He drinks the whole cup in one go. The rocks around him are already long and thin.
+N One second. | .5
+N Two. | .6
 HIC 67 | 1.6
 # 5 | THE BIG QUIET
 HIC 70 | 1.6
 Quiet. Our whole galaxy, seen from outside, fills the picture. He is very small in front of it.
 N Look behind you. | .8
-N That is our galaxy. All of it. | .8
-N Nobody has ever seen this. Every picture you know is a drawing. | .7
-N Everyone you ever met is in there somewhere. | .7
-N June is in there. | 1.3
+N That is our galaxy. All of it. | .6
+N No human has ever seen this. Every picture you know is a drawing. | .6
+N Everyone you ever met is somewhere in that light. June, too. | .7
+N And nobody knows where you are. | 1.2
 HIC 75 | .5
-N And from here, it gets strange. | .4
 N Light is slow. So when you look far away, you look into the past. | .5
 HIC 80 | .5
 Inside a round window of light we see the place where the cafe will be: a big dinosaur looks up.
 N Look back at Earth now, and there is no cafe. There are dinosaurs. | .6
 HIC 86 | .5
 The same round window. Only dust and a young light.
-N Now there is no Earth. | .5
-N It is not made yet. | .9
+N Now there is no Earth. It is not made yet. | .8
 HIC 87 | .0
 HIC 88 | .0
 HIC 89 | 1.4
+The round window goes black.
 # 6 | THE NAPKIN
 The first picture of the film again: black, chair, empty cup. The ball of air is smaller now.
 N So. This is where we started. | .7
-N No light from home has ever reached this place. It never will. | .7
-N Your cup is empty. The air does not smell of toast anymore. | .7
+N This far out, no light from home has ever come. And it never will. | .7
+N Your cup is empty. Your air does not smell of toast anymore. | .6
 HIC 90 | 1.1
-N You look at the napkin. | .4
-N On the left, the next hiccup. On the right, the way home. | .5
-N Next, two. Home, one. | .4
-N Next, four. Home, three. | .3
-N Next, eight. Home, seven. | .3
-N Next, sixteen. Home, fifteen. | .9
-His finger stops. He looks up, right at us. Then the two rows run down to numbers with 28 digits.
+N You look at the napkin. You kept score. | .4
+N How far is home. How big is the next hiccup. | .6
+One pair at a time, big, home on the left and next on the right. The camera goes slowly closer.
+N Home, one. Next, two. | .5
+N Home, three. Next, four. | .5
+N Home, seven. Next, eight. | .5
+N Home, fifteen. Next, sixteen. | 1.2
+His finger stops. He looks up, right at us. Silence, so the viewer can find it first.
 N Wait. | 1.1
-N The next one is always the whole way home. Plus one step. | .8
-N Not too far. Never too far. One step. | .9
-N You could have turned around at the black hole. At the Moon. In the very first minute. | .7
-We see the big mistake again, very short: he looks back at Earth, and turns away. The red arrow now bends to the cafe door.
+N The next hiccup is always exactly one step longer than the way home. | .9
+Two arrows, the same length. One is one chair longer. Only then, for one second, the real numbers with 28 digits: they end in 3 and 4.
+N Always. At the black hole. At the Moon. In the very first minute. | .7
+Very short: he looks back at Earth, and turns away. Now the red arrow ends right at the cafe.
 N You were always one hiccup from home. | 1.2
 # 7 | ONE MORE HICCUP
 N So turn around. But where is home? | .35
 N Every direction is black. | .55
-N Then you feel the chair in your back. | .4
-N It has not turned once since the cafe. | .4
-N Home is right behind it. | .5
+N If you turn the chair now, you will never find the way again. | .5
+N But the chair has not turned once since the cafe. | .4
+N So home is right behind it. | .6
 He climbs over the back of the chair and sits on it the wrong way round.
-N You sit on it backwards. One more hiccup. That is all you need. | 1.1
+N You do not turn the chair. You turn yourself. | .6
+N One more hiccup. That is all you need. | 1.1
 HALF | 1.3
 N Nothing. | .8
-N You hold your breath. You drink from an empty cup. You try to scare yourself. | .35
+N You hold your breath. You shake the empty cup. You even try to scare yourself. | .35
 W Boo. | .7
 HALF | .9
 The ball of air is now so small that his shoes are outside of it.
-N And there is not much air left. | .6
+N Your little ball of air is almost gone. | .6
 N You turn the napkin over. June wrote something there. | .45
 Close: June's round handwriting. "1 coffee. 2 dollars. Don't run away!"
 N One coffee. Two dollars. Don't run away. | .8
-N You are at the end of everything. | .4
-N And you did not pay. | .6
+N You flew past every star you know. You survived a black hole. | .4
+N And you still owe June two dollars. | .7
 LAUGH | .0
 HIC 91 | .4
 Everything backwards in three seconds: dust, dinosaurs, galaxy, black hole, old machine, Moon, clouds, road, door.
@@ -179,20 +174,18 @@ N June knows cure three. She is waiting to scare you. | .5
 N She is looking the wrong way. | .9
 W June? | .15
 SCREAM | 1.4
-N And the hiccups stop. | 1.6
-N Really. | 1.0
-J You were gone five minutes. And you didn't pay! | .7
-N You pay. | .3
-N You leave a very big tip. | .7
-N She brings you a new coffee. It is still hot. This time, you drink it slowly. | 1.2
+N And the hiccups stop. | 1.4
+N Really. | .9
+J You were gone five minutes. And you didn't pay! | .6
+He puts two dollars on the table.
+N Now June needs a coffee, too. | .3
+N The same coffee. Hot. Too fast. | .8
 JHIC 1 | 1.1
-June is one step nearer to the door. She still holds the coffee pot. She looks at her feet. She looks at him.
-N That was not you. | .9
-JHIC 2 | .8
-J Wexby...? | .7
-N A hiccup takes everything you can reach. | .6
-He gets up, takes his chair, and takes her hand.
-W Want to see the galaxy? | .8
-JHIC 3 | 1.8
-An empty cafe. The door swings. Two cups on the table, still steaming. On the wall, a clock. The end.
-N Eighty-nine hiccups from now, they will turn around. | 1.0
+June is one step nearer to the door, cup in her hand. She looks at her feet. She looks at him.
+N That was not you. | 1.0
+N But a hiccup takes everything you can reach. | .5
+He takes his chair, and he takes her hand.
+W Want to see the galaxy? | .7
+JHIC 2 | 1.6
+An empty cafe. The door swings. Two dollars on the table. The coffee is still hot.
+N Don't worry. You know the way home. | 1.0
