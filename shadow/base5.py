@@ -46,7 +46,18 @@ def yard():
     S(hangar, 0, -60, 12, 62); S(hangar, 1, -66, -24, 80); S(hangar, 0, 72, 4, -72, 1.); S(hut, 0, 40, 27, 8); S(hut, 1, 64, 30, -4); S(hut, 1, -39, 30, -6); S(dish, 0, 49, 9, 28); S(watert, 0, -36, 17, 24); S(mast, 0, -30, 58); S(mast, 0, 52, 66)
     for i, x, y, rz in ((1, -13.5, 30, 200), (1, -18, 31, 196), (0, 11.5, 31.5, 160), (0, 26, 20, 120), (1, 30.5, 13, 95), (0, -27, 9, 250), (1, -46, 2, 330)): S(truck, i, x, y, rz)
     [S(flood, 0, x, 35.6, 0) for x in (-52, -36, -21, 21, 36, 52)]; [S(crates, i % 3, x, y, rz) for i, (x, y, rz) in enumerate(((24, 29, 10), (-29, 25, 70), (33, 20, -40), (-47, 20, 20), (55, 18, 0)))]
-    back(S)
+    back(S); rg = np.random.default_rng(71)
+    for i in range(190):   # along the road to the city: bushes, stones, cactuses, signs
+        y = 46 + 500 * rg.random() ** 1.3; x = float(road(y)) + (-1, 1)[i % 2] * (8 + 75 * rg.random() ** 1.6); z = float(gz(x, y))
+        if abs(x - float(road(y)) - 8.5) < 1.2: continue
+        if i % 7 == 0: copy(shape(f"cact{i % 4}", (lambda q: lambda: cactus(q))(i % 4)), (x, y, z), rg.uniform(0, 360), rg.uniform(.8, 1.4), name="cactus")
+        elif i % 7 == 3: put(("rock_07", "boulder_01")[i % 2], (x, y, z - .15), rg.uniform(0, 360), rg.uniform(.8, 2.6))
+        else: put(("shrub_02", "shrub_03", "shrub_04")[i % 3], (x, y, z - .05), rg.uniform(0, 360), rg.uniform(.9, 1.9))
+    for y in (70, 150, 240, 340, 450): S(rsign, 0, float(road(y)) - 6.5, y, 180); S(rsign, 1, float(road(y + 30)) + 6.2, y + 30, 0)
+def rsign(i):   # a sign at the road. Its face looks to -y
+    st_ = flat_("steel", "#7d848a", .45, .7); yl = flat_("sgn", "#e3a51d", .5); dk = flat_("dkm", "#30353a", .5, .5); cyl((0, 0, -.5), (0, 0, 2.7), .05, st_, seg=8); a = .62
+    for q, m, y in ((1., dk, -.06), (.88, yl, -.08)): mesh("sg", [(0, y, 2.3 + a * q), (-a * q, y, 2.3), (0, y, 2.3 - a * q), (a * q, y, 2.3)], F=[(0, 1, 2, 3)], mat=m, smooth=False)
+    box_((-.05, -.10, 2.1), (.05, -.09, 2.55), dk, 0); box_((-.05, -.10, 1.95), (.05, -.09, 2.03), dk, 0)
 def ctower(i):   # the tower that watches the runway: a neck of concrete and a round room of glass
     co = flat_("conc", "#a39a8c", .9); st_ = flat_("steel", "#7d848a", .45, .7); wm = lamp_("hgw", "#ffc27a", 2.6); rd = lamp_("hgr", "#ff3a22", 5.); box_((-6, -4, -2), (6, 4, 4), co, .08); [box_((x - .8, s * 4.02 - .03, 1.4), (x + .8, s * 4.02 + .03, 2.7), wm, 0) for x in (-4.2, -1.4, 1.4, 4.2) for s in (-1, 1)]
     spin((0, 0, 4), [(2.3, 0), (1.8, 1.5), (1.8, 11), (3.6, 13), (4.1, 13.2), (4.1, 13.7), (3.5, 13.7)], co, 40); [box_((-.35, s * 1.84 - .04, 6 + 2.6 * k), (.35, s * 1.84 + .04, 7.1 + 2.6 * k), wm, 0) for k in range(3) for s in (-1, 1)]; spin((0, 0, 17.7), [(3.3, 0), (3.9, 2.4)], lamp_("ctg", "#ffb05a", 1.3), 40); [cyl((3.33 * math.cos(a), 3.33 * math.sin(a), 17.7), (3.95 * math.cos(a), 3.95 * math.sin(a), 20.1), .08, st_, seg=6) for a in np.arange(0, TAU, TAU / 14)]

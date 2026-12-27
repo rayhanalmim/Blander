@@ -40,7 +40,7 @@ def fence():
         if x + 3 in X:
             z0, z1 = g(x), g(x + 3); mesh("lnk", [(x, FY, z0), (x + 3, FY, z1), (x + 3, FY, z1 + 3.05), (x, FY, z0 + 3.05)], F=[(0, 1, 2, 3)], mat=m_link(), uv=[(x, 0), (x + 3, 0), (x + 3, 3), (x, 3)], smooth=False); [cyl((x, FY + .14 * j, z0 + 3.1 + .15 * j), (x + 3, FY + .14 * j, z1 + 3.1 + .15 * j), .014, st_, seg=5) for j in range(4)]; cyl((x, FY, z0 + 3.05), (x + 3, FY, z1 + 3.05), .025, st_, seg=6)
     for x in (-34.5, -16.5, 13.5, 31.5): z = g(x); box_((x - .8, FY - .09, z + 1.1), (x + .8, FY - .05, z + 2.3), yl, .01); board((x, FY - .11, z + 1.7), .95, .95, m_sign("#15120a"))
-    for s in (-1, 1): x = gx + s * 5.4; box_((x - .3, FY - .3, g(x) - .3), (x + .3, FY + .3, g(x) + 3.6), st_, .03); ball("lampg", (x, FY, g(x) + 3.85), .20, m_glow("#ffd9a0", 2.2), 24)
+    for s in (-1, 1): x = gx + s * 5.4; box_((x - .3, FY - .3, g(x) - .3), (x + .3, FY + .3, g(x) + 3.6), st_, .03); ball("lampg", (x, FY, g(x) + 3.85), .20, __import__("city3").lamp_("gate", "#ffd9a0", 2.2), 24)
     for x in (gx - 15, gx + 17): tower3((x, FY + 5.5, g(x)))
 def tower3(at):
     x, y, z = at; st_ = m_metal("#6f7680", .4); dk = m_metal("#39404a", .45); gl = plain_("#0d1a22", .06, 0., 1.)
@@ -99,6 +99,7 @@ def move(p, t, d, C, hd):
         e = p.get("sunh", 5.); k = min(1., max(0., (e + 1.5) / 4)); world("belfast_sunset_puresky", rot=ROT["belfast_sunset_puresky"], light=.10 + .34 * k, show=.35 + .55 * k, sat=1.25, tint=(1.12, .84, .74, 1)); e > -1 and sun((.05, 1, -math.tan(math.radians(max(1.2, e)))), 4.6 * k, (1, .46, .20), .6); e > -3 and redsun(e, k=k); fog(C, [(260, .10), (560, .16), (1100, .30), (1900, .42)], (.86 * (.25 + .75 * k), .40 * (.25 + .75 * k), .24 * (.3 + .7 * k)))
     if tod == "night":
         k = p.get("amb", 1.); world("qwantani_night_puresky", rot=1.0, light=.10 * k, show=.35 * k, sat=1.1, tint=(.45, .55, 1.3, 1)); p.get("storm") is not None and lantern.swirl(C, t, p["storm"], p.get("stormz", 210.), p.get("eye", .2)); hot = dict(key=(1., .60, .30), rim=(.35, .5, 1.)); W = .10 * k; fog(C, [(40, .15), (120, .25), (400, .45)], (.006, .008, .020))
+    if p.get("upsun"): x, y, z, e = p["upsun"]; l = bpy.data.lights.new("upsun", "POINT"); l.energy = e; l.color = (1, .60, .28); l.shadow_soft_size = 1.2; o = bpy.data.objects.new("upsun", l); bpy.context.scene.collection.objects.link(o); o.location = (x, y, z)   # the small sun lights the land from above
     if tod in ("noon", "morn"):
         n_ = tod == "noon"; world("kloofendal_43d_clear_puresky" if n_ else "kloofendal_48d_partly_cloudy_puresky", rot=ROT["kloofendal_48d_partly_cloudy_puresky"] + .5, light=.75, show=.95, sat=1.15, tint=(1., .99, .97, 1) if n_ else (1.08, .96, .86, 1)); sun((.02, .05, -1) if n_ else (.62, .50, -.52), 5.4 if n_ else 4.2, (1, .95, .86) if n_ else (1, .84, .62), .6); fog(C, [(420, .08), (900, .16), (1700, .30)], (.80, .74, .70)); hot = dict(key=(1., .94, .86), rim=(1., .95, .88))
     lastdoor()
@@ -111,9 +112,9 @@ def move(p, t, d, C, hd):
 def kneelers(p, t):   # the guards in the sand, without helmets of fear: a big half circle around him. kneel 1 .. 0 stand up
     k = p["kneel"]; ids = ("guard", "guard2")
     for j in range(p.get("n", 84)):
-        row = j % 4; a = -1.25 + 2.5 * ((j // 4) + .5 * (row % 2)) / (p.get("n", 84) / 4 - 1); r = p.get("r0", 6.5) + row * 2.1; x, y = r * math.sin(a), r * math.cos(a) * (-1 if p.get("behind") else 1) + p.get("ky", 0.); w = min(1, max(0, (1 - k) * 1.8 - .8 * ((j * 37) % 100) / 100)); q = round(w * 4) / 4; copy(press(ids[j % 2], "kneel", q)[0] if q < 1 else press(ids[j % 2], "stand", 0.)[0], (x, y, float(gz(x, y))), math.degrees(math.atan2(x, -y)) * -1 + (0 if y > 0 else 0) + 4 * math.sin(j * 2.3), 1. + .03 * math.sin(j * 5.1))
+        row = j % 4; a = -1.25 + 2.5 * ((j // 4) + .5 * (row % 2)) / (p.get("n", 84) / 4 - 1); r = p.get("r0", 6.5) + row * 2.1; x, y = r * math.sin(a), r * math.cos(a) * (-1 if p.get("behind") else 1) + p.get("ky", 0.); w = min(1, max(0, (1 - k) * 1.8 - .8 * ((j * 37) % 100) / 100)); q = round(w * 4) / 4; copy(press(ids[j % 2], "kneel", q)[0] if q < 1 else press(ids[j % 2], "stand", 0.)[0], (x, y, float(gz(x, y))), math.degrees(math.atan2(-x, y)) + 4 * math.sin(j * 2.3), 1. + .03 * math.sin(j * 5.1))
 def folk3(p, t):   # the people of the city of masks see the sky. They stand in the sand and wave
     ids = ("man1", "wom1", "man2", "wom2", "mother"); rg = np.random.default_rng(5); c = p["folk"]
     for i in range(p.get("fn", 60)):
-        x, y = c[0] + rg.uniform(-c[2], c[2]), c[1] + rg.uniform(-c[3], c[3]); u = (t * .8 + rg.random()) % 1; wv = i % 3 == 0; copy(press(ids[i % 5], "wave" if wv else "stand", int(u * 6) / 6 if wv else 0.)[0], (x, y, float(gz(x, y))), math.degrees(math.atan2(x - 0, -(y - 0))) * -1 + rg.uniform(-14, 14), rg.uniform(.94, 1.05))
+        x, y = c[0] + rg.uniform(-c[2], c[2]), c[1] + rg.uniform(-c[3], c[3]); u = (t * .8 + rg.random()) % 1; wv = i % 3 == 0; copy(press(ids[i % 5], "wave" if wv else "stand", int(u * 6) / 6 if wv else 0.)[0], (x, y, float(gz(x, y))), math.degrees(math.atan2(-x, y)) + rg.uniform(-14, 14), rg.uniform(.94, 1.05))
 ROT = {"belfast_sunset_puresky": .914, "kloofendal_48d_partly_cloudy_puresky": .976}
