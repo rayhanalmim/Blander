@@ -60,10 +60,18 @@ def seahall(d):
         a = (q - 4) * .30; me = shape("farwall", farwall); o = copy(me, (330 * math.sin(a), 330 * math.cos(a), -120), -math.degrees(a), name="farwall")
     balcony(); light0_((.10, .42, .52), .22)
 def light0_(col, k): w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); n.end(n("Background", Color=(*col, 1), Strength=k))
-def farwall():
-    dk = plain_("#16303a", .6); li = m_glow("#ffcf7a", 7.); rg = np.random.default_rng(5); box_((-52, 0, 0), (52, 6, 330), dk, 0)
-    for z in range(8, 320, 13): box_((-52, -3, z), (52, 0, z + 2.5), dk, 0); [box_((x, -.6, z + 5), (x + 1.6, .2, z + 8), li, 0) for x in rg.uniform(-50, 49, 5)]
-    [box_((x - 2, -6, 0), (x + 2, 0, 330), dk, 0) for x in (-50, -17, 17, 50)]
+def farwall():   # the other side of the great shaft: floors with galleries, groups of round-topped windows, big ribs, round doors with a ring of light
+    dk = plain_("#1c4250", .55); md = plain_("#2f6674", .45); rg = np.random.default_rng(5); L = [m_glow(c, k) for c, k in (("#ffcf7a", 4.), ("#ffb45a", 2.2), ("#ffd99a", 1.1))]; off_ = plain_("#0c2029", .2); box_((-52, 0, 0), (52, 6, 330), dk, 0); arch = [(-.55, 0), (.55, 0), (.55, 1.5)] + [(.55 * math.cos(a), 1.5 + .55 * math.sin(a)) for a in np.linspace(.3, math.pi - .3, 6)] + [(-.55, 1.5)]
+    for q, z in enumerate(range(8, 320, 13)):
+        box_((-52, -3.4, z), (52, 0, z + 1.1), md, 0); box_((-52, -3.5, z + 2.4), (52, -3.3, z + 2.7), md, 0); [box_((x, -3.45, z + 1.1), (x + .16, -3.35, z + 2.5), md, 0) for x in np.arange(-51, 52, 2.6)]; box_((-52, -3.2, z - .5), (52, -2.9, z - .3), L[1] if q % 3 == 0 else md, 0)
+        for x0 in np.arange(-46, 47, 8.4):
+            if abs(abs(x0) - 17) < 3 or rg.random() < .30: continue
+            k = int(rg.integers(2, 5)); on = rg.random() < .62; m = L[int(rg.integers(3))]
+            for e in range(k): x = x0 + (e - (k - 1) / 2) * 1.55; mesh("fwin", [(x + a, -.12, z + 4.2 + b * 1.25) for a, b in arch], F=[tuple(range(len(arch)))], mat=m if on and rg.random() < .85 else off_, smooth=False)
+            box_((x0 - k * .8, -.5, z + 3.8), (x0 + k * .8, 0, z + 4.1), md, 0)
+    for x in (-50, -17, 17, 50): box_((x - 2, -6, 0), (x + 2, 0, 330), md, 0); [box_((x - 2.6, -6.6, z + 5), (x + 2.6, 0, z + 6.2), dk, 0) for z in range(8, 320, 26)]
+    for x, z in ((0, 66), (0, 144), (33, 105), (-33, 183), (0, 222)):
+        for r0, r1, y, m in ((7.4, 6.2, -3.9, md), (6.2, 5.8, -4.0, L[0]), (5.8, .01, -3.8, off_)): a = np.linspace(0, TAU, 49); mesh("fdoor", [(x + r * math.cos(b), y, z + r * math.sin(b)) for r in (r0, r1) for b in a], F=[(i, i + 1, 50 + i, 49 + i) for i in range(48)], mat=m, smooth=False)
 def tree(v=0):   # a small pine of our own: many ragged skirts of needles
     def f():
         rg = np.random.default_rng(20 + v); P = []; F = []; m = 26; H_ = 9.; g = once("needle", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n("TexNoise", Vector=n.obj(), Scale=1.6, Detail=6.).outputs[0], lin("#2f6b35"), lin("#8fb84a")), Roughness=.85, Normal=n("Bump", Strength=.7, Distance=.1, Height=n("TexNoise", Vector=n.obj(), Scale=9., Detail=5.).outputs[0]).outputs[0])))(N("needle"))); cyl((0, 0, -1), (0, 0, H_ * .8), .28, plain_("#5a4030", .9), .06, 8)

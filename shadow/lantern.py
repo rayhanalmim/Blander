@@ -92,7 +92,7 @@ def petals(t, n=170, y1=34.):   # paper snow
 def street_move(p, t, d, C, hd):
     day = p.get("day", 0.); import places3 as p3; k = p.get("city", 1.); citylight(k * (1 - .8 * day))
     if day: world("kloofendal_48d_partly_cloudy_puresky", rot=1.1, light=.75, show=.9, sat=1.15, tint=(1.05, .96, .86, 1)); sun((-.55, -.75, -.42), 4., (1, .80, .56), 1.)
-    else: nightsky(.30); swirl(C, t, 0., 240.); [area("lanl", (0, y, 5.2), (0, y, 0), 3.2, (1., .50, .22), 620 * k) for y in (-3, 4, 11, 19, 28, 38)]; area("towl", (0, 58, 3), (0, 78, 34), 7., (1., .52, .30), 26000 * k); area("towb", (-34, 40, 40), (0, 78, 30), 14., (.42, .55, 1.), 30000); area("moon", (-22, -8, 34), (0, 14, 0), 8., (.40, .58, 1.), 9000 + 60000 * max(0., .5 - k)); k < .4 and area("moon2", (3, 40, 20), (0, 6, 0), 6., (.42, .56, 1.), 14000 * (.4 - k))   # when the lanterns are out only the moon is left
+    else: nightsky(.30); swirl(C, t, 0., 240.); [area("lanl", (0, y, 5.2), (0, y, 0), 3.2, (1., .50, .22), 620 * k) for y in (-3, 4, 11, 19, 28, 38)]; area("towl", (0, 58, 3), (0, 78, 34), 7., (1., .52, .30), 15000 * k); area("towb", (-34, 40, 40), (0, 78, 30), 14., (.42, .55, 1.), 30000); area("moon", (-22, -8, 34), (0, 14, 0), 8., (.40, .58, 1.), 9000 + 60000 * max(0., .5 - k)); k < .4 and area("moon2", (3, 40, 20), (0, 6, 0), 6., (.42, .56, 1.), 14000 * (.4 - k))   # when the lanterns are out only the moon is left
     if p.get("folk"): dancers(p, t)
     if p.get("petals", 1.): petals(t)
     if p.get("dark"):   # the lanterns behind him go out one after another: a dark hand of shadow on the ground

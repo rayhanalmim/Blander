@@ -1,5 +1,5 @@
 """The sea: the triangle that is a crown, the coast with the dark hand, the beach at evening. Also the Earth from space with its lights, and the night above the clouds."""
-from stage import *; from stage import _m; import halls, math, rich
+from stage import *; from stage import _m; import halls, math, rich, wild
 from halls import shape
 from scipy import ndimage
 import mathutils
@@ -19,7 +19,7 @@ def falls(at, t, k, r=R_ * 1.05, h=20.):   # water that runs off the crown
 def spray(C, L, k, col=(.62, .72, .80)): from far import blob, cards; rt, up = Vector(C.col[0][:3]), Vector(C.col[1][:3]); hidden(cards("spray", blob(1.4), [(Vector(p), rt * w, up * h, col) for p, w, h in L], k))
 SKY3 = {"eve": ("belfast_sunset_puresky", .55, .9, (1.05, .82, .78, 1)), "night": ("qwantani_night_puresky", .30, .6, (.55, .65, 1.3, 1)), "noon": ("kloofendal_43d_clear_puresky", .8, .95, (1, 1, 1, 1)), "dusk": ("qwantani_dusk_2_puresky", .55, .9, (1.05, .92, .95, 1))}
 def sky3(p):
-    import desert; tod = p.get("tod", "eve"); f, l, s, c = SKY3[tod]; k = p.get("day", 1.); world(f, rot=p.get("skyrot", desert.ROT.get(f, 0.)), light=l * k, show=s * k, sat=1.15, tint=c)
+    import desert; tod = p.get("tod", "eve"); f, l, s, c = SKY3[tod]; k = p.get("day", 1.); n = world(f, rot=p.get("skyrot", desert.ROT.get(f, 0.)), light=l * k, show=s * k, sat=1.15, tint=c); tod == "eve" and wild.dusk(n, 1., .05, .9 * k, (p.get("sunx", .16), 1, .05) if p.get("sunh") is not None else None)
 def tri_make(d): pass
 def tri_move(p, t, d, C, hd):
     if p.get("tod") == "noon": import beach; beach.horizonclouds()
@@ -77,7 +77,7 @@ def space_move(p, t, d, C, hd):
     for v in list(SP):
         try: v.outputs[0].default_value = p.get("front", 9.)
         except ReferenceError: SP.remove(v)
-    fw, up_ = -Vector(C.col[2][:3]), Vector(C.col[1][:3]); far.stars(.5, 1., way=.34, to=(fw, up_)); q = C.translation + fw * 900 + Vector(C.col[0][:3]) * 330 + up_ * 170; hidden(ball("moon3", q, 26., once("moon3", lambda: (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n("TexNoise", Vector=n.scale(n.obj(), .05), Scale=1., Detail=8.).outputs[0], .35, .7), (.95, .96, 1., 1), (.50, .55, .68, 1)), Strength=1.2)))(N("moon3"))), 64)); area("fillE", C.translation + up_ * 60, (0, 0, 0), 90., (.45, .62, 1.), 9e5); a = p.get("sunaz", 1.2); sun((-math.sin(a), math.cos(a), -.12), 4.4, (1, .93, .84), .5); hidden(ball("air", (0, 0, 0), 61.2, far.haze(60., 61.2, .55), 256))
+    fw, up_ = -Vector(C.col[2][:3]), Vector(C.col[1][:3]); far.stars(.5, 1., way=.34, to=(fw, up_)); q = C.translation + fw * 900 + Vector(C.col[0][:3]) * 330 + up_ * 170; hidden(ball("moon3", q, 26., once("moon3", lambda: (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n("TexNoise", Vector=n.scale(n.obj(), .05), Scale=1., Detail=8.).outputs[0], .35, .7), (.95, .96, 1., 1), (.50, .55, .68, 1)), Strength=1.2)))(N("moon3"))), 64)); area("fillE", C.translation + up_ * 60, (0, 0, 0), 90., (.45, .62, 1.), 1.1e5); a = p.get("sunaz", 1.2); sun((-math.sin(a), math.cos(a), -.12), 4.4, (1, .93, .84), .5); hidden(ball("air", (0, 0, 0), 61.2, far.haze(60., 61.2, .55), 256))
 # ---- above the clouds, in the middle of the night
 def clouds_make(d): import beach; beach.cloudsea()
 def clouds_move(p, t, d, C, hd):
