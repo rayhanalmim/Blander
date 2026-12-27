@@ -30,8 +30,13 @@ def bus(at, rz, old=0., tilt=0.):   # old 0 new .. 1 a thousand years
         o = copy(shape("busold", oldbus), at, rz, 1., "busold"); o.matrix_world = Matrix.Translation(Vector(at) - Vector((0, 0, .42 * old + .02))) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(7 * old), 4, "Y") @ Matrix.Rotation(math.radians(-3 * old), 4, "X") @ Matrix.Scale(1.004, 4); sa = m_sandw()
         for x, y, r, h in ((1.9, -2.5, 2.4, .8), (-1.8, 2.0, 2.8, 1.0), (.4, 6.1, 2.0, .7), (-.5, -6.2, 2.2, .6)): c, s = math.cos(math.radians(rz)), math.sin(math.radians(rz)); q = ball("drift", (at[0] + x * c - y * s, at[1] + x * s + y * c, at[2] - .1), 1., sa, 40); q.scale = (r * 1.2, r, h * old)
 def m_grain(k=6.): return once(f"grain{k}", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=lin("#f0b23c"), Metallic=.7, Roughness=.2, Emission_Color=(1., .55, .12, 1), Emission_Strength=k)))(N("grain")))
-def grain(at, s=.006, k=1.):   # one golden grain: one day. It shines by itself
-    ic = [(0, 0, 1), (.9, 0, .1), (.28, .86, .1), (-.72, .53, .1), (-.72, -.53, .1), (.28, -.86, .1), (0, 0, -.8)]; o = mesh("grain", [tuple(np.array(q) * s) for q in ic], tri=[(0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 5), (0, 5, 1), (6, 2, 1), (6, 3, 2), (6, 4, 3), (6, 5, 4), (6, 1, 5)], mat=m_grain(), smooth=False); o.matrix_world = Matrix.Translation(at); return o
+def grain(at, s=.006, k=1.):   # one golden grain: one day. A small round nugget with soft dents. It shines by itself
+    def f():
+        n, m = 40, 24; rg = np.random.default_rng(8); D = rg.normal(0, 1, (9, 3)); D /= np.linalg.norm(D, axis=1)[:, None]; P = []
+        for a in range(m + 1):
+            for b in range(n): q = np.array((math.sin(math.pi * a / m) * math.cos(TAU * b / n), math.sin(math.pi * a / m) * math.sin(TAU * b / n), math.cos(math.pi * a / m))); P.append(tuple(q * (1 - .16 * sum(math.exp(-((1 - q @ d) / .10) ** 2) for d in D)) * (1., .86, .92)))
+        mesh("grain", P, F=[(a * n + b, a * n + (b + 1) % n, (a + 1) * n + (b + 1) % n, (a + 1) * n + b) for a in range(m) for b in range(n)], mat=m_grain(2.2), smooth=True)
+    return copy(shape("nugget", f), at, .6, s, "grain")
 def glow(C, at, r, col=(1., .62, .20), k=1.): rt = Vector(C.col[0][:3]); up = Vector(C.col[1][:3]); return hidden(cards("gglow", blob(2.4), [(Vector(at), rt * r, up * r, col)], k))
 def flow(C, t, path, w=1., n=1500, v=.25, s=.012, k=1., seed=3, spread=2.):   # golden grains fly along a way (Blender points). w: how wide, v: speed in ways per second, k: 0..1 how far it has come
     L, q = sn.smoothway(path, 200); rg = np.random.default_rng(seed); u = (rg.random(n) + t * v * rg.uniform(.7, 1.3, n)) % 1; ok = u < k; i = (u * (len(L) - 1)).astype(int); a = rg.uniform(0, TAU, n) + t * rg.uniform(.5, 2., n); r = w * rg.random(n) ** .6 * (.15 + u * spread) / (1 + spread) * 2; P = L[i] + np.stack([r * np.cos(a), r * np.sin(a) * .5, r * np.sin(a)], 1) + rg.normal(0, .05 * w, (n, 3)); P, S_ = P[ok], (s * rg.uniform(.5, 1.6, n))[ok]
