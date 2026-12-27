@@ -3,7 +3,7 @@ from giza import *; from clay import *; import clay
 from cat import cord, colour
 import people as pp, world as wd
 pp.CAST.update({
-    "boy": dict(gender=1, age=.158, muscle=.40, weight=.42, height=.42, race=(.30, .25, .60), skin="young_caucasian_male", light=.80, hair="cortu_short_messy_hair", brows="eyebrow008", eyes=.50, eye=1.0, head=1.62, clothes=["mindfront_kimono", "shoes02"], paint={"kimono": (.11, .22, 3.6), "messy": (None, .5, .42)}, shape={"head-round": .6, "nose-volume-decr": .8, "nose-scale-vert-decr": .7, "nose-scale-depth-decr": .5, "nose-point-up": .5, "chin-height-decr": .4, "chin-jaw-drop-decr": .3, "l-cheek-volume-incr": .45, "r-cheek-volume-incr": .45, "mouth-scale-horiz-decr": .25, "mouth-angles-up": .5, "eyebrows-trans-up": .9}, mood={"mouth-corner-puller": .3, "eyebrows-left-inner-up": .4, "eyebrows-right-inner-up": .4}),
+    "boy": dict(own=1, gender=1, age=.158, muscle=.40, weight=.42, height=.42, race=(.30, .25, .60), skin="young_caucasian_male", light=.80, hair="cortu_short_messy_hair", brows="eyebrow008", eyes=.50, eye=1.0, head=1.62, clothes=["mindfront_kimono", "shoes02"], paint={"kimono": (.11, .22, 3.6), "messy": (None, .5, .42)}, shape={"head-round": .6, "nose-volume-decr": .8, "nose-scale-vert-decr": .7, "nose-scale-depth-decr": .5, "nose-point-up": .5, "chin-height-decr": .4, "chin-jaw-drop-decr": .3, "l-cheek-volume-incr": .45, "r-cheek-volume-incr": .45, "mouth-scale-horiz-decr": .25, "mouth-angles-up": .5, "eyebrows-trans-up": .9}, mood={"mouth-corner-puller": .3, "eyebrows-left-inner-up": .4, "eyebrows-right-inner-up": .4}),
     "eg1": dict(gender=1, age=.5, muscle=.5, weight=.45, height=.52, race=(.25, .25, .6), skin="young_caucasian_male", light=.66, hair="short04", brows="eyebrow012", eyes=.3, clothes=["mindfront_kimono", "shoes02"], paint={"kimono": (.11, .15, 3.8), "short04": (None, .4, .35)}),
     "eg2": dict(gender=0, age=.5, muscle=.4, weight=.45, height=.50, race=(.25, .25, .6), skin="young_caucasian_female", light=.68, hair="toigo_blunt_bob_with_bangs", brows="eyebrow002", eyes=.3, clothes=["mindfront_kimono", "shoes02"], paint={"kimono": (.50, 1.2, 1.7), "bob": (.06, .5, .25)}),
     "eg3": dict(gender=1, age=.72, muscle=.45, weight=.66, height=.48, race=(.25, .25, .6), skin="middleage_caucasian_male", light=.66, hair="short02", brows="eyebrow012", eyes=.3, clothes=["mindfront_kimono", "shoes02"], paint={"kimono": (.10, .9, 2.4), "short02": (None, .3, .4)}),
@@ -32,8 +32,15 @@ def mask(M):   # M: where, how it is turned, how big
     cord([w(.075 * math.sin(a), -1.095, .81 - .075 * math.cos(a)) for a in np.linspace(-1., 1., 9)], .012 * s, plain_("#5a2f08", .4), "smile", 6); [setattr(ball("se", w(q * .055, -1.09, .855), .015 * s, plain_("#5a2f08", .4), 10), "name", "se") for q in (-1, 1)]   # a small sun with a smile: the same as on every note
     cyl(w(0, -.83, -.80), w(0, -.92, -1.38), .085 * s, bl, .115 * s, 24); [cyl(w(0, -.83 - .09 * u, -.80 - .58 * u), w(0, -.83 - .09 * u - .008, -.80 - .58 * u - .05), (.092 + .030 * u) * s, gd, None, 24) for u in np.linspace(.0, .92, 6)]
 def mask(M): import pharaoh; pharaoh.mask(M @ Matrix.Scale(1.18, 4))   # the better one
-def headM(P):   # the place and the turn of the head
+def headM0(P):   # the place and the turn of the head
     bpy.context.view_layer.update(); r = P["rig"]; b = r.pose.bones["head"]; R = r.matrix_world.to_3x3().normalized() @ (b.matrix.to_3x3().normalized() @ r.data.bones["head"].matrix_local.to_3x3().normalized().inverted()); e = next(o for o in P["all"] if "high-poly" in o.name); q = e.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = q.to_mesh(); c = Vector(np.array([tuple(q.matrix_world @ v.co) for v in me.vertices]).mean(0)); q.to_mesh_clear(); return Matrix.Translation(c) @ R.to_4x4()
+def headM(P):   # the boy has our own head: his built-in one is made tiny and hides inside
+    if P["c"].get("own") is None: return headM0(P)
+    r = P["rig"]; b = r.pose.bones["head"]; bpy.context.view_layer.update()
+    if "o0" not in P: M = headM0(P); P["o0"] = M.to_3x3().inverted() @ (M.translation - r.matrix_world @ b.head) / r.scale[0]; P["c"]["head"] = .02; b.scale = (.02,) * 3; bpy.context.view_layer.update()
+    R = r.matrix_world.to_3x3().normalized() @ (b.matrix.to_3x3().normalized() @ r.data.bones["head"].matrix_local.to_3x3().normalized().inverted()); return Matrix.Translation(r.matrix_world @ b.head + R @ (P["o0"] * r.scale[0])) @ R.to_4x4()
+def kidhead(P, md, t, face=True, look=(0., 0.)):   # his head, his neck and his plait
+    import boy; H = headM(P); s = P["rig"].scale[0] * boy.HR; M = H @ Matrix.Translation((0, .135 * P["rig"].scale[0], .030 * P["rig"].scale[0])) @ Matrix.Scale(s, 4); boy.head(M, md, t, look, face); face and boy.plait(M); r = P["rig"]; n = r.matrix_world @ r.pose.bones["neck01"].head; cyl(tuple(n), tuple(M @ Vector((0, .10, -.55))), .052 * r.scale[0], boy.m_kid0(), .055 * r.scale[0], 20); return M
 def on_head(P, up=0., s=.158):   # the mask on his head. up: 0 on .. it sits a little crooked, because it is too big
     H = headM(P); mask(H @ Matrix.Translation((0, .125 - .02 * up, -.005 + .35 * up)) @ Matrix.Rotation(math.radians(3 - 25 * up), 4, "X") @ Matrix.Rotation(math.radians(2.5), 4, "Y") @ Matrix.Scale(s * P["rig"].scale[0], 4))
 def drape(P):   # what he wears, to lay things on it
@@ -67,13 +74,10 @@ def collar(P, big=1., belt=True):   # a wide collar that lies on the shoulders, 
 def m_boyrobe():   # white linen in thin folds
     def f(): n = N("brobe"); p = n.obj(); x, y, z = n.xyz(p); a = n.math("ARCTAN2", x, y); w = n("TexNoise", Vector=n.scale(p, (7., 7., 1.5)), Scale=1., Detail=4.).outputs[0]; s = n.math("SINE", n.math("ADD", n.math("MULTIPLY", a, 58.), n.math("MULTIPLY", w, 5.))); return n.end(n("BsdfPrincipled", Base_Color=n.mix(n.rng(s, -1., .3), lin("#cbb68e"), lin("#fbf4e4")), Roughness=.75, Sheen_Weight=.3, Subsurface_Weight=.08, Subsurface_Scale=.01, Normal=n("Bump", Strength=.55, Distance=.006, Height=s)))
     return once("brobe", f)
-def lock(P):   # the hair of a royal child: one thin plait at the side, with golden rings
+def robe(P):   # white linen instead of the cloth of the kimono
     for o in P["all"]:
         if "eyelash" in o.name: o.scale = (0, 0, 0)
         if "kimono" in o.name and o.data.materials[0] != m_boyrobe(): o.data.materials.clear(); o.data.materials.append(m_boyrobe())
-    H = headM(P); s = P["rig"].scale[0]; L = [H @ (Vector((-.112 - .018 * math.sin(u * 3.), .035 + .02 * u, .06 - .22 * u)) * s) for u in np.linspace(0, 1, 26)]; dk = m_hair((.010, .008, .008, 1), .3); dk2 = plain_("#17110e", .45, 0., .3)
-    for q in range(3): cord([tuple(p + (H.to_3x3() @ Vector((.009 * math.cos(i * .95 + q * 2.09), .009 * math.sin(i * .95 + q * 2.09), 0))) * s) for i, p in enumerate(L)], .0105 * s, dk2, "plait", 8)
-    for i in (3, 21): cord([tuple(L[i] + (H.to_3x3() @ Vector((.020 * math.cos(a), .020 * math.sin(a), 0))) * s) for a in np.linspace(0, TAU, 16)], .006 * s, m_gold(.15), "ring", 8)
 POSES = {}
 def p_sit(P, k): two(P, (.30, -.55, -.72), (-.05, -1, .05), (0, -1, -.2), 30); pp.turn(P, "head", 2, 0, 0)
 def p_jar(P, k): legs(P, .05); two(P, (.20, -.42, -.85), (-.52, -.95, .10), (-.5, -.6, .25), 25); pp.turn(P, "head", 16, 0, 0)   # both arms round something
