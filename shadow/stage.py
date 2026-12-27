@@ -162,6 +162,8 @@ def tiny(at, face, k=1., r=.062, lid=1., mouth="o", sad=0., t=0., lamp=True, asl
     if lamp: l = bpy.data.lights.new("tinylamp", "POINT"); l.energy = 14 * k * shine * (.93 + .07 * wv); l.color = (1, .56, .22); l.shadow_soft_size = r; o = bpy.data.objects.new("tinylamp", l); bpy.context.scene.collection.objects.link(o); o.location = at; return o
 def glowtube(q, r, col, k=1.1):   # soft light around a line: one tube, bright in its middle, nothing at its edge
     P = np.array([tuple(p) for p in q], float); m = 14
+    w_ = min(41, len(P) // 3 * 2 - 1)
+    if w_ >= 5: e = w_ // 2; Pp = np.concatenate([2 * P[:1] - P[1:e + 1][::-1], P, 2 * P[-1:] - P[-e - 1:-1][::-1]]); h = np.hanning(w_ + 2)[1:-1]; h /= h.sum(); P = np.stack([np.convolve(Pp[:, i], h, "valid") for i in range(3)], 1)[::6]
     if len(P) < 3: return
     T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; A = np.cross(T, (.13, .21, .97)); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]; B = np.cross(T, A); w = r * np.minimum(1, np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) / 6 + .02)[:, None, None]
     c = np.linspace(0, TAU, m, endpoint=False); Q = P[:, None] + w * (A[:, None] * np.cos(c)[None, :, None] + B[:, None] * np.sin(c)[None, :, None])
@@ -171,7 +173,7 @@ def thread(pts, k, r=.006, t=0., name="thread", glow_=None):   # the thin black 
     pts = [Vector(p) for p in pts]; L = [0.]; [L.append(L[-1] + (b - a).length) for a, b in zip(pts, pts[1:])]; n = max(12, int(L[-1] / .02)); q = []
     for s in np.linspace(0, L[-1] * k, max(4, int(n * k))): i = min(len(L) - 2, max(0, int(np.searchsorted(L, s)) - 1)); a = (s - L[i]) / max(1e-6, L[i + 1] - L[i]); p = pts[i].lerp(pts[i + 1], a); w = min(1, s * 6) * r * 1.6; q.append(p + Vector((math.sin(s * 31 + t * 5) * w, math.cos(s * 27 + t * 4) * w, math.sin(s * 23 - t * 6) * w * .5)))
     if len(q) < 4: return
-    S = np.array([[tuple(p) for p in q]]); glow_ and glowtube(q[::4], r * 6.5, glow_); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink")))); return c
+    S = np.array([[tuple(p) for p in q]]); glow_ and glowtube(q, r * 6.5, glow_); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink")))); return c
 def tricrown(h=1., r=.5, band=.30, seg=192, tilt=.10, thick=.10):   # the crown with three empty points: a ring with three long horns. Seen from above its points make a triangle
     P = []; F = []; a = np.linspace(0, TAU, seg, endpoint=False) + math.pi / 2; d = np.abs((a - math.pi / 2 + TAU / 6) % (TAU / 3) - TAU / 6) / (TAU / 6); top = band + (1 - band) * np.clip(1 - d * 1.15, 0, 1) ** 1.9
     for z_, o_ in ((0, 0), (1, 0), (1, 1), (0, 1)):
