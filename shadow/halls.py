@@ -106,22 +106,32 @@ def lampsparks(p, t):   # the lamp breaks: glass and sparks rain down
         if i % 3: cyl(q, q + v, .010, m, .003, 5).visible_shadow = False
         else: o = ball("glass", q, .05, gl, 6); o.scale = (1., .4, .12); o.rotation_euler = tuple(rg.uniform(0, 6, 3) + d * 5)
 # ---- the way out: a long corridor
-def bay(w=5.4, h=4.3, L=4., red=False):   # one piece of the corridor, 4 metres long, along y
+def bay(w=5.4, h=4.3, L=4., red=False, win=(0, 0)):   # one piece of the corridor, 4 metres long, along y. win: which wall (left, right) has a long window
     wt = m_white("#aab3c0"); gy = m_white("#6f7a89", .36); dk = m_metal("#3d4755", .34); li = m_glow("#9fd0ff" if not red else "#ff5a3c", 1.5); bl = plain_("#0c1118", .12, 0., 1.); yl = plain_("#e3a51d", .45); cu = m_metal("#b87848", .3)
     box_((-w / 2 - .3, 0, -.2), (w / 2 + .3, L, 0), m_floor3(), 0); box_((-.85, 0, 0), (.85, L, .012), dk, 0); [box_((-.80, y, .010), (.80, y + .05, .022), gy, .004) for y in np.arange(.06, L, .16)]
     for s in (-1, 1):
-        box_((s * w / 2, 0, 0), (s * (w / 2 + .3), L, h), gy, 0); box_((s * (w / 2 - .14), .0, 0), (s * (w / 2 + .1), L, .30), dk, .03); box_((s * (w / 2 - .10), 0, .32), (s * (w / 2), L, .37), li, 0)
-        for y0 in (.42, 2.26):
+        op = win[s > 0]
+        if op:   # a long window: frame, two thin posts, glass edge with light
+            for y0, y1, z0, z1 in ((0, .42, 0, h), (3.86, L, 0, h), (.42, 3.86, 0, .72), (.42, 3.86, 3.02, h)): box_((s * w / 2, y0, z0), (s * (w / 2 + .3), y1, z1), gy, 0)
+            for y0, y1, z0, z1 in ((.42, 3.86, .42, .74), (.42, 3.86, 2.98, 3.12), (.42, .54, .74, 2.98), (3.74, 3.86, .74, 2.98)): box_((s * (w / 2 - .07), y0, z0), (s * (w / 2 + .02), y1, z1), wt, .03)
+            [box_((s * (w / 2 - .02), y - .03, .74), (s * (w / 2 + .10), y + .03, 2.98), dk, .008) for y in (1.62, 2.72)]; box_((s * (w / 2 + .02), .54, .74), (s * (w / 2 + .05), 3.74, .78), li, 0); [box_((s * (w / 2 - .085), .60 + j * .12, .50), (s * (w / 2 - .06), .66 + j * .12, .64), yl if j % 2 else dk, 0) for j in range(26)]
+        else: box_((s * w / 2, 0, 0), (s * (w / 2 + .3), L, h), gy, 0)
+        box_((s * (w / 2 - .14), .0, 0), (s * (w / 2 + .1), L, .30), dk, .03); box_((s * (w / 2 - .10), 0, .32), (s * (w / 2), L, .37), li, 0)
+        for y0 in () if op else (.42, 2.26):
             for z0, z1 in ((.48, 1.75), (1.85, 3.05)): box_((s * (w / 2 - .07), y0, z0), (s * w / 2, y0 + 1.70, z1), wt, .04); [cyl((s * (w / 2 - .085), y, z), (s * (w / 2 - .05), y, z), .02, dk, seg=8) for y in (y0 + .1, y0 + 1.6) for z in (z0 + .1, z1 - .1)]
         for z, r, m in ((3.25, .09, wt), (3.47, .06, cu), (3.63, .045, dk), (3.76, .035, cu)): cyl((s * (w / 2 - .16), 0, z), (s * (w / 2 - .16), L, z), r, m, seg=14)
         box_((s * (w / 2 - .32), -.16, 0), (s * (w / 2 + .1), .20, h), dk, .05); box_((s * (w / 2 - .34), -.06, .6), (s * (w / 2 - .31), .10, 3.6), li, 0); [box_((s * (w / 2 - .335), -.17 , z), (s * (w / 2 - .05), -.155, z + .09), yl if j % 2 else dk, 0) for j, z in enumerate(np.arange(.25, 1.2, .1))]
     box_((-w / 2 - .3, 0, h), (w / 2 + .3, L, h + .2), gy, 0); box_((-w / 2 - .1, -.16, h - .34), (w / 2 + .1, .20, h), dk, .05); [box_((x, .3, h - .12), (x + 1.1, L - .1, h - .04), wt, .03) for x in (-1.25, .15)]; cyl((0, 0, h - .22), (0, L, h - .22), .10, dk, seg=14); [cyl((x, 0, h - .20), (x, L, h - .20), .03, cu, seg=8) for x in (-.24, .24, .33)]
+    if win[0]: return
     b = -w / 2 + .06; box_((b - .02, .9, 1.95), (b + .05, 1.7, 2.75), bl, .02); [box_((b + .05, 1.0 + i * .15, 2.05), (b + .056, 1.10 + i * .15, 2.12 + .10 * ((i * 5) % 4 + 1)), li, 0) for i in range(4)]
 def m_floor3():
     def f(): n = N("floor3"); p = n.pos(); a = n("TexNoise", Vector=p, Scale=1.6, Detail=9., Roughness=.66).outputs[0]; return n.end(n("BsdfPrincipled", Base_Color=n.mix(n.rng(a, .35, .7), lin("#5d6877"), lin("#39424f")), Roughness=n.rng(a, .3, .75, .07, .34), Coat_Weight=.5, Coat_Roughness=.05))
     return once("floor3", f)
-def corridor(n0=-6, n1=6, w=5.4, h=4.3, red=False, doors=()):   # doors: [side, y] steel doors in the wall
-    me = kitbash(lambda: bay(w, h, 4., red), "bay"); [copy(me, (0, i * 4., 0), name="bay") for i in range(n0, n1)]
+def corridor(n0=-6, n1=6, w=5.4, h=4.3, red=False, doors=(), shut=(), milk=False):   # doors: [side, y] steel doors in the wall. shut: places without a window. milk: the right windows are milky glass, so that his shadow is easy to see on them
+    import cells   # every second piece has windows: behind them is what they keep here
+    for i in range(n0, n1):
+        cut = [i % 2 == 1 and not any(sd == s and 4 * i - 1.6 < y < 4 * i + 5.6 for sd, y in (*doors, *shut)) for s in (-1, 1)]; k = tuple(map(int, cut)); copy(shape(f"bay{w}{h}{red}{k}", lambda: bay(w, h, 4., red, k)), (0, i * 4., 0), name="bay")
+        for s, c in zip((-1, 1), cut): c and cells.put(s, w, i * 4., (i // 2) * 2 + (s > 0), milk and s > 0)
     if doors: dm = kitbash(lambda: door_panel(3.0, 3.2), "sidedoor"); [copy(dm, (s * (w / 2 - .30), y, 0), 90 if s < 0 else -90, name="sidedoor") for s, y in doors]
 def lampover(y=0., z=3.3, on=1., W=260):   # one lamp straight above the way
     dk = m_metal("#39424f", .34); cyl((0, y, z + .28), (0, y, 4.3), .025, dk, seg=8); spin((0, y, z), [(.50, 0), (.52, .02), (.30, .20), (.10, .30), (0, .31)], dk, 48); o = mesh("lampdisc", [(.46 * math.cos(a), y + .46 * math.sin(a), z + .03) for a in np.linspace(0, TAU, 48, endpoint=False)], F=[list(range(48))], mat=m_glow("#fff0d2", 14. * on + .01), smooth=False)

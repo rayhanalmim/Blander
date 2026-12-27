@@ -56,7 +56,7 @@ def folk(id, at, rz=0., sit=None, pose=None, s=1., k=0., **mood):   # a person: 
     if pose or sit is None: (pose or POSE["stand"])(P, k)
     bpy.context.view_layer.update(); z = 0. if sit is None else sit + .10 - (r.matrix_world @ r.pose.bones["upperleg01.L"].head).z; r.scale = (s, s, s); r.rotation_euler = (0, 0, math.radians(rz)); r.location = Vector(at) + Vector((0, 0, z)); pp.mood(P, mood); return P
 def legs(P, a=.05, k=0.): [pp.leg(P, sd, (a * q, -.02 + k * q, -1), (.02 * q, .02 + abs(k) * .4, -1)) for sd, q in (("L", 1), ("R", -1))]
-def two(P, up, low, hand, curl=20): [pp.arm(P, sd, (up[0] * q, *up[1:]), (low[0] * q, *low[1:]), (hand[0] * q, *hand[1:]), curl) for sd, q in (("L", 1), ("R", -1))]
+def two(P, up, low, hand, curl=20): [pp.arm(P, sd, (up[0] * q, *up[1:]), (low[0] * q, *low[1:]), (hand[0] * q, *hand[1:]) if hand else None, curl) for sd, q in (("L", 1), ("R", -1))]
 def mixv(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 def p_stand(P, k): two(P, (.26, .02, -1), (.12, -.22, -1), (.05, -.15, -1), 25); legs(P)
 def p_lean(P, k): legs(P); two(P, (.42, -.45, -1), (.10, -1, -.18), (0, -1, -.35), 15); pp.turn(P, "head", 4 + 2 * math.sin(k * 1.3), 5 * math.sin(k * .7), 3 * math.sin(k * .9))

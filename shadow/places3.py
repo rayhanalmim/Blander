@@ -52,7 +52,7 @@ def corr_move(p, t, d, C, hd):
     light0((.35, .45, .8), .07); halls.lampover(0, 3.3, p.get("lamp", 1.)); halls.sirens(t, (-18, -10, 11, 19), 5.4, 1.1); [area("top", (0, y, 4.1), (0, y, 0), 1.6, (.55, .76, 1.), 45) for y in (-17, -11.5, 11.5, 17)]
     import dark4; dark4.sunny(p, t)
     if hd is not None: beauty_(C, hd, p, W=.36)
-PLACES["corridor"] = dict(make=lambda d: (halls.corridor(-6, 6, doors=((-1, -14), (1, 10))), halls.roundend(24, 1.9)), move=corr_move, ev=.15)
+PLACES["corridor"] = dict(make=lambda d: (halls.corridor(-6, 6, doors=((-1, -14), (1, 10)), milk=True), halls.roundend(24, 1.9)), move=corr_move, ev=.15)
 import oldcity
 PLACES["throne"] = dict(make=oldcity.make, move=oldcity.throne_move, look="High Contrast", ev=.0)
 import lantern

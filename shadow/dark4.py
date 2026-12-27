@@ -148,7 +148,7 @@ def crowns_move(p, t, d, C, hd):
     sunny(p, t); motes(C, t, 70, (1, .8, .45), .7); fog(C, [(30, .06), (60, .12), (95, .20)], (.085, .050, .115))
     if hd is not None: p3.beauty_(C, hd, p, W=.42, key=(1., .86, .66), rim=(.62, .50, 1.))
 # ---- the last door
-def last_make(d): halls.corridor(-11, 3, 7.8, 5.4); box_((-5, -45, -1), (5, -44, 7), m_metal("#1a2028", .5), 0)
+def last_make(d): halls.corridor(-11, 3, 7.8, 5.4, shut=((-1, -12.5), (1, -9), (-1, -5.2), (1, -1.4), (-1, 2.4)), milk=True); box_((-5, -45, -1), (5, -44, 7), m_metal("#1a2028", .5), 0)
 def last_move(p, t, d, C, hd):   # fly: seconds since the steel door was hit
     import places3 as p3; f = p.get("fly", -1.); p3.light0((.35, .45, .8), .08); me = shape("doorwide", lambda: halls.door_panel(7.6, 5.4))
     if f < 0: copy(me, (0, 8, 0), 0, name="last")
