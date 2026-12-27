@@ -101,7 +101,7 @@ def last(raw, fn, d, i):   # the last touch, then the words on top: they stay sh
     p = d["post"]; a = np.asarray(Image.open(raw).convert("RGB").resize((W, H), Image.LANCZOS), np.float32) / 255; real = p["place"] in REAL; a = post.finish(a, **(dict(bloom=.5, vig=.30, grain=.004) if real else dict(bloom=.7, vig=.35, grain=.004)), seed=i); r = p.get("ring"); s_ = p.get("sepia", 0); sw = p.get("sweep", 0)
     if r and 0 <= r[2] < .7: a = warp(a, *r)
     if p.get("lens"): yy, xx = np.mgrid[0:H, 0:W]; q = np.hypot((xx - W / 2) / (W * .56), (yy - H / 2) / (H * .60)); a = a * np.clip((1.02 - q) / .16, 0, 1)[..., None] + (np.exp(-((q - .97) / .018) ** 2) * .55)[..., None] * np.array([1., .70, .34], np.float32)
-    if sw and sw < 1: a = a * (.80 + .20 * math.sin(d["t"] * 26))
+    if sw and sw < 1: a = a * (.94 + .06 * math.sin(d["t"] * 8))   # slow and soft: never flash more than 3 times in a second
     if s_ > .01: a = old(a, s_, d["t"])
     for o in d["obj"]:
         m = o["mat"]
