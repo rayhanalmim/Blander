@@ -62,8 +62,9 @@ def hall(broken=False):
 def halllight(p, t):   # changes from picture to picture
     on = p.get("lamp", 1.); w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); n.end(n("Background", Color=(.62, .74, 1, 1), Strength=.02 + .02 * on)); greatlamp(on)
     if on > .02:
-        area("great", (0, 0, 13.5), (0, 0, 0), 5.0, (.84, .92, 1.), 2100 * on, spread=math.radians(62)); shaft((0, 0, 13.6), 3.6, 5.2, 13.4, (.72, .85, 1.), .17 * on)
+        area("great", (0, 0, 13.5), (0, 0, 0), 5.0, (.84, .92, 1.), 2100 * on, spread=math.radians(62)); p.get("noshaft") or shaft((0, 0, 13.6), 3.6, 5.2, 13.4, (.72, .85, 1.), .17 * on)
         for a in np.arange(0, TAU, TAU / 6): area("rim", (15 * math.cos(a), 15 * math.sin(a), 8.6), (0, 0, 0), 3., (.40, .62, 1.), 70 * on)
+    if p.get("wash"): [area("wash", (sx * 9, 6.5, .6), (sx * 2.5, 18, 8), 3., (1., .16, .05), 5200 * p["wash"], spread=math.radians(120)) for sx in (-1, 1)]   # the cover: the wall glows behind the shadow
     s = p.get("side", 0.)
     if s: area("side", (6.5, -12.5, 3.4), (0, 2, 1.2), 1.2, (1., .46, .20), 640 * s, spread=math.radians(80)); area("side2", (-9., -9, 7), (0, 0, 0), 3., (.35, .52, 1.), 620 * s)
 RNG = np.random.default_rng(51); RING = []
@@ -72,7 +73,7 @@ for r_, m_ in ((4.9, 10), (6.7, 15), (8.5, 20), (10.4, 25), (12.4, 30)):   # a h
 def guards(p, t):   # how: kneel | run. look: 0 heads down .. 1 all look past him
     how = p.get("guards")
     if not how: return
-    ids = ("guard", "guard2")
+    ids = ("guard", "guard2"); RING = [q for q in globals()["RING"] if not (p.get("gap") and abs(q[0]) < p["gap"] and q[1] < -2.5)]
     if how == "kneel":
         up = p.get("look", 0.); K = [[press(i, "kneel", k)[0] for k in ((0.,) if up <= 0 else (0., .22, .45))] for i in ids]
         for j, (x, y, a) in enumerate(RING): k = 0 if up <= 0 else int(min(2, max(0, (up * 1.6 - .6 * ((j * 37) % 100) / 100) * 2.2))); copy(K[j % 2][k], (x, y, 0), 180 + a + 4 * math.sin(j * 2.3), 1. + .03 * math.sin(j * 5.1))

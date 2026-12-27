@@ -110,8 +110,19 @@ def stormout(at, t, k):   # the storm leaves the bottle and climbs to the clouds
     a = Vector(at); n = N("spout"); u = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(u); q = n("CombineXYZ", X=n.math("ADD", n.math("MULTIPLY", x, 5.), n.math("ADD", n.math("MULTIPLY", y, 9.), -t * 1.6)), Y=n.math("SUBTRACT", n.math("MULTIPLY", y, 14.), t * 2.2)); c = n("TexNoise", Vector=q, Scale=1., Detail=8., Distortion=.6).outputs[0]; m = n.end(n("MixShader", i0=n.math("MULTIPLY", n.rng(c, .40, .66), n.rng(y, k + .001, k - .10)), i1=n("BsdfTransparent"), i2=n("Emission", Color=n.mix(n.rng(c, .5, .75), (.10, .20, .5, 1), (.6, .9, 1.4, 1)), Strength=1.3))); P = []; U = []; F = []; h = 165.
     for i in range(61): v = i / 60; z = h * v ** 1.8; r = .07 + 15. * v ** 2.2; P += [(a.x + r * math.cos(b) + 3 * v * math.sin(v * 7 + t * 2), a.y + r * math.sin(b) + 3 * v * math.cos(v * 6 + t * 1.7), a.z + z) for b in np.linspace(0, TAU, 40)]; U += [(j / 39, v) for j in range(40)]
     F = [(i * 40 + j, i * 40 + j + 1, (i + 1) * 40 + j + 1, (i + 1) * 40 + j) for i in range(60) for j in range(39)]; hidden(mesh("spout", P, F=F, mat=m, uv=U, smooth=True))
-def darkhand(p, t):   # memory: a huge dark hand moves over the roofs, every light under it goes out
-    import deep; k = p["hand"]; ink = once("ink2", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.004, .003, .010, 1), Roughness=.55, Coat_Weight=.3, Normal=n("Bump", Strength=.6, Distance=2., Height=n("TexNoise", Vector=n.obj(), Scale=.2, Detail=8.).outputs[0]).outputs[0])))(N("ink2"))); me = deep.soft(deep.hand_(.5) + [((0, 5 + u * 20, -30 - u * 90), 9 + 7 * u) for u in np.linspace(0, 1, 16)], "darkhand", .8, 5, (("CLOUDS", 6., 2.),), ink); o = copy(me, (0, 0, 0), name="darkhand"); o.matrix_world = Matrix.Translation((150 - 190 * k, 150 - 30 * k, 74 - 12 * k + 3 * math.sin(t))) @ deep.Euler_((-1.25, .15, .95 + .15 * k)) @ Matrix.Scale(2.6, 4)
+def claw_():   # a great open hand: fingers point to +z and are spread like a fan, its back looks to +y
+    L = [((x, 0, z), (5.4, 3.4, 6)) for x in (-6.5, -2.2, 2.2, 6.5) for z in (-6, 1, 7)] + [((0, .8, -11), (7.5, 4.2, 7)), ((0, 1, -17), (5.4, 4.2, 7))] + [((0, 1.4 + u * 10, -20 - u * 110), 5.2 + 9 * u) for u in np.linspace(0, 1, 26)]
+    def finger(b, ang, ln, r, bend_):   # three bones with thick joints and a sharp end
+        p = np.array(b, float); a = 0.
+        for k, l in enumerate((.42, .32, .30)):
+            a += bend_ * (.5 + .5 * k); v = np.array((math.sin(ang) * math.cos(a), -math.sin(a), math.cos(ang) * math.cos(a))); n = 9
+            for q in range(n): u = q / n; w = r * (1 - .16 * k) * (1.12 - .30 * math.sin(math.pi * u)) * (1 if k < 2 else 1 - .80 * u); L.append((tuple(p + v * ln * l * u), w))
+            p = p + v * ln * l
+    for x, a, ln in ((-8.4, -.36, 27), (-3., -.12, 33), (2.8, .10, 32), (8.2, .34, 25)): finger((x, 0, 9), a, ln, 2.7, .26)
+    finger((9.5, -1, -7), 1.02, 23, 3.0, .22); return L
+def darkhand(p, t):   # memory: a huge dark hand comes down from the clouds and moves over the roofs, every light under it goes out
+    import deep; k = p["hand"]; ink = once("ink2", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.006, .004, .014, 1), Roughness=.62, Coat_Weight=.12, Coat_Roughness=.5, Normal=n("Bump", Strength=.7, Distance=2., Height=n("TexNoise", Vector=n.scale(n.obj(), (1., 1., .35)), Scale=.35, Detail=8.).outputs[0]).outputs[0])))(N("ink2"))); me = deep.soft(claw_(), "darkhand", .7, 4, (("CLOUDS", 5., .9),), ink); o = copy(me, (0, 0, 0), name="darkhand")
+    F = Vector((-.30 + .10 * math.sin(t * .8), -.50, -.80)).normalized(); B = Vector((-.05, -.8, .5)); B = (B - F * B.dot(F)).normalized(); X = B.cross(F); R = Matrix((X, B, F)).transposed(); o.matrix_world = Matrix.Translation((135 - 130 * k, 118, 118 - 14 * k + 3 * math.sin(t))) @ R.to_4x4() @ Matrix.Scale(2.5, 4); area("handrim", (60, 320, 210), o.location, 70., (.50, .55, 1.), 1500000)
 def city_move(p, t, d, C, hd):
     import places3 as p3; day = p.get("day", 0.); k = p.get("city", 1.); citylight(k * (1 - .85 * day))
     if day: world("belfast_sunset_puresky", rot=.4, light=.7, show=.95, sat=1.1, tint=(1.1, .98, .92, 1)); sun((-.55, -.5, -.30), 4.2, (1, .78, .52), 1.)

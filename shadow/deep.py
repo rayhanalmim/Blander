@@ -91,7 +91,7 @@ def updrops(t, n=240, near=False):   # water that falls up
     for i in range(n):
         x, y = rg.uniform(-9, 9), rg.uniform(-3.8, 26); v = rg.uniform(3., 6.); z = (rg.uniform(0, 14) + v * t) % 14 - 4
         if abs(x) < 3.2 and y < 5 and z < 0: continue
-        o = ball("drop", (x, y, z), .018 + .02 * rg.random() if y < 8 else .05, m, 12); o.scale = (1, 1, 2.6)
+        o = ball("drop", (x, y, z), (.011 + .010 * rg.random()) * (1 if y > 1 else .6) if y < 8 else .035, m, 12); o.scale = (1, 1, 3.4)
 def upfalls(t):   # three rivers climb into the ceiling
     def f(): n = N("fall"); u = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(u); c = clock(n); w = n("TexNoise", Vector=n("CombineXYZ", X=n.math("MULTIPLY", x, 26.), Y=n.math("SUBTRACT", n.math("MULTIPLY", y, 9.), n.math("MULTIPLY", c, 1.1))), Scale=1., Detail=7., Roughness=.65, Distortion=.4).outputs[0]; a = n.math("MULTIPLY", n.rng(w, .36, .66), n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), .5, .30), n.rng(y, 1., .94))); return n.end(n("MixShader", i0=n.math("MULTIPLY", a, .85), i1=n("BsdfTransparent"), i2=n("Emission", Color=(.42, .95, 1., 1), Strength=.85)))
     m = once("fall", f)
