@@ -1,4 +1,4 @@
-# Third video, round 4 (27 December 2026). Status: waiting for the owner's yes.
+# Third video, round 4 (27 December 2026). Status: setting liked, story needed more fantasy. Rebuilt in ideas-video-3e.md.
 Owner's wish: use the Bermuda Triangle or Area 51. Pure fantasy, no real-life base.
 Seen in search (titles and snippets only, nothing watched): "Secretly Trained in the Bermuda Triangle for 10 Years" (4+ uploads), "Secretly Trained in AREA 51 for 10 Years" (snippet names "a black hole on a leash": do NOT use one), Shorts "Trapped in Area 51", "Aliens Escaped From Area 51", a horror story where the Triangle is alive. Not found: a story that joins the two places.
 
