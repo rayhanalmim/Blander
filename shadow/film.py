@@ -17,7 +17,7 @@ def tidy():
 def folks(): return {o for P in pp.ALL.values() for o in P["all"]}
 def wipe(keep):
     p = folks(); drop([o for o in bpy.data.objects if o not in keep and o not in p])
-    for L in (bpy.data.materials, bpy.data.meshes, bpy.data.worlds, bpy.data.images, bpy.data.lights, bpy.data.cameras, bpy.data.hair_curves): [L.remove(x) for x in list(L) if x.users == 0 and x.name not in ("Render Result", "Viewer Node")]
+    old = [x for L in (bpy.data.materials, bpy.data.meshes, bpy.data.worlds, bpy.data.images, bpy.data.lights, bpy.data.cameras, bpy.data.hair_curves) for x in L if x.users == 0 and x.name not in ("Render Result", "Viewer Node")]; old and bpy.data.batch_remove(old)   # all at once: one by one took minutes in a big world
 def clocks(t):
     for v in list(TIMES):
         try: v.outputs[0].default_value = t

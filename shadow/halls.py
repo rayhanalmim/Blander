@@ -1,7 +1,7 @@
 """Inside Area 51: the white hall, the corridor, the steel doors, the dark room. Everything our own, no real badges or flags."""
 from stage import *; from stage import _m
 def join(objs, name, bev=0.):   # many small parts become one shape that can be copied
-    bpy.context.view_layer.update(); bm = bmesh.new(); mats = []
+    bpy.context.view_layer.update(); bm = bmesh.new(); mats = []; old = []
     dg = bpy.context.evaluated_depsgraph_get()
     for o in objs:
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); idx = []
@@ -9,8 +9,8 @@ def join(objs, name, bev=0.):   # many small parts become one shape that can be 
             if m not in mats: mats.append(m)
             idx.append(mats.index(m))
         for p in me.polygons: p.material_index = idx[p.material_index] if idx else 0
-        bm.from_mesh(me); bpy.data.meshes.remove(me)
-    out = bpy.data.meshes.new(name); bm.to_mesh(out); bm.free(); [out.materials.append(m) for m in mats]; [bpy.data.objects.remove(o) for o in list(objs)]; return out
+        bm.from_mesh(me); old.append(me)
+    out = bpy.data.meshes.new(name); bm.to_mesh(out); bm.free(); [out.materials.append(m) for m in mats]; bpy.data.batch_remove(old + list(objs)); return out   # all at once: one by one is very slow in a big world
 def kitbash(f, name):   # builds something with f() at the origin and returns it as one shape
     b = set(bpy.data.objects); f(); new = [o for o in bpy.data.objects if o not in b]
     for o in new:   # balls carry their paint on the object: put it on the shape, or it is lost when all becomes one

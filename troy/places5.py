@@ -14,8 +14,7 @@ _cam = bl.camera
 def camera(d, W, H, f=None, focus=None):   # the eye itself is not big, only its way is
     o = _cam(d, W, H, f, focus); l, q, _ = o.matrix_world.decompose(); o.matrix_world = Matrix.Translation(l) @ q.to_matrix().to_4x4(); o.data.clip_start = .02; return o
 mn.camera = st.camera = camera
-_drop = mn.drop
-def drop5(L): g = {o for c in bpy.data.collections if c.name.startswith(("p6_", "px_")) for o in c.objects}; _drop([o for o in L if o not in g])   # people and things that are kept as groups stay for the next picture
+def drop5(L): g = {o for c in bpy.data.collections if c.name.startswith(("p6_", "px_")) for o in c.objects}; L = [o for o in L if o not in g]; L and bpy.data.batch_remove(L)   # people and things that are kept as groups stay for the next picture
 mn.drop = drop5
 # ---------- his cloth and skin belong to a body of 50 metres, and he can turn to stone
 FX = {}   # value nodes of all his materials: stone, stone_z, tip (x y z), tip_r, flour
@@ -78,6 +77,14 @@ def ready():   # every person of these pictures is made first, while the world i
         if g == "stone": has(id, ps + "_st") or stamp6(id, POSES[ps](0.), ps + "_st")
         else: has(id, f"{ps}{k}{g}") or print("person", id, ps, k, g, flush=True) or soldier(id, ps, k, g)
     for id in ids: P = make(id); pp.show(P, False)
+    [crowdman(FOLK6.index(id), ps, 0.) if ps not in ("walk", "run") else stamp6(id, CROWDP[ps](k), f"{ps}{float(k)}") for id, ps, k in cr]; [soldier(id, ps, k, g) for id, ps, k, g in st_ if g != "stone"]   # from the disk into the memory
+    things = {k[2:] for i in getattr(mn, "todo", range(len(mn.fm.ts))) for k, e in mn.fm.frame(i)["post"].items() if k.startswith("m_") and e}; vs = [dict(mn.fm.frame(i)["post"].get("v") or {}) for i in getattr(mn, "todo", range(len(mn.fm.ts)))]; b0 = set(bpy.data.objects)   # big things too
+    ("horse" in things or any(v.get("horse") for v in vs)) and horse(Matrix.Identity(4), 0.); "boat" in things and boat7(dict(at=(0, 0, 0)), 0., None, None); "medium" in things and medium7(dict(at=(0, 0, 0)), 0., None, None); "table" in things and tables(dict(at=(0, 0, 0)), 0., None, None); "fingers" in things and fingers7(dict(at=(0, 0, 0)), 0., None, None)
+    for i in getattr(mn, "todo", range(len(mn.fm.ts))):
+        q = mn.fm.frame(i)["post"]; [shape(f"ship6m_{e[0] % 6}_{e[4]}", lambda e=e: ship6(e[0] % 6, sail=e[4])) for e in dict(q.get("m_ships") or {}).get("L", ())]; [shape(f"cow{e[3]}_{e[4]}_{e[5]}", lambda e=e: cow(*e[3:6])) for e in q.get("cows", ())]
+    if any(v.get("fleet") for v in vs): [shape(f"ship6_{i}", lambda i=i: ship6(i, fine=False)) for i in range(6)]
+    if any(v.get("city", 1) for v in vs): [houseshape(i, False) for i in range(NH)]; any(v.get("shut", -1) > 0 for v in vs) or "shut" in things and [houseshape(i, True) for i in range(NH)]
+    drop5([o for o in bpy.data.objects if o not in b0])
 READY = []
 def troy_make(d):
     ready()

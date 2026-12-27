@@ -48,13 +48,26 @@ def lines6(seed=5, n=26, t=0.):   # lines with flags from roof to roof
             for e in range(1, k - 1): o = W[e]; f = math.sin(t * 2.3 + e * .9 + m) * .10; mesh("flag6", [tuple(o - u * .15), tuple(o + u * .15), tuple(o + (f * u[1], -f * u[0], -.42))], tri=[(0, 1, 2)], mat=cols[(e + m) % 5], smooth=False)
 # ---------- people
 _CP = {}
+def thin(hc, k=5, m=9):   # hair of the crowd: every fifth hair, a bit thicker, with fewer points. Far away it looks the same, and it needs 1/15 of the memory
+    n = len(hc.curves); N_ = len(hc.points)
+    if n < 6000 or N_ % n: return None
+    q = N_ // n; P = np.empty(N_ * 3, np.float32); hc.attributes["position"].data.foreach_get("vector", P); P = P.reshape(n, q, 3)[::k]; r = np.empty(N_, np.float32); hc.attributes["radius"].data.foreach_get("value", r); r = r.reshape(n, q)[::k] * k ** .62; j = np.round(np.linspace(0, q - 1, min(m, q))).astype(int); P, r = P[:, j], r[:, j]
+    h = bpy.data.hair_curves.new("thin6"); h.add_curves([len(j)] * len(P)); h.attributes["position"].data.foreach_set("vector", P.ravel()); (h.attributes.get("radius") or h.attributes.new("radius", "FLOAT", "POINT")).data.foreach_set("value", r.ravel()); [h.materials.append(x) for x in hc.materials]; return h
+SEEN = {}
+def light6(col):   # makes a stored person light: thin hair, and every picture only once in the memory
+    for o in col.objects:
+        if o.type == "CURVES" and (h := thin(o.data)): ms = [(s.link, s.material) for s in o.material_slots]; o.data = h; [(setattr(s, "link", l), setattr(s, "material", x)) for s, (l, x) in zip(o.material_slots, ms)]
+    for m in {s.material for o in col.objects for s in o.material_slots if s.material and s.material.use_nodes}:
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image and n.image.filepath: i = n.image; n.image = SEEN.setdefault((bpy.path.abspath(i.filepath), i.colorspace_settings.name), i); n.image.use_fake_user = True
+    return col
 def stamp6(id, pose, key, face=None, **more):   # one person in one pose, kept as a group that can be used many times
     k = (id, key)
     if k in _CP: return _CP[k]
     nm = f"p6_{id}_{key}"; pt = os.path.join(CACHE, nm + ".blend")
     if os.path.exists(pt) and not more:   # calculated before: take it from the disk
         with bpy.data.libraries.load(pt) as (a, b_): b_.collections = [nm]
-        _CP[k] = b_.collections[0]; return _CP[k]
+        _CP[k] = light6(b_.collections[0]); return _CP[k]
     b0 = {o for o in bpy.data.objects}; b = fig6(id, Matrix.Identity(4), pose, face or {}, .3, (0., 0.), **more); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); col = bpy.data.collections.new(f"p6_{id}_{key}"); mine = {o for o in bpy.data.objects if o not in b0} | set(b.P["all"])
     for o in mine:
         if o.hide_render or o.type not in ("MESH", "CURVES"): continue
@@ -65,7 +78,7 @@ def stamp6(id, pose, key, face=None, **more):   # one person in one pose, kept a
         for i, s in enumerate(o.material_slots):
             if s.link == "OBJECT" and i < len(q.material_slots): q.material_slots[i].link = "OBJECT"; q.material_slots[i].material = s.material
         col.objects.link(q)
-    own = set(b.P["all"]); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o not in b0 and o not in own and o.name not in col.objects]; pp.show(b.P, False); _CP[k] = col; more or (bpy.data.libraries.write(pt + ".tmp", {col}, fake_user=True, compress=False), os.replace(pt + ".tmp", pt)); return col
+    own = set(b.P["all"]); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o not in b0 and o not in own and o.name not in col.objects]; pp.show(b.P, False); light6(col); _CP[k] = col; more or (bpy.data.libraries.write(pt + ".tmp", {col}, fake_user=True, compress=False), os.replace(pt + ".tmp", pt)); return col
 def vary(col):   # every man of the crowd wears his own colours, with older, paler cloth
     if col.get("v"): return col
     col["v"] = 1; done = {}
