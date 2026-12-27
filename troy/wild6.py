@@ -29,7 +29,7 @@ def scatter(me, P, size=1., rz=None, N_=None, name="wild", seed=1):   # thousand
 def slope(x, y, e=.4): return np.stack([-(gz5(x + e, y) - gz5(x - e, y)) / (2 * e), -(gz5(x, y + e) - gz5(x, y - e)) / (2 * e), np.ones(np.shape(x))], -1)
 def meadow(cx, cy, r=60., n=26000, dens=1., seed=5, flowers=1., look=None, half=60., clear=()):
     """Real meadow round a camera that is near the ground: grass, dry grass, flowers, herbs, stones. look: only plants in this direction (dx, dy)."""
-    rg = rgf(seed); q = r * rg.random(int(n * dens)) ** .62 + .25; a0 = math.atan2(look[1], look[0]) if look else 0; a = a0 + (np.radians(half) * rg.uniform(-1, 1, len(q)) if look else rg.uniform(-math.pi, math.pi, len(q))); x, y = cx + q * np.cos(a), cy + q * np.sin(a); d = noise2(x, y, 2.6, 21); d2 = noise2(x, y, 9., 22); w = np.hypot(x, y); wr = wallr(np.arctan2(y, x)); gr = (y > shore(x) + 44 + 6 * d2) & (w > wr + 4.) & (fields(x, y) < .35); rd = road5(x, y); g = gr & (rd < .25 + .35 * d) & (d + .6 * d2 > -1.05)
+    rg = rgf(seed); q = r * rg.random(int(n * dens)) ** .62 + .25; a0 = math.atan2(look[1], look[0]) if look else 0; a = a0 + (np.radians(half) * rg.uniform(-1, 1, len(q)) if look else rg.uniform(-math.pi, math.pi, len(q))); x, y = cx + q * np.cos(a), cy + q * np.sin(a); d = noise2(x, y, 2.6, 21); d2 = noise2(x, y, 9., 22); w = np.hypot(x, y); wr = wallr(np.arctan2(y, x)); gr = (y > shore(x) + 57 + 6 * d2) & (w > wr + 4.) & (fields(x, y) < .35); rd = road5(x, y); g = gr & (rd < .25 + .35 * d) & (d + .6 * d2 > -1.05)
     for X, Y, R in clear: g &= np.hypot(x - X, y - Y) + 1.2 * d > R
     x, y, q, d, d2, rd = (v[g] for v in (x, y, q, d, d2, rd)); z = gz5(x, y); P = np.stack([x, y, z - .015], 1); N_ = slope(x, y); s = (1 + .012 * q) * rg.uniform(.75, 1.5, len(x)); T_ = rg.random(len(x))
     big = models("grass_medium_01", "large", "tall"); mid = models("grass_medium_02"); [tint6(m, 1.12, 1.6, .535) for m in big + mid if not m.get("t") and m.__setitem__("t", 1) is None]
@@ -38,7 +38,7 @@ def meadow(cx, cy, r=60., n=26000, dens=1., seed=5, flowers=1., look=None, half=
     put_(big[:4], T_ < .46, 1.35, "grassA"); put_(mid[:5], (T_ >= .46) & (T_ < .80), 1.7, "grassB"); f = flowers * .20; c = (T_ >= .80); u = (T_ - .80) / .20
     for i, (nm, keys, size, lo, hi) in enumerate((("flower_ursinia", (), 1.5, 0, .22), ("celandine_01", (), 1.4, .22, .40), ("flower_empodium", (), 1.6, .40, .50), ("periwinkle_plant", (), 1.0, .50, .64), ("dandelion_01", ("_c_", "_d_"), 1.7, .64, .74), ("weed_plant_02", (), 1.8, .74, .90), ("shrub_03", (), 1.6, .90, 1.))): L = models(nm, *keys)[:3]; put_(L, c & (u >= lo) & (u < hi) & (d2 + (.35 * math.sin(i * 2.1)) > -.3 if i < 5 else c & (u >= lo) & (u < hi)), size, nm)
 def poppies(cx, cy, r=40., n=1500, seed=9, look=None, clear=()):   # red would steal the look from his tie: our poppies are coral and white
-    rg = rgf(seed); q = r * rg.random(n) ** .6 + 1; a = rg.uniform(0, TAU, n) if not look else math.atan2(look[1], look[0]) + rg.uniform(-1.1, 1.1, n); x, y = cx + q * np.cos(a), cy + q * np.sin(a); k = (noise2(x, y, 8., 41) > .1) & (road5(x, y) < .1) & (y > shore(x) + 50) & (fields(x, y) < .4)
+    rg = rgf(seed); q = r * rg.random(n) ** .6 + 1; a = rg.uniform(0, TAU, n) if not look else math.atan2(look[1], look[0]) + rg.uniform(-1.1, 1.1, n); x, y = cx + q * np.cos(a), cy + q * np.sin(a); k = (noise2(x, y, 8., 41) > .1) & (road5(x, y) < .1) & (y > shore(x) + 60) & (fields(x, y) < .4)
     for X, Y, R in clear: k &= np.hypot(x - X, y - Y) > R
     x, y = x[k], y[k]
     def make(c, i):
@@ -75,8 +75,23 @@ def tree6(kind):   # olive: silver green, old and twisted; round: a full green t
 def trees6(L):   # L: (kind, x, y, size)
     L = [(k + str(i % 3) if k in ('cypress', 'pine') else k, x, y, s) for i, (k, x, y, s) in enumerate(L)]
     for kind in {k for k, *_ in L}: q = np.array([l[1:4] for l in L if l[0] == kind], float); me = tree6(kind); s = dict(olive=1.15, round=1.25, bush=.95, shrub=1.1).get(kind, 1.); scatter(me, np.stack([q[:, 0], q[:, 1], gz5(q[:, 0], q[:, 1]) - .08], 1), q[:, 2] * s, name="tree6", seed=len(kind))
+def plain6(seed=8, n=60000, R=330.):   # tufts, herbs and flowers on the whole plain, for the eye of a giant
+    rg = rgf(seed); a, r = rg.uniform(0, TAU, n), 88 + (R - 88) * rg.random(n) ** .8; x, y = r * np.cos(a), r * np.sin(a); d = noise2(x, y, 14., 31) + .6 * noise2(x, y, 4., 32); g = (np.hypot(x, y) > wallr(np.arctan2(y, x)) + 4) & (y > shore(x) + 56 + 8 * d) & (road5(x, y) < .15) & (fields(x, y) < .3) & (d > -.35); x, y = x[g], y[g]; P = np.stack([x, y, gz5(x, y) - .02], 1); T_ = rg.random(len(x)); big = models("grass_medium_01", "large", "tall"); [tint6(m, 1.12, 1.6, .535) for m in big if not m.get("t") and m.__setitem__("t", 1) is None]
+    L = [(big[0], 0, .34, 1.9), (big[1 % len(big)], .34, .66, 1.9)] + [(models(nm, *k)[0], lo, hi, s) for nm, k, lo, hi, s in (("shrub_03", (), .66, .78, 2.0), ("weed_plant_02", (), .78, .88, 2.4), ("flower_ursinia", (), .88, .96, 3.4), ("celandine_01", (), .96, 1., 3.2))]
+    for i, (me, lo, hi, s) in enumerate(L): j = (T_ >= lo) & (T_ < hi); scatter(me, P[j], rg.uniform(.7, 1.5, j.sum()) * s, name="plain6", seed=i)
+def beach6(x0=-90., x1=90., seed=12, free=()):   # the beach: rocks at the edges, dune grass, drift wood, shells, a line of dry seaweed. free: (x, y, r) stays empty
+    rg = rgf(seed); ok = lambda x, y, m=0.: all(math.hypot(x - a, y - b) > r + m for a, b, r in free)
+    for nm, H, n, lo, hi in (("rock_07", 2.6, 9, -7, 6), ("boulder_01", 3.2, 7, -9, 5), ("rock_moss_set_01", 1.8, 9, -6, 9), ("dead_tree_trunk", .9, 4, 10, 30)):
+        L = prop6_(nm, H)
+        for i in range(n):
+            for _ in range(40):
+                x = rg.uniform(x0, x1); y = float(shore(x)) + rg.uniform(lo, hi)
+                if ok(x, y, 6.): copy(L[i % len(L)], (x, y, float(gz5(x, y)) - H * .16), rg.uniform(0, 360), rg.uniform(.6, 1.5), "crock"); break
+    n = 5200; x = rg.uniform(x0 - 40, x1 + 40, n); y = shore(x) + 34 + 34 * rg.random(n) ** .8; d = noise2(x, y, 7., 61) + .5 * noise2(x, y, 2.4, 62); g = (d > .22) & np.array([ok(a, b, -2.) for a, b in zip(x, y)]); x, y = x[g], y[g]; big = models("grass_medium_01", "large", "tall")[:3]; j = rg.integers(0, len(big), len(x)); [scatter(me, np.stack([x, y, gz5(x, y) - .03], 1)[j == b], rg.uniform(.8, 1.7, (j == b).sum()) * 1.3, name="dune", seed=b) for b, me in enumerate(big)]
+    n = 2600; x = rg.uniform(x0, x1, n); y = shore(x) + np.abs(rg.normal(5, 5, n)) - 1.; L = models("namaqualand_stones_01")[:5]; j = rg.integers(0, len(L), n); [scatter(me, np.stack([x, y, gz5(x, y) - .01], 1)[j == b], rg.uniform(.25, 1.1, (j == b).sum()), name="shell", seed=b) for b, me in enumerate(L)]
+def prop6_(nm, H): from city6 import prop; return prop(nm, H)
 def groves6(seed=3):   # the trees of the plain: olive rows, cypress lines, pines, bushes; more and wilder than in land5.py
-    rg = rgf(seed); L = []; ok = lambda x, y, m=8.: math.hypot(x, y) > float(wallr(math.atan2(y, x))) + m and y > float(shore(x)) + 48 and float(road5(x, y)) < .02
+    rg = rgf(seed); L = []; ok = lambda x, y, m=8.: math.hypot(x, y) > float(wallr(math.atan2(y, x))) + m and y > float(shore(x)) + 60 and float(road5(x, y)) < .02
     for X, Y, a, nx, ny in ((-92, -178, .25, 11, 6), (118, -196, -.18, 9, 6), (-190, -60, .6, 10, 7), (205, 70, .3, 9, 6), (-130, 170, -.4, 9, 5)):
         for i in range(nx):
             for j in range(ny): u, v = (i - nx / 2) * 6.8 + rg.normal(0, .7), (j - ny / 2) * 7.4 + rg.normal(0, .7); x, y = X + u * math.cos(a) - v * math.sin(a), Y + u * math.sin(a) + v * math.cos(a); ok(x, y) and L.append(("olive", x, y, rg.uniform(.8, 1.25)))

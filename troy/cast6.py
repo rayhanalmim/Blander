@@ -181,7 +181,7 @@ LOOK.update({
     "kid2": dict(skin=SKK, eye=("#143a2c", "#5f9f80"), hair=AU, line=dict(hi=2.2, side=.4), long=dict(L=6., curl=.12, turns=2.2, lift=.26), brow=BK),
     "kid3": dict(skin=SKK, eye=("#1c120a", "#6a4422"), hair=DK, line=dict(hi=2.1), short=(1.3, .7, .06, 1.), brow=BK),
     "kid4": dict(skin=SKK, eye=("#22303a", "#7f9fb4"), hair=HN, line=dict(hi=2.2, side=.4), long=dict(L=4.6, curl=.22, turns=2.6, lift=.30), brow=BK)})
-SOLW = dict(cut=cut_arm, wear=wear_soldier, plume="#2456a8", ph=.62, hairtop=1.2, sun=0)
+SOLW = dict(cut=cut_arm, wear=wear_soldier, plume="#2456a8", ph=.62, hairtop=1.2, sun=0, cape="#1f56ae", capeL=.86, cloth="#e4e9f0")
 WEAR.update({"sol": SOLW, "sol2": SOLW, "sol3": SOLW,
     "capt": dict(cut=cut_tunic, wear=wear_tunic, c="#2f7d86", trim="#f4ead0", hem=.56, over=shawl6("#e6d3a6", "#2f7d86", -1)),
     "man1": dict(cut=cut_tunic, wear=wear_tunic, c="#e8d9b4", trim="#2f7d86", over=shawl6("#d0873c")), "man2": dict(cut=cut_robe, wear=wear_robe, c="#c9a26a", trim="#7a4a20", over=shawl6("#5f7a56", "#e9dcb8"), belt=lea6), "man3": dict(cut=cut_tunic, wear=wear_tunic, c="#7a8f5a", trim="#f1e3c0"), "man4": dict(cut=cut_tunic, wear=wear_tunic, c="#d9b25a", trim="#7a4a20"),

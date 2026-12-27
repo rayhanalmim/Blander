@@ -1,0 +1,7 @@
+import * as Q from "./kit.js"; const { troy, giant, cam, folk, fx, sea, sh, pose, HARD, WOW, SMILE, gz, move, hp, list, PALM, army, rnd, V } = Q;
+export const SHOTS = [
+  sh(0, 2, 34, (c, t, u) => { const s = troy(t, { tod: "night" }, { people: 0 }), r = PALM(-.10, 1.30, .50), a = giant(s, t, 0, -190, 20, { r, face: WOW, head: [.10, .06, 0] }), h = hp(a, r.at, 1.6); move(s, "horse", { at: [h[0], h[1] - 1, h[2]], rz: 20, door: 1, lit: 1.4 }); cam(c, u, [h[0] + 24, h[1] - 26, h[2] + 7], [h[0] - 1, h[1] + 2, h[2] + 4]); return s; }),
+  sh(2, 4, 34, (c, t, u) => { const s = troy(t, { tod: "eve" }, { people: 0, clear: [[1, -150, 9]], grass: [[-14, -186, 60, 15, 36, 44]] }); move(s, "cloth", { at: [1, -150, gz(1, -150)], rz: -28, k: 0 }); cam(c, u, [-14, -186, 5], [1, -140, 7]); return s; }),
+  sh(4, 6, 34, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0, grass: [[-30, -182, 50, 12, 40, 44]] }); list(s, "cows", [[-26, -170, 40, 0, 1, 0, 0], [-22, -168, -60, 1, 0, 1, 0], [-19, -174, 120, 2, 0, 2, 0], [-30, -160, 200, 0, 0, 0, 0]]); cam(c, u, [-30, -181, 2.1], [-22, -160, 2.6]); return s; }),
+  sh(6, 8, 34, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0 }); move(s, "table", { at: [-3, -60, 2.84], rz: 12, j: .8 }); folk(s, "man2", "talk", -3.6, -58.9, 5, { z: 2.84, face: { mouth_open: .6, eyebrows_left_up: 1 } }); folk(s, "wom1", "talk", -1.9, -58.8, -10, { z: 2.84 }); cam(c, u, [-1.6, -64.4, 4.6], [-2.8, -59, 3.9]); return s; }),
+];

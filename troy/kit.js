@@ -7,13 +7,21 @@ export const TOD = { now: "day" };
 export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v });   // v: how the world is built (city, horse, grass, ships), o: what changes in every picture
 // Wexby. x, y in metres, dir: 0 he looks to the sea (-y), 90 to +x ...; foot: height of his feet (null: on the ground)
 export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
-export const cam = (c, u, a, b, a2, b2, roll) => K4.go(c, u, m(...a), m(...b), a2 && m(...a2), b2 && m(...b2), roll);
+export const cam = (c, u, a, b, a2, b2, roll) => K4.go(c, u, m(...a), m(...b), m(...(a2 ?? a)), m(...(b2 ?? b)), roll);
 export const folk = (s, id, pose, x, y, rz = 0, o = {}) => (s.post.folk ??= []).push([id, Array.isArray(pose) ? pose : [pose], x, y, o.z ?? null, rz, o]);
 export const crowd = (s, L, pose) => { (s.post.crowd ??= []).push(...L); if (pose) s.post.crowdpose = pose; };
-export const fx = (s, o) => { s.post.fx = { ...(s.post.fx ?? {}), ...o }; };
-export const sea = (s, o = {}) => { s.post.sea = o; };
+const put_ = (s, k, o) => { s.post[k] = [...(s.post[k] ?? []), ...Object.entries(o)]; };   // only lists travel to Blender
+export const fx = (s, o) => put_(s, "fx", o), sea = (s, o = {}) => put_(s, "sea", { on: 1, ...o }), move = (s, k, o) => { s.post["m_" + k] = Object.entries(o); };
 export const at5 = v => [v.x * K, -v.z * K, v.y * K];   // js point back to metres
 // people that stand on something of him: [who, pose, step, what they carry, x, y, turned, look for the ground from this height]
 export const army = (s, L) => { (s.post.army ??= []).push(...L); };
 export const LIE = { ...K4.pose() };
 export const rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+export const hp = (a, v, up = 0) => { a.updateMatrixWorld(true); const p = at5(a.localToWorld(v.clone())); p[2] += up; return p; };   // a point of his body space in metres
+export const list = (s, k, L) => { (s.post[k] ??= []).push(...L); };
+export const PALM = (x = -.22, y = 1.22, z = .46) => ({ at: V(x, y, z), pole: V(-1, -.9, -.2), dir: V(.10, .05, 1), palm: V(0, 1, 0), curl: .12 });   // an open hand, something stands on it (his right hand; mir() for the left)
+const { pose: pose_, foot: foot_, lerp: lerp_, mir: mir_ } = K4;
+export const KNEEL = pose_({ pelvis: V(0, .47, -.04), feet: [foot_(-.15, .24, -.12), foot_(.15, -.34, .10, .075, 1.05)] });   // one knee on the ground
+export const DUCK = (k = 1) => pose_({ pelvis: V(0, lerp_(.86, .52, k), -.05 * k), feet: [foot_(-.17, .10, -.25), foot_(.17, -.04, .25)] });
+export const PINCH = (x, y, z, d = V(.05, -.75, .65)) => ({ at: V(x, y, z), pole: V(-1, -.2, -.5), dir: d, palm: V(.9, .1, -.2), curl: [.35, .38, .55, .75] });   // two fingers hold something small
+export const hin = (at, rz, p) => { const a = deg(rz), c = Math.cos(a), s = Math.sin(a); return [at[0] + p[0] * c - p[1] * s, at[1] + p[0] * s + p[1] * c, at[2] + p[2]]; };   // a point of the horse (its own metres) in the world, when it is only turned round

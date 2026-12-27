@@ -1,7 +1,11 @@
 """Film 5 for shadow/film.py (FILM_PLACES=places5): one world, one sky for every hour, tiny people and a giant.
 The shots are written in Wexby units; in Blender 1 unit is one metre and Wexby is K times bigger (50 m tall)."""
 import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from giants5 import *
+from horse6 import *
+from sea6 import *
 from ships6 import *
+from props5 import *
 import bl, world as wd, stage as st, people as pp, sky5 as sk
 import __main__ as mn
 K = 28.57; UPK = Matrix.Diagonal((K, K, K, 1)) @ bl.UP
@@ -31,9 +35,9 @@ def giant_mat(m):   # bumps and skin light K times bigger; a layer of flour or a
     vv = n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=n("VectorMath", {"operation": "ADD"}, i0=n.scale(p, .16), i1=n.scale(n("TexNoise", Vector=n.scale(p, .5), Scale=1., Detail=6.).outputs[1], .8)).outputs[0], Scale=1.).outputs[0]; cr = n.rng(vv, .022, .004); sc = n.mix(a, lin("#6f706e"), lin("#a9a69d")); sc = n.mix(n.math("MULTIPLY", b, .6), sc, lin("#c9c4b6")); sc = n.mix(n.math("MULTIPLY", c, .5), sc, n.scale(sc, .55)); sc = n.mix(cr, sc, lin("#2e2c29")); mo = n.math("MULTIPLY", n.rng(n.math("ADD", n.math("MULTIPLY", nz, .4), a), .72, .88), .5); sc = n.mix(mo, sc, lin("#5d6a38"))
     h = n.math("ADD", n.math("ADD", n.math("MULTIPLY", b, .9), n.math("MULTIPLY", c, .22)), n.math("MULTIPLY", cr, -.5)); sb = n("BsdfPrincipled", Base_Color=sc, Roughness=.9, Normal=n("Bump", Strength=.8, Distance=.30, Height=h)); s2 = n("MixShader", i0=k, i1=s1, i2=sb); gl = n("Emission", Color=lin("#59ff9a"), Strength=n.math("MULTIPLY", edge, val("glow", 0.))); n.set(out.inputs["Surface"], n("AddShader", i0=s2, i1=gl))
 def fx5(p, tie=()):   # sets his state: post.fx = {stone: level in metres, tip: [x, y, z, r], flour: 0..1, ash: 0..1, glow, tie: 0..1}
-    f = p.get("fx") or {}; tp = f.get("tip") or (0, 0, -1e4, 0); FX.clear(); FX.update(stone=f.get("stone", -1e4), tx=tp[0], ty=tp[1], tz=tp[2], tr=tp[3], flour=f.get("flour", 0.), ash=f.get("ash", 0.), glow=f.get("glow", 0.), free=0.)
+    f = dict(p.get("fx") or {}); tp = f.get("tip") or (0, 0, -1e4, 0); FX.clear(); FX.update(stone=f.get("stone", -1e4), tx=tp[0], ty=tp[1], tz=tp[2], tr=tp[3], flour=f.get("flour", 0.), ash=f.get("ash", 0.), glow=f.get("glow", 0.), free=0.)
 def apply_fx(objs, p):
-    f = p.get("fx") or {}
+    f = dict(p.get("fx") or {})
     for o in objs:
         for s in o.material_slots:
             m = s.material
@@ -54,19 +58,26 @@ def troy_make(d):
     p = d["post"]; v = dict(p.get("v") or {}); tod = p.get("tod", "day"); AIR["night"] = {"fire": .75, "eve": .8, "dusk": 1., "night": 1.}.get(tod, 0.); AIR["night"] = v.get("lamps", AIR["night"]); hs = v.get("horse")
     v.get("city", 1) and city6(0., v.get("shut", -1.), v.get("gate", 0.), v.get("stalls", 1), v.get("people", 0), v.get("keep"))
     if hs: x, y, rz = hs[:3]; hm = horse(Matrix.Translation((x, y, hs[3] if len(hs) > 3 else float(gz5(x, y)))) @ Matrix.Rotation(math.radians(rz), 4, "Z"), v.get("door", 0.))
-    v.get("land", 1) and landmesh(); v.get("trees", 1) and groves6(); cl = [tuple(c) for c in v.get("clear", ())]
+    v.get("land", 1) and landmesh(bool(v.get("city", 1))); v.get("trees", 1) and (groves6(), plain6()); cl = [tuple(c) for c in v.get("clear", ())]
     for m in v.get("grass", ()): x, y, r, dx, dy, h = m; meadow(x, y, r, look=(dx, dy) if dx or dy else None, half=h, clear=cl, n=v.get("ng", 26000)); poppies(x, y, r * .7, 1500, look=(dx, dy) if dx or dy else None, clear=cl); rocks6(x + dx * .3, y + dy * .3)
     v.get("mount", 1) and mountains6(); v.get("hills", 1) and hills(0.)
     for q in v.get("ships", ()): i, x, y, rz, sail = q; copy(shape(f"ship6h_{i}_{sail}", lambda i=i, sail=sail: ship6(i, sail=sail, oars=sail < 1)), (x, y, -1.), rz, 1., "ship6")
     v.get("fleet") and fleet6(**{k: tuple(e) if isinstance(e, list) else e for k, e in v["fleet"].items()})
     sk.sky5(tod); v.get("extra") and EXTRA[v["extra"]](v, d)
-EXTRA = {}
+def x_beach(v, d):   # the beach of the thousand threads
+    beach6(free=[tuple(q) for q in v.get("free", ((0, -286, 30), (-30, -286, 14), (30, -286, 14)))]); L_ = prop("wooden_ladder", 6.2)[0]
+    for x, y, rz in v.get("ladders", ()): o = copy(L_, (x, y, float(gz5(x, y))), rz, 1., "ladder"); o.matrix_world = o.matrix_world @ Matrix.Rotation(math.radians(-24), 4, "X")
+    crates = prop("wooden_crate_01", .7)[:1] + prop("wooden_barrels_01", 1.)[:2] + prop("wicker_basket_01", .5)[:1]; rg = rgf(4); [copy(crates[i % len(crates)], (x + rg.normal(0, 2.4), y + rg.normal(0, 1.6), float(gz5(x, y)) - .03), rg.uniform(0, 360), rg.uniform(.9, 1.3), "camp") for i in range(26) for x, y in (((-26, -268), (34, -270))[i % 2],)]
+EXTRA = dict(beach=x_beach)
 def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, z (None: on the ground), rz, o(ptions)
     for id, ps, x, y, z, rz, o in p.get("folk", []):
-        z = float(gz5(x, y)) if z is None else z; M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
+        z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z; M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
-POSES = dict(stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
+def fishon(b, M, t): H = M @ b.hd if hasattr(b.hd, "translation") else M @ Matrix.Translation((0, 0, 1.7)); fish(Matrix.Translation(H.translation + Vector((0, 0, .34))) @ Matrix.Rotation(M.to_euler().z + .5 + .2 * math.sin(t * 9), 4, "Z") @ Matrix.Scale(.30, 4), t)
+FLY = dict(hl=hand(.52, -.1, 1.22, (.8, -.2, .6), (0, -1, 0), .1), hr=hand(-.50, .05, 1.28, (-.8, 0, .6), (0, -1, 0), .1), fl=(.22, -.10, .10), fr=(-.20, .16, .16), nod=-12); LAUGH = dict(lean=-14, nod=-22, hl=hand(.06, -.20, .84, (-.8, -.3, 0), (0, 1, 0), .4), hr=hand(-.06, -.20, .80, (.8, -.3, 0), (0, 1, 0), .4)); ORDER = dict(hr=dict(hand(-.26, -.44, 1.10, (-.15, -1, .15), (0, 0, -1), .9), point=1), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=4, twist=8); ARMSUP = dict(hl=hand(.30, -.04, 1.40, (.2, 0, 1), (0, -1, 0), .15), hr=hand(-.30, -.04, 1.40, (-.2, 0, 1), (0, -1, 0), .15), nod=-10); CALM = dict(hl=hand(.05, -.17, .72, (-.8, -.2, -.3), (0, 1, 0), .4), hr=hand(-.05, -.18, .74, (.8, -.2, -.3), (0, 1, 0), .4))
+SHIELDY = dict(hl=hand(.12, -.26, .94, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-.10, -.25, .90, (.9, -.2, .2), (0, 1, 0), .8))
+POSES = dict(fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
 # ---------- things that touch the giant: people on his chest, threads over his body
 from mathutils.bvhtree import BVHTree
 class Body:   # his skin and clothes of this moment, to stand on
@@ -97,13 +108,26 @@ def threads(q, t, d, C):   # q: dict(a: [x, y] and b: [x, y] the line of his bod
         else: tube(pts, q.get("r", .035), rope, 5, "thread")
         for e in (0, -1): copy(peg, (pts[e][0], pts[e][1], float(gz5(pts[e][0], pts[e][1]))), rg.uniform(0, 360), 1., "peg")
 def troy_move(p, t, d, C, hd):
-    tod = p.get("tod", "day"); q = p.get("sea"); BODY[0] = Body(d.get("wex") or ()) if any(p.get(k) for k in ("army", "m_threads", "onbody")) else None
+    tod = p.get("tod", "day"); p["ev"] = p.get("ev", 0.) + sk.SKY5[tod][12]; q = dict(p.get("sea") or {}); BODY[0] = Body(d.get("wex") or ()) if (any(len(q) < 9 for q in p.get("army", ())) or p.get("m_threads") or any(q[6].get("on") for q in p.get("folk", ()))) else None
     if q: at = C.translation; f = -Vector(C.col[2][:3]); sea6(t, tuple(at), (f.x, f.y), beach=q.get("beach", True), rings=[tuple(r) for r in q.get("rings", ())], ways=[tuple(r) for r in q.get("ways", ())])
-    folk5(p, t, C); [who6(stamp6(id, POSES[ps](k), f"{ps}{round(k, 2)}", None, **({"gear": g} if g else {})) if not g else soldier(id, ps, k, g), x, y, z=BODY[0].z(x, y, hi) - .03, rz=rz) for id, ps, k, g, x, y, rz, hi in p.get("army", ())]
+    folk5(p, t, C);
+    for id, ps, k, g, x, y, rz, hi, *r in p.get("army", ()):   # hi: he stands on what is under this height; or r = (z, tilt, roll): he flies
+        o = who6(soldier(id, ps, k, g), x, y, z=r[0] if r else BODY[0].z(x, y, hi) - .03, rz=rz)
+        if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
     p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"))
     for h in p.get("hillsup", ()): giant(*h)
-    for k in ("horse", "boat", "threads"): p.get("m_" + k) and MOVE[k](p["m_" + k], t, d, C)
+    for k in MOVE:
+        if p.get("m_" + k): MOVE[k](dict(p["m_" + k]), t, d, C)
+    p.get("cows") and cows(p["cows"], t); p.get("puffs") and puff7(p["puffs"], t)
     s = p.get("star", "wexby"); beauty(C, FOLKHEAD.get(s, hd) if s != "wexby" else hd, p, tod); sk.air5(Matrix.Translation(C.translation) @ C.to_quaternion().to_matrix().to_4x4(), tod, p.get("haze", 1.))
-MOVE = dict(threads=threads)
+def boat7(q, t, d, C):   # his own small boat, blue, with his name. s: metres long
+    M = hmat(q); L = q.get("L", 74.)
+    def make():
+        ks = 25. / 6.; hull6(25., 25. * .17, 25. * .15, PAINT[0], 260, 100, 9, seed=4); w_ = wood5("#7d5532"); H_ = lambda u, v, s_=1: A(hullpt(u, v, 25., 25. * .17, 25. * .15)) * (s_, 1, 1)
+        for s_ in (-1, 1): tube([tuple(H_(u, 1., s_)) for u in np.linspace(0, 1, 60)], .22, w_, 12, "rail"); tube(cv([H_(.5, .8, s_) + (s_ * .5, 0, .6), H_(.62, .8, s_) + (s_ * 3.0, 0, -1.2), H_(.7, .8, s_) + (s_ * 5.6, 0, -3.6)], 14), .14, w_, 10, "oar")
+        k = Kit(Matrix()); [k.box((-25. * .15, 12.5 - 25. * u - .7, 25. * .10), (25. * .15, 12.5 - 25. * u + .7, 25. * .112), w_) for u in (.30, .62)]; k.end(.05); from world import letters
+        for s_ in (-1, 1): p = H_(.55, .80, s_); letters("WEXBY", (float(p[0]) + s_ * .16, float(p[1]), float(p[2])), 2.3, .06, plain_("#fbf3e0", .4), s_ * 90)
+    use("boat7", make, M @ Matrix.Scale(L / 25., 4))
+MOVE = dict(threads=threads, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 115.), q.get("drop", 0.)))
 def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}
