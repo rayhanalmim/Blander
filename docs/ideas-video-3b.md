@@ -1,4 +1,4 @@
-# Third video, round 2 (27 December 2026). Status: waiting for the owner's yes.
+# Third video, round 2 (27 December 2026). Status: NOT LIKED by the owner (wants pure power fantasy, no real-life base). See ideas-video-3c.md.
 Owner's wish: real, big fantasy that keeps attention to the end. Not a quiet story about normal life.
 Method: web search summaries, no full pages read, no videos watched. Read the pages before the script is final.
 
