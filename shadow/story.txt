@@ -1,0 +1,187 @@
+# 1 | THEY KNEEL
+Black. Two eyes open. White hall, cold light from above. A hundred guards on one knee.
+N You wake up inside Area 51. | .35
+N A hundred guards are kneeling in front of you. | .5
+FX lampbreak | .7
+N Then they look at the wall behind you. | .45
+N [whispering] And they run. | .2
+FX boots | 1.5
+V [shouting] He is awake. Close every door! | .1
+FX doors | 1.3
+N You do not know why you are here. | .3
+N You remember only two things. | .35
+N A small boat. | .35
+N And a black triangle, opening in the sea. | .8
+K [playful whisper] Psst. Hey. Up here. | .7
+K No. Down here. | .7
+N Nobody. | .5
+K [friendly] I can get you out. But hurry. We must be outside before the sun goes down. | .25
+W Why? | .2
+K You will love the view. | .4
+W Who are you? | .35
+K [warm] The only friend you have. | .7
+FX band | .5
+N There is a band on your arm. Power: one. | .35
+K [teasing] One? Oh, that is sad. They really locked most of you away. | .8
+# 2 | THE SEA ON THE CEILING
+A long corridor. One lamp hangs straight above the way.
+K [chatty] Listen, the guards in here are very... | .05
+FX lamphum | 1.1
+K ...stupid people. | .35
+W You stopped. | .3
+K Did I? | .6
+FX dooropen | .7
+N Behind the first door, the water falls up. | .5
+N A whole sea hangs on the ceiling. And ships sail across it, upside down. | .4
+N Every ship the Bermuda Triangle ever took. | .9
+N Then one of the islands opens its eyes. | .3
+FX giant | 1.8
+N It could swallow this whole building. | .5
+N It looks at you. And it covers its eyes, like a child. | .7
+W Why is it afraid of me? | .25
+K Who cares? Look in its hand. | .6
+FX power1 | 1.0
+N Strength. Power: one hundred. | .5
+N And with it, a picture comes back. | .3
+FX memory | 1.2
+W [amazed] I was a king? | .35
+K [proud] You were THE king. | .8
+N [dry] That explains the kneeling. | .45
+N It does not explain the running. | .8
+# 3 | THE CITY OF YOUR FACE
+Night. Lanterns, music, a dancing crowd. All wear the same white mask.
+FX dooropen | .5
+N Behind the second door is a city. And everybody wears the same mask. | .6
+N Your face. | .9
+N They see you. The music stops. They run. | .7
+N Only one girl does not. | .7
+G [soft] You came back. | .5
+W You know me? | .8
+K [annoyed] Children. They say anything. | .7
+N At the top of the tower, somebody keeps a storm in a bottle. | .35
+FX power2 | 1.2
+N You open it. Power: one thousand. Now the sky does what your hand does. | .5
+N And the second picture comes back. | .3
+FX memory | 1.0
+N [dark] A kingdom that falls in one single night. | .6
+N And somebody is laughing. Very close to you. | .7
+W [afraid] Did I do that? | .5
+K [cold] Kings do things. Next door. | .8
+# 4 | THE DOOR NOBODY WANTED
+Not locked. Dust. Total dark. A small cage. In it a sun, as big as an orange, nearly out.
+N The third door is not even locked. | .4
+N Nobody ever wanted what is inside. | .7
+N A sun. A very small one. It is afraid of the dark. | .5
+K No power in here. Leave it. | .35
+W [soft] It is scared. | .3
+K [furious] I said LEAVE IT! | 1.1
+N For the first time, your friend does not sound like a friend. | .7
+N You open the cage. | .5
+FX noon1 | 1.5
+N And for one second, it is noon. | .8
+N Then it hides behind your neck. Your power does not change at all. | .5
+K [weak] Wonderful. We stole a lamp. | .8
+FX screen | .4
+V [begging] Wexby. Stop walking. Please. | .4
+W What is this place? | .4
+V Do you know why it is called Area 51? | .45
+W No. | .5
+V [grave] Because you destroyed the first fifty. | 1.6
+W Is that true? | .5
+K [offended] They built you fifty-one prisons. And YOU are the bad one? | 1.0
+# 5 | THE NAME
+A mountain made of broken crowns. On top an empty throne.
+N Behind the fourth door is a mountain. | .4
+N You climb for an hour before you see what it is made of. | .5
+N Crowns. Thousands of broken crowns. | .5
+K [dark pleasure] Every king who ever said no. | .8
+N On the top there is a throne. And on the throne lies a name. | .5
+N You cannot read it. | .5
+N Your mouth says it anyway. | .3
+FX name | 2.6
+N Power: ten thousand. | .5
+N Every door in Area 51 flies open. Only one stays closed. | .5
+N You are the strongest man in the world. | .5
+N [uneasy] So why are you so cold? | .9
+V [quiet] He is talking to you, isn't he? | .4
+W Who? | 1.5
+N You want to look down. | .4
+N But your arm goes up. | .5
+N [whispering] You did not lift it. | .5
+FX blast | 1.8
+# 6 | SUNSET
+Desert. Red evening sun, very low. Wind.
+N Air. Wind. Evening sun. | .5
+N You are free. | 1.2
+N Then you see your shadow. | .7
+N It is long. Of course. It is evening. | .6
+N But it does not stop. | .7
+N It runs over the hills. Over the roads. Over a city, and the city goes dark. | .6
+N And on its head, there is the shape of a crown. | 1.0
+K [deep, slow] I told you. You would love the view. | .7
+W You are... me? | .5
+K [laughing] You? You were never the king. My throne. My kingdom. Fifty prisons, and I broke them all. | .5
+K And you carried my power out for me. Thank you, Wexby. | .7
+W [breaking] Then what am I? | .7
+K [quiet] You thought you were my owner. | .6
+K [hateful] You are my prison. | .7
+FX drain | .2
+N Ten thousand. One thousand. One hundred. One. | 1.1
+# 7 | THE HAND
+Vega comes and stands next to him. For the first time she looks into his face.
+V Nobody could kill him. You cannot kill a shadow. You can only give it an owner. | .5
+W And who wanted him? | .8
+N Ten thousand years ago, somebody asked that question. | .5
+N The kings looked away. The soldiers stepped back. | .6
+N And the weakest man in the kingdom lifted his hand. | .8
+W [trembling] Lock him in me. | 1.3
+V Every time he wakes up, he eats your memory first. | .4
+V But we remember. We never knelt for a king. | .5
+V [moved] We kneel for YOU. | 1.5
+FX quake | .7
+N And far away, a dark hand reaches the ocean. | .4
+N The Bermuda Triangle comes out of the water. It was never a hole. | .5
+N It has three points. | .5
+N It is a crown. | .9
+K [amused] I dropped it. All those ships... my fingers kept finding the wrong thing. | .5
+V [afraid] With the crown he needs no owner. There will never be a morning again. | 1.0
+# 8 | NOON
+The red sun sinks. City after city goes out.
+N [quiet] The sun goes down. | .8
+N And when there is no light, everything is shadow. | .5
+N Everything is him. | 1.2
+N You have no strength. No storm. No name. | .5
+N You have one small lamp that nobody wanted. | .8
+N And then you remember. Under every lamp, he was quiet. | .6
+N Evening makes a shadow long. | .5
+N What makes it small? | 1.0
+W [whispering] Noon. | 1.1
+W [gentle] I know. I was scared too. | .9
+N It goes up. And the King throws his storm at it. | .2
+FX storm | 1.0
+N It falls. You catch it. | .8
+K [tempting] Put it out, Wexby. And you can have everything back. | 2.2
+W [calm] One was always enough. | .9
+N You throw it as high as you can. | .5
+N It is not very high. You are the weakest man in the kingdom. | .6
+N The rest, it does alone. | .8
+N Higher than the fence. Higher than the clouds. | .5
+N And in the middle of the night... | 1.0
+FX noon2 | 2.0
+N [amazed] ...it is noon. | .7
+K [screaming] No. NO! Put it out! | .4
+FX shrink | 1.2
+N The city comes back. The hills come back. The road comes back. | .5
+N Until the greatest king of all time fits under your shoes. | .9
+FX splash | 1.5
+# 9 | GOOD NIGHT
+Morning. All doors are open. The people of the masks see the sky.
+N [warm] They kneel again. And now you know why. | .6
+W Please. Get up. | .9
+G [warm] Thank you. | 1.2
+N For the first time in ten thousand years, you go where you want. | .6
+N He is not gone. But as long as there is light above you, he is small. | 1.6
+N But every day has an evening. | .6
+N And even a very brave sun gets tired. | 1.0
+FX yawn | 1.8
+K [whispering] Good night, Wexby. | 1.6
