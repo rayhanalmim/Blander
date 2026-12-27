@@ -1,0 +1,300 @@
+# What If You Woke Up as a Giant in Troy?
+
+Lines without a name are the narrator. Text in brackets is what we see or hear.
+
+## 1. THE HORSE SAYS OW (0:00)
+
+*(Sunset. A huge wooden horse stands in front of a golden city. Torches. The city closes all its windows.)*
+
+Everybody knows this horse.  
+Soldiers hide inside. The city opens its gate. And in the morning, there is no city.  
+But this time, there is one small problem.  
+*(Two giant white fingers come down from the sky and pick up the horse.)*  
+You.  
+You pick up the Trojan Horse. And you shake it.  
+*(Rattle, rattle.)*  
+**SNAKE RIGHT:** Ow!  
+**WEXBY:** ...Did the horse just say ow?  
+
+*(Wexby holds the horse at his ear. Whispers inside.)*
+
+**SNAKE LEFT:** Did he hear us?  
+**SNAKE RIGHT:** Be a horse!  
+**KEVIN:** Neigh?  
+A small door opens. There are no soldiers.  
+Only one voice, in the dark.  
+**MEDUSA:** Please. Whatever you do. Do not look at me.  
+
+## 2. A THOUSAND THREADS (0:37)
+
+*(One week earlier. A white beach, a blue sea. Wexby lies on his back, tied down with threads. Tiny soldiers walk on his black suit.)*
+
+One week earlier, you fall asleep in your little boat.  
+You wake up on a beach. And you cannot move.  
+A thousand threads. And on your chest stands an army.  
+The general is as big as your thumb.  
+**GENERAL:** Surrender, monster!  
+**WEXBY:** Can I scratch my nose first?  
+He thinks about it. He nods.  
+**CASSANDRA:** He is going to sneeze.  
+Everybody laughs at the girl.  
+*(ACHOO!)*  
+
+*(The whole army sits in the sea. A fish on the helmet of the general.)*
+
+**CASSANDRA:** I said he was going to sneeze.  
+This is Cassandra. She always tells the truth. And nobody ever believes her.  
+You sit up. A thousand threads break. And then you see it.  
+White walls. Golden roofs. Troy. It goes up to your knee.  
+And around the city stand seven green hills. One of them looks a little bit like a hand.  
+**CASSANDRA:** Those are not hills.  
+See? Strange girl.  
+
+## 3. A VERY FRIENDLY KING (1:37)
+
+*(The king of Troy on his balcony, exactly at the height of Wexby's knee. Golden crown, a huge smile.)*
+
+The king of Troy is very friendly.  
+**KING:** Welcome, my enormous friend! Where is your boat?  
+**WEXBY:** It was right here.  
+**KING:** Oh, what a pity. The sea must have taken it.  
+**CASSANDRA:** You took it.  
+**KING:** Children! Do three small jobs for me. And I will give you a ship as big as you are. My family always pays.  
+**CASSANDRA:** Our family never pays.  
+**WEXBY:** What did she say?  
+**KING:** She says hello.  
+
+## 4. THREE SMALL JOBS (2:05)
+
+*(Fast and funny. The city learns to live with a giant.)*
+
+But first, you have to learn how to walk.  
+One step, and every plate in Troy jumps off the table.  
+So you walk on your toes. And you ask every cow to move.  
+**WEXBY:** Excuse me.  
+Job one. The old tower is falling over. You push it straight. With one finger.  
+**KING:** Wonderful! I will have it repaired tomorrow.  
+**CASSANDRA:** He will not.  
+Job two. The city is hungry. So you go for a swim.  
+*(SPLASH.)*  
+Now everybody has fish. Some have it on the roof.  
+Children slide down your tie. The general takes his nap in your pocket.  
+At home, you were always in somebody's way. Here, they look up when you come.  
+Job three. A thousand ships.  
+**KING:** The Greeks! For ten years they have wanted to destroy my city!  
+You still have the thousand threads. You tie one to every ship.  
+And you walk them out to sea. Like very angry dogs.  
+**GREEK CAPTAIN:** Count the hills!  
+**WEXBY:** What did he say?  
+**GENERAL:** Something very rude, sir.  
+**CASSANDRA:** He said, count the hills.  
+Nobody counts the hills.  
+
+## 5. THE GIFT (3:19)
+
+*(Evening. Something tall stands under a big cloth in front of the city.)*
+
+Three jobs. All done. Tonight, the king pays.  
+**WEXBY:** That is not a ship.  
+**KING:** It is a gift. Wait until it is dark. Open it alone. And look inside. Very closely.  
+One after the other, all the windows of Troy close.  
+**CASSANDRA:** Do not look.  
+**WEXBY:** What did she say?  
+**GENERAL:** ...Good night. She said good night, sir.  
+And he does not look at you when he says it.  
+You pull off the cloth. A wooden horse. You pick it up. You shake it.  
+You know this part.  
+
+## 6. ONE LOOK (3:55)
+
+*(Night. The horse stands on Wexby's hand. In the small door sits a tiny woman with a blindfold.)*
+
+**WEXBY:** Why should I not look at you?  
+**MEDUSA:** Because people who look at me get very quiet.  
+**SNAKE RIGHT:** And very gray.  
+**KEVIN:** And then birds sit on them!  
+Her name is Medusa. She has a blindfold, a bad temper, and three snakes.  
+Left. Right. And Kevin.  
+*(A gust of wind.)*  
+
+*(The wind takes the blindfold. For one blink, two green eyes. They meet his eyes.)*
+
+It is only one blink.  
+*(A quiet crack.)*  
+
+*(The tip of his little finger is gray stone.)*
+
+**MEDUSA:** No. No, no, no. I am so sorry. Say something. Please say something!  
+**WEXBY:** ...Huh.  
+One look turns a man into stone. But you are a giant. One look, one fingertip.  
+**MEDUSA:** You are still there?  
+**WEXBY:** I am still here.  
+**MEDUSA:** Nobody is ever still there.  
+She talks half the night. She has been saving it up for a hundred years.  
+**WEXBY:** You know what you would be really good at?  
+**MEDUSA:** What?  
+**WEXBY:** A staring contest.  
+And Medusa laughs. She laughs so hard that the blindfold slips.  
+
+*(Again one blink. Again their eyes meet. In the corner of the picture, the gray fingertip is white again.)*
+
+**KEVIN:** Hey! Hey! His finger!  
+**SNAKE LEFT:** Not now, Kevin.  
+
+## 7. SEVEN (5:00)
+
+*(The fire is small now. Behind Wexby stand the hills, dark against the stars.)*
+
+**MEDUSA:** I have to tell you something. I am not a gift. I am how he pays.  
+**MEDUSA:** One night with the giant, he said. Then you can go home.  
+**WEXBY:** And did you go home?  
+**MEDUSA:** His father said it too. And his father before him. It is always the last time.  
+**WEXBY:** How many times?  
+**MEDUSA:** Seven.  
+Seven.  
+You look up. At the hill that looks a little bit like a hand.  
+It is a hand.  
+**MEDUSA:** They promised every one of them a ship. A stone never asks for its money.  
+**WEXBY:** Could you not look at them again? And say sorry?  
+**MEDUSA:** I cannot. I close my eyes. I run. I have never looked back.  
+Then you see letters on the belly of the horse. Half of a name. Your name.  
+**WEXBY:** This is my boat.  
+**SNAKE LEFT:** Run.  
+**SNAKE RIGHT:** Just walk home through the sea!  
+You could. You are big enough.  
+**WEXBY:** And who comes after me?  
+Nobody answers.  
+**WEXBY:** I have an idea. How long can you be quiet?  
+**KEVIN:** I am very good at being quiet!  
+**SNAKE RIGHT:** No, he is not.  
+
+## 8. BE A STATUE (6:12)
+
+*(Morning. Wexby stands next to the seven hills, one arm in the air, very gray: he is covered in flour. The whole city comes to look.)*
+
+In the morning, there is a new statue in Troy. Do not move. Do not blink. Do not breathe.  
+**KING:** Magnificent! And so cheap! General, check him.  
+The general climbs up your arm. He stops in front of your eye.  
+You blink.  
+He sees it.  
+**GENERAL:** He is stone, my king!  
+Last night, he lied for his king. Today, he lies for you.  
+But there is a long, soft feather on his helmet. Right under your nose.  
+**CASSANDRA:** He is going to sneeze.  
+Nobody believes her.  
+And then everybody runs. The children run into the old tower.  
+*(AAACHOOO!)*  
+
+*(Flour and hats fly over the city. Wexby is black and white again. Behind the houses, the old tower begins to lean.)*
+
+
+## 9. A THOUSAND MIRRORS (6:56)
+
+*(The square is empty. The king is not smiling any more. In his hand he holds Medusa's rope.)*
+
+**KING:** What a pity. Shields.  
+A thousand soldiers turn their shields around. On the inside, they are mirrors.  
+**MEDUSA:** Close your eyes!  
+*(Light flashes everywhere.)*  
+
+*(The king pulls off the blindfold. In a thousand mirrors: her eyes.)*
+
+Wherever you turn, there are her eyes. So you close yours.  
+Now you are safe. And now you are a blind giant in a very small city.  
+**KING:** One step, my friend, and you walk on somebody's house. Open your eyes.  
+**WEXBY:** No.  
+*(CRACK.)*  
+**GENERAL:** The tower! The children are in the tower!  
+He never repaired it.  
+You can keep your eyes closed. Then you will be home tomorrow.  
+You open your eyes.  
+*(A deep rumble, and then silence.)*  
+
+*(He catches the tower with one hand. A thousand green flashes. Gray runs up his arm.)*
+
+One look takes a fingertip. A thousand looks take everything.  
+Your hand. Your arm. Your smile.  
+The last thing that stops moving is your tie.  
+
+## 10. NOT NOW, KEVIN (7:55)
+
+*(No music. A gray giant kneels over the city. In his stone hand rests the tower. A small door opens and the children climb out, one by one.)*
+
+**KING:** Eight.  
+**KING:** And he did not cost me one coin.  
+The general looks at the children. And he puts down his shield.  
+*(A shield falls on the stones.)*  
+Then another one. And then a thousand.  
+**KING:** What are you doing? Pick them up!  
+Medusa runs. She always runs.  
+**CASSANDRA:** You will look at him again.  
+**MEDUSA:** Never.  
+**CASSANDRA:** Of course. Nobody ever believes me.  
+**KEVIN:** I believe you!  
+**KEVIN:** His finger! It was gray. Then you laughed. Then it was not gray!  
+**SNAKE LEFT:** Not now, K...  
+**MEDUSA:** Wait.  
+**MEDUSA:** What did he say?  
+In a hundred years, nobody has ever asked Kevin.  
+**KEVIN:** You looked at him two times.  
+One look makes stone. The next look takes it back.  
+But Medusa has always run away after the first one.  
+
+## 11. GOOD MORNING (8:48)
+
+*(Medusa stands on the head of the wooden horse, in front of a gray face as big as a house. Her hands shake.)*
+
+**MEDUSA:** Please still be there.  
+She opens her eyes.  
+Nothing.  
+*(The end of the tie moves.)*  
+
+*(The end of the tie twitches. It is red. It floats up.)*
+
+**WEXBY:** Aah...  
+**KING:** No.  
+**WEXBY:** Aaah...  
+**CASSANDRA:** I told you.  
+*(...CHOOO!)*  
+
+*(The king flies through the air, through the small door, into the wooden horse. Click.)*
+
+**WEXBY:** Sorry. That one was still in there.  
+**MEDUSA:** You are still here.  
+**WEXBY:** You looked back.  
+She turns around. She looks at the first hill. Then at the next one.  
+**MEDUSA:** Good morning.  
+*(The ground shakes. The mountains stand up.)*  
+
+*(Seven green mountains stand up. Trees roll off their shoulders. Birds fly into the sun.)*
+
+The one with the hand is the first. It waves.  
+And a thousand ships come home over the sea.  
+**GREEK CAPTAIN:** We never wanted your city! We wanted our friend back!  
+The youngest giant picks up the ship. And holds it against his heart.  
+**WEXBY:** Count the hills.  
+**CASSANDRA:** Yes.  
+
+## 12. THE WAY HOME (9:43)
+
+*(Evening. A new ship, as big as Wexby. The seven giants hold it still. The whole city stands on the beach.)*
+
+Eight giants build a ship in one afternoon.  
+**GENERAL:** Hello? Who is in there?  
+**KING:** ...Neigh.  
+**KEVIN:** That is my line!  
+In Troy, people now say hello two times. Just to be sure.  
+**MEDUSA:** Do not look back. It makes it harder.  
+You look back.  
+Two times.  
+*(The sea at night.)*  
+
+*(Night. The ship is small on the dark sea. Wexby sleeps. The stars go out, one after the other: something is in front of them.)*
+
+You sleep well that night. You are not in anybody's way.  
+And then something picks up your ship.  
+*(Two fingers, as big as towers, lift the ship. And shake it.)*  
+**WEXBY:** Ow!  
+**VERY DEEP VOICE:** ...Did the boat just say ow?  
+
+**END**

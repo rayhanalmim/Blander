@@ -1,4 +1,4 @@
-# Fifth video: Troy, Medusa, Gulliver (topics picked by the owner, 27 December 2026). DRAFT, waiting for the owner's OK
+# Fifth video: Troy, Medusa, Gulliver (topics picked by the owner, 27 December 2026). Story approved to go on; full script v1 waits for the owner
 No voices recorded. No credits used.
 
 ## What was found
@@ -20,49 +20,24 @@ Cover: giant Wexby kneels over a tiny golden city and holds the wooden horse at 
 - New for our channel: comedy of size, blue sea, white and gold city. No lonely child, no locked door, no power ladder (videos 3 and 4 have those).
 - Myths and book are free to use (Swift 1726). Our own look: nothing from the 2026 film. The dark part of the Medusa myth stays out.
 
-## Rules of the magic (three)
-1. Who looks into Medusa's eyes turns to stone. A giant is so big that each look takes only a small piece of him: first the tip of one finger.
-2. She has never looked at anybody who was still there afterwards.
-3. Stone is only sleep. It breaks when she looks again and is not afraid.
+## Second round of research (27 December 2026): what it changed
+| Found | Change |
+|---|---|
+| "Attack on Titan": giants stand inside the walls of the city. Very famous twist | The first idea "the king uses the giants as his wall" is OUT. Now: stone never asks for its money. And the hills are not the last twist any more |
+| Myth: King Laomedon of Troy did not pay the gods who built his walls | The king of our Troy: "My family always pays." |
+| Myth: Cassandra tells the truth and nobody believes her | She tells every secret early. Nobody listens, not even the narrator |
+| Gulliver, 1726 (Project Gutenberg 829, read by us): tied with threads, a soldier tickles his nose, he sneezes; he pulls away the enemy fleet; the king turns against him; a friend comes at night, hidden, and warns him | Threads, nose, ships, and the warning at night inside the horse |
+| Medusa comics: Medusa and a blind girl has about 1.2 million views on WEBTOON | People like a gentle Medusa. Blind friends exist already, ours is a giant |
+| TV Tropes: "gentle giant", loved because of big body and soft heart | He walks on his toes, he excuses himself to the cows |
+| Advice for long videos: open a question early, answer it late, small answers on the way. Mostly from people who sell tools, no real study | Hand hill, finger, tower, feather, "Neigh", "Count the hills" |
+| News: Kurzgesagt says YouTube took its hand-made animation for mass-made AI | One more reason for an own story and an own look each time |
 
-## Story (first idea)
-1. The horse says "Ow". No soldiers inside: Medusa, with a blindfold, and snakes who talk too much.
-2. Beach, a thousand threads, the thumb-sized general. Troy and the seven strange hills.
-3. He is the worst guest ever (sneeze = storm, one step = earthquake) and then the city loves him.
-4. Friends: she takes one look at him. He loses a fingertip. He stays. Nobody ever stayed.
-5. TWIST 1: the seven hills are giants. All of them once "woke up on the beach".
-6. TWIST 2: the friendly king of Troy collects giants. They are his wall. The horse did not come from the enemy: the king ordered it.
-7. The wall needs one more stone.
-8. TWIST 3: she looks at the hills again, not afraid. The mountains stand up.
-9. Last picture: the giants look up. A shadow falls on all of them. Something much bigger holds Troy at its ear, and shakes it.
+Not found: comments or reviews about the big "what if" videos; how people like the tiny kingdom videos in detail. Videos were not watched.
 
-## First minute
-See the message to the owner; here as text:
+Sources: https://sportskeeda.com/anime/what-walls-attack-titan , https://en.wikipedia.org/wiki/Laomedon , https://en.wikipedia.org/wiki/Cassandra , https://www.gutenberg.org/ebooks/829 , https://www.webtoons.com/en/canvas/medusa-perseus/list?title_no=621829 , https://tvtropes.org/pmwiki/pmwiki.php/Main/GentleGiant , https://www.creatorhandbook.net/kurzgesagt-says-youtube-mistook-its-animation-for-ai-slop/
 
-*(Sunset. A huge wooden horse in front of a golden city. Torches.)*
-Everybody knows this horse.
-Soldiers hide inside. The city opens its gate. And in the morning, there is no city.
-But this time, there is one small problem.
-*(Two white fingers come down from the sky and pick up the horse.)*
-You.
-You pick up the Trojan Horse. And you shake it.
-**HORSE:** Ow.
-**WEXBY:** ...Did the horse just say ow?
-*(He holds it at his ear.)*
-**VOICE 1:** *(whispers)* Did he hear us?
-**VOICE 2:** Be a horse!
-**VOICE 3:** ...Neigh?
-A small door opens. No soldiers.
-Only one voice.
-**MEDUSA:** Please. Whatever you do. Do not look at me.
-*(Black.)*
-Yesterday, you fell asleep on a small boat.
-Today, you wake up on a beach. And you cannot move.
-A thousand threads. And on your chest, an army. The general is as big as your thumb.
-**GENERAL:** Surrender, monster!
-**WEXBY:** Can I scratch my nose first?
-*(The general thinks. He nods.)*
-You lift one hand. A thousand threads break.
-And then you see it. White walls. Golden roofs. Troy. It goes up to your knee.
-Around the city stand seven strange hills.
-One of them looks a little bit like a hand.
+## The magic rule (only one)
+One look from Medusa makes stone. The next look takes it back. Nobody knows it, because she always ran away after the first one. A man turns to stone at once, a giant only a fingertip.
+
+## Script
+`troy/story.txt` (v1), easy version `troy/story-to-read.md`, prompt for the review `docs/story-5-review-prompt.txt`.
