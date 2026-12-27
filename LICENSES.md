@@ -51,3 +51,10 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 - **More scanned models** from polyhaven.com, all CC0: coast_rocks_05, dead_tree_trunk, dutch_ship_large_01, grass_medium_01, island_tree_02, moon_rock_02, moon_rock_03, boulder_01, wooden_bucket_01, fern_02. Ground and wall pictures, also CC0 from polyhaven.com: clay_plaster, clay_roof_tiles_03, coast_sand_01, leafy_grass, oak_wood_planks, red_brick_03, weathered_brown_planks, white_rough_plaster. Skies: kloofendal_48d_partly_cloudy_puresky, kloppenheim_06_puresky.
 - **Dinosaur, pig, old space machine, barn, toast, spoon, paper dollars, young solar system, planets, light windows**: our own shapes and paints (hiccup/places.py, hiccup/far.py). The dollar notes only have a "1" and a smile: no real money is shown.
 - **Pictures in the round light windows and on the cafe wall** (hiccup/art/old-*.jpg): frames of our own film.
+
+## Film 3 (`shadow/`)
+| Item | Where from | Licence |
+|---|---|---|
+| All voices | Our own ElevenLabs account, model Eleven v4 (paid plan, listed as a main model, no beta label, read 27 December 2026) | Commercial use included in the paid plan |
+| All sound effects | Made in code, `shadow/sound.py` | Our own |
+| Music: "Stay the Course", "Lost Frontier", "Rising Tide", "Magistar", "Night Vigil", "Ancient Mystery Waltz (Allegro)", "Oppressive Gloom", "Almost New", "SCP-x6x (Hopes)", "Crusade", "Final Battle of the Dark Wizards", "Heart of Nowhere", "Americana", "Evening" | Kevin MacLeod, incompetech.com | CC BY 4.0, credit needed in the video description |

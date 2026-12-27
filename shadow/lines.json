@@ -1,0 +1,1188 @@
+{
+"dur": 498.0,
+"lines": [
+{
+"part": 1,
+"start": 0.6,
+"end": 3.14,
+"who": "N",
+"text": "You wake up inside Area 51."
+},
+{
+"part": 1,
+"start": 3.49,
+"end": 5.98,
+"who": "N",
+"text": "A hundred guards are kneeling in front of you."
+},
+{
+"part": 1,
+"start": 6.48,
+"end": 6.48,
+"who": "FX",
+"text": "lampbreak"
+},
+{
+"part": 1,
+"start": 7.18,
+"end": 9.47,
+"who": "N",
+"text": "Then they look at the wall behind you."
+},
+{
+"part": 1,
+"start": 9.92,
+"end": 10.91,
+"who": "N",
+"text": "And they run."
+},
+{
+"part": 1,
+"start": 11.11,
+"end": 11.11,
+"who": "FX",
+"text": "boots"
+},
+{
+"part": 1,
+"start": 12.61,
+"end": 15.65,
+"who": "V",
+"text": "He is awake. Close every door!"
+},
+{
+"part": 1,
+"start": 15.75,
+"end": 15.75,
+"who": "FX",
+"text": "doors"
+},
+{
+"part": 1,
+"start": 17.05,
+"end": 19.05,
+"who": "N",
+"text": "You do not know why you are here."
+},
+{
+"part": 1,
+"start": 19.35,
+"end": 21.23,
+"who": "N",
+"text": "You remember only two things."
+},
+{
+"part": 1,
+"start": 21.58,
+"end": 22.61,
+"who": "N",
+"text": "A small boat."
+},
+{
+"part": 1,
+"start": 22.96,
+"end": 25.76,
+"who": "N",
+"text": "And a black triangle, opening in the sea."
+},
+{
+"part": 1,
+"start": 26.56,
+"end": 28.5,
+"who": "K",
+"text": "Psst. Hey. Up here."
+},
+{
+"part": 1,
+"start": 29.2,
+"end": 30.74,
+"who": "K",
+"text": "No. Down here."
+},
+{
+"part": 1,
+"start": 31.44,
+"end": 32.18,
+"who": "N",
+"text": "Nobody."
+},
+{
+"part": 1,
+"start": 32.68,
+"end": 37.42,
+"who": "K",
+"text": "I can get you out. But hurry. We must be outside before the sun goes down."
+},
+{
+"part": 1,
+"start": 37.67,
+"end": 38.27,
+"who": "W",
+"text": "Why?"
+},
+{
+"part": 1,
+"start": 38.47,
+"end": 39.97,
+"who": "K",
+"text": "You will love the view."
+},
+{
+"part": 1,
+"start": 40.37,
+"end": 41.25,
+"who": "W",
+"text": "Who are you?"
+},
+{
+"part": 1,
+"start": 41.6,
+"end": 43.29,
+"who": "K",
+"text": "The only friend you have."
+},
+{
+"part": 1,
+"start": 43.99,
+"end": 43.99,
+"who": "FX",
+"text": "band"
+},
+{
+"part": 1,
+"start": 44.49,
+"end": 47.79,
+"who": "N",
+"text": "There is a band on your arm. Power: one."
+},
+{
+"part": 1,
+"start": 48.14,
+"end": 52.51,
+"who": "K",
+"text": "One? Oh, that is sad. They really locked most of you away."
+},
+{
+"part": 2,
+"start": 53.31,
+"end": 56.06,
+"who": "K",
+"text": "Listen, the guards in here are very..."
+},
+{
+"part": 2,
+"start": 56.11,
+"end": 56.11,
+"who": "FX",
+"text": "lamphum"
+},
+{
+"part": 2,
+"start": 57.21,
+"end": 58.56,
+"who": "K",
+"text": "...stupid people."
+},
+{
+"part": 2,
+"start": 58.91,
+"end": 59.78,
+"who": "W",
+"text": "You stopped."
+},
+{
+"part": 2,
+"start": 60.08,
+"end": 60.68,
+"who": "K",
+"text": "Did I?"
+},
+{
+"part": 2,
+"start": 61.28,
+"end": 61.28,
+"who": "FX",
+"text": "dooropen"
+},
+{
+"part": 2,
+"start": 61.98,
+"end": 64.85,
+"who": "N",
+"text": "Behind the first door, the water falls up."
+},
+{
+"part": 2,
+"start": 65.35,
+"end": 70.97,
+"who": "N",
+"text": "A whole sea hangs on the ceiling. And ships sail across it, upside down."
+},
+{
+"part": 2,
+"start": 71.37,
+"end": 74.22,
+"who": "N",
+"text": "Every ship the Bermuda Triangle ever took."
+},
+{
+"part": 2,
+"start": 75.12,
+"end": 77.9,
+"who": "N",
+"text": "Then one of the islands opens its eyes."
+},
+{
+"part": 2,
+"start": 78.2,
+"end": 78.2,
+"who": "FX",
+"text": "giant"
+},
+{
+"part": 2,
+"start": 80.0,
+"end": 82.15,
+"who": "N",
+"text": "It could swallow this whole building."
+},
+{
+"part": 2,
+"start": 82.65,
+"end": 86.71,
+"who": "N",
+"text": "It looks at you. And it covers its eyes, like a child."
+},
+{
+"part": 2,
+"start": 87.41,
+"end": 88.88,
+"who": "W",
+"text": "Why is it afraid of me?"
+},
+{
+"part": 2,
+"start": 89.13,
+"end": 91.19,
+"who": "K",
+"text": "Who cares? Look in its hand."
+},
+{
+"part": 2,
+"start": 91.79,
+"end": 91.79,
+"who": "FX",
+"text": "power1"
+},
+{
+"part": 2,
+"start": 92.79,
+"end": 95.67,
+"who": "N",
+"text": "Strength. Power: one hundred."
+},
+{
+"part": 2,
+"start": 96.17,
+"end": 98.3,
+"who": "N",
+"text": "And with it, a picture comes back."
+},
+{
+"part": 2,
+"start": 98.6,
+"end": 98.6,
+"who": "FX",
+"text": "memory"
+},
+{
+"part": 2,
+"start": 99.8,
+"end": 101.07,
+"who": "W",
+"text": "I was a king?"
+},
+{
+"part": 2,
+"start": 101.42,
+"end": 103.15,
+"who": "K",
+"text": "You were THE king."
+},
+{
+"part": 2,
+"start": 103.95,
+"end": 105.59,
+"who": "N",
+"text": "That explains the kneeling."
+},
+{
+"part": 2,
+"start": 106.04,
+"end": 107.82,
+"who": "N",
+"text": "It does not explain the running."
+},
+{
+"part": 3,
+"start": 108.62,
+"end": 108.62,
+"who": "FX",
+"text": "dooropen"
+},
+{
+"part": 3,
+"start": 109.12,
+"end": 114.25,
+"who": "N",
+"text": "Behind the second door is a city. And everybody wears the same mask."
+},
+{
+"part": 3,
+"start": 114.85,
+"end": 115.87,
+"who": "N",
+"text": "Your face."
+},
+{
+"part": 3,
+"start": 116.77,
+"end": 120.35,
+"who": "N",
+"text": "They see you. The music stops. They run."
+},
+{
+"part": 3,
+"start": 121.05,
+"end": 122.78,
+"who": "N",
+"text": "Only one girl does not."
+},
+{
+"part": 3,
+"start": 123.48,
+"end": 124.44,
+"who": "G",
+"text": "You came back."
+},
+{
+"part": 3,
+"start": 124.94,
+"end": 125.87,
+"who": "W",
+"text": "You know me?"
+},
+{
+"part": 3,
+"start": 126.67,
+"end": 129.32,
+"who": "K",
+"text": "Children. They say anything."
+},
+{
+"part": 3,
+"start": 130.02,
+"end": 133.65,
+"who": "N",
+"text": "At the top of the tower, somebody keeps a storm in a bottle."
+},
+{
+"part": 3,
+"start": 134.0,
+"end": 134.0,
+"who": "FX",
+"text": "power2"
+},
+{
+"part": 3,
+"start": 135.2,
+"end": 141.39,
+"who": "N",
+"text": "You open it. Power: one thousand. Now the sky does what your hand does."
+},
+{
+"part": 3,
+"start": 141.89,
+"end": 143.73,
+"who": "N",
+"text": "And the second picture comes back."
+},
+{
+"part": 3,
+"start": 144.03,
+"end": 144.03,
+"who": "FX",
+"text": "memory"
+},
+{
+"part": 3,
+"start": 145.03,
+"end": 148.03,
+"who": "N",
+"text": "A kingdom that falls in one single night."
+},
+{
+"part": 3,
+"start": 148.63,
+"end": 151.95,
+"who": "N",
+"text": "And somebody is laughing. Very close to you."
+},
+{
+"part": 3,
+"start": 152.65,
+"end": 153.67,
+"who": "W",
+"text": "Did I do that?"
+},
+{
+"part": 3,
+"start": 154.17,
+"end": 157.17,
+"who": "K",
+"text": "Kings do things. Next door."
+},
+{
+"part": 4,
+"start": 157.97,
+"end": 160.14,
+"who": "N",
+"text": "The third door is not even locked."
+},
+{
+"part": 4,
+"start": 160.54,
+"end": 162.84,
+"who": "N",
+"text": "Nobody ever wanted what is inside."
+},
+{
+"part": 4,
+"start": 163.54,
+"end": 168.15,
+"who": "N",
+"text": "A sun. A very small one. It is afraid of the dark."
+},
+{
+"part": 4,
+"start": 168.65,
+"end": 170.76,
+"who": "K",
+"text": "No power in here. Leave it."
+},
+{
+"part": 4,
+"start": 171.11,
+"end": 172.24,
+"who": "W",
+"text": "It is scared."
+},
+{
+"part": 4,
+"start": 172.54,
+"end": 174.13,
+"who": "K",
+"text": "I said LEAVE IT!"
+},
+{
+"part": 4,
+"start": 175.23,
+"end": 178.91,
+"who": "N",
+"text": "For the first time, your friend does not sound like a friend."
+},
+{
+"part": 4,
+"start": 179.61,
+"end": 180.86,
+"who": "N",
+"text": "You open the cage."
+},
+{
+"part": 4,
+"start": 181.36,
+"end": 181.36,
+"who": "FX",
+"text": "noon1"
+},
+{
+"part": 4,
+"start": 182.86,
+"end": 185.24,
+"who": "N",
+"text": "And for one second, it is noon."
+},
+{
+"part": 4,
+"start": 186.04,
+"end": 190.65,
+"who": "N",
+"text": "Then it hides behind your neck. Your power does not change at all."
+},
+{
+"part": 4,
+"start": 191.15,
+"end": 193.68,
+"who": "K",
+"text": "Wonderful. We stole a lamp."
+},
+{
+"part": 4,
+"start": 194.48,
+"end": 194.48,
+"who": "FX",
+"text": "screen"
+},
+{
+"part": 4,
+"start": 194.88,
+"end": 198.67,
+"who": "V",
+"text": "Wexby. Stop walking. Please."
+},
+{
+"part": 4,
+"start": 199.07,
+"end": 200.26,
+"who": "W",
+"text": "What is this place?"
+},
+{
+"part": 4,
+"start": 200.66,
+"end": 203.2,
+"who": "V",
+"text": "Do you know why it is called Area 51?"
+},
+{
+"part": 4,
+"start": 203.65,
+"end": 204.17,
+"who": "W",
+"text": "No."
+},
+{
+"part": 4,
+"start": 204.67,
+"end": 207.14,
+"who": "V",
+"text": "Because you destroyed the first fifty."
+},
+{
+"part": 4,
+"start": 208.74,
+"end": 209.53,
+"who": "W",
+"text": "Is that true?"
+},
+{
+"part": 4,
+"start": 210.03,
+"end": 214.25,
+"who": "K",
+"text": "They built you fifty-one prisons. And YOU are the bad one?"
+},
+{
+"part": 5,
+"start": 215.25,
+"end": 217.64,
+"who": "N",
+"text": "Behind the fourth door is a mountain."
+},
+{
+"part": 5,
+"start": 218.04,
+"end": 221.34,
+"who": "N",
+"text": "You climb for an hour before you see what it is made of."
+},
+{
+"part": 5,
+"start": 221.84,
+"end": 225.49,
+"who": "N",
+"text": "Crowns. Thousands of broken crowns."
+},
+{
+"part": 5,
+"start": 225.99,
+"end": 229.03,
+"who": "K",
+"text": "Every king who ever said no."
+},
+{
+"part": 5,
+"start": 229.83,
+"end": 234.42,
+"who": "N",
+"text": "On the top there is a throne. And on the throne lies a name."
+},
+{
+"part": 5,
+"start": 234.92,
+"end": 235.99,
+"who": "N",
+"text": "You cannot read it."
+},
+{
+"part": 5,
+"start": 236.49,
+"end": 238.08,
+"who": "N",
+"text": "Your mouth says it anyway."
+},
+{
+"part": 5,
+"start": 238.38,
+"end": 238.38,
+"who": "FX",
+"text": "name"
+},
+{
+"part": 5,
+"start": 240.98,
+"end": 243.12,
+"who": "N",
+"text": "Power: ten thousand."
+},
+{
+"part": 5,
+"start": 243.62,
+"end": 248.97,
+"who": "N",
+"text": "Every door in Area 51 flies open. Only one stays closed."
+},
+{
+"part": 5,
+"start": 249.47,
+"end": 252.2,
+"who": "N",
+"text": "You are the strongest man in the world."
+},
+{
+"part": 5,
+"start": 252.7,
+"end": 254.8,
+"who": "N",
+"text": "So why are you so cold?"
+},
+{
+"part": 5,
+"start": 255.7,
+"end": 258.15,
+"who": "V",
+"text": "He is talking to you, isn't he?"
+},
+{
+"part": 5,
+"start": 258.55,
+"end": 258.93,
+"who": "W",
+"text": "Who?"
+},
+{
+"part": 5,
+"start": 260.43,
+"end": 261.71,
+"who": "N",
+"text": "You want to look down."
+},
+{
+"part": 5,
+"start": 262.11,
+"end": 263.35,
+"who": "N",
+"text": "But your arm goes up."
+},
+{
+"part": 5,
+"start": 263.85,
+"end": 265.29,
+"who": "N",
+"text": "You did not lift it."
+},
+{
+"part": 5,
+"start": 265.79,
+"end": 265.79,
+"who": "FX",
+"text": "blast"
+},
+{
+"part": 6,
+"start": 267.59,
+"end": 270.87,
+"who": "N",
+"text": "Air. Wind. Evening sun."
+},
+{
+"part": 6,
+"start": 271.37,
+"end": 272.38,
+"who": "N",
+"text": "You are free."
+},
+{
+"part": 6,
+"start": 273.58,
+"end": 275.22,
+"who": "N",
+"text": "Then you see your shadow."
+},
+{
+"part": 6,
+"start": 275.92,
+"end": 279.12,
+"who": "N",
+"text": "It is long. Of course. It is evening."
+},
+{
+"part": 6,
+"start": 279.72,
+"end": 280.92,
+"who": "N",
+"text": "But it does not stop."
+},
+{
+"part": 6,
+"start": 281.62,
+"end": 287.64,
+"who": "N",
+"text": "It runs over the hills. Over the roads. Over a city, and the city goes dark."
+},
+{
+"part": 6,
+"start": 288.24,
+"end": 291.2,
+"who": "N",
+"text": "And on its head, there is the shape of a crown."
+},
+{
+"part": 6,
+"start": 292.2,
+"end": 295.49,
+"who": "K",
+"text": "I told you. You would love the view."
+},
+{
+"part": 6,
+"start": 296.19,
+"end": 297.83,
+"who": "W",
+"text": "You are... me?"
+},
+{
+"part": 6,
+"start": 298.33,
+"end": 308.76,
+"who": "K",
+"text": "You? You were never the king. My throne. My kingdom. Fifty prisons, and I broke them all."
+},
+{
+"part": 6,
+"start": 309.26,
+"end": 313.48,
+"who": "K",
+"text": "And you carried my power out for me. Thank you, Wexby."
+},
+{
+"part": 6,
+"start": 314.18,
+"end": 315.3,
+"who": "W",
+"text": "Then what am I?"
+},
+{
+"part": 6,
+"start": 316.0,
+"end": 317.73,
+"who": "K",
+"text": "You thought you were my owner."
+},
+{
+"part": 6,
+"start": 318.33,
+"end": 320.24,
+"who": "K",
+"text": "You are my prison."
+},
+{
+"part": 6,
+"start": 320.94,
+"end": 320.94,
+"who": "FX",
+"text": "drain"
+},
+{
+"part": 6,
+"start": 321.14,
+"end": 325.87,
+"who": "N",
+"text": "Ten thousand. One thousand. One hundred. One."
+},
+{
+"part": 7,
+"start": 326.97,
+"end": 332.5,
+"who": "V",
+"text": "Nobody could kill him. You cannot kill a shadow. You can only give it an owner."
+},
+{
+"part": 7,
+"start": 333.0,
+"end": 334.48,
+"who": "W",
+"text": "And who wanted him?"
+},
+{
+"part": 7,
+"start": 335.28,
+"end": 339.01,
+"who": "N",
+"text": "Ten thousand years ago, somebody asked that question."
+},
+{
+"part": 7,
+"start": 339.51,
+"end": 343.18,
+"who": "N",
+"text": "The kings looked away. The soldiers stepped back."
+},
+{
+"part": 7,
+"start": 343.78,
+"end": 346.85,
+"who": "N",
+"text": "And the weakest man in the kingdom lifted his hand."
+},
+{
+"part": 7,
+"start": 347.65,
+"end": 348.88,
+"who": "W",
+"text": "Lock him in me."
+},
+{
+"part": 7,
+"start": 350.18,
+"end": 353.65,
+"who": "V",
+"text": "Every time he wakes up, he eats your memory first."
+},
+{
+"part": 7,
+"start": 354.05,
+"end": 357.13,
+"who": "V",
+"text": "But we remember. We never knelt for a king."
+},
+{
+"part": 7,
+"start": 357.63,
+"end": 359.08,
+"who": "V",
+"text": "We kneel for YOU."
+},
+{
+"part": 7,
+"start": 360.58,
+"end": 360.58,
+"who": "FX",
+"text": "quake"
+},
+{
+"part": 7,
+"start": 361.28,
+"end": 364.89,
+"who": "N",
+"text": "And far away, a dark hand reaches the ocean."
+},
+{
+"part": 7,
+"start": 365.29,
+"end": 369.79,
+"who": "N",
+"text": "The Bermuda Triangle comes out of the water. It was never a hole."
+},
+{
+"part": 7,
+"start": 370.29,
+"end": 371.82,
+"who": "N",
+"text": "It has three points."
+},
+{
+"part": 7,
+"start": 372.32,
+"end": 373.47,
+"who": "N",
+"text": "It is a crown."
+},
+{
+"part": 7,
+"start": 374.37,
+"end": 379.83,
+"who": "K",
+"text": "I dropped it. All those ships... my fingers kept finding the wrong thing."
+},
+{
+"part": 7,
+"start": 380.33,
+"end": 384.44,
+"who": "V",
+"text": "With the crown he needs no owner. There will never be a morning again."
+},
+{
+"part": 8,
+"start": 385.44,
+"end": 386.79,
+"who": "N",
+"text": "The sun goes down."
+},
+{
+"part": 8,
+"start": 387.59,
+"end": 390.74,
+"who": "N",
+"text": "And when there is no light, everything is shadow."
+},
+{
+"part": 8,
+"start": 391.24,
+"end": 392.73,
+"who": "N",
+"text": "Everything is him."
+},
+{
+"part": 8,
+"start": 393.93,
+"end": 397.61,
+"who": "N",
+"text": "You have no strength. No storm. No name."
+},
+{
+"part": 8,
+"start": 398.11,
+"end": 400.92,
+"who": "N",
+"text": "You have one small lamp that nobody wanted."
+},
+{
+"part": 8,
+"start": 401.72,
+"end": 405.9,
+"who": "N",
+"text": "And then you remember. Under every lamp, he was quiet."
+},
+{
+"part": 8,
+"start": 406.5,
+"end": 408.42,
+"who": "N",
+"text": "Evening makes a shadow long."
+},
+{
+"part": 8,
+"start": 408.92,
+"end": 410.11,
+"who": "N",
+"text": "What makes it small?"
+},
+{
+"part": 8,
+"start": 411.11,
+"end": 412.07,
+"who": "W",
+"text": "Noon."
+},
+{
+"part": 8,
+"start": 413.17,
+"end": 415.22,
+"who": "W",
+"text": "I know. I was scared too."
+},
+{
+"part": 8,
+"start": 416.12,
+"end": 419.42,
+"who": "N",
+"text": "It goes up. And the King throws his storm at it."
+},
+{
+"part": 8,
+"start": 419.62,
+"end": 419.62,
+"who": "FX",
+"text": "storm"
+},
+{
+"part": 8,
+"start": 420.62,
+"end": 422.41,
+"who": "N",
+"text": "It falls. You catch it."
+},
+{
+"part": 8,
+"start": 423.21,
+"end": 427.32,
+"who": "K",
+"text": "Put it out, Wexby. And you can have everything back."
+},
+{
+"part": 8,
+"start": 429.52,
+"end": 431.06,
+"who": "W",
+"text": "One was always enough."
+},
+{
+"part": 8,
+"start": 431.96,
+"end": 433.98,
+"who": "N",
+"text": "You throw it as high as you can."
+},
+{
+"part": 8,
+"start": 434.48,
+"end": 438.51,
+"who": "N",
+"text": "It is not very high. You are the weakest man in the kingdom."
+},
+{
+"part": 8,
+"start": 439.11,
+"end": 440.95,
+"who": "N",
+"text": "The rest, it does alone."
+},
+{
+"part": 8,
+"start": 441.75,
+"end": 444.67,
+"who": "N",
+"text": "Higher than the fence. Higher than the clouds."
+},
+{
+"part": 8,
+"start": 445.17,
+"end": 446.52,
+"who": "N",
+"text": "And in the middle of the night..."
+},
+{
+"part": 8,
+"start": 447.52,
+"end": 447.52,
+"who": "FX",
+"text": "noon2"
+},
+{
+"part": 8,
+"start": 449.52,
+"end": 450.58,
+"who": "N",
+"text": "...it is noon."
+},
+{
+"part": 8,
+"start": 451.28,
+"end": 453.63,
+"who": "K",
+"text": "No. NO! Put it out!"
+},
+{
+"part": 8,
+"start": 454.03,
+"end": 454.03,
+"who": "FX",
+"text": "shrink"
+},
+{
+"part": 8,
+"start": 455.23,
+"end": 459.67,
+"who": "N",
+"text": "The city comes back. The hills come back. The road comes back."
+},
+{
+"part": 8,
+"start": 460.17,
+"end": 464.04,
+"who": "N",
+"text": "Until the greatest king of all time fits under your shoes."
+},
+{
+"part": 8,
+"start": 464.94,
+"end": 464.94,
+"who": "FX",
+"text": "splash"
+},
+{
+"part": 9,
+"start": 466.44,
+"end": 469.52,
+"who": "N",
+"text": "They kneel again. And now you know why."
+},
+{
+"part": 9,
+"start": 470.12,
+"end": 471.9,
+"who": "W",
+"text": "Please. Get up."
+},
+{
+"part": 9,
+"start": 472.8,
+"end": 473.54,
+"who": "G",
+"text": "Thank you."
+},
+{
+"part": 9,
+"start": 474.74,
+"end": 479.51,
+"who": "N",
+"text": "For the first time in ten thousand years, you go where you want."
+},
+{
+"part": 9,
+"start": 480.11,
+"end": 484.84,
+"who": "N",
+"text": "He is not gone. But as long as there is light above you, he is small."
+},
+{
+"part": 9,
+"start": 486.44,
+"end": 488.18,
+"who": "N",
+"text": "But every day has an evening."
+},
+{
+"part": 9,
+"start": 488.78,
+"end": 491.51,
+"who": "N",
+"text": "And even a very brave sun gets tired."
+},
+{
+"part": 9,
+"start": 492.51,
+"end": 492.51,
+"who": "FX",
+"text": "yawn"
+},
+{
+"part": 9,
+"start": 494.31,
+"end": 495.8,
+"who": "K",
+"text": "Good night, Wexby."
+}
+]
+}
