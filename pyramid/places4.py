@@ -32,7 +32,7 @@ import inside
 PLACES["hall"] = dict(make=inside.hall_make, move=inside.hall_move, look="High Contrast", ev=-.12)
 PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.02)
 import king as K, people as pp, more
-if os.environ.get("BOY6"): import boy6; K.kidhead = boy6.kidhead; K.drape = boy6.drape   # the boy with a real face
+if os.environ.get("BOY6"): import boy6; K.kidhead = boy6.kidhead; K.drape = boy6.drape; K.BOYBELT = True   # the boy with a real face
 from mathutils import Vector as Vec
 def note_at(q): z = Vec(q["n"]); y = Vec(q["up"]); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); return Matrix(((x.x, y.x, z.x, q["at"][0]), (x.y, y.y, z.y, q["at"][1]), (x.z, y.z, z.z, q["at"][2]), (0, 0, 0, 1)))
 _things = things
@@ -45,6 +45,6 @@ def things(p, t, C):   # also the notes, and what the people wear
         if P["on"] and id in ("boy", "eg1", "eg2", "eg4"): id == "boy" and K.headM(P); K.collar(P, .86 if id == "boy" else 1., belt=id != "boy" or p.get("mask") != 1)
         if P["on"] and id == "boy":
             m = p.get("mask", 0); K.robe(P); md = next((q[6] for q in p.get("cast", []) if q[0] == "boy"), {}); K.kidhead(P, md, t, m != 1, p.get("boylook", (0., 0.))); m == 1 and K.on_head(P, p.get("maskup", 0.))
-            if m != 1 and p["place"] != "giza": h = K.headM(P).translation; v = (C.translation - h).normalized(); r = v.cross(Vec((0, 0, 1))).normalized(); area("boykey", tuple(h + v * 1.3 + r * .7 + Vec((0, 0, .5))), tuple(h), .7, (1., .84, .64), 20)
+            if m != 1 and p["place"] != "giza": h = K.headM(P).translation; v = (C.translation - h).normalized(); r = v.cross(Vec((0, 0, 1))).normalized(); area("boykey", tuple(h + v * 1.3 + r * .7 + Vec((0, 0, .5))), tuple(h), .7, (1., .84, .64) if not os.environ.get("BOY6") else (1., .95, .88), 20 if not os.environ.get("BOY6") else 40)
             if m == 2:   # he holds it with both hands in front of him
                 bpy.context.view_layer.update(); r = P["rig"]; h = [r.matrix_world @ r.pose.bones[f"finger3-1.{s}"].head for s in "LR"]; f = r.matrix_world.to_3x3().normalized() @ Vec((0, -1, 0)); K.mask(Matrix.Translation((h[0] + h[1]) / 2 + f * .09 + Vec((0, 0, -.10))) @ Matrix.Rotation(r.rotation_euler.z, 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "X") @ Matrix.Scale(.150 * r.scale[0], 4))

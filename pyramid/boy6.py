@@ -14,31 +14,46 @@ def flat_robe(P):   # the linen falls straight down over his chest
             for v in o.data.vertices:
                 k = (v.co.z - z0) / h
                 if lo is not None and .52 < k < .92 and v.co.y < lo * .86 and abs(v.co.x) < .17: v.co.y = lo * .86 + (v.co.y - lo * .86) * .25
-def setup():
-    c = pp.CAST["boy"]; c.pop("own", None); c.update(age=.185, race=(0, 0, 1), skin="young_caucasian_male2", light=LIGHT, eye=.45, eyes=.14, eyer=.08, nose=.05, skull=1, head=1.34, hair="short02", brows="eyebrow012", mood={"mouth-corner-puller": .15}, shape={**ZERO, "head-round": .25, "nose-point-up": .3, "nose-scale-vert-decr": .2, "l-cheek-volume-incr": .3, "r-cheek-volume-incr": .3, "torso-scale-depth-decr": .45, "chin-width-incr": .2}); c["paint"].pop("messy", None)
+def setup():   # a real child's head: brows on the middle line, large round eyes, a small compact lower face
+    c = pp.CAST["boy"]; c.pop("own", None); c.update(age=.180, race=(0, .10, .90), weight=.42, skin="young_caucasian_male2", light=LIGHT, eye=.30, eyes=.22, eyer=.14, nose=.0, skull=.5, head=1.32, hair="short02", brows="eyebrow012", mood={"mouth-corner-puller": .3}, shape={**ZERO, "torso-scale-depth-decr": .5, "head-oval": .3, "chin-width-decr": .15, "nose-scale-horiz-decr": .15, "nose-scale-vert-decr": .15, "mouth-angles-up": .55, "mouth-scale-horiz-incr": .1}); c["paint"].pop("messy", None)
+    if os.environ.get("KID"): d = eval(os.environ["KID"]); c["shape"].update(d.pop("shape", {})); c.update(d)
 setup()
-LOOK = dict(skin=dict(tint=TINT, creases=.2, rough=.42, lids=1., flush=1.5), eye=("#2a1206", "#a5642a"), hair=("#120b08", "#3f281b"), line=dict(hi=1.95, side=.35), brow=dict(thick=.10, L=.32, z=.58, arch=.10, n=460, r=.0085))
-def fringe(L=1.7):   # soft hair that falls over his forehead, wild on top
+LOOK = dict(skin=dict(tint=TINT, creases=0., pores=.35, rough=.46, lids=1., flush=.5, young=.34), eye=("#1c0d05", "#7a4418"), hair=("#0e0806", "#33201a"), line=dict(hi=1.80, side=.15), brow=dict(thick=.095, L=.24, z=.66, arch=.07, n=420, r=.0062, inn=.44, out=1.42, tilt=.15, taper=.35))
+def posed(b):   # where every point of the skin is now, also the hidden ones
+    L = [m for m in b.modifiers if m.type in ("MASK", "SUBSURF") and m.show_viewport]; [setattr(m, "show_viewport", False) for m in L]; bpy.context.view_layer.update(); X, _ = evald(b); [setattr(m, "show_viewport", True) for m in L]; bpy.context.view_layer.update(); return X
+def blush(P):   # soft red on the cheeks, the nose and the ears, and the lips of a child (kept on the skin, so it follows every face)
+    c6.scalemask(P, False); b = P["body"]; a = b.data.color_attributes.get("scale"); n = len(b.data.vertices); M = headframe(P); q = tohead(posed(b), M); g = lambda c, r: np.exp(-(((np.abs(q[:, 0]) - c[0]) / r[0]) ** 2 + ((q[:, 2] - c[1]) / r[1]) ** 2)) * (q[:, 1] < 2.2); v = np.empty(len(a.data) * 4, np.float32); a.data.foreach_get("color", v); v = v.reshape(-1, 4)
+    if len(v) != len(q): print("blush: sizes", len(v), len(q)); return
+    z0 = LIP[0]; w = np.clip(1 - np.abs(q[:, 0]) / LIP[1], 0, 1); hh = LIP[2] * w ** .55 + 1e-4; v[:, 0] = np.clip(g((1.35, -1.05), (.72, .55)) + .25 * g((0, -.95), (.30, .28)), 0, 1); v[:, 2] = np.clip((1.12 - np.abs(q[:, 2] - z0) / hh) / .35, 0, 1) * (w > 0) * (q[:, 1] < .6); v[:, 1] = np.exp(-((np.abs(q[:, 0]) - 1.) / .62) ** 2 - ((q[:, 2] - .12) / .42) ** 2) * (q[:, 1] < 1.6); a.data.foreach_set("color", v.ravel())
+LIP = (-1.98, .60, .20)
+def fringe(L=1.25):   # a short boy's cut: close at the sides, a little longer and wild on top, brushed up and to one side
     def f(G, N_, rg):
-        n = len(G); x, y, z = G.T; top = np.clip((z - 1.4) / 1.6, 0, 1); fr = np.clip((1.9 - y) / 1.6, 0, 1); D = N_ * .55 + np.stack([.35 * np.sign(x) * (1 - fr) + .30 * fr, -.95 * fr * top + .55 * (1 - fr), -.35 * (1 - top) + .10 * top], 1) + rg.normal(0, .13, (n, 3)); l = L * rg.uniform(.75, 1.15, n) * (1 - .25 * fr * (1 - top)) * (1 - .45 * (1 - fr) * (1 - top)); return D, l, np.full(n, .95), np.full(n, .05), rg.uniform(.6, 1.4, n), .16 + .22 * top * rg.uniform(.5, 1.3, n)
+        n = len(G); x, y, z = G.T; top = np.clip((z - 1.2) / 1.5, 0, 1); fr = np.clip((1.9 - y) / 1.3, 0, 1); D = N_ * (.22 + .40 * top)[:, None] + np.stack([.75 * top + .10 * np.sign(x) * (1 - top), .55 * (1 - fr) - .55 * fr * top, .10 * top - .85 * (1 - top)], 1) + rg.normal(0, .10, (n, 3)); l = L * (.26 + .86 * top) * rg.uniform(.85, 1.12, n); return D, l, .35 + .35 * (1 - top), np.full(n, .05), rg.uniform(.6, 1.4, n), .07 + .20 * top * rg.uniform(.5, 1.3, n)
     return f
 def kidhead(P, md, t, face=True, look=(0., 0.)):
     r = P["rig"]
     for o in P["all"]:
         if any(k in o.name for k in ("short02", "eyebrow")): o.hide_render = True; o.scale = (0, 0, 0)
-        if "eyelash" in o.name: o.scale = (0, 0, 0); o.hide_render = True
+        if "eyelash" in o.name:   # fine, light lashes of a boy: never like make-up
+            o.scale = (1, 1, 1); o.hide_render = not face
+            if "thin6" not in o:
+                o["thin6"] = 1
+                for m in o.data.materials:
+                    if not m: continue
+                    nt = m.node_tree; u = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"); a = u.inputs[0].links[0].from_socket; mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = .30; tr = nt.nodes.new("ShaderNodeBsdfTransparent"); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(a, mx.inputs[2]); nt.links.new(mx.outputs[0], u.inputs[0])
     flat_robe(P)
     if "hair6" not in P:
-        keep = [b.matrix_basis.copy() for b in r.pose.bones]; W = r.matrix_world.copy(); pp.mood(P, {}); bpy.context.view_layer.update(); X, T = evald(P["body"]); M = headframe(P); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; P["hair6"] = keptS("boyhair4", lambda: grow(q, T, scalp(q, **LOOK["line"]), fringe(), 46000, 1300, 14, 4, clump=.62, wild=.09)); skin5(P, **LOOK["skin"]); eyes5(P, *LOOK["eye"]); c6.scalemask(P, False)
+        keep = [b.matrix_basis.copy() for b in r.pose.bones]; W = r.matrix_world.copy(); pp.mood(P, {}); bpy.context.view_layer.update(); X, T = evald(P["body"]); M = headframe(P); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; P["hair6"] = keptS("boyhair9", lambda: grow(q, T, scalp(q, **LOOK["line"]), fringe(), 46000, 1300, 14, 4, clump=.72, wild=.05)); skin5(P, **LOOK["skin"]); eyes5(P, *LOOK["eye"]); blush(P)
     k = {a.replace("_", "-"): v for a, v in md.items()}; b = (t * .37 + .15) % 1; bl = math.exp(-((b - .5) / .022) ** 2)
     if bl > .05: k["eye-left-closure"] = k["eye-right-closure"] = max(bl, k.get("eye-left-closure", 0))
     pp.mood(P, k); bpy.context.view_layer.update(); M = headframe(P); m = m_strand(*LOOK["hair"]); lay_hair(P, P["hair6"], m, .0095, "hair6", M); X, T = evald(P["body"]); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; face and brows(q, T, m, M, **LOOK["brow"]); gaze(P, look, M); face and plait(M, m)
-def plait(M, m):   # the thin plait of a royal child, of real hair, with golden rings
-    s = M.to_scale()[0]; C_ = [Vector((-2.75 - .10 * math.sin(u * 3.), 2.3 + .3 * u, 1.1 - 4.3 * u)) for u in np.linspace(0, 1, 40)]; rg = np.random.default_rng(2); S = []
+def plait(M, m):   # the thin plait of a royal child, of real hair, with golden rings and a loose end
+    s = M.to_scale()[0]; U = np.linspace(0, 1, 60); W = lambda u: .150 * (1 - .35 * u) if u < .90 else .10 + .9 * (u - .90); C_ = [Vector((-2.38 - .42 * math.sin(min(1, u * 2.2) * math.pi / 2) + .22 * u * u, 2.15 - .35 * u, 1.25 - 4.7 * u)) for u in U]; rg = np.random.default_rng(2); S = []
     for q in range(3):
-        for i in range(420): a, r = rg.uniform(0, TAU), .17 * math.sqrt(rg.random()); S.append([tuple(p + Vector((math.cos(j * .95 + q * 2.09) * .17 + math.cos(a) * r, math.sin(j * .95 + q * 2.09) * .17 + math.sin(a) * r, 0))) for j, p in enumerate(C_)])
+        for i in range(420):
+            a, r = rg.uniform(0, TAU), math.sqrt(rg.random()); ph = q * TAU / 3; S.append([tuple(p + Vector((W(u) * (1.15 * math.cos(j * .62 + ph) + .85 * r * math.cos(a)), W(u) * (.62 * math.sin(2 * (j * .62 + ph)) + .85 * r * math.sin(a)), 0))) for j, (u, p) in enumerate(zip(U, C_))])
     S = np.array(S, np.float32); curves("plait", S, np.full(S.shape[:2], .0095), m, M); R = M.to_3x3().normalized()
-    for i in (4, 34): p = M @ C_[i]; cord([tuple(p + (R @ Vector((math.cos(a), math.sin(a), 0))) * .38 * s) for a in np.linspace(0, TAU, 24)], .085 * s, m_gold(.15), "ring", 10)
+    for i in (3, 53): p = M @ C_[i]; cord([tuple(p + (R @ Vector((math.cos(a), math.sin(a), 0))) * (.31 if i < 9 else .23) * s) for a in np.linspace(0, TAU, 24)], .06 * s, m_gold(.15), "ring", 10)
 def drape(P):   # the clothes and the body without the head, to lay the collar on them
     from mathutils.bvhtree import BVHTree; V_, F_ = [], []; M = headframe(P) if P["c"].get("age", 1) < .3 else None
     for o in P["all"]:

@@ -172,7 +172,7 @@ def stars_(C, t, n=900, k=1.):   # many stars and a soft river of light
     rg = np.random.default_rng(8); L = []; at = C.translation; far_ = 3000.
     for i in range(n): a, e = rg.uniform(0, TAU), math.asin(rg.uniform(.03, 1.)); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); X = d.cross(Vector((0, 0, 1))).normalized(); Y = X.cross(d); r = far_ * rg.uniform(.0007, .0016) * (1 + 2.2 * (rg.random() < .05)); w = rg.random(); b = rg.uniform(.5, 3.) * (.8 + .2 * math.sin(t * 3 + i)); L.append((at + d * far_, X * r * 2.2, Y * r * 2.2, (b * (.8 + .2 * w), b * .9, b * (1.15 - .25 * w))))
     cards("stars", blob(3.), L, 1.4 * k)
-NX, NY_, NB, NH, NN = 27., -10., 9.5, 13.5, 9   # the new pyramid: small, white, smooth, without a door
+NX, NY_, NB, NH, NN = 27., -10., 9.5, 13.5, 9; NP = (NX, NY_)   # the new pyramid: small, white, smooth, without a door
 def newpyr(k, seed=2, lift=None, col="#f4ead6"):   # k: how much of it stands: 0 .. 1 (1: also the stone at the top). lift: [number of a stone, height] one stone comes down now
     rg = np.random.default_rng(seed); h = NH / NN; P, F, tot, L = [], [], 0, []
     for i in range(NN - 1):
