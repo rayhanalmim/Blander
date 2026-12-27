@@ -3,7 +3,7 @@
 #   python shadow/make.py out_folder width height samples fps film out.mp4 [end_second]      puts pictures and sound together
 #   needs: python hiccup/setup.py FOLDER once, then HIC_DATA=FOLDER; node with playwright (chromium); ffmpeg
 import sys, os, json, subprocess, shutil, time
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); os.chdir(ROOT); A = sys.argv[1:]; OUT, W, H, SM, FPS = os.path.abspath(A[0]), int(A[1]), int(A[2]), int(A[3]), int(A[4]); LIST = [s for s in json.load(open(HERE + "/shots.json")) if s[0] < 900]; END = 498.0
+FILM = os.environ.get("MAKE_FILM", "shadow"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, FILM); os.chdir(ROOT); A = sys.argv[1:]; OUT, W, H, SM, FPS = os.path.abspath(A[0]), int(A[1]), int(A[2]), int(A[3]), int(A[4]); LIST = [s for s in json.load(open(HERE + "/shots.json")) if s[0] < 900]; END = {"shadow": 498.0, "pyramid": 546.6}[FILM]
 if (d := os.environ.get("HIC_DATA")):   # the folder of hiccup/setup.py
     for k, v in (("HIC_MODELS", "ph"), ("HIC_MPFB", "mpfb.zip"), ("HIC_SKY", "sky"), ("BLENDER_USER_RESOURCES", "bcfg")): os.environ.setdefault(k, os.path.join(os.path.abspath(d), v))
 os.environ.setdefault("MALLOC_ARENA_MAX", "2")
@@ -13,7 +13,7 @@ if len(A) > 5 and A[5] == "film":
     n = round((float(A[7]) if len(A) > 7 else END) * FPS); miss = [i for i in range(n) if not has(i)]
     if miss: print(f"{len(miss)} pictures are still missing, first at {miss[0] / FPS:.2f} s"); sys.exit(1)
     with open(OUT + "/list.txt", "w") as f: f.writelines(f"file '{os.path.basename(name(i))}'\nduration {1 / FPS}\n" for i in range(n))
-    sys.exit(subprocess.call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-i", "shadow/story.mp3", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "17" if H > 700 else "21", "-preset", "slow", "-c:a", "aac", "-b:a", "192k", "-t", str(n / FPS), "-movflags", "+faststart", A[6]]))
+    sys.exit(subprocess.call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-i", FILM + "/story.mp3", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "17" if H > 700 else "21", "-preset", "slow", "-c:a", "aac", "-b:a", "192k", "-t", str(n / FPS), "-movflags", "+faststart", A[6]]))
 gpu = A[5] if len(A) > 5 else "-"; lo, hi = (float(A[6]), float(A[7])) if len(A) > 7 else (0, END); BIG = int(os.environ.get("HIC_CHUNK", 160)); os.environ.setdefault("CINE_MORE", "160")
 WORK, by = [], {}
 for i in range(round(END * FPS)): p = next((s[2] for s in LIST if s[0] <= tm(i) < s[1]), LIST[-1][2]); by.setdefault(p, []).append(i)
@@ -28,7 +28,7 @@ def take(k):
     if os.path.exists(f) and time.time() - os.path.getmtime(f) > 90: os.remove(f)   # left over from a stop
     try: os.close(os.open(f, os.O_CREAT | os.O_EXCL)); return True
     except FileExistsError: return False   # another worker is on it
-def dump(k, m): t = f"{OUT}/tmp_{k}"; shutil.rmtree(t, ignore_errors=True); return subprocess.Popen(["node", "cine/dump.js", "../shadow/scenes", t, *[str(tm(i)) for i in m]], stdout=open(f"{OUT}/{k}.log", "a"), stderr=subprocess.STDOUT)
+def dump(k, m): t = f"{OUT}/tmp_{k}"; shutil.rmtree(t, ignore_errors=True); return subprocess.Popen(["node", "cine/dump.js", f"../{FILM}/scenes", t, *[str(tm(i)) for i in m]], stdout=open(f"{OUT}/{k}.log", "a"), stderr=subprocess.STDOUT)
 def wait(p, *ks):
     while p.poll() is None: time.sleep(.5); [os.path.exists(lock_(k)) and os.utime(lock_(k)) for k in ks]
     return p.returncode

@@ -28,6 +28,6 @@ Ctrl+C stops it. The same command goes on where it stopped. It prints the hours 
 
 ## The files
 - `scenes.js` joins the shots (`part1.js` to `part8.js`; part 6 also holds story part 7, part 8 also holds story part 9). `kit.js` has the tools for the shots.
-- `film.py` draws. The places are in `halls.py`, `places3.py`, `deep.py`, `oldcity.py`, `lantern.py`, `dark4.py`, `desert.py`, `city3.py`, `sea3.py`, `hall2.py` (the machines of the hall), `cells.py` (rooms behind the corridor windows), `city4.py` (lantern city from above), `base5.py` (the desert base and the land around the city), `beach.py` (the beach and all clouds); people, metal, the living shadow and the small sun are in `stage.py`.
+- `film.py` draws. The places are in `halls.py`, `places3.py`, `deep.py`, `oldcity.py`, `lantern.py`, `dark4.py`, `desert.py`, `city3.py`, `sea3.py`, `hall2.py` (the machines of the hall), `cells.py` (rooms behind the corridor windows), `city4.py` (lantern city from above), `base5.py` (the desert base and the land around the city), `beach.py` (the beach and all clouds), `rich.py` (beams, pipes, galleries, stone work and other rich details for the halls), `wild.py` (red rock mountains, evening sky, dust and plants of the desert); people, metal, the living shadow and the small sun are in `stage.py`.
 - After a change of the shots: `python shadow/shots.py`. After a change of the words: `python shadow/captions.py`.
 - The cover: `node cine/dump.js ../shadow/cover OUT 1 2`, then `python shadow/film.py OUT PICS 1280 720 64 0/1 -`.

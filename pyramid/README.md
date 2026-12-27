@@ -14,7 +14,19 @@
 | `pharaoh.py`, `face.npz` | The golden mask with all its work, the great royal robe and the throne. The face was cut once from a MakeHuman head (`python pyramid/pharaoh.py face`) |
 | `elephant.py` | The elephants of the army |
 | `places4.py` | All places in one list for the drawing program `shadow/film.py` (set `FILM_PLACES=places4` and `PYTHONPATH=pyramid`) |
-| `kit.js`, `stills.js` | Tools for the shots, and the first eight test pictures |
+| `more.py` | Crowds, the army, the old bus, golden wind, bread with a candle, the box, coins, glowing eyes, the top stone |
+| `kit.js` | Tools for the shots, also his tie: calm = floats softly, scared = shoots up, sad = sinks, danger = points at it |
+| `part1.js` to `part4.js`, `scenes.js` | All 225 shots, and the list that joins them |
+| `stills.js`, `ties.js` | The first eight test pictures, and the test of the five ties |
+| `shots.js`, `captions.py` | After a change of the shots: `node pyramid/shots.js`. After a change of the words: `python pyramid/captions.py` |
+| `make.py` | Makes the whole film (see below) |
+
+## Make the film on the computer with the graphics card
+The set-up is the same as in `shadow/README.md` (part "Once"). Then, in Git Bash:
+1. `export HIC_DATA=C:/film2`
+2. Measure first: `python pyramid/make.py C:/film4/test 1920 1080 48 24 OPTIX 5 6` and the same with `285 286`. Look at the pictures and tell the owner the hours BEFORE the full run. The film has 13,118 pictures.
+3. Only after the owner says yes: `python pyramid/make.py C:/film4/full 1920 1080 48 24 OPTIX`. Ctrl+C stops it, the same command goes on.
+4. Film with sound: `python pyramid/make.py C:/film4/full 1920 1080 48 24 film C:/film4/film4.mp4`
 
 **Voices are recorded and approved in text. Do not record again.** `raw/8B1` is the take from the casting for one line.
 
