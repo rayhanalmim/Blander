@@ -69,7 +69,7 @@ def near(gz):   # what stands and lies around the way out and in the yard
     D = [shape(f"tuft{i}", lambda i=i: tuft(i)) for i in range(3)]
     for k in range(230):
         r = 5 + 60 * rg.random() ** 1.3; a = rg.uniform(0, TAU); x, y = r * math.sin(a), r * math.cos(a)
-        if 7 < x < 23 and y < -14 or y > .3 and abs(x - .5) < 2.6 + .34 * y: continue   # not where the great shadow lies: it is a flat picture, things would stick out of it
+        if 7 < x < 23 and y < -14 or y > .3 and abs(x - .5) < 2.6 + .34 * y or y > 24 and abs(x + 2) < 4.6: continue   # not where the great shadow lies: it is a flat picture, things would stick out of it
         copy(D[k % 3], (x, y, Z(x, y) - .02), rg.uniform(0, 360), rg.uniform(.6, 1.5), "tuft")
     c = np.stack([rg.normal(0, 26, 60), rg.normal(-2, 24, 60)], 1); j = rg.integers(0, 60, 2600); x = np.r_[c[j, 0] + rg.normal(0, 1.5, 2600), rg.normal(0, 26, 1500)]; y = np.r_[c[j, 1] + rg.normal(0, 1.5, 2600), rg.normal(-2, 26, 1500)]; r = rg.uniform(.012, .05, 4100) * (1 + 2.2 * (rg.random(4100) < .05)); ok = (np.hypot(x, y) > 1.6) & ~((np.abs(x - 15) < 4.4) & (y < -20)) & ~((y > .3) & (np.abs(x - .5) < 2.6 + .34 * y)); pebbles(x[ok], y[ok], r[ok], gz, rg)
 def tunnel(X=15., y0=-35.2, n=9):   # behind the broken door the white way goes deep into the rock: the same one he ran through

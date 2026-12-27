@@ -19,9 +19,28 @@ export const note = (s, at, n, txt = "", o = {}) => (s.post.notes ??= []).push({
 export const cat = (s, at, ry, o = {}) => (s.post.cats ??= []).push({ at: B(at), rz: ry * 180 / Math.PI, ...o });   // ry: like his ry, 0 looks to the camera (+z)
 export const jar = (s, at, k = .6, size = 1) => (s.post.jars ??= []).push([B(at), k, size]);
 export const snake = (s, path, r, o = {}) => (s.post.snakes ??= []).push({ path: path.map(B), r, ...o, ...(o.look ? { look: B(o.look) } : {}) });
-export const stone = (s, at, h, ry = 0, seed = 1) => (s.post.stones ??= []).push([...B(at), h, ry * 180 / Math.PI, seed]);
+export const stone = (s, at, h, ry = 0, seed = 1, white = 0) => (s.post.stones ??= []).push([...B(at), h, ry * 180 / Math.PI, seed, white]);
 export const hold = (y = 1.16, z = .34, x = .10) => { const r = { at: V(-x, y, z), pole: V(-1, -.7, -.1), dir: V(.45, .55, .55), palm: V(.5, .2, -.8), curl: .55 }; return { r, l: K.mir(r) }; };   // both hands at a paper in front of him
 export const king = (s, x, z, ry, pose, o = {}) => { (s.post.cast ??= []).push(["boy", x, z, ry * 180 / Math.PI, pose, o.k ?? 0, o.mood ?? {}, o.y ?? 0]); s.post.mask = o.mask ?? 0; };
 export const sp = (place, t, o = {}) => K.sp(place, t, { ...o, ...(o.v ? { v: Object.entries(o.v) } : {}) });   // v: what makes the place itself different (how much of the pyramid stands, city, gold)
 // the great pharaoh in his robe on the throne. x, y, z: where his feet stand (js), ry: turn, o: turn_, nod (degrees), head, chair
 export const great = (s, x, y, z, ry = 0, o = {}) => (s.post.great ??= []).push({ at: [x, -z, y], rz: ry * 180 / Math.PI, ...o });
+// ---- short ways to say things
+export const TODAY = { k: 1, now: 1 }, G = (t, o = {}, v = TODAY) => sp("giza", t, { tod: "morn", ...o, v }), C4 = (t, o = {}) => sp("clock", t, { sand: .10, key: 1.5, ...o }), HALL = (t, o = {}, v = {}) => sp("hall", t, { ...o, v });
+const add_ = (s, k, x) => { (s.post[k] ??= []).push(x); };
+export const herd = (s, L) => { (s.post.herd ??= []).push(...L.map(([id, ps, x, z, ry = 0, k = 0, size = 1]) => [id, ps, x, -z, ry, size, ((k % 1) + 1) % 1])); };   // people as copies: who, pose, place, turned in degrees (0: to us), step
+export const eles = (s, L) => { s.post.eles = L.map(([x, z, ry = 0, up = 0, y = 0, k = 1]) => [x, -z, y, ry, k, up]); };
+export const army = (s, x, z, ry, o = {}) => { s.post.army = { x0: x, y0: -z, rz: ry, ...o }; };
+export const bus = (s, x, y, z, ry, old = 0) => { s.post.bus = { at: [x, -z, y], rz: ry, old }; };
+export const grain = (s, at, r = .006) => add_(s, "grains", [B(at), r]), glow = (s, at, r, col = [1, .62, .20], k = 1) => add_(s, "glows", [B(at), r, col, k]), flow = (s, path, o = {}) => add_(s, "flows", { path: path.map(B), ...o });
+export const bread = (s, at, k = 1, size = 1) => add_(s, "breads", { at: B(at), k, s: size }), box = (s, at, ry = 0, open = 0, size = 1) => add_(s, "boxes", { at: B(at), rz: ry * 180 / Math.PI, open_: open, s: size });
+export const coin = (s, at, size = .03, turn = 0) => add_(s, "coins", [...B(at), size, turn]), rain = (s, at, o = {}) => { s.post.rain = { at: B(at), ...o }; };
+export const eyes = (s, at, r = .5, lid = 1) => add_(s, "eyes", [...B(at), r, lid]), hair = (s, a, b) => add_(s, "hairs", [B(a), B(b)]), top = (s, at, o = {}) => add_(s, "tops", { at: B(at), ...o }), lamp = (s, at, to, size, col, W) => add_(s, "lamps", [B(at), B(to), size, col, W]);
+export const HOLE = [6.05, 1.75, -49.98], NP = [27, 10];   // the hole of the notes; the middle of the new pyramid (x, z)
+// both hands carry something high over his head, or in front of him
+export const LIFT = (y = 1.93, x = .40, z = .02) => { const r = { at: V(-x, y, z), pole: V(-1, .1, -.3), dir: V(.10, .55, .15), palm: V(.3, 1, 0), curl: .15 }; return { r, l: K.mir(r) }; }, HUG = (y = 1.08, z = .40, x = .26) => { const r = { at: V(-x, y, z), pole: V(-1, -.6, -.2), dir: V(.45, .15, 1), palm: V(1, 0, 0), curl: .35 }; return { r, l: K.mir(r) }; };
+export const TINY = { at: V(-.12, 1.20, .36), pole: V(-1, -.8, -.1), dir: V(.35, .55, .8), palm: V(.6, 0, -.8), curl: [.35, .55, .95, 1] };   // something very small between two fingers
+export const TW = (t, k = 1) => ({ mouth_open: k * (.16 + .30 * Math.abs(Math.sin(t * 10)) * (.6 + .4 * Math.sin(t * 4.3))) });   // the boy (or somebody) speaks
+export const INN = { eyebrows_left_inner_up: .8, eyebrows_right_inner_up: .8 }, YAY = { mouth_corner_puller: 1, eyebrows_left_up: .5, eyebrows_right_up: .5 };
+export const boy = (s, x, z, ry, pose = "stand", o = {}) => king(s, x, z, ry, pose, o);
+export const cap = (s, c, t, t0, txt, o = {}) => { const d = t - t0; K.word(s, c, d < 0 ? "" : txt, o.x ?? 800, o.y ?? 170, o.z ?? 120, o.col ?? "#ffd23f", d < 0 ? 0 : 1 + .30 * Math.exp(-d * 9), 0, o.key ?? "cap"); };   // a big word on the picture: DAY 1, 1,000 YEARS
