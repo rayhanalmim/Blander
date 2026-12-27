@@ -32,6 +32,7 @@ import inside
 PLACES["hall"] = dict(make=inside.hall_make, move=inside.hall_move, look="High Contrast", ev=-.12)
 PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.02)
 import king as K, people as pp, more
+if os.environ.get("BOY6"): import boy6; K.kidhead = boy6.kidhead; K.drape = boy6.drape   # the boy with a real face
 from mathutils import Vector as Vec
 def note_at(q): z = Vec(q["n"]); y = Vec(q["up"]); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); return Matrix(((x.x, y.x, z.x, q["at"][0]), (x.y, y.y, z.y, q["at"][1]), (x.z, y.z, z.z, q["at"][2]), (0, 0, 0, 1)))
 _things = things

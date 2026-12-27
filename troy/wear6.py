@@ -101,13 +101,13 @@ def around(bv, T, z, a, r1=.6):   # from outside to the middle: where is the clo
     d = T.to_3x3() @ Vector((math.sin(a), -math.cos(a), 0)); c = T @ Vector((0, .01, z)); h = bv.ray_cast(c + d * r1, -d, r1); return (h[0] - c).length if h[0] is not None else .12
 def bvh(*obs): V, F, n = [], [], 0; [None for _ in ()]; return BVHTree.FromPolygons(*(lambda L: (sum([[tuple(map(float, p)) for p in x] for x, _ in L], []), sum([[tuple(int(i) + k for i in t) for t in T] for k, T in zip(np.cumsum([0] + [len(x) for x, _ in L[:-1]]), [t for _, t in L])], [])))([evald(o) for o in obs]))
 def skirtgrid(b, z0, z1, flare=.10, off=.012, t=0., wind=(0, 0), k=181, m=40, pleat=.014, n=26, seed=1., k_hip=.030):   # cloth from the belt to its hem, over both legs. World space is the space of the person
-    J = b.J; pl = J["root"]; feet, kn, h0 = [J["leg"][s][2] for s in (1, -1)], [J["leg"][s][1] for s in (1, -1)], [J["leg"][s][0] for s in (1, -1)]; A_ = np.linspace(math.pi, 3 * math.pi, k); w0 = np.array([around(b.bv, pl, z0, a) for a in A_]); w0 = np.array([np.median(np.take(w0, range(i - 5, i + 6), mode="wrap")) for i in range(k)]); R_ = []
+    J = b.J; pl = J["root"]; sz_ = b.zhip / .92; feet, kn, h0 = [J["leg"][s][2] for s in (1, -1)], [J["leg"][s][1] for s in (1, -1)], [J["leg"][s][0] for s in (1, -1)]; A_ = np.linspace(math.pi, 3 * math.pi, k); w0 = np.array([around(b.bv, pl, z0, a) for a in A_]); w0 = np.array([np.median(np.take(w0, range(i - 5, i + 6), mode="wrap")) for i in range(k)]); R_ = []
     for i in range(m):
         v = i / (m - 1); z = z0 + (z1 - z0) * v; c0 = pl @ Vector((0, .01, z)); pts = []
         for s in (0, 1): H_, K_, F_ = h0[s], kn[s], feet[s]; sg = (H_, K_) if c0.z > K_.z else (K_, F_); d = sg[1].z - sg[0].z; u = min(1, max(0, (c0.z - sg[0].z) / d)) if abs(d) > .02 else 1.; pts.append(sg[0].lerp(sg[1], u))
-        cx, cy = c0.x * (1 - v) + (pts[0].x + pts[1].x) / 2 * v, c0.y * (1 - v) + (pts[0].y + pts[1].y) / 2 * v; hipb = k_hip * math.sin(math.pi * min(1, v * (z0 - z1) / .34)) ** .8 if z0 - z1 > .1 else 0; ring = []; drop = (z0 - z) / .9; fl = flare * drop ** 1.1; lr_ = np.interp(c0.z, [.1, .45, .55, .85], [.075, .085, .098, .118]) + off
+        cx, cy = c0.x * (1 - v) + (pts[0].x + pts[1].x) / 2 * v, c0.y * (1 - v) + (pts[0].y + pts[1].y) / 2 * v; hipb = k_hip * math.sin(math.pi * min(1, v * (z0 - z1) / (.34 * sz_))) ** .8 if z0 - z1 > .1 else 0; ring = []; drop = (z0 - z) / .9; fl = flare * drop ** 1.1; lr_ = np.interp(c0.z / sz_, [.1, .45, .55, .85], [.075, .085, .098, .118]) * sz_ + off
         for j, a in enumerate(A_):
-            top_ = min(1., max(0., z0 - z) / .05); r = w0[j] + off * (.25 + .75 * top_) + hipb + fl; r = max(r, sup([(p.x - cx, p.y - cy) for p in pts], a, (lr_, lr_)) if v > .10 else 0); p_ = pleat * (.10 + .20 * top_ + min(1., drop * 2.2) * top_); big = math.sin(a * n + 1.6 * math.sin(a * 3 + seed) + .5 * math.sin(v * 2.4 + a * 2)); r += p_ * (abs(big) ** .75 * math.copysign(1, big) + .40 * math.sin(a * (n * 2 + 3) + seed * 2 + v)) + .016 * v * math.sin(a * 5 + seed + t * 1.7)
+            top_ = min(1., max(0., z0 - z) / .05); r = w0[j] + off * (.25 + .75 * top_) + hipb + fl; leg_ = sup([(p.x - cx, p.y - cy) for p in pts], a, (lr_, lr_)); kk = min(1., max(0., (z0 - z) / (.20 * sz_))); r = r + max(0., leg_ - r) * kk * kk * (3 - 2 * kk); p_ = pleat * (.10 + .20 * top_ + min(1., drop * 2.2) * top_); big = math.sin(a * n + 1.6 * math.sin(a * 3 + seed) + .5 * math.sin(v * 2.4 + a * 2)); r += p_ * (abs(big) ** .75 * math.copysign(1, big) + .40 * math.sin(a * (n * 2 + 3) + seed * 2 + v)) + .016 * v * math.sin(a * 5 + seed + t * 1.7)
             ring.append((cx + r * math.sin(a) + wind[0] * v * v * (.6 + .4 * math.sin(t * 5 + a)), cy - r * math.cos(a) + wind[1] * v * v * (.6 + .4 * math.sin(t * 5.6 + a)), c0.z + .012 * v * math.sin(a * n * .5 + 2)))
         R_.append(ring)
     return np.array(R_)
@@ -143,8 +143,8 @@ def cape6(b, mat, L=1.2, wid=.30, wind=(0, .10), t=0., low=.03, name="cape", pin
 def sash6(b, mat, side=1, w=.16, off=.012, name="sash", tail=.55, t=0.):   # a wide cloth over one shoulder, round the body, in folds
     T = b.J["spine02"]; K = 160; R_ = []; zs, zw = b.zneck - .055, b.zbelt + .01
     for i in range(22):
-        v = i / 21; row = []
-        for a in np.linspace(math.pi, 3 * math.pi, K): u = .5 + .5 * math.sin(a); z = zw + (zs - zw) * u ** 1.05 + (v - .5) * w * (1 - .45 * u ** 3); z = min(z, b.zneck - .035); r = around(b.bvt, T, z, a) + off + .007 * abs(math.sin(v * 15 + a * 1.5 + 1.1 * math.sin(a * 3))) + .004 * math.sin(v * 31 + a * 4); row.append((r * math.sin(a) * side, .01 - r * math.cos(a), z + .012 * max(0, u - .85) / .15))
+        v = i / 21; row = []; As = np.linspace(math.pi, 3 * math.pi, K); zz_ = [min(zw + (zs - zw) * (.5 + .5 * math.sin(a)) ** 1.05 + (v - .5) * w * (1 - .45 * (.5 + .5 * math.sin(a)) ** 3), b.zneck - .035) for a in As]; rr_ = np.array([around(b.bvt, T, z, a) for a, z in zip(As, zz_)]); rr_ = np.array([np.median(np.take(rr_, range(j - 9, j + 10), mode='wrap')) for j in range(K)]); rr_ = np.convolve(np.concatenate([rr_[-5:], rr_, rr_[:5]]), np.ones(11) / 11, 'valid')
+        for a, r0_ in zip(As, rr_): u = .5 + .5 * math.sin(a); z = zw + (zs - zw) * u ** 1.05 + (v - .5) * w * (1 - .45 * u ** 3); z = min(z, b.zneck - .035); r = r0_ + off + .007 * abs(math.sin(v * 15 + a * 1.5 + 1.1 * math.sin(a * 3))) + .004 * math.sin(v * 31 + a * 4); row.append((r * math.sin(a) * side, .01 - r * math.cos(a), z + .012 * max(0, u - .85) / .15))
         R_.append(row)
     R_ = np.array(R_); S_ = R_.copy()
     for _ in range(3): R_[1:-1, 1:-1] = (R_[1:-1, 1:-1] * 2 + R_[:-2, 1:-1] + R_[2:, 1:-1] + R_[1:-1, :-2] + R_[1:-1, 2:]) / 6
@@ -170,7 +170,7 @@ def section(X, T, co, no, keep=None):   # where a plane cuts the skin: closed li
 def sandals(b, P, mat, legs=3, gold=None):   # a sole under the real foot and flat straps round it
     X, T = evald(P["body"]); from scipy.spatial import ConvexHull
     for sd in (1, -1):
-        H_, kn, an = b.J["leg"][sd]; r = P["rig"]; s = "L" if sd > 0 else "R"; pb = r.pose.bones[f"foot.{s}"]; D = pb.matrix @ r.data.bones[f"foot.{s}"].matrix_local.inverted(); Di = np.array(D.inverted()); q = X @ Di[:3, :3].T + Di[:3, 3]; near = (q[:, 2] < .20) & (q[:, 0] * sd > 0) & (np.abs(q[:, 1]) < .35); idx = near[T].all(1); Tn = T[idx]; f = q[near & (q[:, 2] < .035)]
+        H_, kn, an = b.J["leg"][sd]; r = P["rig"]; s = "L" if sd > 0 else "R"; pb = r.pose.bones[f"foot.{s}"]; D = pb.matrix @ r.data.bones[f"foot.{s}"].matrix_local.inverted(); Di = np.array(D.inverted()); q = X @ Di[:3, :3].T + Di[:3, 3]; near = (q[:, 2] < .20) & (q[:, 0] * sd > 0) & (np.abs(q[:, 1]) < .35) & (np.abs(q[:, 0] - r.data.bones[f"foot.{s}"].head_local.x) < .085); idx = near[T].all(1); Tn = T[idx]; f = q[near & (q[:, 2] < .035)]
         if len(f) < 9: continue
         h = f[ConvexHull(f[:, :2]).vertices, :2]; c = h.mean(0); h = np.concatenate([h, h[:1]]); l = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(h, axis=0), axis=1))]); u = np.linspace(0, l[-1], 60, endpoint=False); h = np.stack([np.interp(u, l, h[:, i]) for i in (0, 1)], 1)
         for _ in range(4): h = (np.roll(h, 1, 0) + 2 * h + np.roll(h, -1, 0)) / 4
