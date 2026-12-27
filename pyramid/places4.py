@@ -16,7 +16,11 @@ def giza_move(p, t, d, C, hd):
     from inside import flame
     key, rim, W = sky(p.get("tod", "morn"), C, t, p.get("amb", 1.)); v = dict(p.get("v") or {}); v.get("bowls", 1) and p.get("tod") in ("eve", "red", "night", "dark") and [flame((s * 6.3, y, float(dune(s * 6.3, y)) + 2.35), t, 1.5, .9, int(y) + s) for s in (-1, 1) for y in ar.BOWLY]; door(p.get("door", 0.), p.get("lock", 0.)); p.get("np") is not None and newpyr(p["np"], lift=p.get("lift")); p.get("top") and topstone(*p["top"]); things(p, t, C); beauty(C, hd, p, key, rim, W)
 def things(p, t, C):   # everything that can be in any place: cats, the snake, jars, stones, notes
-    for c in p.get("cats", []): ct.cat(**c)
+    for c in p.get("cats", []):
+        ct.cat(**c)
+        if c.get("s", 1) > 15:   # light for a giant: warm from the front, cool or red at the edge
+            h = Vector(c["at"]) + Vector((0, 0, c["s"] * .62)); v = (C.translation - h).normalized(); r = v.cross(Vector((0, 0, 1))).normalized(); q = c["s"]; tod = p.get("tod", "morn"); w, e, k1, k2 = {"night": ((1., .66, .36), (.45, .65, 1.), 26., 120.), "red": ((1., .80, .62), (1., .45, .20), 26., 60.), "eve": ((1., .82, .62), (1., .6, .35), 14., 40.)}.get(tod, ((1., .9, .75), (1., .9, .75), 0., 0.))
+            if k1: area("catkey", tuple(h + v * q * .9 - r * q * .9 - Vector((0, 0, q * .35))), tuple(h), q * .35, w, k1 * q * q); area("catrim", tuple(h - v * q * .8 + r * q * .8 + Vector((0, 0, q * .5))), tuple(h), q * .3, e, k2 * q * q)
     for s in p.get("snakes", []): sn.snake(**{"t": t, **s})
     for j in p.get("jars", []): jar(*j)
     for s in p.get("stones", []): x, y, z, h, rz = s[:5]; rg = np.random.default_rng(int(s[5]) if len(s) > 5 else 1); bricks([(x, y, z + h)], [(h, h * .92, h)], [LIME * .55 + WARM * .45], m_block("sandstone_cracks", .55, .9), rz, "stone", h * .06)
@@ -31,9 +35,12 @@ _things = things
 def things(p, t, C):   # also the notes, and what the people wear
     _things(p, t, C)
     for q in p.get("notes", []): inside.note(note_at(q), q["txt"], q["seed"], q["w"], q["bend"])
+    for g in p.get("great", []): import pharaoh; pharaoh.great(**g)
+    p.get("dust") and dustcloud(C, t, p["dust"])
     for id, P in pp.ALL.items():
         if P["on"] and id in ("boy", "eg1", "eg2", "eg4"): K.collar(P, belt=id != "boy" or p.get("mask") != 1)
         if P["on"] and id == "boy":
             m = p.get("mask", 0); m == 1 and K.on_head(P, p.get("maskup", 0.)); m != 1 and K.lock(P)
+            if m != 1 and p["place"] != "giza": h = K.headM(P).translation; v = (C.translation - h).normalized(); r = v.cross(Vec((0, 0, 1))).normalized(); area("boykey", tuple(h + v * 1.3 + r * .7 + Vec((0, 0, .5))), tuple(h), .7, (1., .84, .64), 20)
             if m == 2:   # he holds it with both hands in front of him
-                bpy.context.view_layer.update(); r = P["rig"]; h = [r.matrix_world @ r.pose.bones[f"finger3-1.{s}"].head for s in "LR"]; f = r.matrix_world.to_3x3().normalized() @ Vec((0, -1, 0)); K.mask(Matrix.Translation((h[0] + h[1]) / 2 + f * .07 + Vec((0, 0, .02))) @ Matrix.Rotation(r.rotation_euler.z, 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "X") @ Matrix.Scale(.150 * r.scale[0], 4))
+                bpy.context.view_layer.update(); r = P["rig"]; h = [r.matrix_world @ r.pose.bones[f"finger3-1.{s}"].head for s in "LR"]; f = r.matrix_world.to_3x3().normalized() @ Vec((0, -1, 0)); K.mask(Matrix.Translation((h[0] + h[1]) / 2 + f * .09 + Vec((0, 0, -.10))) @ Matrix.Rotation(r.rotation_euler.z, 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "X") @ Matrix.Scale(.150 * r.scale[0], 4))

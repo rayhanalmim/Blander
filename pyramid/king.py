@@ -31,6 +31,7 @@ def mask(M):   # M: where, how it is turned, how big
     cord([w(.80 * math.sin(a), -.18 - .78 * math.cos(a) * .92, .62 - .05 * abs(math.sin(a))) for a in np.linspace(-1.45, 1.45, 30)], .075 * s, gd, "band"); b = ball("minisun", (0, 0, 0), 1., m_gold(.08, "#ffc04a"), 32); b.matrix_world = M @ Matrix.Translation((0, -1.02, .82)) @ Matrix.Diagonal((.17, .07, .17, 1)); [cord([w(.20 * math.sin(a), -1.0, .82 + .20 * math.cos(a)), w(.30 * math.sin(a), -.99, .82 + .30 * math.cos(a))], .030 * s, gd, "ray", 6) for a in np.arange(12) * TAU / 12]
     cord([w(.075 * math.sin(a), -1.095, .81 - .075 * math.cos(a)) for a in np.linspace(-1., 1., 9)], .012 * s, plain_("#5a2f08", .4), "smile", 6); [setattr(ball("se", w(q * .055, -1.09, .855), .015 * s, plain_("#5a2f08", .4), 10), "name", "se") for q in (-1, 1)]   # a small sun with a smile: the same as on every note
     cyl(w(0, -.83, -.80), w(0, -.92, -1.38), .085 * s, bl, .115 * s, 24); [cyl(w(0, -.83 - .09 * u, -.80 - .58 * u), w(0, -.83 - .09 * u - .008, -.80 - .58 * u - .05), (.092 + .030 * u) * s, gd, None, 24) for u in np.linspace(.0, .92, 6)]
+def mask(M): import pharaoh; pharaoh.mask(M @ Matrix.Scale(1.18, 4))   # the better one
 def headM(P):   # the place and the turn of the head
     bpy.context.view_layer.update(); r = P["rig"]; b = r.pose.bones["head"]; R = r.matrix_world.to_3x3().normalized() @ (b.matrix.to_3x3().normalized() @ r.data.bones["head"].matrix_local.to_3x3().normalized().inverted()); e = next(o for o in P["all"] if "high-poly" in o.name); q = e.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = q.to_mesh(); c = Vector(np.array([tuple(q.matrix_world @ v.co) for v in me.vertices]).mean(0)); q.to_mesh_clear(); return Matrix.Translation(c) @ R.to_4x4()
 def on_head(P, up=0., s=.158):   # the mask on his head. up: 0 on .. it sits a little crooked, because it is too big
@@ -63,16 +64,20 @@ def collar(P, big=1., belt=True):   # a wide collar that lies on the shoulders, 
         for j in range(5):
             for i in range(m + 1): U.append((i / m, j / 4))
         far_ = lambda d: (lambda h: (h - c0).dot(d) if h is not None else .12 * s)(T_.ray_cast(c0 + d * .5 * s, -d, .5 * s)[0]); w0, w1 = far_(f2), far_(-f2); mx = np.array([1 / math.sqrt((math.sin(TAU * i / m) / (max(w0, w1) * 1.36)) ** 2 + (math.cos(TAU * i / m) / (w0 if math.cos(TAU * i / m) > 0 else w1)) ** 2) for i in range(m + 1)]); Q = [tuple(c0 + up2 * ((j / 4 - .5) * .075 * s / .78) + (r2 * math.sin(TAU * i / m) + f2 * math.cos(TAU * i / m)) * (float(mx[i]) + .010 * s)) for j in range(5) for i in range(m + 1)]; o = mesh("belt", Q, F=[(j * (m + 1) + i, j * (m + 1) + i + 1, (j + 1) * (m + 1) + i + 1, (j + 1) * (m + 1) + i) for j in range(4) for i in range(m)], mat=m_gold(.2), uv=U, smooth=True); q = o.modifiers.new("s", "SOLIDIFY"); q.thickness = .010 * s
+def m_boyrobe():   # white linen in thin folds
+    def f(): n = N("brobe"); p = n.obj(); x, y, z = n.xyz(p); a = n.math("ARCTAN2", x, y); w = n("TexNoise", Vector=n.scale(p, (7., 7., 1.5)), Scale=1., Detail=4.).outputs[0]; s = n.math("SINE", n.math("ADD", n.math("MULTIPLY", a, 58.), n.math("MULTIPLY", w, 5.))); return n.end(n("BsdfPrincipled", Base_Color=n.mix(n.rng(s, -1., .3), lin("#cbb68e"), lin("#fbf4e4")), Roughness=.75, Sheen_Weight=.3, Subsurface_Weight=.08, Subsurface_Scale=.01, Normal=n("Bump", Strength=.55, Distance=.006, Height=s)))
+    return once("brobe", f)
 def lock(P):   # the hair of a royal child: one thin plait at the side, with golden rings
     for o in P["all"]:
         if "eyelash" in o.name: o.scale = (0, 0, 0)
+        if "kimono" in o.name and o.data.materials[0] != m_boyrobe(): o.data.materials.clear(); o.data.materials.append(m_boyrobe())
     H = headM(P); s = P["rig"].scale[0]; L = [H @ (Vector((-.112 - .018 * math.sin(u * 3.), .035 + .02 * u, .06 - .22 * u)) * s) for u in np.linspace(0, 1, 26)]; dk = m_hair((.010, .008, .008, 1), .3); dk2 = plain_("#17110e", .45, 0., .3)
     for q in range(3): cord([tuple(p + (H.to_3x3() @ Vector((.009 * math.cos(i * .95 + q * 2.09), .009 * math.sin(i * .95 + q * 2.09), 0))) * s) for i, p in enumerate(L)], .0105 * s, dk2, "plait", 8)
     for i in (3, 21): cord([tuple(L[i] + (H.to_3x3() @ Vector((.020 * math.cos(a), .020 * math.sin(a), 0))) * s) for a in np.linspace(0, TAU, 16)], .006 * s, m_gold(.15), "ring", 8)
 POSES = {}
 def p_sit(P, k): two(P, (.30, -.55, -.72), (-.05, -1, .05), (0, -1, -.2), 30); pp.turn(P, "head", 2, 0, 0)
 def p_jar(P, k): legs(P, .05); two(P, (.20, -.42, -.85), (-.52, -.95, .10), (-.5, -.6, .25), 25); pp.turn(P, "head", 16, 0, 0)   # both arms round something
-def p_off(P, k): legs(P, .05); two(P, mixv((.45, -.60, -.10), (.24, -.35, -.95), k), mixv((-.25, -.55, .95), (-.20, -1, .10), k), mixv((-.2, .1, 1), (-.1, -1, .2), k), 25); pp.turn(P, "head", 4 + 8 * k, 0, 0)   # takes the mask off: k 0 hands at the mask .. 1 holds it in front of him
+def p_off(P, k): legs(P, .05); two(P, mixv((.45, -.60, -.10), (.24, -.35, -.95), k), mixv((-.25, -.55, .95), (-.20, -.80, -.42), k), mixv((-.2, .1, 1), (-.1, -1, .2), k), 25); pp.turn(P, "head", 4 + 8 * k, 0, 0)   # takes the mask off: k 0 hands at the mask .. 1 holds it in front of him
 def p_happy(P, k): legs(P, .07); w = .06 * math.sin(k * 9); two(P, (.62, -.30, .10 + w), (.10, -.35, 1), (.1, -.1, 1), 8); pp.turn(P, "head", -8, 0, 0)
 def p_sad(P, k): legs(P, .04); two(P, (.20, .02, -1), (.05, -.25, -1), (0, -.2, -1), 30); pp.turn(P, "head", 20, 0, 3); pp.turn(P, "spine03", 6, 0, 0)
 def p_push(P, k): legs(P, .10, .18 * math.sin(k * 5)); two(P, (.26, -.95, -.10), (.0, -1, .12), (0, -.6, .9), 6); pp.turn(P, "spine03", 14, 0, 0)

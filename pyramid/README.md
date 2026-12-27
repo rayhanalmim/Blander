@@ -11,6 +11,7 @@
 | `giza.py`, `inside.py` | The desert with pyramid, door, hut, city and sky; throne room, hall of gold, sand clock |
 | `mural.py` | Our own painted walls: they tell the film. The pictures from before his time show other people; what the boy painted later shows the man with the wild hair and the red tie, the cat and the clock |
 | `around.py` | Giant stone kings, obelisks, paved way, fire bowls, river with boats, cliffs, his things, his work place, and today's world: bus, road, lamps, a big city far away |
+| `pharaoh.py`, `face.npz` | The golden mask with all its work, the great royal robe and the throne. The face was cut once from a MakeHuman head (`python pyramid/pharaoh.py face`) |
 | `elephant.py` | The elephants of the army |
 | `places4.py` | All places in one list for the drawing program `shadow/film.py` (set `FILM_PLACES=places4` and `PYTHONPATH=pyramid`) |
 | `kit.js`, `stills.js` | Tools for the shots, and the first eight test pictures |
