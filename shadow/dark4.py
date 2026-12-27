@@ -154,10 +154,22 @@ def crowns_move(p, t, d, C, hd):
     sunny(p, t); motes(C, t, 70, (1, .8, .45), .7); fog(C, [(30, .06), (60, .12), (95, .20)], (.085, .050, .115))
     if hd is not None: p3.beauty_(C, hd, p, W=.42, key=(1., .86, .66), rim=(.62, .50, 1.))
 # ---- the last door
+def lastdoor():   # the last door: the steel plate with a ring of light around the sign, twelve bolts, six thick bars, pistons, red lamps. All one piece, because it flies away as one
+    halls.door_panel(7.6, 5.4); st_ = m_metal("#8a94a4", .24); dk = m_metal("#2c3440", .36); cu = m_metal("#b87848", .28); am = m_glow("#ff8a3c", 3.4); rd = m_glow("#ff2a18", 5.); li = m_glow("#7fd0ff", 2.2); yl = plain_("#e3a51d", .45); c = Vector((0, 0, 5.4 * .54)); Q = Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, "X")
+    L = [spin((0, 0, 0), p, m, 96) for p, m in (([(1.80, .02), (1.80, .26), (1.90, .34), (2.14, .34), (2.26, .22), (2.26, .02)], st_), ([(1.72, .04), (1.80, .04), (1.80, .14), (1.72, .14)], am), ([(2.27, .06), (2.34, .10), (2.27, .14)], dk))]
+    for i in range(12): a = TAU * i / 12; x, y = 2.02 * math.cos(a), 2.02 * math.sin(a); L += [cyl((x, y, .30), (x, y, .44), .105, dk, .09, 6), cyl((x, y, .44), (x, y, .47), .045, am if i % 3 == 0 else st_, seg=12)]
+    for o in L: o.matrix_world = Q @ o.matrix_world
+    for s in (-1, 1):
+        for z in (1.35, 2.9, 4.45):   # bars that go into the wall
+            r0 = 1.62 if z != 2.9 else 2.36; cyl((s * r0, -.24, z), (s * 3.86, -.24, z), .15, st_, seg=24); [(cyl((s * x, -.24, z), (s * (x + .24), -.24, z), .25, dk, seg=24, bev=.02), cyl((s * (x + .09), -.24, z), (s * (x + .15), -.24, z), .258, am if x > 3 else yl, seg=24)) for x in ((2.55, 3.35) if z != 2.9 else (2.62, 3.35))]
+        cyl((s * 3.0, -.20, 1.65), (s * 3.0, -.20, 2.25), .10, st_, seg=18); cyl((s * 3.0, -.20, 2.05), (s * 3.0, -.20, 2.62), .15, dk, seg=18); cyl((s * 3.0, -.20, 3.55), (s * 3.0, -.20, 4.15), .10, st_, seg=18); cyl((s * 3.0, -.20, 3.18), (s * 3.0, -.20, 3.75), .15, dk, seg=18)
+        cyl((s * 2.2, -.06, 5.12), (s * 2.2, -.20, 5.12), .20, dk, seg=24); spin((s * 2.2, -.22, 5.02), [(.13, 0), (.13, .12), (.07, .20), (0, .21)], rd, 20)
+        for i in range(3): cyl((s * (.5 + .16 * i), -.10, 5.36), (s * (.5 + .16 * i), -.10, 4.95), .035, (cu, dk, cu)[i], seg=10)
+        box_((s * 1.05 - .42, -.16, .42), (s * 1.05 + .42, -.04, .74), dk, .02); [box_((s * 1.05 - .34 + j * .14, -.17, .50), (s * 1.05 - .26 + j * .14, -.158, .54 + .04 * ((j * 3) % 4)), li if j % 2 else am, 0) for j in range(5)]
 def last_make(d): halls.corridor(-11, 3, 7.8, 5.4, shut=((-1, -12.5), (1, -9), (-1, -5.2), (1, -1.4), (-1, 2.4)), milk=True); box_((-5, -45, -1), (5, -44, 7), m_metal("#1a2028", .5), 0)
 def last_move(p, t, d, C, hd):   # fly: seconds since the steel door was hit
-    import places3 as p3; f = p.get("fly", -1.); p3.light0((.35, .45, .8), .08); me = shape("doorwide", lambda: halls.door_panel(7.6, 5.4))
-    if f < 0: copy(me, (0, 8, 0), 0, name="last")
+    import places3 as p3; f = p.get("fly", -1.); p3.light0((.35, .45, .8), .08); me = shape("lastdoor", lastdoor)
+    if f < 0: copy(me, (0, 8, 0), 0, name="last"); [area("redl", (sx * 2.2, 6.6, 5.0), (sx * 1.6, 8, 2.2), .4, (1., .20, .10), 130 * (.55 + .45 * math.sin(t * 3.2 + sx))) for sx in (-1, 1)]
     else:   # it flies away like paper, behind it is the evening
         o = copy(me, (0, 0, 0), name="last"); o.matrix_world = Matrix.Translation((3.2 * f, 8 + 26 * f, 2.6 + 4.5 * f - 1.5 * f * f)) @ Euler((-3.1 * f, 1.3 * f, .8 * f)).to_matrix().to_4x4() @ Matrix.Translation((0, 0, -2.6)); hidden(mesh("evening", [(-40, 60, -8), (40, 60, -8), (40, 60, 34), (-40, 60, 34)], F=[(0, 1, 2, 3)], mat=(lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.pos())[2], -6, 24), (1., .42, .12, 1), (.95, .62, .42, 1)), Strength=1.6)))(N("eve")), smooth=False)); area("eve", (0, 14, 3.), (0, 0, 1.), 5., (1., .55, .25), 5200 * min(1, f * 6)); halls.dusty((0, 7, .3), f * .8, 8., 40, (.9, .62, .42))
     for i, (sd, y, T) in enumerate(p.get("burst", [])):   # side doors that fly out of the walls
