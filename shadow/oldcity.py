@@ -42,7 +42,7 @@ def thronechair():
     bk = plain_("#15100e", .25, .4, .6); gd = m_metal("#d9a03c", .25)
     for s in (-1, 1): box_((s * .62, -1.35, 6.08), (s * 1.06, .5, 7.02), bk, .05); box_((s * .58, -1.42, 7.0), (s * 1.10, .5, 7.10), gd, .03); ball("knob", (s * .84, -1.42, 7.04), .20, gd, 32)
 def blackhand(at, t):   # the hand on the arm of the throne. It is quite black
-    ink = once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.002, .002, .005, 1), Roughness=.30, Coat_Weight=.6)))(N("ink"))); a = Vector(at)
+    ink = once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink"))); a = Vector(at)
     def f():
         L = [((0, .10, .07), (.115, .14, .07)), ((0, .42, .10), (.095, .25, .085)), ((0, .85, .14), (.12, .30, .11))]
         for i, x in enumerate((-.085, -.030, .030, .085)): L += [((x * (1 + .4 * u), -.02 - .27 * math.sin(u * 1.7), .085 - .17 * max(0, u - .35) ** 1.3 * 1.9), .036 - .016 * u) for u in np.linspace(0, 1, 9)]

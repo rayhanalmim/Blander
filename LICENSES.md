@@ -58,3 +58,10 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 | All voices | Our own ElevenLabs account, model Eleven v4 (paid plan, listed as a main model, no beta label, read 27 December 2026) | Commercial use included in the paid plan |
 | All sound effects | Made in code, `shadow/sound.py` | Our own |
 | Music: "Stay the Course", "Lost Frontier", "Rising Tide", "Magistar", "Night Vigil", "Ancient Mystery Waltz (Allegro)", "Oppressive Gloom", "Almost New", "SCP-x6x (Hopes)", "Crusade", "Final Battle of the Dark Wizards", "Heart of Nowhere", "Americana", "Evening" | Kevin MacLeod, incompetech.com | CC BY 4.0, credit needed in the video description |
+
+**Pictures of film 3**
+- **People**: the same MakeHuman packs as film 2 (all CC0). New in this film from those packs: kimono, viking tunic, trousers and boots, jupiter7 armour, closed helmet, more hair.
+- **Scanned models, surfaces and skies** from polyhaven.com, all CC0: dutch_ship_large_01, wooden_crate_01, wine_barrel_01, wooden_barrels_01, wooden_stool_01, wooden_bucket_01, rock_07, boulder_01, shrub_02, shrub_03, shrub_04; cobblestone_floor_04, coast_sand_01, dark_rock_02, oak_wood_planks, weathered_brown_planks, white_rough_plaster; skies belfast_sunset_puresky, kloofendal_43d_clear_puresky, kloofendal_48d_partly_cloudy_puresky, qwantani_dusk_2_puresky, qwantani_night_puresky.
+- **Earth picture**: hiccup/art/earth.jpg, NASA Blue Marble, public domain. The city lights on it are made in code and do not show real cities.
+- **Halls, doors, sea on the ceiling, giant, old kingdom, city of lanterns, small sun, crowns, desert, city, triangle, clouds, the living shadow**: our own code (`shadow/*.py`).
+- **shadow/art/mask.png and vega0-2.jpg**: pictures from our own film.

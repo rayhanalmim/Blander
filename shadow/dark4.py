@@ -13,7 +13,7 @@ def cage(open_=0.):   # an old iron cage with a round top; the door is on the si
     bpy.context.view_layer.update(); R = Matrix.Translation(h0) @ Matrix.Rotation(o_, 4, "Z") @ Matrix.Translation(-h0)
     for o in [o for o in bpy.data.objects if o not in b]: o.matrix_world = R @ o.matrix_world
 def darkroom_make(d):
-    wall = pbr("dark_rock_02", .35, "#8f97ab", .5, .9, (.4, .85), .8, .03); fl = pbr("cobblestone_floor_04", .4, "#7a8094", .4, .6, (.25, .7), .8, .02); dk = m_metal("#3a414c", .42); box_((-6, -8, -.2), (6, 7, 0), fl, 0); box_((-6.4, 6.5, 0), (6.4, 7, 6), wall, 0); [box_((s * 6, -8, 0), (s * 6.4, 7, 6), wall, 0) for s in (-1, 1)]; box_((-6.4, -8, 5.2), (6.4, 7, 5.6), wall, 0); [box_((s * 1.05 if s > 0 else -6.4, -8.4, 0), (6.4 if s > 0 else -1.05, -8, 5.4), wall, 0) for s in (-1, 1)]; box_((-1.05, -8.4, 2.7), (1.05, -8, 5.4), wall, 0); [box_((s * 1.12 - .12, -8.05, 0), (s * 1.12 + .12, -7.86, 2.8), dk, .03) for s in (-1, 1)]; box_((-1.24, -8.05, 2.66), (1.24, -7.86, 2.9), dk, .03); hidden(board((0, -8.5, 1.35), 2.2, 2.8, (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.pos())[2], 0, 2.7), (.10, .20, .45, 1), (.32, .50, .95, 1)), Strength=.55)))(N("doorg"))))
+    wall = pbr("dark_rock_02", .35, "#d4dcee", .5, 1.7, (.4, .85), .8, .03); fl = pbr("cobblestone_floor_04", .4, "#7a8094", .4, .6, (.25, .7), .8, .02); dk = m_metal("#3a414c", .42); box_((-6, -8, -.2), (6, 7, 0), fl, 0); box_((-6.4, 6.5, 0), (6.4, 7, 6), wall, 0); [box_((s * 6, -8, 0), (s * 6.4, 7, 6), wall, 0) for s in (-1, 1)]; box_((-6.4, -8, 5.2), (6.4, 7, 5.6), wall, 0); [box_((s * 1.05 if s > 0 else -6.4, -8.4, 0), (6.4 if s > 0 else -1.05, -8, 5.4), wall, 0) for s in (-1, 1)]; box_((-1.05, -8.4, 2.7), (1.05, -8, 5.4), wall, 0); [box_((s * 1.12 - .12, -8.05, 0), (s * 1.12 + .12, -7.86, 2.8), dk, .03) for s in (-1, 1)]; box_((-1.24, -8.05, 2.66), (1.24, -7.86, 2.9), dk, .03); hidden(board((0, -8.5, 1.35), 2.2, 2.8, (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.pos())[2], 0, 2.7), (.10, .20, .45, 1), (.32, .50, .95, 1)), Strength=.55)))(N("doorg"))))
     for x in (-4, 0, 4): box_((x - .3, 6.0, 0), (x + .3, 6.6, 5.4), dk, .06)
     for x, y in ((-5.4, 2), (5.4, 2), (-5.4, -3), (5.4, -3)): box_((x - .35, y - .3, 0), (x + .35, y + .3, 5.4), dk, .06)
     wd_ = pbr("weathered_brown_planks", .8, "#8a6a50", .8, .9, (.5, .9), .6, .006); cyl((0, 0, 0), (0, 0, .94), .13, wd_, .10, 20); spin((0, 0, .94), [(.42, 0), (.44, .03), (.42, .07), (0, .08)], wd_, 48); rg = np.random.default_rng(4)
@@ -31,7 +31,7 @@ def sunny(p, t, C=None):   # the small sun as the shot list wants it: [x, y, z (
 def lampat(q, W):   # its light in the whole room
     l = bpy.data.lights.new("warm", "POINT"); l.energy = W; l.color = (1, .50, .18); l.shadow_soft_size = .3; o = bpy.data.objects.new("warm", l); bpy.context.scene.collection.objects.link(o); o.location = (q[0], q[1] + .02, q[2] + .9)
 def darkroom_move(p, t, d, C, hd):
-    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); area("doorlight", (0, -7.6, 2.2), (0, 6, 2.4), 1.6, (.42, .62, 1.), 1500 * p.get("door", 1.)); q = p.get("sun"); q and lampat(q, 95 * q[3]); motes(C, t)
+    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); area("doorlight", (0, -7.6, 2.2), (0, 6, 3.4), 1.6, (.42, .62, 1.), 1900 * p.get("door", 1.)); q = p.get("sun"); q and lampat(q, 95 * q[3]); motes(C, t)
     if p.get("noon"): area("noon", (0, -1, 5.), (0, 0, 0), 7., (1., .95, .84), 2600 * p["noon"])
     if p.get("screen"): screen(p, t)
     if hd is not None: p3.beauty_(C, hd, p, W=.12 + .5 * p.get("noon", 0.), key=(.62, .76, 1.), rim=(.5, .7, 1.))
@@ -87,6 +87,7 @@ def holes_make(d):
     for hx, hy, r in HP: o = mesh("deep", [(hx + r * .92 * math.cos(a), hy + r * .92 * math.sin(a), -31) for a in np.linspace(0, TAU, 40, endpoint=False)], F=[list(range(40))], mat=blk, smooth=False); dr = shape("doorbig", lambda: halls.door_panel(4.3, 4.4)); o = copy(dr, (0, 0, 0), name="brokendoor"); a = rg.uniform(0, TAU); o.matrix_world = Matrix.Translation((hx + (r + 9) * math.cos(a), hy + (r + 9) * math.sin(a), 3.)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(rg.uniform(-1.25, -.7), 4, "X") @ Matrix.Rotation(rg.uniform(-.3, .3), 4, "Y") @ Matrix.Scale(5.2, 4); o2 = copy(dr, (0, 0, 0), name="brokendoor"); o2.matrix_world = Matrix.Translation((hx + r * .55 * math.cos(a + 2), hy + r * .55 * math.sin(a + 2), -9)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(-.9, 4, "X") @ Matrix.Scale(4.6, 4)
 def holes_move(p, t, d, C, hd): fog(C, [(330, .06), (560, .14), (850, .25)], (.72, .56, .42))
 # ---- the mountain of crowns
+def bead(at, r, mat): spin(at, [(r * math.sin(a), -r * math.cos(a)) for a in np.linspace(.01, math.pi - .01, 8)], mat, 12)
 def crown_(kind, broken=0):
     mt = [m_metal("#d9a03c", .22), m_metal("#c9ccd6", .22), m_metal("#b8692e", .28), m_metal("#e6b84a", .30)][kind % 4]; gem = [plain_(c, .05, 0., 1.) for c in ("#b01228", "#1656b8", "#0f8a5a")][kind % 3]; r = .32; n = 72; pk = (5, 7, 8, 6)[kind % 4]; P = []; F = []; a = np.linspace(0, TAU, n, endpoint=False); s = np.abs(((a * pk / TAU) % 1) * 2 - 1); top = .13 + .17 * s ** (1.5 if kind % 2 else .8); keep = [not (broken and .5 < x < .5 + .9) for x in a]
     for j, (rr, zz) in enumerate(((r, np.zeros(n)), (r * 1.06, top), (r * 1.02, top - .004), (r * .95, np.zeros(n)))): P += [(rr * math.cos(x), rr * math.sin(x), z) for x, z in zip(a, zz)]
@@ -96,19 +97,31 @@ def crown_(kind, broken=0):
     for i in range(pk):
         x = TAU * (i + .5) / pk * 1.0
         if broken and .4 < x < 1.5: continue
-        ball("g", (r * 1.05 * math.cos(x), r * 1.05 * math.sin(x), .06), .026, gem, 12); ball("g2", (r * 1.06 * math.cos(x + math.pi / pk), r * 1.06 * math.sin(x + math.pi / pk), .32), .024, mt, 12)
-def peak(x, y): r = math.hypot(x, y * .9); return 46. * math.exp(-(r / 30.) ** 1.15) + 1.2 * math.sin(x * .5) * math.cos(y * .43) * min(1, r / 6) if r > 3.4 else 46. * math.exp(-(3.4 / 30.) ** 1.15)
+        bead((r * 1.05 * math.cos(x), r * 1.05 * math.sin(x), .06), .030, gem); bead((r * 1.06 * math.cos(x + math.pi / pk), r * 1.06 * math.sin(x + math.pi / pk), .315), .020, mt)
+def peak(x, y): r = math.hypot(x, y * .9); return 46. * math.exp(-(r / 30.) ** 1.15) + 1.2 * math.sin(x * .5) * math.cos(y * .43) * min(1, r / 6) * min(1, max(0, (70 - r) / 30)) if r > 3.4 else 46. * math.exp(-(3.4 / 30.) ** 1.15)
 PK = peak(0, 0)
 def crowns_make(d):
     n = 150; x = np.linspace(-95, 95, n); X, Y = np.meshgrid(x, x); Z = np.vectorize(peak)(X, Y) - .35; i0 = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); mesh("hill", np.stack([X, Y, Z], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + n + 1, i0 + n], 1), mat=m_metal("#8a6524", .45), smooth=True); rg = np.random.default_rng(6); K = [shape(f"crown{i}", (lambda q: lambda: crown_(q % 4, q >= 4))(i)) for i in range(8)]; m = 9000
     for i in range(m):
         r = 3.6 + 72 * rg.random() ** 1.5; a = rg.uniform(0, TAU); s = rg.uniform(.8, 1.5) * (1 + r / 60); x_, y_ = r * math.cos(a), r * math.sin(a); o = bpy.data.objects.new("crown", K[int(rg.integers(8))]); bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x_, y_, peak(x_, y_) + rg.uniform(-.12, .10))) @ Euler(tuple(rg.uniform(-1.5, 1.5, 2)) + (rg.uniform(0, 6),)).to_matrix().to_4x4() @ Matrix.Scale(s, 4)
-    bk = plain_("#121017", .22, .3, .7); gd = m_metal("#d9a03c", .22); z = PK - .3; [box_((-1.7 + i * .3, -1.5 + i * .35, z + i * .22), (1.7 - i * .3, 1.6, z + (i + 1) * .22), bk, .03) for i in range(3)]; z += .66; box_((-.75, -.35, z), (.75, .95, z + .55), bk, .05); box_((-.85, .75, z), (.85, 1.05, z + 2.5), bk, .06)
+    kinghall(); bk = plain_("#121017", .42, .2, .15); gd = m_metal("#d9a03c", .22); z = PK - .3; [box_((-1.7 + i * .3, -1.5 + i * .35, z + i * .22), (1.7 - i * .3, 1.6, z + (i + 1) * .22), bk, .03) for i in range(3)]; z += .66; box_((-.75, -.35, z), (.75, .95, z + .55), bk, .05); box_((-.85, .75, z), (.85, 1.05, z + 2.5), bk, .06)
     for s in (-1, 1): box_((s * .70, -.40, z + .5), (s * .92, .9, z + .95), bk, .04); box_((s * .68, -.44, z + .94), (s * .95, .9, z + 1.02), gd, .02)
     for x_, h in ((-.6, .7), (0, 1.15), (.6, .7)): o = cyl((x_, .9, z + 2.4), (x_ * 1.2, .9, z + 2.4 + h), .20, bk, .01, 4)
 from mathutils import Euler
+def kinghall():   # the hall around the mountain: giant columns, dark arches, stone kings that look down
+    st_ = pbr("dark_rock_02", .06, "#8a80a8", .7, 1.1, (.5, .9), .8, .2); gd = m_metal("#d9a03c", .3); n = 16; R = 104.
+    def col(): spin((0, 0, -6), [(7.5, 0), (7.5, 5), (5.4, 7), (4.8, 40), (4.8, 84), (6.4, 88), (8.5, 92), (8.5, 98)], st_, 28); [spin((0, 0, z), [(5.0, 0), (5.7, .8), (5.0, 1.6)], gd, 28) for z in (3, 40, 78)]
+    def arch():   # between two columns, a dark arch with a point
+        P = []; F = []; m = 24
+        for j in range(m + 1): u = j / m * 2 - 1; z = 62 + 26 * (1 - abs(u) ** 1.7); P += [(u * 17, 0, z), (u * 17, 0, 98), (u * 17, 5, z), (u * 17, 5, 98)]
+        for j in range(m): a, b = j * 4, j * 4 + 4; F += [(a, b, b + 1, a + 1), (a, a + 2, b + 2, b)]
+        mesh("arch", P, F=F, mat=st_, smooth=False)
+    def king_():   # a sitting king of stone, very simple and very big
+        box_((-9, -7, -6), (9, 9, 14), st_, 1.); box_((-7, 2, 14), (7, 9, 46), st_, 1.5); spin((0, 0, 14), [(7.5, 0), (7.8, 9), (8.4, 18), (6.5, 23), (2.6, 25)], st_, 24); ball("kh", (0, -.5, 44), 5.2, st_, 32); [cyl((s * 7.5, 0, 34), (s * 9, -5, 22), 2.6, st_, 2.2, 14) or cyl((s * 9, -5, 22), (s * 6, -11, 20), 2.2, st_, 1.8, 14) or cyl((s * 4, -2, 14), (s * 4.5, -12, 13), 3.4, st_, 3., 14) or cyl((s * 4.5, -12, 14), (s * 4.5, -12.5, -6), 3., st_, 2.6, 14) for s in (-1, 1)]; spin((0, -.5, 47), [(4.6, 0), (5.0, 3), (4.4, 3), (4.2, 0)], gd, 5)
+    for i in range(n): a = TAU * i / n; copy(shape("kcol", col), (R * math.sin(a), R * math.cos(a), 0)); b = a + TAU / n / 2; copy(shape("karch", arch), (R * math.sin(b), R * math.cos(b), 0), -math.degrees(b), 1.2); copy(shape("kking", king_), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 0), -math.degrees(b)); i % 2 and area("kl", (R * .92 * math.sin(b), R * .92 * math.cos(b), 2), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 40), 8., ((1., .52, .20), (.45, .40, 1.))[i // 2 % 2], 26000)
+    spin((0, 0, -7), [(0, 0), (135, 0), (135, 110)], st_, 48)
 def nameword(t, k, at):   # one word made of black smoke. Nobody can read it
-    rg = np.random.default_rng(2); ink = once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.002, .002, .005, 1), Roughness=.30, Coat_Weight=.6)))(N("ink"))); S = []; a = Vector(at)
+    rg = np.random.default_rng(2); ink = once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink"))); S = []; a = Vector(at)
     for i in range(340):
         c = rg.integers(0, 7); u0 = rg.uniform(0, TAU); L = []; sc = .8 + .4 * rg.random()
         for j in range(16):
@@ -116,13 +129,13 @@ def nameword(t, k, at):   # one word made of black smoke. Nobody can read it
         S.append(L)
     S = np.array(S); curves("name", S, np.full(S.shape[:2], .0042) * np.sin(np.linspace(.15, 3.0, 16))[None], ink); hidden(cards("nameglow", blob(1.6), [(a + Vector((0, .05, .05)), Vector((.95, 0, 0)), Vector((0, 0, .5)), (.42, .10, .75))], .35 + .3 * k))
 def crowns_move(p, t, d, C, hd):
-    import places3 as p3; p3.light0((.42, .30, .62), .16); area("sky1", (-30, -40, 95), (0, 0, 20), 30., (1., .74, .40), 62000); area("sky2", (60, 40, 70), (0, 0, 20), 26., (.52, .40, 1.), 42000); shaft((0, .4, PK + 34), 2.4, 4.8, 33.5, (1., .80, .50), .20); area("beam", (0, 0, PK + 26), (0, 0, PK), 4., (1., .80, .50), 3600, spread=math.radians(40))
+    import places3 as p3; p3.light0((.42, .30, .62), .16); area("sky1", (-30, -40, 95), (0, 0, 20), 30., (1., .74, .40), 62000); area("sky2", (60, 40, 70), (0, 0, 20), 26., (.52, .40, 1.), 42000); shaft((0, .4, PK + 34), 2.4, 4.8, 33.5, (1., .80, .50), .20); area("beam", (0, 0, PK + 26), (0, 0, PK), 4., (1., .80, .50), 1700, spread=math.radians(40))
     if p.get("name") is not None: nameword(t, p["name"], (0, -.42 + 1.12, PK + 1.75))
     if p.get("thread"): thread(p["thread"], p.get("tk", 1.), .022, t)
-    sunny(p, t); motes(C, t, 70, (1, .8, .45), .7); fog(C, [(24, .06), (48, .12), (90, .24), (140, .5)], (.30, .17, .30))
+    sunny(p, t); motes(C, t, 70, (1, .8, .45), .7); fog(C, [(30, .06), (60, .12), (95, .20)], (.085, .050, .115))
     if hd is not None: p3.beauty_(C, hd, p, W=.42, key=(1., .86, .66), rim=(.62, .50, 1.))
 # ---- the last door
-def last_make(d): halls.corridor(-6, 3, 7.8, 5.4)
+def last_make(d): halls.corridor(-11, 3, 7.8, 5.4); box_((-5, -45, -1), (5, -44, 7), m_metal("#1a2028", .5), 0)
 def last_move(p, t, d, C, hd):   # fly: seconds since the steel door was hit
     import places3 as p3; f = p.get("fly", -1.); p3.light0((.35, .45, .8), .08); me = shape("doorwide", lambda: halls.door_panel(7.6, 5.4))
     if f < 0: copy(me, (0, 8, 0), 0, name="last")

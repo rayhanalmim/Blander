@@ -77,10 +77,10 @@ def citylight(k):   # k: 1 all lamps on, 0 dark
     for v in list(CITY):
         try: v.outputs[0].default_value = k
         except ReferenceError: CITY.remove(v)
-def swirl(C, t, k, z=230.):   # clouds; they turn round when he lifts his hand. k: 0 calm .. 1 a great wheel
+def swirl(C, t, k, z=230., eye_=.75):   # clouds; they turn round when he lifts his hand. k: 0 calm .. 1 a great wheel
     n = N("swirl"); p = n.obj(); x, y, _ = n.xyz(p); r = n("VectorMath", {"operation": "LENGTH"}, i0=p).outputs[1]; an = n.math("ARCTAN2", y, x); tw = n.math("SUBTRACT", an, n.math("MULTIPLY", n.math("DIVIDE", 260. * k, n.math("ADD", r, 60.)), 2.4)); tw = n.math("SUBTRACT", tw, t * .55 * k); q = n("CombineXYZ", X=n.math("MULTIPLY", n.math("COSINE", tw), n.math("MULTIPLY", r, .0085)), Y=n.math("MULTIPLY", n.math("SINE", tw), n.math("MULTIPLY", r, .0085)), Z=t * .03).outputs[0]
-    a = n("TexNoise", Vector=q, Scale=1.15, Detail=11., Roughness=.58, Distortion=.5).outputs[0]; e = n.rng(a, .36, .70); li = .5 + .5 * math.sin(t * 2.3) * math.sin(t * 1.1 + 1); eye = n.rng(r, 150, 6); c = n.mix(e, (.010, .012, .035, 1), (.12, .15, .30, 1)); c = n.mix(n.math("MULTIPLY", eye, .75 * k), c, (.35 + .4 * li, .55 + .5 * li, 1.2, 1)); f = n.rng(r, 900, 420); o = hidden(mesh("swirl", [(1400 * math.cos(b), 1400 * math.sin(b), 0) for b in np.linspace(0, TAU, 64, endpoint=False)], F=[list(range(64))], mat=n.end(n("MixShader", i0=n.math("MULTIPLY", f, .97), i1=n("BsdfTransparent"), i2=n("Emission", Color=c, Strength=1.))), smooth=False)); o.location = (0, 0, z)
-    k > .05 and area("eye", (0, 0, z - 30), (0, 0, TOP), 40., (.45, .65, 1.), 90000 * k * (.6 + .4 * li))
+    a = n("TexNoise", Vector=q, Scale=1.15, Detail=11., Roughness=.58, Distortion=.5).outputs[0]; e = n.rng(a, .36, .70); li = .5 + .5 * math.sin(t * 2.3) * math.sin(t * 1.1 + 1); eye = n.rng(r, 150, 6); c = n.mix(e, (.010, .012, .035, 1), (.12, .15, .30, 1)); c = n.mix(n.math("MULTIPLY", eye, eye_ * k), c, (.35 + .4 * li, .55 + .5 * li, 1.2, 1)); f = n.rng(r, 900, 420); o = hidden(mesh("swirl", [(1400 * math.cos(b), 1400 * math.sin(b), 0) for b in np.linspace(0, TAU, 64, endpoint=False)], F=[list(range(64))], mat=n.end(n("MixShader", i0=n.math("MULTIPLY", f, .97), i1=n("BsdfTransparent"), i2=n("Emission", Color=c, Strength=1.))), smooth=False)); o.location = (0, 0, z)
+    k > .05 and area("eye", (0, 0, z - 30), (0, 0, TOP), 40., (.45, .65, 1.), 120000 * eye_ * k * (.6 + .4 * li))
 def nightsky(k=.35, sat=1.1, tint=(.55, .65, 1.3, 1)): return world("qwantani_night_puresky", rot=1.0, light=k, show=.8, sat=sat, tint=tint)
 MASKS = ("man1", "wom1", "man2", "wom2", "mother")
 def dancers(p, t, y0=7., y1=40.):   # the crowd with his face. how: dance | stop | run

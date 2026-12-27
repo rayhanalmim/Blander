@@ -12,7 +12,7 @@ function face(o) {
     g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, W, H, 0, 0, 7); g.fill(); g.fillStyle = o.iris ?? "#3a63c8"; g.beginPath(); g.ellipse(x, y - H * .34, W * .66, H * .46, 0, 0, 7); g.fill(); g.fillStyle = ink; g.beginPath(); g.ellipse(x, y - H * .16, W * .50 * (o.pu ?? 1), H * .42 * (o.pu ?? 1), 0, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x - W * .28, y + H * .16, W * .36, H * .22, 0, 0, 7); g.fill(); g.restore();
     g.strokeStyle = ink; g.lineWidth = .042; g.beginPath(); g.moveTo(x - W * 1.35, lid - W * 1.35 * sl); g.lineTo(x + W * 1.35, lid + W * 1.35 * sl); g.stroke();
-    const by = y + (o.brow ?? .275), k = s * (o.angle ?? .38); g.fillStyle = o.browCol ?? ink; g.beginPath(); const a = x - s * .16, b = x + s * .19; g.moveTo(a, by - .13 * Math.abs(k) - .030); g.quadraticCurveTo(x, by + .025, b, by + .15 * Math.abs(k) + .0); g.quadraticCurveTo(x, by + .125, a, by - .13 * Math.abs(k) + .060); g.closePath(); g.fill(); g.strokeStyle = ink; g.lineWidth = .014; g.stroke();
+    const by = y + (o.brow ?? .275), k = s * (o.angle ?? .38); g.fillStyle = o.browCol ?? ink; g.beginPath(); const a = x - s * .16, b = x + s * .19, w = o.worry; if (w) { const yi = by + .105 * w, yo = by - .055 * w; g.moveTo(a, yi - .030); g.quadraticCurveTo(x + s * .02, by + .030 + .03 * w, b, yo); g.quadraticCurveTo(x + s * .02, by + .115 + .03 * w, a, yi + .050); } else { g.moveTo(a, by - .13 * Math.abs(k) - .030); g.quadraticCurveTo(x, by + .025, b, by + .15 * Math.abs(k) + .0); g.quadraticCurveTo(x, by + .125, a, by - .13 * Math.abs(k) + .060); } g.closePath(); g.fill(); g.strokeStyle = ink; g.lineWidth = .014; g.stroke();
   }
   const mx = lx * 1.1, my = -.42 + ly; g.strokeStyle = ink; g.lineWidth = .030;
   const mth = { flat: [[-.10, 0], [.02, .005], [.13, .0]], sad: [[-.11, -.05], [.02, .035], [.14, -.045]], grin: [[-.17, .03], [.01, -.12], [.19, .05]], wob: [[-.12, 0], [-.04, .045], [.04, -.03], [.13, .02]] }[o.mouth];
@@ -26,7 +26,7 @@ function face(o) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; return t;
 }
 
-const keep = new Map(), cached = (k, f) => { if (!keep.has(k)) keep.set(k, f()); return keep.get(k); };
+const keep = new Map(), cached = (k, f) => { if (!keep.has(k)) keep.set(k, f()); return keep.get(k); }; const cachedAll = cached;
 // a hand is rigid: grow it once for each finger curl, then only place it
 function hand(root, w, d, pn, side, m, curl, k = 1) { d = d.clone().normalize(); pn = pn.clone().addScaledVector(d, -pn.dot(d)).normalize(); const g = cached(`hand${side}|${curl}|${k}|${m.key}`, () => { const o = new THREE.Group(); hand0(o, V(0, 0, 0), V(0, 1, 0), V(0, 0, 1), side, m, curl, k); return o; }); g.position.copy(w); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(d, pn), d, pn)); root.add(g); const x = V().crossVectors(d, pn).multiplyScalar(side); return { grip: w.clone().addScaledVector(d, .078 * k).addScaledVector(pn, .030 * k), d, pn, x }; }
 function hand0(root, w, d, pn, side, m, curl, k = 1) {   // d: where fingers point, pn: palm faces
@@ -38,7 +38,7 @@ function hand0(root, w, d, pn, side, m, curl, k = 1) {   // d: where fingers poi
 }
 
 export function hero(H) {
-  const root = new THREE.Group(), q = H.pose; root.hands = []; const vq = H.vq ?? 1; const toon = (c, o = {}) => cached('m' + H.id + c + JSON.stringify(o), () => { const m = toon0(c, o); m.key = c + H.id; return m; }), sk = toon(H.skin, { rim: .9 }), hm = toon(H.glove ? H.accent : H.skin, { rim: .6, lines: 0 }), top = toon(H.top, { rim: .3 }), pant = toon(H.pants, { rim: .2 }), band = toon(H.accent, { rim: .5 }), shoe = toon(H.shoes, { rim: .5 }), sole = toon(H.sole ?? "#fffaf0");
+  const own = H.own ?? "", cached = (k, f) => cachedAll(k + own, f); const root = new THREE.Group(), q = H.pose; root.hands = []; const vq = H.vq ?? 1; const toon = (c, o = {}) => cached('m' + H.id + c + JSON.stringify(o), () => { const m = toon0(c, o); m.key = c + H.id + own; return m; }), sk = toon(H.skin, { rim: .9 }), hm = toon(H.glove ? H.accent : H.skin, { rim: .6, lines: 0 }), top = toon(H.top, { rim: .3 }), pant = toon(H.pants, { rim: .2 }), band = toon(H.accent, { rim: .5 }), shoe = toon(H.shoes, { rim: .5 }), sole = toon(H.sole ?? "#fffaf0");
   const Y = (a, x = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, a, z, "YXZ")), pel = q.pelvis, QP = Y(q.hipTurn ?? 0, q.hipLean ?? 0, q.hipTilt ?? 0), QC = Y(q.turn ?? 0, q.lean ?? 0, q.tilt ?? 0);
   const pv = (x, y, z) => V(x, y, z).applyQuaternion(QP).add(pel), wst = pv(0, .12, 0), ch = (x, y, z) => V(x, y, z).applyQuaternion(QC).add(wst), neck = ch(0, .335, -.012);
   const S = [-1, 1].map(s => ch(s * .188, .262, -.008)), hips = [-1, 1].map(s => pv(s * .080, -.02, 0)), W = q.hands.map(h => h.at.clone()), A = q.feet.map(f => f.at.clone());
