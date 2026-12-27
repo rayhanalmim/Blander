@@ -88,5 +88,5 @@ export function hero(H) {
   // --- head: big, clean, drawn face
   const R = .212, fk = JSON.stringify(H.face), hd = cached("head" + H.id, () => { const o = new THREE.Group(); o.ball = add(o, new THREE.SphereGeometry(R, 96, 72), toon0(H.skin, { rim: 1, face: face({ ...H.face, skin: H.skin }), R, cut: .02 }), 5); H.gear(o, R, { band, ch, neck, root, loop, QC, add, H }); return o; });
   hd.ball.material.uniforms.face.value = cached("face" + H.id + fk, () => face({ ...H.face, skin: H.skin })); hd.ball.faceP = { ...H.face, skin: H.skin }; hd.position.copy(neck).add(V(...(q.headOff ?? [0, .238, .018]))); hd.rotation.set(...q.head, "YXZ"); root.add(hd);
-  root.head = hd; root.rotation.y = q.spin ?? 0; root.chest = { at: wst, q: QC }; return root;
+  root.elb = E; root.head = hd; root.rotation.y = q.spin ?? 0; root.chest = { at: wst, q: QC }; return root;
 }
