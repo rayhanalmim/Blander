@@ -1,0 +1,36 @@
+"""Every place of film 4: how it is made once (make) and what changes in every picture (move). film.py finds them here."""
+from giza import *; import giza, snake as sn, cat as ct
+def beauty(C, hd, p, key, rim, W):   # soft film light on the face
+    if hd is None or p.get("nokey"): return
+    rt = Vector(C.col[0][:3]); up = Vector((0, 0, 1)); fw = -Vector(C.col[2][:3]); k = p.get("key", 1.); s = p.get("ks", -1); area("key", hd + rt * 1.5 * s + up * .9 - fw * 1.8, hd, 1.1, p.get("keyc", key), 60 * W * k); area("rimk", hd - rt * 1.2 * s + up * .8 + fw * 1.5, hd, .7, p.get("rimc", rim), 120 * W * k)
+def giza_make(d):
+    v = dict(d["post"].get("v") or {}); land(); k = v.get("k", 1.); k > .004 and pyramid(k, hole=(17.2, 20)); pylon(); notehole()
+    if v.get("city"): city()
+    if v.get("hut", 1): o = copy(shape("hut", hut), (-7.5, 11, float(dune(-7.5, 11)) - .02), -14)
+    for i, (x, y) in enumerate(((-13, 15), (-11.5, 19), (14, 24), (17, 21), (-24, 30), (26, 33), (-30, 26), (31, 28))): copy(shape(f"palm{i % 3}", lambda i=i: palm(i % 3)), (x, y, float(dune(x, y)) - .1), i * 77, .8 + .1 * (i % 3), "palm")
+    pots((-10.6, 8.2), 5); pots((-4.6, 8.4), 3, 4); rg = np.random.default_rng(6)
+    for i in range(60): a, r = rg.uniform(0, TAU), rg.uniform(14, 90); x, y = r * math.cos(a), r * math.sin(a) + 12; abs(x) > 6 and y < DY - 5 and put(("rock_07", "boulder_01", "moon_rock_03")[i % 3], (x, y, float(dune(x, y)) - .1), rg.uniform(0, 360), rg.uniform(.15, .7))
+def giza_move(p, t, d, C, hd):
+    key, rim, W = sky(p.get("tod", "morn"), C, t, p.get("amb", 1.)); door(p.get("door", 0.), p.get("lock", 0.)); p.get("np") is not None and newpyr(p["np"], lift=p.get("lift")); p.get("top") and topstone(*p["top"]); things(p, t, C); beauty(C, hd, p, key, rim, W)
+def things(p, t, C):   # everything that can be in any place: cats, the snake, jars, stones, notes
+    for c in p.get("cats", []): ct.cat(**c)
+    for s in p.get("snakes", []): sn.snake(**{"t": t, **s})
+    for j in p.get("jars", []): jar(*j)
+    for s in p.get("stones", []): x, y, z, h, rz = s[:5]; rg = np.random.default_rng(int(s[5]) if len(s) > 5 else 1); bricks([(x, y, z + h)], [(h, h * .92, h)], [LIME * .55 + WARM * .45], m_block("sandstone_cracks", .55, .9), rz, "stone", h * .06)
+PLACES = {"giza": dict(make=giza_make, move=giza_move, look="High Contrast", ev=.1)}
+import inside
+PLACES["hall"] = dict(make=inside.hall_make, move=inside.hall_move, look="High Contrast", ev=.2)
+PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.2)
+import king as K, people as pp
+from mathutils import Vector as Vec
+def note_at(q): z = Vec(q["n"]); y = Vec(q["up"]); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); return Matrix(((x.x, y.x, z.x, q["at"][0]), (x.y, y.y, z.y, q["at"][1]), (x.z, y.z, z.z, q["at"][2]), (0, 0, 0, 1)))
+_things = things
+def things(p, t, C):   # also the notes, and what the people wear
+    _things(p, t, C)
+    for q in p.get("notes", []): inside.note(note_at(q), q["txt"], q["seed"], q["w"], q["bend"])
+    for id, P in pp.ALL.items():
+        if P["on"] and id in ("boy", "eg1", "eg2", "eg4"): K.collar(P, belt=id != "boy" or p.get("mask") != 1)
+        if P["on"] and id == "boy":
+            m = p.get("mask", 0); m == 1 and K.on_head(P, p.get("maskup", 0.)); m != 1 and K.lock(P)
+            if m == 2:   # he holds it with both hands in front of him
+                bpy.context.view_layer.update(); r = P["rig"]; h = [r.matrix_world @ r.pose.bones[f"finger3-1.{s}"].head for s in "LR"]; f = r.matrix_world.to_3x3().normalized() @ Vec((0, -1, 0)); K.mask(Matrix.Translation((h[0] + h[1]) / 2 + f * .07 + Vec((0, 0, .02))) @ Matrix.Rotation(r.rotation_euler.z, 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "X") @ Matrix.Scale(.150 * r.scale[0], 4))
