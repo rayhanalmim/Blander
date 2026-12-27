@@ -136,7 +136,10 @@ def lots(seed=8):   # where every house stands: rings that follow the wall, smal
         P.append((x, y)); n += 1; L.append((x, y, math.degrees(a) + 90 * rg.integers(0, 4) + rg.uniform(-8, 8), n * 5 % NH, rg.random()))
     return L
 def houses(shut=-1., order=None):   # shut: 0 all windows open .. 1 all closed, one after the other
-    for j, (x, y, a, i, r) in enumerate(lots()): copy(houseshape(i, r < shut), (x, y, float(gz5(x, y)) + .1), a, 1. + .10 * math.sin(j * 7.7), "house")
+    for j, (x, y, a, i, r) in enumerate(lots()): o = copy(houseshape(i, r < shut), (x, y, float(gz5(x, y)) + .1), a, 1. + .10 * math.sin(j * 7.7), "house"); o["hi"] = i; o["hr"] = r
+def shutnow(k):   # the same houses, but this many of the windows are closed now (0 .. 1)
+    for o in bpy.context.scene.objects:
+        if "hr" in o: me = houseshape(o["hi"], o["hr"] < k); o.data = me if o.data != me else o.data
 # ---------- the wall
 def ringmesh(name, prof, mat, a0=-math.pi, a1=math.pi, n=360, uvk=1.):   # a profile (r, z) that runs along the line of the wall
     a = np.linspace(a0, a1, n); R_ = wallr(a); s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(R_ * np.cos(a)), np.diff(R_ * np.sin(a))))]); P, U, h = [], [], np.concatenate([[0], np.cumsum([math.hypot(prof[i + 1][0] - prof[i][0], prof[i + 1][1] - prof[i][1]) for i in range(len(prof) - 1)])]); m = len(prof)

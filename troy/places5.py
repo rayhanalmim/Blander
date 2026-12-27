@@ -80,7 +80,8 @@ SHIELDY = dict(hl=hand(.12, -.26, .94, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-
 HEART = dict(hl=hand(.02, -.17, 1.0, (-.8, .1, .3), (0, 1, 0), .25), hr=hand(-.30, -.20, .92, (-.6, -.6, .2), (0, .2, 1), .2), nod=6, tilt=8); WIDE = dict(hl=hand(.44, -.20, 1.02, (.8, -.5, .3), (0, -.4, 1), .15), hr=hand(-.44, -.20, 1.02, (-.8, -.5, .3), (0, -.4, 1), .15), nod=-6, lean=-3)
 def polish5(k): a = TAU * k; return dict(hl=hand(.13, -.24, .92, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-.03 + .06 * math.cos(a), -.27, .97 + .06 * math.sin(a), (.5, -.2, .7), (0, -1, 0), .15), nod=20)
 WAVE = dict(hr=hand(-.30, -.10, 1.42, (-.15, -.1, 1), (0, -1, 0), .08), hl=hand(.22, -.05, .70, (0, -.3, -1), (-1, 0, 0), .4), nod=-6, lean=-2); SHOUT = dict(hl=hand(.10, -.17, 1.12, (-.6, -.2, .7), (-.3, .6, .4), .3), hr=dict(hand(-.34, -.34, 1.20, (-.4, -.8, .4), (0, 0, -1), .9), point=1), nod=-14, lean=-4)
-POSES = dict(wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
+SCARE = dict(hl=hand(.10, -.22, 1.24, (-.4, -.1, 1), (0, 1, 0), .15), hr=hand(-.10, -.22, 1.24, (.4, -.1, 1), (0, 1, 0), .15), nod=8, lean=-4)
+POSES = dict(scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
 # ---------- things that touch the giant: people on his chest, threads over his body
 from mathutils.bvhtree import BVHTree
 class Body:   # his skin and clothes of this moment, to stand on
@@ -119,9 +120,9 @@ def troy_move(p, t, d, C, hd):
         if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
     p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"))
     for h in p.get("hillsup", ()): giant(*h)
-    if dict(p.get("v") or {}).get("city", 1): p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]
+    if dict(p.get("v") or {}).get("city", 1): p["m_shut"] = p.get("m_shut") or [["k", float(dict(p.get("v") or {}).get("shut", -1.))]]; p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]
     for k in MOVE:
-        if p.get("m_" + k): MOVE[k](dict(p["m_" + k]), t, d, C)
+        if p.get("m_" + k): MOVE[k]({**dict(p["m_" + k])}, t, d, C)
     p.get("cows") and cows(p["cows"], t); p.get("puffs") and puff7(p["puffs"], t)
     s = p.get("star", "wexby"); beauty(C, FOLKHEAD.get(s, hd) if s != "wexby" else hd, p, tod); sk.air5(Matrix.Translation(C.translation) @ C.to_quaternion().to_matrix().to_4x4(), tod, p.get("haze", 1.))
 def boat7(q, t, d, C):   # his own small boat, blue, with his name. s: metres long
@@ -137,6 +138,6 @@ def ships7(q, t, d, C):   # ships that move: [number, x, y, turned, sail 0..1, p
         zz = -1. + .6 * float(height6(t, x, y)) if z is None else z; M = Matrix.Translation((x, y, zz)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(pi), 4, "X") @ Matrix.Rotation(math.radians(ro), 4, "Y") @ Matrix.Scale(s, 4); o = copy(shape(f"ship6m_{i % 6}_{sail}", lambda i=i, sail=sail: ship6(i % 6, sail=sail)), (0, 0, 0), 0, 1., "ship7"); o.matrix_world = M; cr and crew6(M, i, cr)
 def lines7(q, t, d, C):   # tight or loose ropes: [x y z], [x y z], how much it hangs, thick
     for a, b, sag, r in q["L"]: a, b = A(a), A(b); tube([tuple(a + (b - a) * u - A((0, 0, 1)) * sag * 4 * u * (1 - u) + A((0, 0, 1)) * .05 * math.sin(u * 40 + t * 30) * (sag < .5)) for u in np.linspace(0, 1, 40)], r, rope5(), 6, "line")
-MOVE = dict(threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
+MOVE = dict(shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
 def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}
