@@ -1,4 +1,72 @@
-# Fourth video: pyramid and pharaoh, round 2 (27 December 2026). Status: story rebuilt after real view numbers, waits for the owner's yes. No script, no voices yet.
+# Fourth video: pyramid and pharaoh, FINAL story (round 3, 27 December 2026). Waits for the owner's yes. No script, no voices yet.
+
+## Title
+**What If a Pharaoh Secretly Trained You for 5,000 Years?**
+(Shorter than round 2, and without the copied ending "...and You Had No Idea".)
+
+## What round 3 found, and what it changed
+| Found | Change |
+|---|---|
+| Old saying, called an Arab proverb since at least 1876 (true origin unknown): "Everything fears time, but time fears the pyramids." | It is now the heart of the story and the reason why the trap works. |
+| Comics with a hero who does not know he is strong: readers like it because THEY know it first. | The viewer sees the pyramids grow behind Wexby from the first minutes. He never turns round. |
+| 2026 news: claim of a second Sphinx under Giza. Fact check: no evidence. | Used only as a joke: the boy gets his own kitten, "the second Sphinx". Never told as fact. |
+| YouTube rule "Generic or Repetitive Content": not allowed "using a highly similar storyline template across multiple videos"; bad: videos that "feel interchangeable". | Own story with a job, notes and a friend. No fight ladder, no training list like the others. |
+| Near relative: "I've Been Killing Slimes for 300 Years and Maxed Out My Level" (immortal, small daily work, strong without noticing). | Idea is known to work. Ours differs: somebody planned it, notes, pyramid, boy. No levels, no slimes. |
+
+Sources: https://support.google.com/youtube/answer/1311392?hl=en , https://www.newsweek.com/second-sphinx-egypt-pyramids-giza-discovery-underground-11748676 , https://en.wikiquote.org/wiki/Arabic_proverbs , https://www.chapterbrief.net/blog/op-mc-manhwa-explained , https://tvtropes.org/pmwiki/pmwiki.php/Literature/IveBeenKillingSlimesFor300YearsAndMaxedOutMyLevel
+Not found: reviews or viewer comments about the big "secretly trained" videos. Videos and podcasts were not watched or heard.
+
+## Rules of the magic (only three)
+1. Yesterday is a snake of sand. What it touches becomes a ruin.
+2. The golden grains are days of the boy's life. Who keeps them does not get older. Who gives them away gets nothing back.
+3. Everything fears time. Time fears the pyramids. But a pyramid with a door can be opened.
+
+## Story (about 9 minutes)
+| Time | What happens |
+|---|---|
+| 0:00 | "Every morning, for five thousand years, a note comes out of this pyramid. Move the stone. Count the sand. Hold your breath until I say stop. He forgot to say stop. This morning the note has only one word." RUN. |
+| 0:20 | Day one. Everybody runs out of the white and gold city. Wexby runs in: he needs work. Gold mask, very deep voice: "One gold coin a day. Do what the notes say. Never ask why." The door closes. The lock is on Wexby's side. |
+| 0:50 | "Move the stone to the left." "To the right." "On top of the other one." Each note brings one golden grain. He keeps them in a jar. Behind him: one row of stones. |
+| 1:15 | A kitten: Biscuit. She sleeps on the jar. Thieves: "Is there gold inside?" "Yes. A lot." "Will you let us in?" "No." Wexby never lies. They push him. He does not notice. |
+| 1:45 | Years run. Behind him a pyramid grows. He never turns round. An army comes with elephants. "Excuse me. You are on my stone." He carries the elephants to the side, one under each arm. |
+| 2:15 | The cat is as big as a house. She sleeps. Sand covers her. People come and take her for a statue. She is the Sphinx. |
+| 2:35 | Today. RUN. A deep warm voice behind the door: "The work is done, Wexby. Open." A new note: DON'T. |
+| 2:50 | "What is my cat's name?" At once: "Biscuit." He turns the lock. The last note slides out: "YOU HAVE A CAT???" TWIST 1: the king went in before the cat came. Something else has listened for 5,000 years. |
+| 3:15 | Yesterday comes out. A temple becomes a ruin in one second. The Sphinx opens her eyes. Giant cat against giant snake. She loses one life. She has eight more. |
+| 4:00 | Wexby runs in, past a hall of gold, down. Under the pyramid hangs a second one, tip to tip: a sand clock as big as a mountain, nearly empty. The pharaoh sits there and writes notes. |
+| 4:30 | The mask comes off. TWIST 2: a boy, nine years old. "Everybody ran away. You came in." |
+| 4:50 | "It was never a job. I was making you strong." "I am not strong." The boy points behind him. For the first time in 5,000 years Wexby turns round. TWIST 3 (the viewer has waited for this for three minutes): "...Who built THAT?" |
+| 5:20 | TWIST 4: the sand is the boy's life. Half kept the snake asleep. The other half he gave away, one grain every morning. "So you would not have to leave." That is why he is still nine. Wexby has his whole life in a jar at home. |
+| 5:50 | The snake comes for the last grain. The boy, very quiet: "Everything is afraid of time. Time is only afraid of one thing." |
+| 6:05 | Wexby to the snake: "The rest is outside. Millions of days." True. He leads it to a square of stones, the first row of a new pyramid. "Wait here. I will be right back." It has listened to him for 5,000 years. He never lied. It waits. |
+| 6:20 | He builds. The first pyramid took 5,000 years, this one takes one minute. Every note comes back: left, right, no sound, no breath. The cat pushes the last stones with her nose. |
+| 6:55 | One stone is missing: the top. The snake looks up through the hole. "You said you would be right back." "I know." Boom. His first lie. "This one has no door." |
+| 7:15 | Morning. He puts the jar into the boy's hands. The boy keeps one normal life and lets the rest fly. For one morning the whole old city is white and gold again. |
+| 7:40 | "What do I owe you?" One coin a day. TWIST 5: the hall of gold was never the king's treasure. It is Wexby's salary, about 1.8 million coins. Wexby: "I only wanted a day off." |
+| 8:00 | Bread with one candle. The boy turns ten. The present: a kitten of his own. She is already a little too big for the box. Wexby finds one grey hair and smiles: he can get older now, but not alone. |
+| 8:30 | Night. All sit on the Sphinx. A polite deep voice from the new pyramid: "Wexby? How much longer?" "Five minutes!" In the sand, a second pair of giant ears. END |
+
+## Clues in plain sight
+Children's letters on the notes, a small sun with a smile in the corner. Mask too big, sleeves too long. The pyramid behind him. No note ever speaks about the cat. A grain with every note. The lock on the outside. "Wexby never lies."
+
+## Holes, closed
+- Why did the first pyramid not hold it for ever? It has a door, and somebody had to stay inside to feed the clock. The new one has no door and needs nobody.
+- Why no warning on day one? The boy was afraid that Wexby would run like all the others. He says sorry.
+- Why does the boy not get older? He gave his days away before he used them.
+- Why does Wexby get older at the end? He gave the jar back.
+- Where does the second cat come from? She came out from under Biscuit's paw that morning. Nobody asks a cat.
+
+## Weak points
+- Crowded title family; the wave may be over before our film is ready. The story must also work without it.
+- "Hidden strong hero" is well known. New here: the notes, the pyramid behind his back, the lie.
+- "Who built the pyramids" makes some people angry. It is a joke in a fantasy film.
+- Twist 4 must be slow and quiet, everything round it fast.
+
+## Voices, look, rules
+New voices: boy, snake (deep, warm, polite), pharaoh mask (the boy, made deep in code: no extra recording). Blue night with stars, white stone, gold, turquoise; inside amber light and falling sand. No real pharaoh by name, no real gods, no gore, nobody seen dying. Recording only after the owner's yes to the text.
+
+---
+# Round 2 (replaced)
 
 ## Numbers (YouTube search pages, 27 December 2026, titles and views only, videos not watched)
 | Video | Views | Age |
