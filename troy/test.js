@@ -1,0 +1,7 @@
+import * as Q from "./kit.js"; const { troy, giant, cam, folk, fx, sea, sh, pose, army, rnd, HARD, WOW, SMILE, gz } = Q;
+export const SHOTS = [
+  sh(0, 2, 40, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0, land: 1 }); giant(s, t, -45, -190, 60, { face: SMILE, head: [.25, .2, 0] }); cam(c, u, [70, -300, 26], [-5, -120, 24], [66, -296, 26], [-5, -120, 24]); return s; }),
+  sh(2, 4, 34, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0, city: 0 }); giant(s, t, 0, -210, 0, { face: WOW, head: [.25, 0, 0] }); cam(c, u, [16, -262, 42], [0, -210, 44], [15, -260, 42], [0, -210, 44]); return s; }),
+  sh(4, 6, 34, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0, city: 0 }); giant(s, t, 0, -210, 0, { face: WOW, head: [.25, 0, 0] }); fx(s, { stone: 41, glow: 2.5, tip: [0, 0, 0, 0] }); cam(c, u, [16, -262, 42], [0, -210, 44], [15, -260, 42], [0, -210, 44]); return s; }),
+  sh(6, 8, 40, (c, t, u) => { const s = troy(t, { tod: "day" }, { people: 0, city: 0, horse: 0 }); giant(s, t, 30, -262, 90, { rx: -Math.PI / 2, z: 5.2, face: WOW, head: [.0, 0, 0] }); s.post.m_threads = { a: [-13, -262], b: [29, -262], w: 13, n: 46 }; const L = []; for (let i = 0; i < 70; i++) { const x = -9 + 13 * rnd(i), y = -262 + 7 * (rnd(i + 200) - .5); L.push([["sol", "sol2", "sol3"][i % 3], "stand", 0, "both", x, y, -90 + 24 * (rnd(i + 9) - .5), 60]); } army(s, L); sea(s); cam(c, u, [-34, -298, 21], [1, -262, 5]); return s; }),
+];

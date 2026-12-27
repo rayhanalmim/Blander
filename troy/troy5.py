@@ -32,7 +32,7 @@ def m_tile5(col=0):   # golden clay tiles, each house a little different
 def m_pane():   # what is behind a window: dark by day, a warm lamp in most houses in the evening
     def f():
         n = N("pane5"); v = n("Value"); v.label = "night"; v.outputs[0].default_value = AIR["night"]; LAMPV.append(v); r = n("ObjectInfo").outputs["Random"]; p = n.pos(); q = n("TexWhiteNoise", {"noise_dimensions": "3D"}, Vector=n("VectorMath", {"operation": "FLOOR"}, i0=n.scale(p, .42)).outputs[0]).outputs[0]; on = n.math("GREATER_THAN", q, .30); g = n("TexNoise", Vector=n.scale(p, 1.7), Scale=1., Detail=3.).outputs[0]
-        return n.end(n("AddShader", i0=n("BsdfPrincipled", Base_Color=(.020, .017, .016, 1), Roughness=.7), i1=n("Emission", Color=n.mix(g, lin("#ff8a30"), lin("#ffc06a")), Strength=n.math("MULTIPLY", n.math("MULTIPLY", on, v.outputs[0]), n.math("ADD", 1.2, n.math("MULTIPLY", g, 3.))))))
+        return n.end(n("AddShader", i0=n("BsdfPrincipled", Base_Color=(.020, .017, .016, 1), Roughness=.7), i1=n("Emission", Color=n.mix(g, lin("#ff6a18"), lin("#ffa040")), Strength=n.math("MULTIPLY", n.math("MULTIPLY", on, v.outputs[0]), n.math("ADD", .5, n.math("MULTIPLY", g, 1.6))))))
     return once("pane5", f)
 def wood5(col, k=.6): return m_wood(col, "weathered_brown_planks", k, .82, .62, .5)
 def m_awn(c1, c2="#f8efdc", w=.55):   # striped cloth for sun roofs: light shines through
@@ -171,7 +171,7 @@ def turn5(at, prof, mat, seg=48, uvr=None):   # a turned body with a stone pictu
     return mesh("turn5", P, F=[(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(seg) for j in range(m - 1)], mat=mat, uv=U, smooth=True, sharp=35)
 def walltower(k=0):   # a round tower of the wall with a pointed golden roof (k = 0) or with teeth and a big fire bowl
     w = m_wall(); H = 17.4; turn5((0, 0, -4), [(5.0, 0), (4.35, 5), (4.1, H + 1.), (4.15, H + 1.1), (4.75, H + 2.0), (4.75, H + 2.9), (4.2, H + 2.9), (4.2, H + 2.3), (0, H + 2.3)], w); z = H - 1.1
-    [box_((x - .28, -.5, 0), (x + .28, .5, 1), w) for x in ()]; bl_ = plain_("#15120f", .9); tr = m_ash("white_sandstone_blocks_02", .30, "#f7e7c8", 1.2)
+    [box_((x - .28, -.5, 0), (x + .28, .5, 1), w) for x in ()]; bl_ = m_pane(); tr = m_ash("white_sandstone_blocks_02", .30, "#f7e7c8", 1.2)
     for a in np.arange(0, 360, 45):
         for q in (5.5, 11.): o = box_((-.30, -4.32, q), (.30, -3.9, q + 1.7), bl_, .02); o.matrix_world = Matrix.Rotation(math.radians(a + (22 if q > 6 else 0)), 4, "Z") @ o.matrix_world; o = box_((-.52, -4.42, q + 1.7), (.52, -3.9, q + 2.0), tr, .03); o.matrix_world = Matrix.Rotation(math.radians(a + (22 if q > 6 else 0)), 4, "Z") @ o.matrix_world
     if k == 0: [cyl((4.2 * math.cos(a), 4.2 * math.sin(a), z), (4.2 * math.cos(a), 4.2 * math.sin(a), z + 2.7), .22, tr, None, 14) for a in np.arange(8) * TAU / 8]; turn5((0, 0, z + 2.7), [(0, 0), (4.9, 0), (4.9, .35), (0, .35)], tr); cone5((0, 0, z + 3.0), 5.3, 5.4)
@@ -222,7 +222,7 @@ def gate(open_=0., t=0.):   # two strong towers, the arch, bronze doors, and abo
     for s_ in (-1, 1):
         x0, x1 = (6.2, 14.2) if s_ > 0 else (-14.2, -6.2); k = Kit(Matrix()); k.box((x0 - .5, GY - 5.0, -4), (x1 + .5, GY + 7.5, 1.6), tr); k.box((x0, GY - 4.4, 1.6), (x1, GY + 7., 21.), w); k.box((x0 - .35, GY - 4.75, 21.), (x1 + .35, GY + 7.35, 21.9), tr); k.box((x0 - .12, GY - 4.55, 12.6), (x1 + .12, GY + 7.1, 13.1), tr); k.end(.06); me = shape("merlon", merlon)
         [copy(me, (x, y, 21.8), 0, 1., "merlon") for x in np.arange(x0 + .5, x1, 1.9) for y in (GY - 4.3, GY + 6.9)]; [copy(me, (x, y, 21.8), 90, 1., "merlon") for y in np.arange(GY - 2.4, GY + 6.5, 1.9) for x in (x0 + .1, x1 - .1)]; xm = (x0 + x1) / 2; copy(shape("bigban", lambda: banner5(w=3.4, h=9.4, k=2)), (xm, GY - 4.75, 12.3), 0, 1., "ban")
-        for x in (xm - 2, xm + 2): box_((x - .55, GY - 4.48, 15.2), (x + .55, GY - 4.2, 18.2), plain_("#14110e", .9), .02); [box_((x + q - .14, GY - 4.62, 15.0), (x + q + .14, GY - 4.3, 18.4), mar, .03) for q in (-.68, .68)]; box_((x - .95, GY - 4.68, 18.3), (x + .95, GY - 4.3, 18.75), mar, .03)
+        for x in (xm - 2, xm + 2): box_((x - .55, GY - 4.48, 15.2), (x + .55, GY - 4.2, 18.2), m_pane(), .02); [tube([(x + q * .275, GY - 4.53, 15.2), (x + q * .275, GY - 4.53, 18.2)], .028, m_bronze5("#8a5a2c", .4), 8, "bar") for q in (-1, 0, 1)]; [tube([(x - .55, GY - 4.53, 15.2 + q * .6), (x + .55, GY - 4.53, 15.2 + q * .6)], .024, m_bronze5("#8a5a2c", .4), 8, "bar") for q in range(1, 5)]; [box_((x + q - .14, GY - 4.62, 15.0), (x + q + .14, GY - 4.3, 18.4), mar, .03) for q in (-.68, .68)]; box_((x - .95, GY - 4.68, 18.3), (x + .95, GY - 4.3, 18.75), mar, .03)
         for z in (3.2, 4.4): pass
         D = 4.55; h = 10.6; an = -s_ * (4 + 88 * open_); piv = Matrix.Translation((s_ * 4.6, GY + .6, 0)) @ Matrix.Rotation(math.radians(an if open_ else 0), 4, "Z") @ Matrix.Translation((-s_ * 4.6, 0, 0)); k = Kit(piv); bw = m_paint("#1f4f96", .5, .45)   # doors of blue wood with bronze bands
         zt = lambda x: 6.2 + math.sqrt(max(.01, 4.6 ** 2 - x * x)); [k.box((s_ * (i * .57 + .02), 0, .05), (s_ * (i * .57 + .55), .24, zt(i * .57 + .56) - .06), bw) for i in range(8)]; k.end(.02); k = Kit(piv); [k.box((s_ * .03, -.06, z), (s_ * 4.52, 0, z + .42), gd) for z in (.5, 3.1, 5.7)]; k.end(.02)
@@ -297,20 +297,33 @@ def m_mosaic():   # the floor of the square: a golden sun, waves and rings of sm
         n = N("mosaic5"); p = n("VectorMath", {"operation": "ADD"}, i0=n.pos(), i1=(-AG[0], -AG[1], 0)).outputs[0]; x, y, _ = n.xyz(p); r = n.math("SQRT", n.math("ADD", n.math("MULTIPLY", x, x), n.math("MULTIPLY", y, y))); a = n.math("ARCTAN2", y, x); ray = n.math("MULTIPLY", n.math("PINGPONG", n.math("DIVIDE", a, TAU / 32), 1.), 3.2); G, B, T, W = lin("#d99a34"), lin("#2a5698"), lin("#2b9a9c"), lin("#efe2c4"); st = lambda v, e: n.rng(v, e - .03, e + .03)
         c = n.mix(st(r, 3.2), G, B); c = n.mix(st(r, 3.5), c, n.mix(st(n.math("ADD", r, ray), 7.2), G, W)); c = n.mix(st(r, 7.4), c, B); c = n.mix(st(r, 7.8), c, n.mix(st(n.math("ADD", r, n.math("MULTIPLY", n.math("SINE", n.math("MULTIPLY", a, 40.)), .22)), 8.6), T, W)); c = n.mix(st(r, 9.4), c, G); c = n.mix(st(r, 9.7), c, n.mix(n.math("GREATER_THAN", n.math("PINGPONG", n.math("ADD", n.math("MULTIPLY", x, .35), n.math("MULTIPLY", y, .35)), 1.), .5), W, lin("#e0c89c")))
         v = n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=n.scale(p, 5.5), Scale=1., Randomness=.55).outputs["Distance"]; j = n.rng(v, .02, .06); vc = n("SeparateColor", i0=n("TexVoronoi", Vector=n.scale(p, 5.5), Scale=1., Randomness=.55).outputs["Color"]).outputs[0]; c = n.mix(n.math("MULTIPLY", vc, .35), c, n.scale(c, .55)); c = n.mix(j, lin("#8a7352"), c); w = n("TexNoise", Vector=n.scale(p, .35), Scale=1., Detail=7.).outputs[0]; c = n.mix(n.math("MULTIPLY", n.rng(w, .45, .75), .30), c, lin("#c8ac7c"))
-        return fin(n, n("BsdfPrincipled", Base_Color=c, Roughness=n.math("ADD", .32, n.math("MULTIPLY", w, .45)), Coat_Weight=.15, Normal=n("Bump", Strength=.35, Distance=.02, Height=j)), .5)
+        # hundreds of years of feet: dust, worn colours, lost stones, moss in the joints, wet traces
+        o = n.pos(); big = n("TexNoise", Vector=n.scale(o, .16), Scale=1., Detail=8., Roughness=.7).outputs[0]; mid = n("TexNoise", Vector=n.scale(o, 1.3), Scale=1., Detail=8., Roughness=.7).outputs[0]; fine = n("TexNoise", Vector=n.scale(o, 40.), Scale=1., Detail=5.).outputs[0]; wear = n.math("ADD", n.math("MULTIPLY", big, .6), n.math("MULTIPLY", mid, .4)); c = n.mix(n.math("MULTIPLY", n.rng(wear, .40, .62), .55), c, n.mix(vc, lin("#cdb48a"), lin("#e6d6b4"))); lost = n.math("MULTIPLY", n.math("GREATER_THAN", vc, .80), n.rng(wear, .50, .56)); c = n.mix(lost, c, n.mix(fine, lin("#7d6646"), lin("#b2946a"))); c = n.mix(n.math("MULTIPLY", n.math("SUBTRACT", 1., j), n.rng(mid, .50, .62)), c, lin("#5f7034")); c = n.mix(n.math("MULTIPLY", n.rng(mid, .56, .78), .45), c, lin("#a98a5e")); h = n.math("ADD", n.math("MULTIPLY", j, n.math("SUBTRACT", 1., n.math("MULTIPLY", lost, .9))), n.math("ADD", n.math("MULTIPLY", vc, .5), n.math("MULTIPLY", n.math("ADD", fine, n.math("MULTIPLY", mid, 3.)), .22)))
+        return fin(n, n("BsdfPrincipled", Base_Color=c, Roughness=n.math("ADD", .56, n.math("MULTIPLY", mid, .42)), Normal=n("Bump", Strength=.75, Distance=.035, Height=h)), .5)
     return once("mosaic5", f)
 FRUIT = ["#f08a24", "#d83a2c", "#8aa83a", "#f0c53a", "#7a3a8a", "#e8b070"]
+REALFRUIT = None   # city6 puts scanned fruit here
 def stall(i):   # a market stall with a striped roof and boxes of fruit, bread, cloth or jars
     rg = rgf(i + 60); w_ = wood5("#8a5f38"); awn((-1.5, .8, 2.65), (1.5, .8, 2.65), .45, (0, -2.1, 0), m_awn(*AWN[i % 5]), .10, False); [tube([(x, y, 0), (x, y, 2.65 if y > 0 else 2.2)], .05, w_, 8, "pole") for x in (-1.45, 1.45) for y in (.8, -1.2)]; k = Kit(Matrix()); k.box((-1.45, -1.0, .75), (1.45, .4, .85), w_); k.box((-1.4, -1.0, .0), (1.4, -.94, .75), w_); k.end(.01)
     for j in range(4):
-        x = -1.05 + j * .70; k = Kit(Matrix()); [k.box(a, b, w_) for a, b in (((x - .31, -.95, .85), (x + .31, -.92, 1.02)), ((x - .31, -.25, .85), (x + .31, -.22, 1.10)), ((x - .31, -.95, .85), (x - .28, -.22, 1.05)), ((x + .28, -.95, .85), (x + .31, -.22, 1.05)))]; k.end(.005); c = plain_(FRUIT[(i + j) % 6], .4, 0., .2); [ball("fr", (x - .22 + .11 * (q % 5) + rg.uniform(-.02, .02), -.86 + .11 * (q // 5) + rg.uniform(-.02, .02), .95 + .02 * (q // 5) + rg.uniform(0, .05)), rg.uniform(.055, .07), c, 10) for q in range(30)]
+        x = -1.05 + j * .70; k = Kit(Matrix()); [k.box(a, b, w_) for a, b in (((x - .31, -.95, .85), (x + .31, -.92, 1.02)), ((x - .31, -.25, .85), (x + .31, -.22, 1.10)), ((x - .31, -.95, .85), (x - .28, -.22, 1.05)), ((x + .28, -.95, .85), (x + .31, -.22, 1.05)))]; k.end(.005); c = plain_(FRUIT[(i + j) % 6], .4, 0., .2); REALFRUIT and REALFRUIT(i + j, x, rg) or [ball("fr", (x - .22 + .11 * (q % 5) + rg.uniform(-.02, .02), -.86 + .11 * (q // 5) + rg.uniform(-.02, .02), .95 + .02 * (q // 5) + rg.uniform(0, .05)), rg.uniform(.055, .07), c, 10) for q in range(30)]
     amph((1.75, -.6, 0), .9); amph((-1.8, -.4, 0), 1.0, "#a85c34")
 def fountain():
     m = m_mar(); wa = once("wat5", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.03, .22, .25, 1), Roughness=.06, Normal=n("Bump", Strength=.4, Distance=.05, Height=n("TexNoise", Vector=n.scale(n.pos(), 3.), Scale=1., Detail=3.).outputs[0]))))(N("wat5"))); spin((0, 0, 0), [(3.0, 0), (3.0, .25), (2.75, .3), (2.75, .85), (2.95, .9), (2.95, 1.0), (2.55, 1.0), (2.5, .3), (0, .3)], m, 56); spin((0, 0, 0), [(2.52, .82), (0, .82)], wa, 48); spin((0, 0, .3), [(.5, 0), (.28, .3), (.28, 1.5), (1.3, 1.95), (1.35, 2.05), (1.2, 2.02), (0, 1.8)], m, 40); spin((0, 0, 0), [(1.18, 2.28), (0, 2.28)], wa, 40); spin((0, 0, 2.2), [(.2, 0), (.14, .2), (.14, .8), (.6, 1.05), (.62, 1.1), (0, 1.0)], m, 32); ball("fg", (0, 0, 3.42), .22, m_bronze5("#efb648", .18, .5), 18)
+def kerb5(z):   # two old stone steps round the square, made of single blocks
+    rg = rgf(77); m = m_ash("rock_face_03", .5, "#f4e6c8", 1.6, .6, name="kerb")
+    for lv, (r0, r1, zt) in enumerate(((-.10, .42, z + .015), (.30, .86, z - .17), (.76, 1.30, z - .35))):
+        n = 104 + lv * 3; V, F = [], []
+        for i in range(n):
+            a, b = (i + .02) * TAU / n, (i + .98) * TAU / n; d = rg.uniform(-.014, .014); e = rg.uniform(-.02, .02); k = len(V)
+            for zz in (zt - .32, zt + d):
+                for r, q in ((r0, a), (r1 + e, a), (r1 + e, b), (r0, b)): V.append((AG[0] + (24.6 + r) * math.cos(q), AG[1] + (16.6 + r) * math.sin(q), zz))
+            F += [(k + 4, k + 5, k + 6, k + 7), (k + 1, k + 2, k + 6, k + 5), (k, k + 1, k + 5, k + 4), (k + 2, k + 3, k + 7, k + 6)]
+        o = mesh("kerb", V, F=F, mat=m, smooth=False); q = o.modifiers.new("b", "BEVEL"); q.width = .022; q.segments = 2
 def square(stalls=True):
     z = 2.2 + .6 + .03; P = []; n = 72
     for r in (0, .5, 1.): P += [(AG[0] + 24.6 * r * math.cos(a), AG[1] + 16.6 * r * math.sin(a), z) for a in np.arange(n) * TAU / n]
-    mesh("square5", P, F=[(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(2) for i in range(n)], mat=m_mosaic(), smooth=False); copy(shape("fountain", fountain), (15.5, AG[1] + 7.5, z), 0, .9, "fountain")
+    mesh("square5", P, F=[(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(2) for i in range(n)], mat=m_mosaic(), smooth=False); kerb5(z); copy(shape("fountain", fountain), (15.5, AG[1] + 7.5, z), 0, .9, "fountain")
     if stalls:
         for i in range(16):
             a = -.25 + i * TAU / 16

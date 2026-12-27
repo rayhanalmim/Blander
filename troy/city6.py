@@ -14,8 +14,10 @@ def m_lime6():   # lime plaster of many hundred years: cracks, patches where the
 def orange6():   # an orange tree: the scanned round tree with fruits
     me = tree6("round"); n = len(me.vertices); P = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); q = P[(P[:, 2] > 1.9) & (np.hypot(P[:, 0], P[:, 1]) > .9)]; rg = rgf(5); o = bpy.data.objects.new("t", me); bpy.context.scene.collection.objects.link(o); m = once("orange6", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n("TexNoise", Vector=n.scale(n.pos(), 3.), Scale=1.).outputs[0], lin("#e8701c"), lin("#f9b03a")), Roughness=.45, Subsurface_Weight=.15, Normal=n("Bump", Strength=.3, Distance=.004, Height=n("TexNoise", Vector=n.scale(n.obj(), 300.), Scale=1.).outputs[0]))))(N("orange6"))); [ball("fr", tuple(q[i] * (1.0, 1.0, 1) - (0, 0, .06)), .052, m, 12) for i in rg.choice(len(q), 130)]
 def tree_(kind, i=0): return shape("orange6", orange6) if kind == "round" else tree6({"olive": "olive", "bush": "bush"}.get(kind, kind + str(i % 3) if kind in ("cypress", "pine") else kind))
+def fruit6(q, x, rg):   # a box full of scanned fruit
+    nm, H = (("food_apple_01", .085), ("food_lime_01", .065), ("lemon", .07), ("food_pears_asian_01", .09), ("food_pomegranate_01", .10), ("food_apple_01", .08))[q % 6]; me = prop(nm, H)[0]; n = 46; X = np.stack([x + rg.uniform(-.25, .25, n), rg.uniform(-.88, -.28, n), 0 * x + rg.uniform(.87, .99, n)], 1); X[:, 2] += .06 * np.cos((X[:, 0] - x) * 5); scatter(me, X, rg.uniform(.9, 1.15, n), rg.uniform(0, TAU, n), name="fruit6", seed=q); return True
 def rich():
-    from bl import _m; import troy5, land5; _m["lime5"] = m_lime6(); troy5.tree = land5.tree = tree_
+    from bl import _m; import troy5, land5; _m["lime5"] = m_lime6(); troy5.tree = land5.tree = tree_; troy5.REALFRUIT = fruit6
 def rich_old(): from bl import _m; _m["lime5"] = m_lime6()   # all walls use the new plaster
 _PR = {}
 def prop(name, H, *keys):   # scanned things, made as high as H
@@ -36,8 +38,6 @@ def dress(seed=11):   # things in front of the doors, flowers on the walls
         for _ in range(rg.integers(3, 8)): u, v = rg.uniform(-w / 2, w / 2), -d / 2 - rg.uniform(.35, .9); L = (POTS, POTS, BASK, BIG, GREEN, GREEN)[rg.integers(0, 6)]; q = at(u, v); add(L[rg.integers(0, len(L))], *q, float(gz5(*q)) + .03, rg.uniform(0, TAU), rg.uniform(.85, 1.25))
         if rg.random() < .42: fc = ("#d42f86", "#e85f9e", "#f2a03c", "#fbf1ee", "#9a4fc4")[rg.integers(0, 5)]; copy(shape(f"vine6{i}{fc}", lambda i=i, fc=fc, fl=fl: vine6(i, fc, fl)), (x, y, float(gz5(x, y)) + .1), a, 1., "vine6")
     for me, L in bag.items(): L = np.array(L); scatter(me, L[:, :3], L[:, 4], L[:, 3], name="prop6", seed=1)
-    for j in range(rg.integers(60, 61)):   # herbs and grass in the cracks of the streets
-        pass
 def lines6(seed=5, n=26, t=0.):   # lines with flags from roof to roof
     rg = rgf(seed); L = lots(); m = 0; cols = [m_cloth5(c) for c in ("#e9a62c", "#1f9a9c", "#f7efe0", "#e8705a", "#2c5fa8")]
     for j, (x, y, a, i, r) in enumerate(L):
@@ -66,19 +66,53 @@ def stamp6(id, pose, key, face=None, **more):   # one person in one pose, kept a
             if s.link == "OBJECT" and i < len(q.material_slots): q.material_slots[i].link = "OBJECT"; q.material_slots[i].material = s.material
         col.objects.link(q)
     own = set(b.P["all"]); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o not in b0 and o not in own and o.name not in col.objects]; pp.show(b.P, False); _CP[k] = col; more or (bpy.data.libraries.write(pt + ".tmp", {col}, fake_user=True, compress=False), os.replace(pt + ".tmp", pt)); return col
+def vary(col):   # every man of the crowd wears his own colours, with older, paler cloth
+    if col.get("v"): return col
+    col["v"] = 1; done = {}
+    for o in col.all_objects:
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or not m.name.startswith("cloth5") or m.name in done.values(): continue
+            if m.name not in done:
+                q = m.copy(); q.name = "v_" + m.name; nt = q.node_tree; b = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None)
+                if b:
+                    inp = b.inputs["Base Color"]; h = nt.nodes.new("ShaderNodeHueSaturation"); r = nt.nodes.new("ShaderNodeObjectInfo"); R = []
+                    for w_, st in ((nt.nodes.new("ShaderNodeValToRGB"), ((.0, .50), (.16, .52), (.30, .46), (.42, .50), (.54, .97), (.64, .50), (.76, .44), (.90, .88))), (nt.nodes.new("ShaderNodeValToRGB"), ((.0, .80), (.2, 1.05), (.36, .35), (.5, .85), (.66, .60), (.8, .95), (.92, .20)))):
+                        cr = w_.color_ramp; cr.interpolation = "CONSTANT"; [cr.elements.new(.5) for _ in range(len(st) - 2)]
+                        for e, (p_, v_) in zip(cr.elements, st): e.position = p_; e.color = (v_, v_, v_, 1)
+                        nt.links.new(r.outputs["Random"], w_.inputs[0]); R.append(w_)
+                    nt.links.new(R[0].outputs[0], h.inputs["Hue"]); nt.links.new(R[1].outputs[0], h.inputs["Saturation"])
+                    if inp.is_linked: nt.links.new(inp.links[0].from_socket, h.inputs["Color"])
+                    else: h.inputs["Color"].default_value = inp.default_value
+                    nt.links.new(h.outputs[0], inp)
+                done[m.name] = q.name
+            sl.material = bpy.data.materials[done[m.name]]
+    return col
 def who6(col, x, y, z=None, rz=0., s=1.): o = bpy.data.objects.new("man6", None); o.instance_type = "COLLECTION"; o.instance_collection = col; bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x, y, float(gz5(x, y)) + .02 if z is None else z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(s, 4); return o
 TALKP = dict(hl=hand(.22, -.26, .92, (.1, -.9, .35), (0, .2, 1), .25), hr=hand(-.16, -.10, .74, (.5, -.5, -.2), (0, 1, 0), .4), twist=6, turn=10); CARRY = dict(hl=hand(.13, -.27, .80, (-.6, -.7, 0), (0, 0, 1), .5), hr=hand(-.13, -.27, .80, (.6, -.7, 0), (0, 0, 1), .5), lean=-4); POINTP = dict(hr=dict(hand(-.30, -.36, 1.12, (-.3, -.9, .3), (0, 0, -1), .9), point=1), turn=-8, nod=-10); LOOKUP = dict(nod=-26, hl=hand(.10, -.17, 1.02, (-.5, -.3, .8), (0, 1, 0), .5), turn=4)
 FOLK6 = ("man1", "wom1", "man2", "wom2", "man3", "wom3", "man4", "kid1", "kid2", "kid3")
 def crowd6(L, pose=None, step=0., poses=("walk", "talk", "carry", "stand", "point")):   # L: (x, y, rz, i)
     for x, y, rz, i in L:
-        id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = (i % 4) / 4 if ps == "walk" else 0; pz = {"walk": walk5(k), "run": run5(k), "talk": TALKP, "carry": CARRY, "stand": {}, "point": POINTP, "up": LOOKUP}[ps]; who6(stamp6(id, pz, f"{ps}{k}", {"mouth-corner-puller": .5}), x, y, rz=rz, s=.96 + .08 * ((i * 37) % 10) / 10)
-def townlife(n=70, seed=4, kinds=10):   # people on the square and in the main street. kinds: how many different people-and-poses
-    rg = rgf(seed); L = []; tries = 0
+        id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = (i % 4) / 4 if ps == "walk" else 0; pz = {"walk": walk5(k), "run": run5(k), "talk": TALKP, "carry": CARRY, "stand": {}, "point": POINTP, "up": LOOKUP}[ps]; who6(vary(stamp6(id, pz, f"{ps}{k}", {"mouth-corner-puller": .5})), x, y, rz=rz, s=.96 + .08 * ((i * 37) % 10) / 10)
+def townlife(n=70, seed=4, kinds=10, keep=None):   # people on the square and in the main street: small groups that talk, buyers at the stalls, walkers. keep: (x, y, r) stays free for the camera
+    rg = rgf(seed); L = []; tries = 0; ok = lambda x, y, d=.7: all(math.hypot(x - q[0], y - q[1]) > d for q in L) and math.hypot(x - 15.5, y - AG[1] - 7.5) > 3.4 and (keep is None or math.hypot(x - keep[0], y - keep[1]) > keep[2])
+    look = lambda x, y, tx, ty: math.degrees(math.atan2(ty - y, tx - x)) + 90
     while len(L) < n and tries < 4000:
         tries += 1
-        if rg.random() < .55: a, r = rg.uniform(0, TAU), math.sqrt(rg.random()); x, y = AG[0] + 23 * r * math.cos(a), AG[1] + 15.5 * r * math.sin(a)
-        else: x, y = rg.uniform(-6.5, 6.5), rg.uniform(-86, 2)
-        if any(math.hypot(x - q[0], y - q[1]) < .75 for q in L) or math.hypot(x - 15.5, y - AG[1] - 7.5) < 3.4: continue
-        L.append((x, y, rg.uniform(0, 360), int(rg.integers(0, kinds) * 1)))
+        if rg.random() < .62: a, r = rg.uniform(0, TAU), math.sqrt(rg.random()); x, y = AG[0] + 23 * r * math.cos(a), AG[1] + 15.5 * r * math.sin(a)
+        else: x, y = rg.uniform(-6.0, 6.0), rg.uniform(-86, 2)
+        if rg.random() < .55:   # a group round one point
+            m = rg.integers(2, 5); a0 = rg.uniform(0, TAU); R = .52 + .10 * m
+            if not ok(x, y, 1.9): continue
+            for q in range(m): b = a0 + q * TAU / m + rg.uniform(-.2, .2); u, v = x + R * math.cos(b), y + R * math.sin(b); L.append((u, v, look(u, v, x, y) + rg.uniform(-10, 10), int(rg.choice([1, 3, 6, 10, 15, 8, 2, 9]))))
+        elif ok(x, y): L.append((x, y, rg.choice([0., 180., 90., 270.]) + rg.uniform(-30, 30), int(rg.choice([0, 5, 2, 7]))))
     crowd6(L); return L
-def city6(t=0., shut=-1., gate_=0., stalls=True, people=60): rich(); city(t, shut, gate_, stalls); dress(); lines6(t=t); people and townlife(people)
+def doves6(L, seed=3, t=0.):   # white doves: L = (x, y, z) sitting; some fly
+    def bird(fly):
+        w = plain_("#f4f1ea", .75); g = plain_("#c9c6c0", .75); e = ball("b", (0, 0, .09), 1., w, 16); e.matrix_world = Matrix.Translation((0, 0, .085)) @ Matrix.Rotation(math.radians(-18), 4, "X") @ Matrix.Diagonal((.055, .115, .06, 1)); tube(cv([(0, -.06, .11), (0, -.105, .16), (0, -.115, .195)], 8), np.linspace(.040, .026, 8), w, 10, "nk"); ball("hd", (0, -.12, .205), .028, w, 12); tube([(0, -.142, .203), (0, -.172, .196)], [.008, .002], plain_("#d08a5a", .5), 6, "bk"); mesh("tl", [(-.02, .09, .075), (.02, .09, .075), (.045, .21, .05), (-.045, .21, .05)], F=[(0, 1, 2, 3)], mat=g)
+        for q in (-1, 1):
+            if fly: mesh("wg", [(q * .04, -.05, .12), (q * .04, .06, .11), (q * .20, .07, .24), (q * .36, .10, .28), (q * .22, -.04, .27)], F=[(0, 1, 2, 4)], tri=None, mat=w); mesh("wg", [(q * .22, -.04, .27), (q * .20, .07, .24), (q * .36, .10, .28)], F=[(0, 1, 2)], mat=g)
+            else: tube(cv([(q * .045, -.06, .11), (q * .058, .04, .095), (q * .02, .17, .07)], 8), np.linspace(.03, .008, 8), g, 8, "wg"); tube([(q * .02, 0, .04), (q * .02, -.01, 0)], .004, plain_("#d88a70", .5), 5, "lg")
+    rg = rgf(seed); a, b = shape("dove0", lambda: bird(False)), shape("dove1", lambda: bird(True)); [copy(b if q[2] > float(gz5(q[0], q[1])) + 2.5 and i % 2 else a, tuple(q), rg.uniform(0, 360), .95, "dove") for i, q in enumerate(L)]
+def flock6(cx, cy, n=24, seed=5, r=2.6): rg = rgf(seed); P = [(cx + rg.normal(0, r * .5), cy + rg.normal(0, r * .4)) for _ in range(n)]; doves6([(x, y, float(gz5(x, y)) + .02) for x, y in P], seed)
+def city6(t=0., shut=-1., gate_=0., stalls=True, people=60, keep=None): rich(); city(t, shut, gate_, stalls); dress(); lines6(t=t); people and (townlife(people, keep=keep), flock6(-3, -68), flock6(8, -60, 14, 6))
