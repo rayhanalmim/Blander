@@ -9,6 +9,9 @@
 | `clay.py` | Soft shapes from numbers, and a skin around them (own tool, needs only numpy) |
 | `cat.py`, `snake.py`, `king.py` | Biscuit in every size, the snake Yesterday, the boy with the mask and the people |
 | `giza.py`, `inside.py` | The desert with pyramid, door, hut, city and sky; throne room, hall of gold, sand clock |
+| `mural.py` | Our own painted walls: they tell the film. The pictures from before his time show other people; what the boy painted later shows the man with the wild hair and the red tie, the cat and the clock |
+| `around.py` | Giant stone kings, obelisks, paved way, fire bowls, river with boats, cliffs, his things, his work place, and today's world: bus, road, lamps, a big city far away |
+| `elephant.py` | The elephants of the army |
 | `places4.py` | All places in one list for the drawing program `shadow/film.py` (set `FILM_PLACES=places4` and `PYTHONPATH=pyramid`) |
 | `kit.js`, `stills.js` | Tools for the shots, and the first eight test pictures |
 
