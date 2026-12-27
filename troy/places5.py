@@ -101,7 +101,8 @@ def polish5(k): a = TAU * k; return dict(hl=hand(.13, -.24, .92, (-.9, -.2, .2),
 WAVE = dict(hr=hand(-.30, -.10, 1.42, (-.15, -.1, 1), (0, -1, 0), .08), hl=hand(.22, -.05, .70, (0, -.3, -1), (-1, 0, 0), .4), nod=-6, lean=-2); SHOUT = dict(hl=hand(.10, -.17, 1.12, (-.6, -.2, .7), (-.3, .6, .4), .3), hr=dict(hand(-.34, -.34, 1.20, (-.4, -.8, .4), (0, 0, -1), .9), point=1), nod=-14, lean=-4)
 SCARE = dict(hl=hand(.10, -.22, 1.24, (-.4, -.1, 1), (0, 1, 0), .15), hr=hand(-.10, -.22, 1.24, (.4, -.1, 1), (0, 1, 0), .15), nod=8, lean=-4)
 MIRR = dict(hl=hand(.17, -.34, 1.12, (-.85, -.2, .3), (0, -1, 0), .8), hr=hand(-.14, -.33, 1.08, (.85, -.2, .3), (0, -1, 0), .8), sup=12); BOWP = dict(lean=38, nod=22, hl=hand(.12, -.42, .46, (0, -.3, -1), (-1, 0, 0), .5), hr=hand(-.12, -.42, .46, (0, -.3, -1), (1, 0, 0), .5))
-POSES = dict(mirror=lambda k: MIRR, bow=lambda k: BOWP, scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
+KNOCK = dict(hr=hand(-.22, -.42, 1.42, (.0, -.5, .8), (0, -1, 0), .95), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=6, nod=-8)
+POSES = dict(knock=lambda k: KNOCK, mirror=lambda k: MIRR, bow=lambda k: BOWP, scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
 # ---------- things that touch the giant: people on his chest, threads over his body
 from mathutils.bvhtree import BVHTree
 class Body:   # his skin and clothes of this moment, to stand on
@@ -141,7 +142,8 @@ def troy_move(p, t, d, C, hd):
         if g == "mirror" and p.get("greens"): e_ = copy(shape("geyes5", greeneyes), (0, 0, 0), 0, 1., "geyes"); e_.matrix_world = o.matrix_world
     for x, y, z, rz in p.get("shields", ()): copy(shape("shieldlie", lambda: shield(Matrix.Translation((0, 0, .06)) @ Matrix.Rotation(math.radians(90), 4, "X"), True, .42)), (x, y, z), rz * 7., 1., "shieldlie")
     p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"))
-    for h in p.get("hillsup", ()): giant(*h)
+    for i, k, pz, _, gt, *r in p.get("hillsup", ()):   # the seven: number, how far up, places of the hands, time, height, look, place
+        H_, lk, at = (list(r) + [None] * 3)[:3]; giant(i, round(min(k, 1.) * 40) / 40, {a: tuple(b) for a, b in pz.items()} if pz else None, H_, gt, look=tuple(lk) if lk else None, at=tuple(at) if at else None, rz=0. if at and at[1] < -100 else None, trees=not at)
     if dict(p.get("v") or {}).get("city", 1): p["m_shut"] = p.get("m_shut") or [["k", float(dict(p.get("v") or {}).get("shut", -1.))]]; p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]
     for k in MOVE:
         if p.get("m_" + k): MOVE[k]({**dict(p["m_" + k])}, t, d, C)
@@ -157,11 +159,17 @@ def boat7(q, t, d, C):   # his own small boat, blue, with his name. s: metres lo
         k = Kit(Matrix()); [k.box((-25. * .15, 12.5 - 25. * u - .7, 25. * .10), (25. * .15, 12.5 - 25. * u + .7, 25. * .112), w_) for u in (.30, .62)]; k.end(.05); from world import letters
         for s_ in (-1, 1): p = H_(.55, .80, s_); letters("WEXBY", (float(p[0]) + s_ * .16, float(p[1]), float(p[2])), 2.3, .06, plain_("#fbf3e0", .4), s_ * 90)
     use("boat7", make, M @ Matrix.Scale(L / 25., 4))
+def medium7(q, t, d, C):   # the ship of the giants: as big as he is, with its name
+    M = hmat(q); Z = 3.1
+    def make():
+        M_ = Matrix.Scale(Z, 4); o = copy(shape("ship6m_big", lambda: ship6(4, sail=1.)), (0, 0, 0), 0, 1., "medium"); o.matrix_world = M_; from world import letters
+        for s_ in (-1, 1): p = A(hullpt(.50, .84, 25., 25. * .17, 25. * .15)) * (s_ * Z, Z, Z); letters("MEDIUM", (float(p[0]) + s_ * .45, float(p[1]), float(p[2])), 3.4, .12, plain_("#fbf3e0", .4), s_ * 90)
+    use("medium7", make, M)
 def ships7(q, t, d, C):   # ships that move: [number, x, y, turned, sail 0..1, pitch, roll, z, sailors, size]
     for i, x, y, rz, sail, pi, ro, z, cr, s in q["L"]:
         zz = -1. + .6 * float(height6(t, x, y)) if z is None else z; M = Matrix.Translation((x, y, zz)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(pi), 4, "X") @ Matrix.Rotation(math.radians(ro), 4, "Y") @ Matrix.Scale(s, 4); o = copy(shape(f"ship6m_{i % 6}_{sail}", lambda i=i, sail=sail: ship6(i % 6, sail=sail)), (0, 0, 0), 0, 1., "ship7"); o.matrix_world = M; cr and crew6(M, i, cr)
 def lines7(q, t, d, C):   # tight or loose ropes: [x y z], [x y z], how much it hangs, thick
     for a, b, sag, r in q["L"]: a, b = A(a), A(b); tube([tuple(a + (b - a) * u - A((0, 0, 1)) * sag * 4 * u * (1 - u) + A((0, 0, 1)) * .05 * math.sin(u * 40 + t * 30) * (sag < .5)) for u in np.linspace(0, 1, 40)], r, rope5(), 6, "line")
-MOVE = dict(fire=fire7, shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
+MOVE = dict(medium=medium7, fire=fire7, shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
 def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}
