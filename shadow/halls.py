@@ -59,7 +59,7 @@ def hall(broken=False):
     R = 20.; mesh("floor", [(R * 1.1 * math.cos(a), R * 1.1 * math.sin(a), 0) for a in np.linspace(0, TAU, 96, endpoint=False)], F=[list(range(96))], mat=m_floor(), smooth=False)
     ringcopies(kitbash(wallpart, "wallpart"), 24, R); ringcopies(kitbash(dome, "domepart"), 24, 0.); podium()
     for i in (3, 9, 15, 21): a = TAU * i / 24; me = shape("doorbig", lambda: door_panel(4.3, 4.4)); copy(me, ((R - .42) * math.sin(a), (R - .42) * math.cos(a), 0), -math.degrees(a), name="wall")
-    import hall2; hall2.fill()
+    import hall2, os; os.environ.get("HIC_PLAIN") or hall2.fill()   # HIC_PLAIN=1: the empty red wall of the cover
 def halllight(p, t):   # changes from picture to picture
     on = p.get("lamp", 1.); import hall2; hall2.power(.50 + .75 * min(1., on)); w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); n.end(n("Background", Color=(.62, .74, 1, 1), Strength=.02 + .02 * on)); greatlamp(on)
     if on > .02:
