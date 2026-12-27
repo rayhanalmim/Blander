@@ -1,8 +1,8 @@
 # What If Area 51 Was Protecting the World From You?
-Film 3, full script, version 1 (27 December 2026). Not approved. No voice recorded. About 900 spoken words, about 7 to 8 minutes. Times are estimates.
+Film 3, full script, version 2 (27 December 2026), after the ChatGPT review. Not approved. No voice recorded. About 1,000 spoken words, about 8 minutes at the speed of film 2 (estimate). About 5,100 letters for the voices.
 *[brackets]* = what we see. **NAME:** = a person speaks. All other lines = the narrator.
 
-## 1. They kneel (0:00)
+## 1. They kneel
 *[Black. Two eyes open. White hall, cold light from above. A hundred guards on one knee.]*
 
 You wake up inside Area 51.
@@ -23,6 +23,8 @@ You do not know why you are here.
 You remember only two things.
 A small boat. And a black triangle, opening in the sea.
 
+*[The triangle: three huge black points.]*
+
 **VOICE:** Psst. Hey. Up here.
 *[He looks up.]*
 **VOICE:** No. Down here.
@@ -31,15 +33,17 @@ A small boat. And a black triangle, opening in the sea.
 Nobody.
 
 **VOICE:** I can get you out. But hurry. We must be outside before the sun goes down.
+**WEXBY:** Why?
+**VOICE:** You will love the view.
 **WEXBY:** Who are you?
 **VOICE:** The only friend you have.
 
 *[A band on his arm lights up. Screen: POWER 1.]*
 
 There is a band on your arm. Power: one.
-**VOICE:** One? Oh, that is sad. Good thing they hid the rest of you behind these doors.
+**VOICE:** One? Oh, that is sad. They really locked most of you away.
 
-## 2. The sea on the ceiling (1:05)
+## 2. The sea on the ceiling
 *[A long corridor. He runs. One lamp hangs straight above the way.]*
 
 **VOICE:** Listen, the guards in here are very...
@@ -58,7 +62,7 @@ Every ship the Bermuda Triangle ever took.
 
 Then one of the islands opens its eyes.
 
-*[A sea giant. One finger is longer than a ship. It dives down at him, mouth open. It stops. It looks past him.]*
+*[A sea giant. One finger is longer than a ship. It dives at him, mouth open. It stops. Its eyes move from him to the floor behind him.]*
 
 It could swallow this whole building.
 It looks at you. And it covers its eyes, like a child.
@@ -66,7 +70,7 @@ It looks at you. And it covers its eyes, like a child.
 **WEXBY:** Why is it afraid of me?
 **VOICE:** Who cares? Look in its hand.
 
-*[A red light. He touches it. POWER 1 ... 100. A ship falls from the ceiling. He catches it with one hand.]*
+*[A red light. He touches it. THREAD 1: a thin black line runs from the light, down his leg, into the floor. Nobody speaks about it. POWER 1 ... 100. A ship falls. He catches it with one hand.]*
 
 Strength. Power: one hundred.
 And with it, a picture comes back.
@@ -79,24 +83,23 @@ And with it, a picture comes back.
 That explains the kneeling.
 It does not explain the running.
 
-## 3. The city of your face (2:15)
-*[Second door. Night. Lanterns, music, a dancing crowd. Everybody wears the same white mask: Wexby's face.]*
+## 3. The city of your face
+*[Second door. Night. Lanterns, music, a dancing crowd. All wear the same white mask.]*
 
-Behind the second door is a city.
-Everybody wears a mask. Everybody wears the same mask.
+Behind the second door is a city. And everybody wears the same mask.
 Your face.
 
-*[The lanterns behind him go out. The crowd looks at the wall behind him. The music stops. They run. One small girl stays.]*
+*[The lanterns behind him go out. The crowd looks past him. The music stops. They run. One small girl stays. She lifts her mask and looks only at HIM.]*
 
-They see you. The music stops.
-Only one girl does not run. She lifts her mask.
+They see you. The music stops. They run.
+Only one girl does not.
 
-**GIRL:** Thank you.
-*[She runs too.]*
-**WEXBY:** Thank you? For what?
+**GIRL:** You came back.
+**WEXBY:** You know me?
+*[Her mother pulls her away. The girl looks back at him.]*
 **VOICE:** Children. They say anything.
 
-*[Top of a tower. A bottle with a storm inside. He takes it. The clouds turn round his hand. POWER 1,000.]*
+*[Top of a tower. A bottle with a storm inside. He opens it. THREAD 2. The clouds turn round his hand. POWER 1,000.]*
 
 At the top of the tower, somebody keeps a storm in a bottle.
 You open it. Power: one thousand. Now the sky does what your hand does.
@@ -110,8 +113,8 @@ And somebody is laughing. Very close to you.
 **WEXBY:** Did I do that?
 **VOICE:** Kings do things. Next door.
 
-## 4. The door nobody wanted (3:20)
-*[Third door. Not locked. Dust. Total dark. A small cage. In it a sun, as big as an orange. It shakes.]*
+## 4. The door nobody wanted
+*[Third door. Not locked. Dust. Total dark. A small cage. In it a sun, as big as an orange, nearly out. It shakes.]*
 
 The third door is not even locked.
 Nobody ever wanted what is inside.
@@ -123,10 +126,13 @@ A sun. A very small one. It is afraid of the dark.
 
 For the first time, your friend does not sound like a friend.
 
-*[He opens the cage. The small sun hides behind his neck, then sits on his shoulder. POWER 1,000. Nothing changes.]*
+*[He opens the cage and holds out his hand. It touches one finger. FLASH, one slow wave of light: for one second the whole corridor is as bright as noon. No shadow anywhere. No sound. Then it is small again and hides behind his neck.]*
 
-You open the cage. Your power does not change at all.
-**VOICE:** Wonderful. We stole a lamp.
+You open the cage.
+And for one second, it is noon.
+Then it hides behind your neck. Your power does not change at all.
+
+**VOICE (a little weak):** Wonderful. We stole a lamp.
 
 *[A screen on the wall goes on. Commander Vega. She does not look at him. She looks past him.]*
 
@@ -136,13 +142,13 @@ You open the cage. Your power does not change at all.
 **WEXBY:** No.
 **VEGA:** Because you destroyed the first fifty.
 
-*[Pictures: fifty black holes in the desert, seen from high above.]*
+*[Fifty black holes in the desert, from high above. In each one: a broken door with the three points.]*
 
 **WEXBY:** Is that true?
-**VOICE:** They locked you up fifty-one times. And YOU are the bad one?
+**VOICE:** They built you fifty-one prisons. And YOU are the bad one?
 
-## 5. The name (4:25)
-*[Fourth door. A mountain made of broken crowns. On top an empty throne. On the throne one word in black, moving like smoke.]*
+## 5. The name
+*[Fourth door. A mountain made of broken crowns. On top an empty throne. On it one word in black, moving like smoke.]*
 
 Behind the fourth door is a mountain.
 You climb for an hour before you see what it is made of.
@@ -154,10 +160,11 @@ On the top there is a throne. And on the throne lies a name.
 You cannot read it.
 Your mouth says it anyway.
 
-*[No sound. Every lamp in Area 51 dies, one after another. The small sun hides in his jacket. POWER 10,000.]*
+*[No sound. THREAD 3, as thick as a rope. Every lamp in Area 51 dies, one after another. The small sun hides in his jacket. POWER 10,000.]*
 
 Power: ten thousand.
-Nobody in the world can stop you now.
+Every door in Area 51 flies open. Only one stays closed.
+You are the strongest man in the world.
 So why are you so cold?
 
 *[The last door. Vega stands in front of it. No gun. No helmet.]*
@@ -172,7 +179,7 @@ You did not lift it.
 
 *[On the wall the shadow lifts its arm FIRST. Wexby's arm follows. The steel door flies away like paper.]*
 
-## 6. Sunset (5:35)
+## 6. Sunset
 *[Desert. Red evening sun, very low. Wind.]*
 
 Air. Wind. Evening sun.
@@ -182,14 +189,18 @@ Then you see your shadow.
 It is long. Of course. It is evening.
 But it does not stop.
 
-*[Over the fence. Over the hills. Over roads, over a city. We fly along it. Then its head: a crown with three empty points.]*
+*[Over the fence. Over the hills. Over roads, over a city. It drinks the lights. Then its head: a crown with three empty points.]*
 
 It runs over the hills. Over the roads. Over a city, and the city goes dark.
 And on its head, there is the shape of a crown.
 
-**KING (the same friendly voice, now everywhere):** Thank you, Wexby.
+**KING (the same friendly voice, now everywhere):** I told you. You would love the view.
 **WEXBY:** You are... me?
-**KING:** You? You were never the king. That was my throne. My kingdom. My fifty holes in the desert.
+**KING:** You? You were never the king. My throne. My kingdom. Fifty prisons, and I broke them all.
+
+*[The three black threads glow on the ground. They all end in the shadow.]*
+
+**KING:** And you carried my power out for me. Thank you, Wexby.
 **WEXBY:** Then what am I?
 **KING:** You thought you were my owner.
 You are my prison.
@@ -198,26 +209,27 @@ You are my prison.
 
 Ten thousand. One thousand. One hundred. One.
 
-## 7. The hand (6:25)
+## 7. The hand
 *[Vega comes and stands next to him. For the first time she looks into his face.]*
 
 **VEGA:** Nobody could kill him. You cannot kill a shadow. You can only give it an owner.
 **WEXBY:** And who wanted him?
-**VEGA:** Nobody. No king. No soldier.
 
-*[Memory, now seen from outside: a dark square, a silent crowd. One small man in the last row lifts his hand. It shakes. It is Wexby.]*
+*[Memory, now seen from outside: a dark square, a silent crowd. A king in gold looks at his shoes. A giant soldier takes one step back. In the last row a small man. He looks at a girl who holds his sleeve. His hand goes up. It falls. It goes up again. It is Wexby.]*
 
-Ten thousand years ago, one man lifted his hand.
-The weakest man in the kingdom.
+Ten thousand years ago, somebody asked that question.
+The kings looked away. The soldiers stepped back.
+And the weakest man in the kingdom lifted his hand.
+
 **WEXBY (long ago):** Lock him in me.
 
-*[The kneeling guards. The masks. The girl.]*
+*[The kneeling guards. The dancing masks.]*
 
 **VEGA:** Every time he wakes up, he eats your memory first.
 But we remember. We never knelt for a king.
 We kneel for YOU.
 
-*[The ground shakes. Far away the shadow's hand reaches the sea. Something black comes out of the water. Three points.]*
+*[The ground shakes. Far away the shadow's hand reaches the sea. Three black points come out of the water.]*
 
 And far away, a dark hand reaches the ocean.
 The Bermuda Triangle comes out of the water. It was never a hole.
@@ -226,19 +238,19 @@ It has three points. It is a crown.
 **KING:** I dropped it. All those ships... my fingers kept finding the wrong thing.
 **VEGA:** With the crown he needs no owner. There will never be a morning again.
 
-## 8. Noon (7:25)
-*[The red sun touches the ground. It sinks. Dark. City after city goes out, seen from space.]*
+## 8. Noon
+*[The red sun touches the ground. It sinks. City after city goes out, seen from space.]*
 
 The sun goes down.
 And when there is no light, everything is shadow.
 Everything is him.
 
-*[Only a small orange light is left. On Wexby's shoulder.]*
+*[Only a small orange light is left. It looks out of Wexby's jacket.]*
 
 You have no strength. No storm. No name.
 You have one small lamp that nobody wanted.
 
-*[Fast: the corridor, the lamp above, the silence.]*
+*[Fast: the corridor, the lamp above, the silence. The second of noon.]*
 
 And then you remember. Under every lamp, he was quiet.
 Evening makes a shadow long.
@@ -252,9 +264,23 @@ What makes it small?
 
 **WEXBY:** I know. I was scared too.
 
-*[It flies up. It falls. He catches it. It flies again. Over the fence. Over the clouds. The crown is one finger away from the shadow's head.]*
+*[It flies up. Black clouds close over it: the King's storm. It falls, nearly out. Wexby runs, jumps, catches it on his knees. The dark closes round them.]*
 
-It goes up. It falls. It goes up again.
+It goes up. And the King throws his storm at it.
+It falls. You catch it.
+
+**KING (soft, the old friend):** Put it out, Wexby. And you can have everything back.
+
+*[The band on his arm: 1 ... 10,000 ... 1 ... 10,000. Wexby looks at it. He takes the band off. It falls into the sand.]*
+
+**WEXBY:** One was always enough.
+
+*[He throws the small sun up with both arms. It is a weak throw. But it opens its eyes and flies on. Through the storm. The crown is one finger away from the shadow's head.]*
+
+You throw it as high as you can.
+It is not very high. You are the weakest man in the kingdom.
+The rest, it does alone.
+
 Higher than the fence. Higher than the clouds.
 And in the middle of the night...
 
@@ -264,30 +290,33 @@ And in the middle of the night...
 
 **KING:** No. NO! Put it out!
 
-*[The giant shadow shrinks. City, hills, road, fence. The voice gets higher and smaller. At last: a small dark spot under two black shoes.]*
+*[The giant shadow shrinks. The crown slips out of its fingers. City, hills, road, fence. The voice gets higher and smaller. At last: a small dark spot under two black shoes.]*
 
 The city comes back. The hills come back. The road comes back.
 Until the greatest king of all time fits under your shoes.
 
-*[Far away the crown falls into the sea. A small splash.]*
+*[Far away the crown falls into the sea. The three points close like a flower. Flat, quiet water.]*
 
-## 9. Good night (8:20)
-*[Morning. All doors of Area 51 are open. The people of the masks come out and see the sky. The girl takes off her mask. The guards kneel again.]*
+## 9. Good night
+*[Morning. All doors are open. The people of the masks see the sky. The guards kneel again.]*
 
 They kneel again. And now you know why.
 **WEXBY:** Please. Get up.
 
+*[The girl comes to him. She takes off her mask.]*
+**GIRL:** Thank you.
+
 *[He walks down the road. The small sun floats above his head like a balloon.]*
 
 For the first time in ten thousand years, you go where you want.
-And a small sun goes with you.
+He is not gone. But as long as there is light above you, he is small.
 
 *[A beach. Wexby and the small sun look at the sea. The big sun goes down.]*
 
 But every day has an evening.
 And even a very brave sun gets tired.
 
-*[It yawns. It sinks slowly onto his shoulder and closes its eyes. Behind him the shadow grows. Only a little. Three small points.]*
+*[It yawns. It sinks slowly onto his shoulder and closes its eyes. The moon stands low. Behind him the shadow grows. Only a little. Three small points.]*
 
 **VOICE (very quiet, friendly):** Good night, Wexby.
 
