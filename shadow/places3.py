@@ -57,3 +57,18 @@ PLACES["throne"] = dict(make=oldcity.make, move=oldcity.throne_move, look="High 
 import lantern
 PLACES["lstreet"] = dict(make=lantern.street_make, move=lantern.street_move, look="High Contrast", ev=.25)
 PLACES["lcity"] = dict(make=lantern.city_make, move=lantern.city_move, look="High Contrast", ev=.25)
+import desert
+PLACES["desert"] = dict(make=desert.make, move=desert.move, look="High Contrast", ev=.1)
+import dark4
+PLACES["darkroom"] = dict(make=dark4.darkroom_make, move=dark4.darkroom_move, look="High Contrast", ev=.35)
+PLACES["noonroom"] = dict(make=lambda d: halls.corridor(-4, 4, doors=((-1, 3.5),)), move=dark4.noonroom_move, look="High Contrast", ev=.1)
+PLACES["comms"] = dict(make=dark4.comms_make, move=dark4.comms_move, look="High Contrast", ev=.2)
+PLACES["holes"] = dict(make=dark4.holes_make, move=dark4.holes_move, look="High Contrast", ev=0.)
+PLACES["crowns"] = dict(make=dark4.crowns_make, move=dark4.crowns_move, look="High Contrast", ev=.2)
+PLACES["last"] = dict(make=dark4.last_make, move=dark4.last_move, ev=.1)
+PLACES["vegaroom"] = dict(make=dark4.vega_make, move=dark4.vega_move, look="High Contrast", ev=.3)
+import sea3
+PLACES["triangle"] = dict(make=sea3.tri_make, move=sea3.tri_move, look="High Contrast", ev=.1)
+PLACES["coast"] = dict(make=sea3.coast_make, move=sea3.coast_move, look="High Contrast", ev=.1)
+PLACES["space"] = dict(make=sea3.space_make, move=sea3.space_move, look="High Contrast", ev=.1)
+PLACES["clouds"] = dict(make=sea3.clouds_make, move=sea3.clouds_move, look="High Contrast", ev=.2)

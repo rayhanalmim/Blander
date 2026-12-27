@@ -3,7 +3,7 @@ from stage import *; from stage import _m; import halls
 from halls import shape
 WALLS = ("#24485e", "#6a2c3a", "#2d5a4e", "#5b3a6b", "#7a4a26", "#2b3d6e"); SEE = {"on": 1.}
 def paperlight(i=0):   # a paper window with light behind it. Its strength can be changed for the whole city
-    def f(): n = N("paper"); p = n.obj(); x, y, z = n.xyz(p); a = n("TexNoise", Vector=n.scale(p, (1.2, 1.2, 1.2)), Scale=1.1, Detail=3.).outputs[0]; c = n.mix(a, ((1., .52, .16, 1), (1., .66, .30, 1), (1., .42, .20, 1))[i], (1., .82, .50, 1)); v = n("Value"); v.label = "city"; v.outputs[0].default_value = 1.; CITY.append(v); return n.end(n("Emission", Color=c, Strength=n.math("MULTIPLY", v.outputs[0], n.math("ADD", .8, n.math("MULTIPLY", a, 2.2)))))
+    def f(): n = N("paper"); p = n.obj(); x, y, z = n.xyz(p); a = n("TexNoise", Vector=n.scale(p, (1.2, 1.2, 1.2)), Scale=1.1, Detail=3.).outputs[0]; c = n.mix(a, ((1., .36, .07, 1), (1., .46, .12, 1), (1., .28, .08, 1))[i], (1., .60, .22, 1)); v = n("Value"); v.label = "city"; v.outputs[0].default_value = 1.; CITY.append(v); return n.end(n("Emission", Color=c, Strength=n.math("MULTIPLY", v.outputs[0], n.math("ADD", .35, n.math("MULTIPLY", a, 1.1)))))
     return once(("paper", i), f)
 CITY = []
 def eaves(w, d, z, h, over, mat, tiles=True):   # a roof that curls up at its corners
@@ -12,7 +12,7 @@ def eaves(w, d, z, h, over, mat, tiles=True):   # a roof that curls up at its co
     for j in range(9):
         u = j / 8
         for a, b in ring: c = (abs(a) * abs(b)) ** 3; r = 1 - .80 * u; P.append((a * W_ * r * (1 + .06 * c * (1 - u)), b * D_ * (1 - .92 * u) * (1 + .06 * c * (1 - u)), z + h * u ** 1.55 + .55 * c * (1 - u) ** 3))
-    F = [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(8) for i in range(m)] + [tuple(range(8 * m, 9 * m))]; o = mesh("roof", P, F=F, mat=mat, smooth=True, sharp=35); q = o.modifiers.new("s", "SOLIDIFY"); q.thickness = .14; q.offset = -1
+    F = [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(8) for i in range(m)]; mesh("rooftop", P[8 * m:], F=[list(range(m))], mat=mat, smooth=False); o = mesh("roof", P, F=F, mat=mat, smooth=True, sharp=35); q = o.modifiers.new("s", "SOLIDIFY"); q.thickness = .14; q.offset = -1
     if tiles:
         for a, b in ring[::1]:
             pts = [(a * W_ * (1 - .80 * u), b * D_ * (1 - .92 * u), z + h * u ** 1.55 + .55 * (abs(a) * abs(b)) ** 3 * (1 - u) ** 3 + .03) for u in np.linspace(0, 1, 6)]; [cyl(p, q_, .05, mat, seg=6) for p, q_ in zip(pts, pts[1:])]
@@ -34,8 +34,8 @@ def lhouse(seed):   # front looks to -y at y = 0, width about 6
     eaves(w, d * .9, z, 2.0 + .3 * (seed % 2), 1.0, roof); [cyl((x, -.9, z - .15), (x, -.9, z - .55), .012, gd, seg=6) for x in (-2.6, 2.6)]
     if seed % 2: box_((-.9, -.75, 2.6), (.9, -.60, 3.2), wood, .02); board((0, -.77, 2.9), .5, .5, m_sign("#ffcf6a", .6))
 def lanternm(i=0):   # a round paper lantern
-    cols = ((1., .30, .10, 1), (1., .60, .14, 1), (1., .20, .28, 1), (.25, .85, .75, 1)); 
-    def f(): n = N("lantern"); z = n.xyz(n.obj())[2]; r = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", z, 62.))); v = n("Value"); v.outputs[0].default_value = 1.; CITY.append(v); return n.end(n("BsdfPrincipled", Base_Color=cols[i], Roughness=.6, Emission_Color=cols[i], Emission_Strength=n.math("MULTIPLY", v.outputs[0], n.math("ADD", 1.3, n.math("MULTIPLY", r, 2.0)))))
+    cols = ((1., .13, .03, 1), (1., .40, .05, 1), (1., .08, .14, 1), (.06, .70, .60, 1)); 
+    def f(): n = N("lantern"); z = n.xyz(n.obj())[2]; r = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", z, 62.))); v = n("Value"); v.outputs[0].default_value = 1.; CITY.append(v); return n.end(n("BsdfPrincipled", Base_Color=cols[i], Roughness=.6, Emission_Color=cols[i], Emission_Strength=n.math("MULTIPLY", v.outputs[0], n.math("ADD", .55, n.math("MULTIPLY", r, .75)))))
     def g(): m = once(("lan", i), f); gd = m_metal("#d9a03c", .3); o = ball("lan", (0, 0, 0), .30, m, 32); o.scale = (1, 1, .82); cyl((0, 0, .22), (0, 0, .29), .13, gd, seg=16); cyl((0, 0, -.22), (0, 0, -.29), .13, gd, seg=16); cyl((0, 0, -.29), (0, 0, -.62), .03, m, .055, 8)
     return shape(f"lantern{i}", g)
 def garland(a, b, sag, n, t0=0):   # lanterns on a rope across the street
@@ -52,7 +52,8 @@ def street_make(d):
         for i in range(11): o = copy(shape(f"lh{(i * 5 + (s > 0) * 3) % 6}", (lambda q: lambda: lhouse(q))((i * 5 + (s > 0) * 3) % 6)), (s * 5.2, -9 + i * 6.25, 0), -90 * s, name="house")
     for i in range(9): y = -5 + i * 5.2; garland((-4.6, y, 5.6 + .5 * (i % 2)), (4.6, y + 1.2 * (-1) ** i, 5.9), .9, 6, i)
     copy(shape("ltower", tower_), (0, 78, 0), 0, name="tower"); hill(d, 95, 300, 120)
-    m = once("sidel", lambda: 0); 
+    for i in range(5): copy(shape(f"lh{(i * 2 + 1) % 6}", (lambda q: lambda: lhouse(q))((i * 2 + 1) % 6)), (-12.6 + i * 6.3, -17.5, 0), 180, name="house")
+    st_ = m_metal("#39424f", .4); box_((-2.6, -17.3, 0), (2.6, -16.4, 5.0), st_, .1); copy(shape("doorside", lambda: halls.door_panel(2.6, 3.4)), (0, -16.35, 0), 180, name="gate")
     for i in range(8):
         for s in (-1, 1): y = -6 + i * 6.25 + 3.1; box_((s * 4.45 - .04, y - .04, 0), (s * 4.45 + .04, y + .04, 2.5), pbr("weathered_brown_planks", .6, "#8a3a26", 1.1, 1., (.35, .7), .5, .005), .01); copy(lanternm((i + (s > 0)) % 3), (s * 4.45, y, 2.2), 0, 1.15, name="lan")
 def hill(d, y0, y1, n, seed=3):   # houses that climb up the mountains around the city
@@ -96,7 +97,7 @@ def petals(t, n=170, y1=34.):   # paper snow
 def street_move(p, t, d, C, hd):
     day = p.get("day", 0.); import places3 as p3; k = p.get("city", 1.); citylight(k * (1 - .8 * day))
     if day: world("kloofendal_48d_partly_cloudy_puresky", rot=1.1, light=.75, show=.9, sat=1.15, tint=(1.05, .96, .86, 1)); sun((-.55, -.75, -.42), 4., (1, .80, .56), 1.)
-    else: nightsky(.30); swirl(C, t, 0., 240.); [area("lanl", (0, y, 5.2), (0, y, 0), 3.2, (1., .50, .20), 330 * k) for y in (-3, 4, 11, 19, 28, 38)]; area("moon", (-22, -8, 34), (0, 14, 0), 8., (.40, .58, 1.), 5200)
+    else: nightsky(.30); swirl(C, t, 0., 240.); [area("lanl", (0, y, 5.2), (0, y, 0), 3.2, (1., .50, .22), 620 * k) for y in (-3, 4, 11, 19, 28, 38)]; area("moon", (-22, -8, 34), (0, 14, 0), 8., (.40, .58, 1.), 9000)
     if p.get("folk"): dancers(p, t)
     if p.get("petals", 1.): petals(t)
     if p.get("dark"):   # the lanterns behind him go out one after another: a dark hand of shadow on the ground

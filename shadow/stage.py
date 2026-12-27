@@ -9,11 +9,11 @@ pp.CAST.update({
     "guard2": dict(G_, gender=0, age=.5, muscle=.6, weight=.42, height=.55, clothes=SUIT, paint={"worksuit": (.60, .75, .42), "jupiter7": (.58, .35, .80), "helmet": (None, 0., 1.5)}, head=1.22),
     "vega": dict(FEM, age=.66, muscle=.5, weight=.42, height=.60, skin="middleage_caucasian_female", hair="toigo_curled_under_bob", eyes=.30, clothes=["male_elegantsuit01", "shoes03"], paint={"elegantsuit": (.60, .9, .62), "under_bob": (None, 0., 2.0)}, mood={"mouth-corner-puller": .1}),
     "girl": dict(FEM, age=.19, muscle=.4, weight=.45, height=.40, skin="young_caucasian_female", hair="braid01", eyes=.42, clothes=["toigo_camisole_dress_with_full_skirt", "toigo_ballet_flats"], paint={"camisole": (.03, 1.8, 1.7), "braid": (.05, 1.3, 1.6)}),
-    "mother": dict(FEM, age=.55, muscle=.4, weight=.45, height=.50, skin="young_caucasian_female2", hair="long01", clothes=ROBE, paint={"kimono": (.52, 1.6, .55)}),
-    "man1": dict(G_, gender=1, age=.5, muscle=.5, weight=.45, height=.55, clothes=ROBE, paint={"kimono": (.62, 1.7, .5)}), "man2": dict(G_, gender=1, age=.6, muscle=.5, weight=.6, height=.5, clothes=ROBE, paint={"kimono": (.08, 1.6, .75)}, hair="short04"),
-    "wom1": dict(FEM, age=.5, muscle=.4, weight=.45, height=.5, skin="young_caucasian_female", hair="toigo_curled_under_bob", clothes=ROBE, paint={"kimono": (.93, 1.5, .8), "bob": (.06, 1.2, .5)}), "wom2": dict(FEM, age=.5, muscle=.4, weight=.42, height=.55, skin="young_caucasian_female2", hair="rehmanpolanski_hair_bun_brown", clothes=ROBE, paint={"kimono": (.45, 1.5, .6)}),
-    "old1": dict(G_, gender=1, age=.55, muscle=.45, weight=.45, height=.5, hair="short04", clothes=["rehmanpolanski_viking_tunic", "rehmanpolanski_viking_pants", "rehmanpolanski_viking_boots"], paint={"tunic": (.08, .7, 1.7)}), "old2": dict(FEM, age=.5, muscle=.4, weight=.45, height=.5, skin="young_caucasian_female", hair="long01", clothes=ROBE, paint={"kimono": (.09, .9, .55)}),
-    "gold": dict(G_, gender=1, age=.8, muscle=.4, weight=.7, height=.5, skin="old_caucasian_male", hair="short04", clothes=ROBE, paint={"kimono": (.12, 1.8, 1.1), "short04": (None, 0., 2.6)}), "king2": dict(G_, gender=1, age=.7, muscle=.4, weight=.5, height=.6, skin="middleage_caucasian_male", hair="short02", clothes=ROBE, paint={"kimono": (.98, 1.9, .8)}),
+    "mother": dict(FEM, age=.55, muscle=.4, weight=.45, height=.50, skin="young_caucasian_female2", hair="long01", clothes=ROBE, paint={"kimono": (.52, 1.6, 1.76)}),
+    "man1": dict(G_, gender=1, age=.5, muscle=.5, weight=.45, height=.55, clothes=ROBE, paint={"kimono": (.62, 1.7, 1.6)}), "man2": dict(G_, gender=1, age=.6, muscle=.5, weight=.6, height=.5, clothes=ROBE, paint={"kimono": (.08, 1.6, 2.4)}, hair="short04"),
+    "wom1": dict(FEM, age=.5, muscle=.4, weight=.45, height=.5, skin="young_caucasian_female", hair="toigo_curled_under_bob", clothes=ROBE, paint={"kimono": (.93, 1.5, 2.56), "bob": (.06, 1.2, .5)}), "wom2": dict(FEM, age=.5, muscle=.4, weight=.42, height=.55, skin="young_caucasian_female2", hair="rehmanpolanski_hair_bun_brown", clothes=ROBE, paint={"kimono": (.45, 1.5, 1.92)}),
+    "old1": dict(G_, gender=1, age=.55, muscle=.45, weight=.45, height=.5, hair="short04", clothes=["rehmanpolanski_viking_tunic", "rehmanpolanski_viking_pants", "rehmanpolanski_viking_boots"], paint={"tunic": (.08, .9, 3.2)}), "old2": dict(FEM, age=.5, muscle=.4, weight=.45, height=.5, skin="young_caucasian_female", hair="long01", clothes=ROBE, paint={"kimono": (.09, 0.9, 1.76)}),
+    "gold": dict(G_, gender=1, age=.8, muscle=.4, weight=.7, height=.5, skin="old_caucasian_male", hair="short04", clothes=ROBE, paint={"kimono": (.12, 1.8, 1.1), "short04": (None, 0., 2.6)}), "king2": dict(G_, gender=1, age=.7, muscle=.4, weight=.5, height=.6, skin="middleage_caucasian_male", hair="short02", clothes=ROBE, paint={"kimono": (.98, 1.9, 2.56)}),
     "giant": dict(G_, gender=1, age=.55, muscle=1., weight=.75, height=.9, skin="middleage_caucasian_male", hair="short02", clothes=["rehmanpolanski_viking_tunic", "matcreator_mc-scifi-armor_jupiter7", "rehmanpolanski_viking_pants", "rehmanpolanski_viking_boots", "culturalibre_warrior_helmet"], paint={"jupiter7": (.09, 1.2, .9), "warrior_helmet": (.09, 1.2, 1.2)}, head=1.2)})
 # ---- poses
 def p_kneel(P, k):   # on the right knee, head low. k: 0 kneeling .. 1 standing
@@ -108,7 +108,7 @@ def crowned(P, T, M, k):   # the three points on its head; k: how tall
     h = M.translation; out = []; R = Matrix.Rotation(0, 4, "Z")
     for x, z, w in ((-.155, .27, .06), (0, .40, .07), (.155, .27, .06)): p = [Vector((x - w, 0, .12)), Vector((x + w, 0, .12)), Vector((x * 1.25, 0, .12 + z * k))]; out.append(np.array([tuple(h + q) for q in p]))
     return out
-def shade(fm, d, id, light, plane, box2, crown=0., px=1100, soft=2.2, wob=0., t=0., dark=(.004, .004, .010), op=.97, name="shade", lift=None, grid=(2, 2)):
+def shade(fm, d, id, light, plane, box2, crown=0., px=1100, soft=2.2, wob=0., t=0., dark=(.004, .004, .010), op=.97, name="shade", lift=None, grid=(2, 2), long=None):
     """light: Vector (a lamp) or ("dir", Vector). plane: (point, x-axis, y-axis) the wall. box2: x0, x1, y0, y1 on the wall. lift(x, y): height of the ground"""
     O, X, Y = (Vector(v) for v in plane); Nn = X.cross(Y).normalized(); x0, x1, y0, y1 = box2; W_ = px; H_ = max(8, int(px * (y1 - y0) / (x1 - x0))); im = Im.new("L", (W_, H_)); dr = ImageDraw.Draw(im)
     def flat(P):   # to the wall
@@ -129,6 +129,7 @@ def shade(fm, d, id, light, plane, box2, crown=0., px=1100, soft=2.2, wob=0., t=
         side = max((fw, tw), key=lambda e: abs(e.dot(X)))
         for x, z, w in ((-.150, .26, .075), (0, .38, .085), (.150, .26, .075)): dr.polygon([tuple(c) for c in flat([tuple(hd + side * (x - w) + up * .13), tuple(hd + side * (x + w) + up * .13), tuple(hd + side * x * 1.35 + up * (.13 + z * crown))])], fill=255)
     a = np.asarray(im.filter(ImageFilter.GaussianBlur(soft)), np.float32) / 255; i = bpy.data.images.new(name, W_, H_, float_buffer=False); p = np.ones((H_, W_, 4), np.float32); p[..., :3] = a[::-1, :, None]; i.colorspace_settings.name = "Non-Color"; i.pixels.foreach_set(p.ravel()); i.update(); i.pack()
+    if long: import desert; return desert.longshade(i, long, box2, dark, op)
     return shade_card(i, plane, box2, dark, op, name, lift, grid)
 def shade_card(i, plane, box2, dark=(.004, .004, .010), op=.97, name="shade", lift=None, grid=(2, 2)):
     O, X, Y = (Vector(v) for v in plane); Nn = X.cross(Y).normalized(); x0, x1, y0, y1 = box2; n = N(name); k = n("TexImage", {"image": i, "extension": "CLIP"}, Vector=n("TexCoord").outputs["UV"]).outputs[0]; k = n.math("MULTIPLY", n("RGBToBW", i0=k).outputs[0] if hasattr(n("RGBToBW", i0=k), "outputs") else k, op); mt = n.end(n("MixShader", i0=k, i1=n("BsdfTransparent"), i2=n("BsdfDiffuse", Color=(*dark, 1)))); gx, gy = grid; P = []; U = []
@@ -158,11 +159,11 @@ def tiny(at, face, k=1., r=.062, lid=1., mouth="o", sad=0., t=0., lamp=True, asl
     if q: [cyl(q[i], q[i + 1], r * .035, bl_, seg=8) for i in range(8)]
     hidden(cards("tinyglow", blob(2.6), [(at - f * r * .2, X * r * 5.5, Y * r * 5.5, (1., .48, .12))], .55 * k * shine))
     if lamp: l = bpy.data.lights.new("tinylamp", "POINT"); l.energy = 14 * k * shine * (.93 + .07 * wv); l.color = (1, .56, .22); l.shadow_soft_size = r; o = bpy.data.objects.new("tinylamp", l); bpy.context.scene.collection.objects.link(o); o.location = at; return o
-def thread(pts, k, r=.006, t=0., name="thread"):   # the thin black line that nobody talks about. pts: way, k: how much of it is there
+def thread(pts, k, r=.006, t=0., name="thread", glow_=None):   # the thin black line that nobody talks about. pts: way, k: how much of it is there
     pts = [Vector(p) for p in pts]; L = [0.]; [L.append(L[-1] + (b - a).length) for a, b in zip(pts, pts[1:])]; n = max(12, int(L[-1] / .02)); q = []
     for s in np.linspace(0, L[-1] * k, max(4, int(n * k))): i = min(len(L) - 2, max(0, int(np.searchsorted(L, s)) - 1)); a = (s - L[i]) / max(1e-6, L[i + 1] - L[i]); p = pts[i].lerp(pts[i + 1], a); w = min(1, s * 6) * r * 1.6; q.append(p + Vector((math.sin(s * 31 + t * 5) * w, math.cos(s * 27 + t * 4) * w, math.sin(s * 23 - t * 6) * w * .5)))
     if len(q) < 4: return
-    S = np.array([[tuple(p) for p in q]]); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.002, .002, .005, 1), Roughness=.30, Coat_Weight=.6)))(N("ink")))); return c
+    S = np.array([[tuple(p) for p in q]]); glow_ and hidden(cards("thglow", blob(1.6), [(p, Vector((r * 9, 0, 0)), Vector((0, r * 9, r * 5)), tuple(lin(glow_)[:3])) for p in q[::3]], .35)); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.002, .002, .005, 1), Roughness=.30, Coat_Weight=.6)))(N("ink")))); return c
 def tricrown(h=1., r=.5, band=.30, seg=192, tilt=.10, thick=.10):   # the crown with three empty points: a ring with three long horns. Seen from above its points make a triangle
     P = []; F = []; a = np.linspace(0, TAU, seg, endpoint=False) + math.pi / 2; d = np.abs((a - math.pi / 2 + TAU / 6) % (TAU / 3) - TAU / 6) / (TAU / 6); top = band + (1 - band) * np.clip(1 - d * 1.15, 0, 1) ** 1.9
     for z_, o_ in ((0, 0), (1, 0), (1, 1), (0, 1)):

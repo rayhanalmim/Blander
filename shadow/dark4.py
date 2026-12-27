@@ -8,12 +8,12 @@ def cage(open_=0.):   # an old iron cage with a round top; the door is on the si
     [cyl((.05 * math.cos(a), 0, z0 + .73 + .05 * math.sin(a)), (.05 * math.cos(b), 0, z0 + .73 + .05 * math.sin(b)), .010, ir, seg=6) for a, b in zip(np.linspace(0, TAU, 13), np.linspace(0, TAU, 13)[1:])]
     A = -math.pi / 2 - .62; h0 = Vector((r * math.cos(A), r * math.sin(A), 0)); o_ = -open_ * 1.9
     b = set(bpy.data.objects)
-    for a in np.linspace(A, -math.pi / 2 + .62, 7): cyl((r * math.cos(a), r * math.sin(a), z0 + .02), (r * math.cos(a), r * math.sin(a), z0 + .41), .008, ir, seg=8)
+    for a in np.linspace(A, -math.pi / 2 + .62, 4): cyl((r * math.cos(a), r * math.sin(a), z0 + .02), (r * math.cos(a), r * math.sin(a), z0 + .41), .008, ir, seg=8)
     for h in (.03, .21, .41): [cyl((r * math.cos(a), r * math.sin(a), z0 + h), (r * math.cos(c), r * math.sin(c), z0 + h), .008, ir, seg=6) for a, c in zip(np.linspace(A, -math.pi / 2 + .62, 8), np.linspace(A, -math.pi / 2 + .62, 8)[1:])]
     bpy.context.view_layer.update(); R = Matrix.Translation(h0) @ Matrix.Rotation(o_, 4, "Z") @ Matrix.Translation(-h0)
     for o in [o for o in bpy.data.objects if o not in b]: o.matrix_world = R @ o.matrix_world
 def darkroom_make(d):
-    wall = pbr("dark_rock_02", .35, "#8f97ab", .5, .9, (.4, .85), .8, .03); fl = pbr("cobblestone_floor_04", .4, "#7a8094", .4, .6, (.25, .7), .8, .02); dk = m_metal("#3a414c", .42); box_((-6, -8, -.2), (6, 7, 0), fl, 0); box_((-6.4, 6.5, 0), (6.4, 7, 6), wall, 0); [box_((s * 6, -8, 0), (s * 6.4, 7, 6), wall, 0) for s in (-1, 1)]; box_((-6.4, -8, 5.2), (6.4, 7, 5.6), wall, 0)
+    wall = pbr("dark_rock_02", .35, "#8f97ab", .5, .9, (.4, .85), .8, .03); fl = pbr("cobblestone_floor_04", .4, "#7a8094", .4, .6, (.25, .7), .8, .02); dk = m_metal("#3a414c", .42); box_((-6, -8, -.2), (6, 7, 0), fl, 0); box_((-6.4, 6.5, 0), (6.4, 7, 6), wall, 0); [box_((s * 6, -8, 0), (s * 6.4, 7, 6), wall, 0) for s in (-1, 1)]; box_((-6.4, -8, 5.2), (6.4, 7, 5.6), wall, 0); [box_((s * 1.05 if s > 0 else -6.4, -8.4, 0), (6.4 if s > 0 else -1.05, -8, 5.4), wall, 0) for s in (-1, 1)]; box_((-1.05, -8.4, 2.7), (1.05, -8, 5.4), wall, 0); [box_((s * 1.12 - .12, -8.05, 0), (s * 1.12 + .12, -7.86, 2.8), dk, .03) for s in (-1, 1)]; box_((-1.24, -8.05, 2.66), (1.24, -7.86, 2.9), dk, .03); hidden(board((0, -8.5, 1.35), 2.2, 2.8, (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.pos())[2], 0, 2.7), (.10, .20, .45, 1), (.32, .50, .95, 1)), Strength=.55)))(N("doorg"))))
     for x in (-4, 0, 4): box_((x - .3, 6.0, 0), (x + .3, 6.6, 5.4), dk, .06)
     for x, y in ((-5.4, 2), (5.4, 2), (-5.4, -3), (5.4, -3)): box_((x - .35, y - .3, 0), (x + .35, y + .3, 5.4), dk, .06)
     wd_ = pbr("weathered_brown_planks", .8, "#8a6a50", .8, .9, (.5, .9), .6, .006); cyl((0, 0, 0), (0, 0, .94), .13, wd_, .10, 20); spin((0, 0, .94), [(.42, 0), (.44, .03), (.42, .07), (0, .08)], wd_, 48); rg = np.random.default_rng(4)
@@ -28,18 +28,39 @@ def sunny(p, t, C=None):   # the small sun as the shot list wants it: [x, y, z (
     q = p.get("sun")
     if not q: return
     x, y, z, k, a, b, c, lid, m, sad, size = q; sh = p.get("shiver", 0.) * .006 * math.sin(t * 57); tiny((x + sh, y, z + sh * .5), (a, b, c), k, .062 * size, lid, m, sad, t, asleep=lid < .15, shine=p.get("shine", 1.))
+def lampat(q, W):   # its light in the whole room
+    l = bpy.data.lights.new("warm", "POINT"); l.energy = W; l.color = (1, .50, .18); l.shadow_soft_size = .3; o = bpy.data.objects.new("warm", l); bpy.context.scene.collection.objects.link(o); o.location = (q[0], q[1] + .02, q[2] + .9)
 def darkroom_move(p, t, d, C, hd):
-    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); area("doorlight", (0, -7.6, 2.2), (0, 0, .6), 1.6, (.50, .70, 1.), 170 * p.get("door", 1.)); motes(C, t)
+    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); area("doorlight", (0, -7.6, 2.2), (0, 6, 2.4), 1.6, (.42, .62, 1.), 1500 * p.get("door", 1.)); q = p.get("sun"); q and lampat(q, 95 * q[3]); motes(C, t)
     if p.get("noon"): area("noon", (0, -1, 5.), (0, 0, 0), 7., (1., .95, .84), 2600 * p["noon"])
     if p.get("screen"): screen(p, t)
     if hd is not None: p3.beauty_(C, hd, p, W=.12 + .5 * p.get("noon", 0.), key=(.62, .76, 1.), rim=(.5, .7, 1.))
 def noonroom_move(p, t, d, C, hd):   # the corridor in the one second of noon, and before and after it
     import places3 as p3; k = p.get("noon", 0.); p3.light0((1., .97, .90), .05 + 1.5 * k); halls.lampover(0, 3.3, 1.); sunny(p, t); [area("top", (0, y, 4.0), (0, y, 0), 3.0, (1., .95, .86), 60 + 900 * k) for y in (-20, -14, -8, -2, 4, 10, 17)]
     if hd is not None: p3.beauty_(C, hd, p, W=.36 + .3 * k)
+def scr_im(k):   # a screen of the control room: waves, a round radar, a map of doors, lines of text
+    im = Im.new("RGB", (640, 400), (4, 14, 26)); d = ImageDraw.Draw(im); rg = np.random.default_rng(70 + k); c = ((70, 190, 255), (90, 230, 255), (255, 96, 60), (120, 255, 200))[k % 4]; dim = tuple(v // 4 for v in c)
+    for x in range(0, 640, 40): d.line((x, 0, x, 400), fill=(8, 26, 44))
+    for y in range(0, 400, 40): d.line((0, y, 640, y), fill=(8, 26, 44))
+    if k % 4 == 0: [d.line([(x, 90 + j * 105 + 34 * math.sin(x * (.02 + .013 * j) + k) * math.sin(x * .006 + j) + rg.uniform(-5, 5)) for x in range(20, 620, 5)], fill=c, width=4) for j in range(3)]
+    if k % 4 == 1: [d.ellipse((320 - r, 200 - r, 320 + r, 200 + r), outline=c, width=4) for r in (60, 115, 170)]; d.pieslice((150, 30, 490, 370), 200, 245, fill=dim); [d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=c) for x, y in rg.uniform((180, 60), (460, 340), (7, 2))]
+    if k % 4 == 2: [d.rectangle((60 + 110 * i, 50 + 110 * j, 140 + 110 * i, 130 + 110 * j), outline=c, width=4, fill=dim if (i + j) % 3 else c) for i in range(5) for j in range(3)]
+    if k % 4 == 3: [d.rectangle((40, 40 + 30 * j, 40 + int(rg.uniform(120, 540)), 52 + 30 * j), fill=c if j % 4 else (255, 200, 90)) for j in range(11)]
+    i = bpy.data.images.new(f"scr{k}", 640, 400); q = np.ones((400, 640, 4), np.float32); q[..., :3] = np.asarray(im, np.float32)[::-1] / 255; i.pixels.foreach_set(q.ravel()); i.pack(); return i
+def vega_make(d):   # her control room: a wall of screens behind her, people at desks, red lamps
+    rg = np.random.default_rng(12); dk = m_metal("#2a333f", .45); lt = m_metal("#5a6675", .4); box_((-8, 5.0, 0), (8, 5.4, 6), dk, 0); box_((-8, -4, -.2), (8, 5, 0), dk, 0); M = [(lambda k: (lambda n: n.end(n("Emission", Color=n("TexImage", {"image": scr_im(k)}, Vector=n("TexCoord").outputs["UV"]).outputs[0], Strength=2.0)))(N(f"scr{k}")))(k) for k in range(8)]
+    for j in range(3):
+        for i in range(8): x = -5.6 + i * 1.6; z = 1.0 + j * 1.08; board((x, 4.90, z), 1.46, .94, M[(i * 3 + j * 5) % 8]); [box_((x - .76, 4.86, z + e * .50 - .025), (x + .76, 4.98, z + e * .50 + .025), lt, 0) for e in (-1, 1)]; box_((x - .80, 4.84, z - .52), (x - .74, 4.98, z + .52), lt, 0)
+    for i, x in enumerate((-3.2, -1.5, 1.7, 3.4)): box_((x - .75, 2.9, .72), (x + .75, 3.6, .78), lt, .01); board((x, 3.35, 1.10), .62, .40, M[(i * 3 + 1) % 8], (-1, 0, 0)); copy(press(("man1", "wom1", "man2", "wom2")[i], "stand", 0.)[0], (x + .1, 4.1, -.22), 0)
+    for x in (-5.2, 5.2, 0): cyl((x, 4.7, 4.5), (x, 4.7, 4.75), .16, m_glow("#ff2a1a", 2.6), seg=20)
+    for x in (-4.4, 4.4): box_((x - .25, 1.6, 0), (x + .25, 2.1, 5.8), dk, .04); box_((x - .28, 1.55, 1.2), (x - .22, 1.6, 4.8), m_glow("#59c8ff", 1.6), 0)
+def vega_move(p, t, d, C, hd):
+    import places3 as p3; p3.light0((.30, .45, .85), .05); area("sc", (-1.6, -1.8, 1.9), (0, 0, 1.5), 1.2, (.50, .75, 1.), 60); area("redl", (2.6, .8, 2.4), (0, 0, 1.5), .8, (1., .25, .15), 90 * (.6 + .4 * math.sin(t * 4))); area("back", (0, 1.4, 4.6), (0, 4.4, .8), 3., (.40, .65, 1.), 160)
+    if hd is not None: p3.beauty_(C, hd, p, W=.34, key=(1., .88, .78), rim=(1., .32, .2))
 def screen(p, t):   # a screen on the wall, cold light. Vega stands behind it (she is a person in front of a dark wall, seen through the frame)
     pass
 def comms_make(d):   # the screen on the corridor wall: Vega seen in it. She stands in her own small set at y = 30
-    halls.corridor(-4, 3, doors=((-1, -10),)); dk = m_metal("#222a35", .3); X = 2.55; box_((X - .02, -1.75, .95), (X + .16, 1.75, 3.05), dk, .05); [cyl((X + .02, s * 1.2, 3.0), (X + .02, s * 1.2, 4.2), .03, dk, seg=8) for s in (-1, 1)]
+    halls.corridor(-4, 4, doors=((-1, -10),)); [setattr(o, "location", (o.location.x, o.location.y - 2., o.location.z)) for o in bpy.data.objects if o.name.startswith("bay")]; dk = m_metal("#222a35", .3); X = 2.55; box_((X - .02, -1.75, .95), (X + .16, 1.75, 3.05), dk, .05); [cyl((X + .02, s * 1.2, 3.0), (X + .02, s * 1.2, 4.2), .03, dk, seg=8) for s in (-1, 1)]
 def comms_move(p, t, d, C, hd):
     import places3 as p3; p3.light0((.35, .45, .8), .06); f = HERE + "/art/vega-screen.jpg"; halls.lampover(-14, 3.3, 1.); sunny(p, t)
     n = N("scr"); u = n("TexCoord").outputs["UV"]; y = n.xyz(u)[1]; c = n("TexImage", {"image": VEGA(p, t)}, Vector=u).outputs[0]; ln = n.math("ADD", .82, n.math("MULTIPLY", n.math("SINE", n.math("MULTIPLY", y, 620.)), .18)); m = n.end(n("Emission", Color=c, Strength=n.math("MULTIPLY", ln, 1.35 * p.get("on", 1.)))); b = board((2.52, 0, 2.0), 3.3, 1.9, m, (0, -1, 0)); hidden(b); area("scrl", (2.4, 0, 2.0), (0, 0, 1.4), 1.6, (.55, .78, 1.), 130 * p.get("on", 1.)); [area("top", (0, y, 4.1), (0, y, 0), 1.6, (.55, .76, 1.), 40) for y in (-9, 6)]
@@ -48,13 +69,22 @@ _V = {}
 def VEGA(p, t):   # small pictures of her with the mouth open or closed, made once by vega.py
     k = 0 if not p.get("talk") else int(abs(math.sin(t * 9.)) * 2.99); f = f"{HERE}/art/vega{k}.jpg"; i = bpy.data.images.load(f, check_existing=True); i.use_fake_user = True; return i
 # ---- fifty holes
+def shaftring(k):
+    rg = np.random.default_rng(80 + k); n = 96; P = []; F = []; a = np.linspace(0, TAU, n, endpoint=False); top = 2.6 + 1.6 * np.sin(a * 3 + k) * np.sin(a * 7) + rg.uniform(-.7, .7, n) - 5.5 * np.clip(np.cos(a - k) - .80, 0, 1) * 5
+    for r, z in ((1., np.full(n, -34.)), (1., top), (1.13, top - .3), (1.17, np.full(n, -6.))): P += [(r * 24 * math.cos(b), r * 24 * math.sin(b), q) for b, q in zip(a, z)]
+    for j in range(3): F += [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for i in range(n)]
+    mesh("ring", P, F=F, mat=pbr("white_rough_plaster", .05, "#8f877c", .6, .85, (.6, .95), .6, .2), smooth=False); st_ = m_metal("#4a5058", .45)
+    for z in (-3, -9, -16): spin((0, 0, z), [(23.9, 0), (22.6, 0), (22.6, 1.0), (23.9, 1.0)], st_, 64)
+    for i in range(16): b = rg.uniform(0, TAU); q = Vector((24.8 * math.cos(b), 24.8 * math.sin(b), 1.)); cyl(q, q + Vector((rg.uniform(-3, 3), rg.uniform(-3, 3), rg.uniform(3, 7))), .22, st_, .12, 8)
+    for i in range(26): b = rg.uniform(0, TAU); r = 24 * rg.uniform(1.15, 1.7); s_ = rg.uniform(.6, 2.4); box_((r * math.cos(b) - s_, r * math.sin(b) - s_ * .7, -.5), (r * math.cos(b) + s_, r * math.sin(b) + s_ * .7, s_ * .8), pbr("white_rough_plaster", .05, "#8f877c", .6, .85, (.6, .95), .6, .2), .1)
 def holes_make(d):
-    import desert as de; world("kloofendal_43d_clear_puresky", rot=.6, light=.8, show=1., sat=1.1, tint=(1.06, .98, .90, 1)); sun((-.62, .30, -.52), 4.4, (1, .86, .66), .8); sand = de.m_sand(); n = 420; x = np.linspace(-520, 520, n); X, Y = np.meshgrid(x, x); Z = de.dunes(X, Y) * .8; rg = np.random.default_rng(5); HP = []; k = 0
+    import desert as de; world("kloofendal_43d_clear_puresky", rot=.6, light=.8, show=1., sat=1.1, tint=(1.06, .98, .90, 1)); sun((-.80, .34, -.36), 4.6, (1, .80, .58), .8); sand = de.m_sand(); n = 420; x = np.linspace(-520, 520, n); X, Y = np.meshgrid(x, x); Z = de.dunes(X, Y) * .8; rg = np.random.default_rng(5); HP = []; k = 0
     for j in range(5):
         for i in range(10): HP.append((-405 + i * 90 + rg.uniform(-9, 9) + (45 if j % 2 else 0), -170 + j * 88 + rg.uniform(-9, 9), rg.uniform(20, 28)))
-    for hx, hy, r in HP: q = np.hypot(X - hx, Y - hy) + 2.2 * np.sin(np.arctan2(Y - hy, X - hx) * 7 + hx) + 1.1 * np.sin(np.arctan2(Y - hy, X - hx) * 17 + hy); u = q / r; Z = np.where(u < 1, -34 * (1 - np.clip(u, 0, 1) ** 5) - 3, Z + 6.5 * np.exp(-((u - 1.08) / .16) ** 2))
+    for hx, hy, r in HP: q = np.hypot(X - hx, Y - hy) + 2.2 * np.sin(np.arctan2(Y - hy, X - hx) * 7 + hx) + 1.1 * np.sin(np.arctan2(Y - hy, X - hx) * 17 + hy); u = q / r; Z = np.where(u < 1, -46., Z + 6.5 * np.exp(-((u - 1.08) / .16) ** 2))
     i0 = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); mesh("sand", np.stack([X, Y, Z], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + n + 1, i0 + n], 1), mat=sand, smooth=True); blk = plain_("#050506", .9)
-    for hx, hy, r in HP: o = mesh("deep", [(hx + r * .92 * math.cos(a), hy + r * .92 * math.sin(a), -24) for a in np.linspace(0, TAU, 40, endpoint=False)], F=[list(range(40))], mat=blk, smooth=False); dr = shape("doorbig", lambda: halls.door_panel(4.3, 4.4)); o = copy(dr, (0, 0, 0), name="brokendoor"); a = rg.uniform(0, TAU); o.matrix_world = Matrix.Translation((hx + (r + 9) * math.cos(a), hy + (r + 9) * math.sin(a), 3.)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(rg.uniform(-1.25, -.7), 4, "X") @ Matrix.Rotation(rg.uniform(-.3, .3), 4, "Y") @ Matrix.Scale(3.4, 4); o2 = copy(dr, (0, 0, 0), name="brokendoor"); o2.matrix_world = Matrix.Translation((hx + r * .55 * math.cos(a + 2), hy + r * .55 * math.sin(a + 2), -16)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(-.9, 4, "X") @ Matrix.Scale(3.0, 4)
+    [copy(shape(f"shaft{j % 4}", (lambda q: lambda: shaftring(q))(j % 4)), (hx, hy, 0), j * 47, r / 23.) for j, (hx, hy, r) in enumerate(HP)]
+    for hx, hy, r in HP: o = mesh("deep", [(hx + r * .92 * math.cos(a), hy + r * .92 * math.sin(a), -31) for a in np.linspace(0, TAU, 40, endpoint=False)], F=[list(range(40))], mat=blk, smooth=False); dr = shape("doorbig", lambda: halls.door_panel(4.3, 4.4)); o = copy(dr, (0, 0, 0), name="brokendoor"); a = rg.uniform(0, TAU); o.matrix_world = Matrix.Translation((hx + (r + 9) * math.cos(a), hy + (r + 9) * math.sin(a), 3.)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(rg.uniform(-1.25, -.7), 4, "X") @ Matrix.Rotation(rg.uniform(-.3, .3), 4, "Y") @ Matrix.Scale(5.2, 4); o2 = copy(dr, (0, 0, 0), name="brokendoor"); o2.matrix_world = Matrix.Translation((hx + r * .55 * math.cos(a + 2), hy + r * .55 * math.sin(a + 2), -9)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(-.9, 4, "X") @ Matrix.Scale(4.6, 4)
 def holes_move(p, t, d, C, hd): fog(C, [(330, .06), (560, .14), (850, .25)], (.72, .56, .42))
 # ---- the mountain of crowns
 def crown_(kind, broken=0):
@@ -98,6 +128,10 @@ def last_move(p, t, d, C, hd):   # fly: seconds since the steel door was hit
     if f < 0: copy(me, (0, 8, 0), 0, name="last")
     else:   # it flies away like paper, behind it is the evening
         o = copy(me, (0, 0, 0), name="last"); o.matrix_world = Matrix.Translation((3.2 * f, 8 + 26 * f, 2.6 + 4.5 * f - 1.5 * f * f)) @ Euler((-3.1 * f, 1.3 * f, .8 * f)).to_matrix().to_4x4() @ Matrix.Translation((0, 0, -2.6)); hidden(mesh("evening", [(-40, 60, -8), (40, 60, -8), (40, 60, 34), (-40, 60, 34)], F=[(0, 1, 2, 3)], mat=(lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.pos())[2], -6, 24), (1., .42, .12, 1), (.95, .62, .42, 1)), Strength=1.6)))(N("eve")), smooth=False)); area("eve", (0, 14, 3.), (0, 0, 1.), 5., (1., .55, .25), 5200 * min(1, f * 6)); halls.dusty((0, 7, .3), f * .8, 8., 40, (.9, .62, .42))
+    for i, (sd, y, T) in enumerate(p.get("burst", [])):   # side doors that fly out of the walls
+        u = t - T; pm = shape("doorside", lambda: halls.door_panel(2.6, 3.4))
+        if u < 0: q = copy(pm, (sd * 3.72, y, 0), 90 * sd, name="sdoor"); continue
+        k = min(1., u / .75); q = copy(pm, (0, 0, 0), name="sdoor"); q.matrix_world = Matrix.Translation((sd * (3.7 - 4.6 * k), y + .8 * k, 1.7 + 1.5 * math.sin(math.pi * k) - 1.45 * k * k)) @ Euler((-1.45 * k * k - .1, 0, 0)).to_matrix().to_4x4() @ Matrix.Rotation(math.radians(90 * sd) + .7 * k, 4, "Z") @ Matrix.Translation((0, 0, -1.7)); halls.dusty((sd * 3.4, y, .4), u * .8, 2.6, 12, (.55, .62, .72)) if u < 2.4 else None; area("sd", (sd * 5.2, y, 2.), (0, y, .6), 1.6, (.55, .80, 1.) if i % 2 else (1., .62, .30), 900 * min(1, u * 5))
     if p.get("side"): area("side", tuple(p["side"]), (2.5, tuple(p["side"])[1] + 1.5, 1.6), .5, (1., .66, .40), 620)
     [area("top", (0, y, 5.2), (0, y, 0), 2.2, (.62, .80, 1.), 130 * p.get("lamp", 1.)) for y in (-14, -7, 0, 6)]; sunny(p, t)
     if hd is not None: p3.beauty_(C, hd, p, W=.42, key=(1., .90, .80))

@@ -16,7 +16,7 @@ export function man(s, t, o = {}) {
   if (o.id === undefined) { if (o.band === 0) BAND.visible = false; else { a.body.add(BAND); BAND.visible = true; const e = H1.at.clone().sub(a.body.elb[1]).normalize(); BAND.position.copy(H1.at).addScaledVector(e, -.030); BAND.quaternion.setFromUnitVectors(V(0, 1, 0), e); } } return a; }
 // his second body: only its shadow is drawn. wall: [point, x axis, y axis] in Blender space, light: point, or ["dir", x, y, z], box: x0 x1 y0 y1 on the wall
 people.shadow ??= actor("wexby");
-export function shade(s, t, o) { const a = man(s, t, { ...o, id: "shadow", noblink: 1 }); s.post.shade = { }; (s.post.shades ??= []).push({ id: a.uuid.slice(0, 8), wall: o.wall, light: o.light, box: o.box, crown: o.crown ?? 0, op: o.op ?? .93, soft: o.soft ?? 3, wob: o.wob ?? .012, lift: o.lift ?? 0, px: o.px ?? 1100 }); return a; }
+export function shade(s, t, o) { const a = man(s, t, { ...o, id: "shadow", noblink: 1 }); s.post.shade = { }; (s.post.shades ??= []).push({ id: a.uuid.slice(0, 8), wall: o.wall, light: o.light, box: o.box, crown: o.crown ?? 0, op: o.op ?? .93, soft: o.soft ?? 3, wob: o.wob ?? .012, lift: o.lift ?? 0, px: o.px ?? 1100, long: o.long }); return a; }
 export const floorShade = (s, t, o) => shade(s, t, { wall: [[0, 0, .001 + (o.h ?? 0)], [1, 0, 0], [0, 1, 0]], ...o });
 // running and walking. x: metres on the way
 export const run = (x, k = 1.55) => { const ph = x / (STEP * 1.75), w = walk(ph, k), s = Math.sin(ph), hh = e => { const z = -e * s; return { at: V(e * .235, 1.04 + .10 * Math.max(0, z), .07 + .25 * z), pole: V(e * .7, -.5, -1), dir: V(-e * .25, .30 + .25 * z, 1), palm: V(-e, 0, .1), curl: 1 }; }; return { ...w, lean: .24, pelvis: w.pelvis.clone().add(V(0, .02 * Math.abs(Math.cos(ph)), 0)), hands: [hh(-1), hh(1)], head: [-.10, 0, 0] }; };
@@ -31,3 +31,10 @@ export const count = (t, a, b, from, to) => { const k = clamp((t - a) / (b - a))
 export const big = (s, c, txt, y, z, col, k, key = "bg", x = 800) => word(s, c, k > .02 ? txt : "", x, y, z, col, k, 0, key);
 export const shake = (c, t, a) => { c.position.add(V(Math.sin(t * 37) + Math.sin(t * 23.3), Math.sin(t * 41 + 1) + Math.sin(t * 29), 0).multiplyScalar(a * .5)); };
 export const ease = (t, a, b) => seg(t, a, b, "io");
+// the endless shadow on the land: L metres long, W wide at its end. pose q: what the King does
+export const king = (s, t, q, L, o = {}) => shade(s, t, { ...q, at: V(0, 0, 0), ry: Math.PI, wall: [[0, 0, 0], [1, 0, 0], [0, 0, 1]], light: ["dir", 0, 1, 0], box: [-1.15, 1.15, 0, 2.32], px: 1500, soft: o.soft ?? 2, op: o.op ?? .95, crown: o.crown ?? 1, wob: o.wob ?? .008, long: o.stand ? { stand: o.stand, s: o.s } : { at: o.at ?? [0, 0], L, W: o.W ?? 1 + L * .85, rz: o.rz ?? 0 } });
+// the small sun. at and look in the space of the shots; k: 0 nearly out .. 1
+export const lil = (s, at, k, o = {}) => { const l = o.look ?? V(0, 0, 1); s.post.sun = [at.x, -at.z, at.y, k, l.x, -l.z, l.y, o.lid ?? 1, o.mouth ?? "o", o.sad ?? 0, o.size ?? 1]; };
+export const off = (p, ry, x, y, z) => V(p.x + x * Math.cos(ry) + z * Math.sin(ry), p.y + y, p.z - x * Math.sin(ry) + z * Math.cos(ry));   // a point that belongs to his body
+export const LIPS = (t, a, b, o = {}) => ({ ...o, mouth_open: t > a && t < b ? .16 + .34 * Math.abs(Math.sin(t * 9.5)) * (.6 + .4 * Math.sin(t * 3.7)) : 0 });
+export const WALLR = X => [[X, 0, 0], [0, 1, 0], [0, 0, 1]];

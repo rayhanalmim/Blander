@@ -55,8 +55,18 @@ def crowd(p, t, ps, k=0., rows=(10, 72), dense=1., ids=("old1", "old2", "man1", 
             if rg.random() < .10: continue
             i = ids[rg.integers(len(ids))]; X, Y = x + rg.uniform(-.4, .4), -y + rg.uniform(-.4, .4); w = min(1., max(0., k * 1.9 - .9 * rg.random() * (y / rows[1]))) if ps == "kneel" else k; q = round((1 - w) * 3) / 3 if ps == "kneel" else 0.
             copy(press(i, "kneel" if ps == "kneel" else ps, q)[0], (X, Y, 0), 180 + rg.uniform(-8, 8), rg.uniform(.93, 1.05))
+def silent(p, t):   # the day somebody asked: everybody stands, nobody speaks. last: we look from the front at the last row
+    rg = np.random.default_rng(23); ids = ("old1", "old2", "man1", "wom1", "man2", "wom2"); last = p["old"] == "last"
+    for y in np.arange(14 if not last else 15.5, 60 if not last else 19., 1.9 if not last else 1.2):
+        for x in np.arange(-13, 13.1, 1.45):
+            X, Y = x + rg.uniform(-.35, .35), y + rg.uniform(-.3, .3)
+            if last and abs(X) < 2.3: continue
+            i = ids[rg.integers(6)]; copy(press(i, "shy" if rg.random() < .55 else "stand", 0.)[0], (X, -Y, 0), 180 + rg.uniform(-14, 14), rg.uniform(.94, 1.05))
+    if last:
+        for i in range(26): copy(press(ids[i % 6], "shy" if i % 3 else "stand", 0.)[0], (rg.uniform(-9, 9) + (1.7 if i % 2 else -1.7), -20.6 - 6.5 * rg.random(), 0), 180 + rg.uniform(-14, 14), rg.uniform(.94, 1.05))
+    else: [copy(press("guard", "stand", 0.)[0], (x, -11.4 + .3 * (abs(x) > 5), 0), 0, 1.06) for x in np.arange(-10.5, 10.6, 1.9) if abs(x) > 2.2]
 def make(d):
     plaza(); 
     if d["post"]["place"] == "throne": thronechair()
 def throne_move(p, t, d, C, hd):
-    w = world("belfast_sunset_puresky", rot=2.0, light=.50, show=.85, sat=1.2, tint=(1.05, .92, .80, 1)); sun((.75, .45, -.34), 4.2, (1, .70, .40), 1.); crowd(p, t, "kneel", p.get("kneel", 1.)); blackhand((-.84, -1.12, 7.11), t); fog(C, [(40, .10), (80, .16), (150, .28), (230, .40)], (.62, .36, .18)); area("fillt", (0, -2, 14), (0, -30, 0), 12, (1, .85, .65), 1800)
+    w = world("belfast_sunset_puresky", rot=2.0, light=.50, show=.85, sat=1.2, tint=(1.05, .92, .80, 1)); sun((.75, .45, -.34), 4.2, (1, .70, .40), 1.); silent(p, t) if p.get("old") else (crowd(p, t, "kneel", p.get("kneel", 1.)), blackhand((-.84, -1.12, 7.11), t)); fog(C, [(40, .10), (80, .16), (150, .28), (230, .40)], (.62, .36, .18)); area("fillt", (0, -2, 14), (0, -30, 0), 12, (1, .85, .65), 1800); area("fillp", (0, 8, 26), (0, -34, 0), 26, (1, .80, .58), 16000)
