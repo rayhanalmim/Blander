@@ -33,14 +33,14 @@ def door_panel(w, h, big=True):   # a heavy steel door: ribs, bolts, wheel, warn
     for x in (-w * .40 + .1, w * .40 - .1): box_((x - .05, -.06, h * .22), (x + .05, .0, h * .84), st, .02)
 def wallpart(R=20., n=24, H=9.):   # one of 24 pieces of the round wall. Inside looks to -y; it stands at y = 0
     w = 2 * R * math.tan(math.pi / n); wt = m_white("#aab3c0"); gy = m_white("#77818f", .36); dk = m_metal("#4a5464", .34); li = m_glow("#9fd0ff", 1.6); am = m_glow("#ffb155", 4.); bl = plain_("#0c1118", .12, 0., 1.)
-    box_((-w / 2, .12, 0), (w / 2, .4, H + 5), gy, 0); box_((-w / 2, -.10, 0), (w / 2, .14, .42), dk, .03); box_((-w / 2, -.04, .42), (w / 2, .14, .50), li, 0)
+    box_((-w / 2, .12, 0), (w / 2, .4, 5.2), gy, 0); box_((-w / 2, .12, 7.6), (w / 2, .4, H + 5), gy, 0); [box_((s * w / 2, .12, 5.2), (s * (w / 2 - .5), .4, 7.6), gy, 0) for s in (-1, 1)]; box_((-w / 2, -.10, 0), (w / 2, .14, .42), dk, .03); box_((-w / 2, -.04, .42), (w / 2, .14, .50), li, 0)
     for s in (-1, 1): box_((s * w / 2, -.34, .0), (s * (w / 2 - .34), .14, H), wt, .05); box_((s * (w / 2 - .34), -.24, .9), (s * (w / 2 - .39), -.12, H - .5), li, 0)
     for z0, z1 in ((.62, 2.5), (2.62, 4.5)):
         for x0, x1 in ((-w / 2 + .5, -.06), (.06, w / 2 - .5)): box_((x0, -.02, z0), (x1, .14, z1), wt, .05); [cyl((x, -.03, z), (x, 0, z), .022, dk, seg=8) for x in (x0 + .10, x1 - .10) for z in (z0 + .10, z1 - .10)]
     for j in range(7): box_((-w / 2 + .62, -.045, .80 + j * .10), (-.6, .0, .84 + j * .10), dk, .004)
     box_((.35, -.05, 1.25), (1.35, .0, 1.95), bl, .02); [box_((.42 + i * .30, -.056, 1.34), (.62 + i * .30, -.05, 1.38 + .13 * ((i * 7) % 4)), am if i % 2 else li, 0) for i in range(3)]
     box_((-w / 2, -1.55, 4.68), (w / 2, .14, 4.92), wt, .04); box_((-w / 2, -1.52, 4.62), (w / 2, -1.38, 4.68), li, 0); [cyl((x, -1.42, 4.92), (x, -1.42, 5.95), .022, dk, seg=10) for x in np.linspace(-w / 2 + .1, w / 2 - .1, 7)]; [cyl((-w / 2, -1.42, z), (w / 2, -1.42, z), .026 if z > 5.8 else .014, dk, seg=10) for z in (5.25, 5.6, 5.95)]
-    box_((-w / 2 + .5, .02, 5.2), (w / 2 - .5, .15, 7.6), bl, .05); [box_((x - .04, -.03, 5.2), (x + .04, .12, 7.6), dk, .01) for x in (-w / 6, w / 6)]; box_((-w / 2 + .5, -.03, 6.4), (w / 2 - .5, .12, 6.47), dk, .01)
+    [box_((x - .04, -.03, 5.2), (x + .04, .12, 7.6), dk, .01) for x in (-w / 6, w / 6)]; box_((-w / 2 + .5, -.03, 6.4), (w / 2 - .5, .12, 6.47), dk, .01)
     for z, r in ((8.05, .11), (8.35, .07), (8.55, .05)): cyl((-w / 2, -.12, z), (w / 2, -.12, z), r, dk if r < .1 else wt, seg=16)
     for x in (-w / 4, w / 4): box_((x - .06, -.26, 7.9), (x + .06, .1, 8.7), dk, .01)
 def dome(R=20., n=24, H=9., top=15.5, hole=4.2):   # ribs and panels up to the great lamp
@@ -59,8 +59,9 @@ def hall(broken=False):
     R = 20.; mesh("floor", [(R * 1.1 * math.cos(a), R * 1.1 * math.sin(a), 0) for a in np.linspace(0, TAU, 96, endpoint=False)], F=[list(range(96))], mat=m_floor(), smooth=False)
     ringcopies(kitbash(wallpart, "wallpart"), 24, R); ringcopies(kitbash(dome, "domepart"), 24, 0.); podium()
     for i in (3, 9, 15, 21): a = TAU * i / 24; me = shape("doorbig", lambda: door_panel(4.3, 4.4)); copy(me, ((R - .42) * math.sin(a), (R - .42) * math.cos(a), 0), -math.degrees(a), name="wall")
+    import hall2; hall2.fill()
 def halllight(p, t):   # changes from picture to picture
-    on = p.get("lamp", 1.); w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); n.end(n("Background", Color=(.62, .74, 1, 1), Strength=.02 + .02 * on)); greatlamp(on)
+    on = p.get("lamp", 1.); import hall2; hall2.power(.50 + .75 * min(1., on)); w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; n = N("", w); n.end(n("Background", Color=(.62, .74, 1, 1), Strength=.02 + .02 * on)); greatlamp(on)
     if on > .02:
         area("great", (0, 0, 13.5), (0, 0, 0), 5.0, (.84, .92, 1.), 2100 * on, spread=math.radians(62)); p.get("noshaft") or shaft((0, 0, 13.6), 3.6, 5.2, 13.4, (.72, .85, 1.), .17 * on)
         for a in np.arange(0, TAU, TAU / 6): area("rim", (15 * math.cos(a), 15 * math.sin(a), 8.6), (0, 0, 0), 3., (.40, .62, 1.), 70 * on)

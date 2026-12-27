@@ -24,7 +24,7 @@ def clocks(t):
 def build(d):   # a new place
     p = d["post"]; pl = p["place"]; P_ = PLACES[pl]; key = (pl, json.dumps(p.get("v"))) if not P_.get("shot") else (pl, d["shot"])
     if key == NOW["key"]: return
-    wipe(set()); [pp.show(P, False) for P in pp.ALL.values()]; NOW["key"] = key; sc.view_settings.look = "AgX - " + P_.get("look", "Medium High Contrast"); P_["make"](d); [pp.show(P, False) for P in pp.ALL.values()]; bpy.context.view_layer.update(); NOW["keep"] = set(bpy.data.objects)
+    NOW["key"] = None; wipe(set()); [pp.show(P, False) for P in pp.ALL.values()]; sc.view_settings.look = "AgX - " + P_.get("look", "Medium High Contrast"); P_["make"](d); [pp.show(P, False) for P in pp.ALL.values()]; bpy.context.view_layer.update(); NOW["keep"] = set(bpy.data.objects); NOW["key"] = key   # only now: a set that broke half way is built again, never used
 def land_(P, y):   # the lowest point of the body touches the ground, also when somebody kneels
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); lo = 1e9
     for o in P["all"]:

@@ -20,7 +20,8 @@ for i in range(round(END * FPS)): p = next((s[2] for s in LIST if s[0] <= tm(i) 
 for p, L in by.items(): WORK += [(f"{p}{k // BIG}", L[k:k + BIG]) for k in range(0, len(L), BIG)]
 for v, keep in (("HIC_ONLY", True), ("HIC_SKIP", False)):   # e.g. HIC_ONLY=lstreet,lcity for one worker and HIC_SKIP=lstreet,lcity for the other: the big places never load twice
     if os.environ.get(v): WORK = [w for w in WORK if (w[0].rstrip("0123456789") in os.environ[v].split(",")) == keep]
-todo = lambda L: [i for i in L if lo <= tm(i) < hi and not has(i)]; t0 = time.time(); done = bad = 0; nxt = {}
+PICK = {round(float(x) * FPS) for x in os.environ["HIC_PICK"].split(",")} if os.environ.get("HIC_PICK") else None   # only these seconds, to look at single pictures
+todo = lambda L: [i for i in L if lo <= tm(i) < hi and not has(i) and (PICK is None or i in PICK)]; t0 = time.time(); done = bad = 0; nxt = {}
 def lock_(k): return f"{OUT}/{k}.lock"
 def take(k):
     f = lock_(k)
