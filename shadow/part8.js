@@ -4,7 +4,7 @@ import { KP } from "./part6.js";
 const NECK = (P, ry, u = 0) => off(P, ry, .31, 1.49 + .05 * u, -.02), O = V(0, 0, 0), B = Math.PI, INN = { eyebrows_left_inner_up: .5, eyebrows_right_inner_up: .5 };
 const KNEE = pose({ pelvis: V(0, .46, 0), lean: .10, feet: [foot(-.13, .18, -.2), foot(.13, -.36, .2)] }), JACK = (P, ry) => off(P, ry, .10, 1.13, .20);
 const N = (t, o = {}) => sp("desert", t, { tod: "night", front: 1e4, amb: .25, ...o }), DAY = (t, o = {}) => sp("desert", t, { tod: "noon", noshadow: 1, ...o }), M = (t, o = {}) => sp("desert", t, { tod: "morn", ...o });
-const SITB = pose({ pelvis: V(0, .16, 0), lean: -.06, feet: [foot(-.16, .56, -.1), foot(.16, .60, .1)] });
+const BACKH = { at: V(-.32, .07, -.26), pole: V(-1, .3, -.8), dir: V(-.2, -1, -.3), palm: V(0, 0, 1), curl: .1 }, SITB = pose({ pelvis: V(0, .16, 0), lean: -.06, feet: [foot(-.16, .56, -.1), foot(.16, .60, .1)], r: BACKH, l: mir(BACKH) });
 export const PART8 = [
   sh(385.0, 387.25, 34, (c, t, u) => { const s = sp("desert", t, { tod: "eve", sunh: lerp(1.6, -2.4, ease(t, 385.0, 387.2)), front: 1e4, f: 0 }); man(s, t, { at: V(-.5, 0, 0), ry: 0, face: SAD, wind: .8 }); who(s, "vega", .55, .1, 4, "stand", 0, {}, 0); go(c, u, V(.3, 1.2, -6.4), V(0, 1.9, 6), V(.2, 1.1, -5.6), V(0, 1.9, 6)); return s; }),
   sh(387.25, 391.05, 38, (c, t, u) => { const s = sp("space", t, { f: 0, front: lerp(1.15, -1.15, seg(t, 387.8, 390.8, "io")), sunaz: lerp(1.9, 2.75, ease(t, 387.25, 389.4)) }); go(c, u, V(0, 34, 168), V(0, 4, 0), V(-14, 30, 150), V(0, 4, 0)); return s; }),

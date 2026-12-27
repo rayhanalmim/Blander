@@ -50,25 +50,7 @@ def tower3(at):
     box_((x - 2.2, y - 2.2, z + 9), (x + 2.2, y + 2.2, z + 9.2), dk, .02); box_((x - 1.7, y - 1.7, z + 9.2), (x + 1.7, y + 1.7, z + 10.2), st_, .03); box_((x - 1.6, y - 1.6, z + 10.2), (x + 1.6, y + 1.6, z + 11.3), gl, .02); box_((x - 2.1, y - 2.1, z + 11.3), (x + 2.1, y + 2.1, z + 11.6), dk, .04)
 def bunker():   # the way out: a concrete mouth in a hill of sand
     co = pbr("white_rough_plaster", .25, "#a08f7c", .7, .9, (.6, .95), .6, .02); dk = plain_("#07080a", .9); st_ = m_metal("#6f7680", .4); X, Y = 15., -27.; box_((X - 7.4, Y - 9, -1), (X - 4.2, Y + 3, 8.2), co, .1); box_((X + 4.2, Y - 9, -1), (X + 7.4, Y + 3, 8.2), co, .1); box_((X - 7.4, Y - 9, 5.8), (X + 7.4, Y + 3.4, 9.2), co, .1); box_((X - 4.2, Y - 8, -.2), (X + 4.2, Y - 7.8, 6), dk, 0); box_((X - 4.2, Y - 8, -.3), (X + 4.2, Y + 9, .06), co, .02); board((X, Y + 3.42, 7.5), 2.5, 2.5, m_sign("#2a211a", 0., .7), (-1, 0, 0)); [box_((X + s * 4.2 - .15, Y + .5, 0), (X + s * 4.2 + .15, Y + 1.1, 5.8), st_, .02) for s in (-1, 1)]
-def m_win(seed, col):   # a tower wall: many windows, some with light
-    def f():
-        n = N("win"); p = n.obj(); x, y, z = n.xyz(p); u = n.math("MULTIPLY", n.math("ADD", x, y), 1 / 3.2); v = n.math("MULTIPLY", z, 1 / 3.6); wy = n.xyz(n.pos())[1]; c_ = n("CombineXYZ", X=n.math("FLOOR", u), Y=n.math("FLOOR", v), Z=seed * 7.3 + .5).outputs[0]; loc = n("VectorMath", {"operation": "ADD"}, i0=c_, i1=n("ObjectInfo").outputs["Location"]).outputs[0]; r = n("TexWhiteNoise", {"noise_dimensions": "3D"}, Vector=loc).outputs[0]
-        ins = n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", u), .5)), .38, .34), n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", v), .5)), .34, .30)); up_ = n.rng(n.xyz(n("NewGeometry").outputs["Normal"])[2], .5, .4); ins = n.math("MULTIPLY", ins, up_); vl = n("Value"); vl.outputs[0].default_value = -1e4; FRONT.append(vl); k = n("Value"); k.outputs[0].default_value = 1.; LAMP.append(k); on = n.math("MULTIPLY", n.math("MULTIPLY", n.math("GREATER_THAN", wy, vl.outputs[0]), n.math("GREATER_THAN", r, .36)), k.outputs[0]); warm = n.mix(n("TexWhiteNoise", {"noise_dimensions": "3D"}, Vector=n.scale(loc, 1.7)).outputs[0], (1., .52, .18, 1), (1., .88, .62, 1)); return n.end(n("BsdfPrincipled", Base_Color=n.mix(ins, lin(col), lin("#0c151f")), Roughness=n.rng(ins, 0., 1., .7, .12), Emission_Color=warm, Emission_Strength=n.math("MULTIPLY", n.math("MULTIPLY", on, ins), 2.6)))
-    return once(("win", seed, col), f)
-LAMP = []
-def tower4(i):
-    rg = np.random.default_rng(40 + i); w, d = rg.uniform(18, 32), rg.uniform(18, 30); h = (28, 40, 55, 70, 90, 120, 155, 48, 34, 82)[i]; m = m_win(i, ("#8a7f78", "#5d6b7c", "#a78f78", "#70675f", "#4e5b6a")[i % 5]); z = -4.
-    for j in range(1 + (h > 50) + (h > 85)): q = h * (1., .62, .38)[0] * (.62 if h > 50 and j == 0 else .28 if j else 1.); box_((-w / 2, -d / 2, z), (w / 2, d / 2, z + q), m, 0); z += q; w *= .76; d *= .76
-    st_ = m_metal("#6f7680", .4); box_((-w * .3, -d * .3, z), (w * .3, d * .3, z + 3), st_, 0); h > 85 and cyl((0, 0, z), (0, 0, z + h * .22), .7, st_, .1, 8)
-def city():
-    rg = np.random.default_rng(21); r0 = float(road(720))
-    for ix in range(-7, 8):
-        for iy in range(8):
-            x = r0 + ix * 44 + (12 if ix >= 0 else -12); y = 640 + iy * 44; q = math.hypot(ix / 5.5, (iy - 3.5) / 4.)
-            if q > 1.15 or rg.random() < .10: continue
-            i = int(np.clip((1 - q) * 7 + rg.uniform(-1.2, 1.6), 0, 6)); i = (0, 8, 7, 2, 3, 9, 4, 5, 6)[min(8, i + (rg.random() < .15))]; copy(shape(f"ctower{i}", (lambda a: lambda: tower4(a))(i)), (x + rg.uniform(-5, 5), y + rg.uniform(-5, 5), float(gz(x, y))), 90 * rg.integers(0, 4), 1., name="ctower")
-    def f(): n = N("glowg"); p = n.pos(); x, y, _ = n.xyz(p); a = n("TexNoise", Vector=n.scale(p, .10), Scale=1., Detail=4.).outputs[0]; r = n.math("SQRT", n.math("ADD", n.math("POWER", n.math("ABSOLUTE", n.math("DIVIDE", n.math("SUBTRACT", x, r0), 330.)), 2.), n.math("POWER", n.math("ABSOLUTE", n.math("DIVIDE", n.math("SUBTRACT", y, 795.), 190.)), 2.))); vl = n("Value"); vl.outputs[0].default_value = -1e4; FRONT.append(vl); k = n("Value"); k.outputs[0].default_value = 1.; LAMP.append(k); return n.end(n("MixShader", i0=n.math("MULTIPLY", n.rng(r, 1., .55), n.rng(a, .35, .7, .25, .9)), i1=n("BsdfTransparent"), i2=n("Emission", Color=(1., .50, .18, 1), Strength=n.math("MULTIPLY", n.math("MULTIPLY", n.math("GREATER_THAN", y, vl.outputs[0]), k.outputs[0]), .9))))
-    q = np.linspace(-1, 1, 12); X, Y = np.meshgrid(r0 + q * 340, 795 + q * 200); i0 = (np.arange(11)[:, None] * 12 + np.arange(11)[None]).ravel(); mesh("glowg", np.stack([X, Y, gz(X, Y) + 1.2], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + 13, i0 + 12], 1), mat=once("glowg", f), smooth=False)
+LAMP = []   # the electric light of the city: 1 is on
 def cactus(i):
     rg = np.random.default_rng(60 + i); m = once("cact", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n("TexNoise", Vector=n.obj(), Scale=3., Detail=5.).outputs[0], lin("#3f6b3a"), lin("#7d9450")), Roughness=.7)))(N("cact"))); h = rg.uniform(2.6, 4.4); r = .20
     def rib(pts, r):   # a trunk with ribs
@@ -79,7 +61,7 @@ def cactus(i):
     rib([((0, 0, -.3), .9), ((0, 0, h * .4), 1.), ((0, 0, h * .8), 1.), ((0, 0, h * .95), .8), ((0, 0, h), .05)], r)
     for s in ((-1, 1) if i % 2 else (1,)): z = h * rg.uniform(.35, .55); ball("elb", (s * .55, 0, z + .02), .15, m, 20); cyl((s * .1, 0, z), (s * .55, 0, z + .02), .13, m, seg=16); rib([((s * .55, 0, z), .75), ((s * .57, 0, z + .7), .8), ((s * .57, 0, z + 1.1), .7), ((s * .57, 0, z + 1.2), .05)], .19)
 def make(d):
-    land(); copy(shape("droad", roadstrip), (0, 0, 0)); copy(shape("dpoles", polesline), (0, 0, 0)); copy(shape("dfence", fence), (0, 0, 0)); bunker(); city(); rg = np.random.default_rng(33)
+    land(); copy(shape("droad", roadstrip), (0, 0, 0)); copy(shape("dpoles", polesline), (0, 0, 0)); copy(shape("dfence", fence), (0, 0, 0)); bunker(); import city3; city3.city(); rg = np.random.default_rng(33)
     for i in range(130):
         r = 9 + 230 * rg.random() ** 1.6; a = rg.uniform(0, TAU); x, y = r * math.sin(a), r * math.cos(a)
         if abs(x - float(road(y))) < 7 or (abs(x) < 4 and y > -6) or (abs(x - 15) < 12 and y < -10): continue

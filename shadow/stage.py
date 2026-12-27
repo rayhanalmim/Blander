@@ -9,6 +9,7 @@ pp.CAST.update({
     "guard2": dict(G_, gender=0, age=.5, muscle=.6, weight=.42, height=.55, clothes=SUIT, paint={"worksuit": (.60, .75, .42), "jupiter7": (.58, .35, .80), "helmet": (None, 0., 1.5)}, head=1.22),
     "vega": dict(FEM, age=.66, muscle=.5, weight=.42, height=.60, skin="middleage_caucasian_female", hair="toigo_curled_under_bob", eyes=.30, clothes=["male_elegantsuit01", "shoes03"], paint={"elegantsuit": (.60, .9, .62), "under_bob": (None, 0., 2.0)}, mood={"mouth-corner-puller": .1}),
     "girl": dict(FEM, age=.19, muscle=.4, weight=.45, height=.40, skin="young_caucasian_female", hair="braid01", eyes=.42, clothes=["toigo_camisole_dress_with_full_skirt", "toigo_ballet_flats"], paint={"camisole": (.03, 1.8, 1.7), "braid": (.05, 1.3, 1.6)}),
+    "desk1": dict(G_, gender=1, age=.5, muscle=.5, weight=.5, height=.55, hair="short04", clothes=["male_elegantsuit01", "shoes03"], paint={"elegantsuit": (.60, .5, .8)}), "desk2": dict(FEM, age=.5, muscle=.4, weight=.45, height=.52, skin="young_caucasian_female", hair="toigo_curled_under_bob", clothes=["male_elegantsuit01", "shoes03"], paint={"elegantsuit": (.60, .3, 1.1), "bob": (.06, 1.2, .5)}),
     "mother": dict(FEM, age=.55, muscle=.4, weight=.45, height=.50, skin="young_caucasian_female2", hair="long01", clothes=ROBE, paint={"kimono": (.52, 1.6, 1.76)}),
     "man1": dict(G_, gender=1, age=.5, muscle=.5, weight=.45, height=.55, clothes=ROBE, paint={"kimono": (.62, 1.7, 1.6)}), "man2": dict(G_, gender=1, age=.6, muscle=.5, weight=.6, height=.5, clothes=ROBE, paint={"kimono": (.08, 1.6, 2.4)}, hair="short04"),
     "wom1": dict(FEM, age=.5, muscle=.4, weight=.45, height=.5, skin="young_caucasian_female", hair="toigo_curled_under_bob", clothes=ROBE, paint={"kimono": (.93, 1.5, 2.56), "bob": (.06, 1.2, .5)}), "wom2": dict(FEM, age=.5, muscle=.4, weight=.42, height=.55, skin="young_caucasian_female2", hair="rehmanpolanski_hair_bun_brown", clothes=ROBE, paint={"kimono": (.45, 1.5, 1.92)}),
@@ -159,11 +160,18 @@ def tiny(at, face, k=1., r=.062, lid=1., mouth="o", sad=0., t=0., lamp=True, asl
     if q: [cyl(q[i], q[i + 1], r * .035, bl_, seg=8) for i in range(8)]
     hidden(cards("tinyglow", blob(2.6), [(at - f * r * .2, X * r * 5.5, Y * r * 5.5, (1., .48, .12))], .55 * k * shine))
     if lamp: l = bpy.data.lights.new("tinylamp", "POINT"); l.energy = 14 * k * shine * (.93 + .07 * wv); l.color = (1, .56, .22); l.shadow_soft_size = r; o = bpy.data.objects.new("tinylamp", l); bpy.context.scene.collection.objects.link(o); o.location = at; return o
+def glowtube(q, r, col, k=1.1):   # soft light around a line: one tube, bright in its middle, nothing at its edge
+    P = np.array([tuple(p) for p in q], float); m = 14
+    if len(P) < 3: return
+    T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; A = np.cross(T, (.13, .21, .97)); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]; B = np.cross(T, A); w = r * np.minimum(1, np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) / 6 + .02)[:, None, None]
+    c = np.linspace(0, TAU, m, endpoint=False); Q = P[:, None] + w * (A[:, None] * np.cos(c)[None, :, None] + B[:, None] * np.sin(c)[None, :, None])
+    mt = once("glowtube" + col, lambda: (lambda n: n.end(n("AddShader", i0=n("BsdfTransparent"), i1=n("Emission", Color=lin(col), Strength=n.math("MULTIPLY", n.math("MULTIPLY", n.math("POWER", n.math("SUBTRACT", 1., n("LayerWeight", Blend=.5).outputs["Facing"]), 3.), n.math("SUBTRACT", 1., n("NewGeometry").outputs["Backfacing"])), k)))))(N("glowtube" + col)))
+    hidden(mesh("glowtube", Q.reshape(-1, 3), F=[(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(len(P) - 1) for i in range(m)], mat=mt, smooth=True))
 def thread(pts, k, r=.006, t=0., name="thread", glow_=None):   # the thin black line that nobody talks about. pts: way, k: how much of it is there
     pts = [Vector(p) for p in pts]; L = [0.]; [L.append(L[-1] + (b - a).length) for a, b in zip(pts, pts[1:])]; n = max(12, int(L[-1] / .02)); q = []
     for s in np.linspace(0, L[-1] * k, max(4, int(n * k))): i = min(len(L) - 2, max(0, int(np.searchsorted(L, s)) - 1)); a = (s - L[i]) / max(1e-6, L[i + 1] - L[i]); p = pts[i].lerp(pts[i + 1], a); w = min(1, s * 6) * r * 1.6; q.append(p + Vector((math.sin(s * 31 + t * 5) * w, math.cos(s * 27 + t * 4) * w, math.sin(s * 23 - t * 6) * w * .5)))
     if len(q) < 4: return
-    S = np.array([[tuple(p) for p in q]]); glow_ and hidden(cards("thglow", blob(1.6), [(p, Vector((r * 9, 0, 0)), Vector((0, r * 9, r * 5)), tuple(lin(glow_)[:3])) for p in q[::3]], .35)); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink")))); return c
+    S = np.array([[tuple(p) for p in q]]); glow_ and glowtube(q[::4], r * 6.5, glow_); c = curves(name, S, np.full(S.shape[:2], r), once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink")))); return c
 def tricrown(h=1., r=.5, band=.30, seg=192, tilt=.10, thick=.10):   # the crown with three empty points: a ring with three long horns. Seen from above its points make a triangle
     P = []; F = []; a = np.linspace(0, TAU, seg, endpoint=False) + math.pi / 2; d = np.abs((a - math.pi / 2 + TAU / 6) % (TAU / 3) - TAU / 6) / (TAU / 6); top = band + (1 - band) * np.clip(1 - d * 1.15, 0, 1) ** 1.9
     for z_, o_ in ((0, 0), (1, 0), (1, 1), (0, 1)):

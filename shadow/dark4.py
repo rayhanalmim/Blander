@@ -51,7 +51,7 @@ def vega_make(d):   # her control room: a wall of screens behind her, people at 
     rg = np.random.default_rng(12); dk = m_metal("#2a333f", .45); lt = m_metal("#5a6675", .4); box_((-8, 5.0, 0), (8, 5.4, 6), dk, 0); box_((-8, -4, -.2), (8, 5, 0), dk, 0); M = [(lambda k: (lambda n: n.end(n("Emission", Color=n("TexImage", {"image": scr_im(k)}, Vector=n("TexCoord").outputs["UV"]).outputs[0], Strength=2.0)))(N(f"scr{k}")))(k) for k in range(8)]
     for j in range(3):
         for i in range(8): x = -5.6 + i * 1.6; z = 1.0 + j * 1.08; board((x, 4.90, z), 1.46, .94, M[(i * 3 + j * 5) % 8]); [box_((x - .76, 4.86, z + e * .50 - .025), (x + .76, 4.98, z + e * .50 + .025), lt, 0) for e in (-1, 1)]; box_((x - .80, 4.84, z - .52), (x - .74, 4.98, z + .52), lt, 0)
-    for i, x in enumerate((-3.2, -1.5, 1.7, 3.4)): box_((x - .75, 2.9, .72), (x + .75, 3.6, .78), lt, .01); board((x, 3.35, 1.10), .62, .40, M[(i * 3 + 1) % 8], (-1, 0, 0)); copy(press(("man1", "wom1", "man2", "wom2")[i], "stand", 0.)[0], (x + .1, 4.1, -.22), 0)
+    for i, x in enumerate((-3.2, -1.5, 1.7, 3.4)): box_((x - .75, 2.9, .72), (x + .75, 3.6, .78), lt, .01); board((x, 3.35, 1.10), .62, .40, M[(i * 3 + 1) % 8], (-1, 0, 0)); copy(press(("desk1", "desk2", "desk1", "desk2")[i], "stand", 0.)[0], (x + .1, 4.1, -.22), 0)
     for x in (-5.2, 5.2, 0): cyl((x, 4.7, 4.5), (x, 4.7, 4.75), .16, m_glow("#ff2a1a", 2.6), seg=20)
     for x in (-4.4, 4.4): box_((x - .25, 1.6, 0), (x + .25, 2.1, 5.8), dk, .04); box_((x - .28, 1.55, 1.2), (x - .22, 1.6, 4.8), m_glow("#59c8ff", 1.6), 0)
 def vega_move(p, t, d, C, hd):
@@ -116,9 +116,22 @@ def kinghall():   # the hall around the mountain: giant columns, dark arches, st
         for j in range(m + 1): u = j / m * 2 - 1; z = 62 + 26 * (1 - abs(u) ** 1.7); P += [(u * 17, 0, z), (u * 17, 0, 98), (u * 17, 5, z), (u * 17, 5, 98)]
         for j in range(m): a, b = j * 4, j * 4 + 4; F += [(a, b, b + 1, a + 1), (a, a + 2, b + 2, b)]
         mesh("arch", P, F=F, mat=st_, smooth=False)
-    def king_():   # a sitting king of stone, very simple and very big
-        box_((-9, -7, -6), (9, 9, 14), st_, 1.); box_((-7, 2, 14), (7, 9, 46), st_, 1.5); spin((0, 0, 14), [(7.5, 0), (7.8, 9), (8.4, 18), (6.5, 23), (2.6, 25)], st_, 24); ball("kh", (0, -.5, 44), 5.2, st_, 32); [cyl((s * 7.5, 0, 34), (s * 9, -5, 22), 2.6, st_, 2.2, 14) or cyl((s * 9, -5, 22), (s * 6, -11, 20), 2.2, st_, 1.8, 14) or cyl((s * 4, -2, 14), (s * 4.5, -12, 13), 3.4, st_, 3., 14) or cyl((s * 4.5, -12, 14), (s * 4.5, -12.5, -6), 3., st_, 2.6, 14) for s in (-1, 1)]; spin((0, -.5, 47), [(4.6, 0), (5.0, 3), (4.4, 3), (4.2, 0)], gd, 5)
-    for i in range(n): a = TAU * i / n; copy(shape("kcol", col), (R * math.sin(a), R * math.cos(a), 0)); b = a + TAU / n / 2; copy(shape("karch", arch), (R * math.sin(b), R * math.cos(b), 0), -math.degrees(b), 1.2); copy(shape("kking", king_), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 0), -math.degrees(b)); i % 2 and area("kl", (R * .92 * math.sin(b), R * .92 * math.cos(b), 2), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 40), 8., ((1., .52, .20), (.45, .40, 1.))[i // 2 % 2], 26000)
+    dk = plain_("#08070c", .9); gl = once("kinggl", lambda: (lambda q: q.end(q("Emission", Color=(1., .55, .18, 1), Strength=5.)))(N("kinggl")))
+    def cloak():   # a long cloak with real folds
+        m = 96; q = 14; P = []; F = []
+        for j in range(q):
+            u = j / (q - 1); z = 41 - 45 * u; r = 5.6 + 6.6 * u ** .7
+            for i in range(m): a = TAU * i / m; w = 1 + (.03 + .10 * u) * math.sin(a * 13 + 1.5 * math.sin(a * 3)); P.append((r * w * 1.12 * math.cos(a), r * w * .86 * math.sin(a) + 2, z))
+        for j in range(q - 1): F += [(j * m + i, (j + 1) * m + i, (j + 1) * m + (i + 1) % m, j * m + (i + 1) % m) for i in range(m)]
+        mesh("cloak", P, F=F, mat=st_, smooth=True)
+    def king_():   # a king of stone with a crown, a beard and a sword that is taller than a house
+        cloak(); box_((-10, -13, -6), (10, 13, -1), st_, .6); box_((-9, 9, -4), (9, 12, 58), st_, 1.); spin((0, 1, 36), [(9.6, 0), (9.2, 3), (6.5, 6.5), (3.2, 9)], st_, 32)
+        spin((0, 0, 44), [(2.6, 0), (4.3, 2.5), (4.7, 6), (4.4, 9.5), (4.2, 11)], st_, 32); box_((-4.2, -5.2, 51.2), (4.2, -3.4, 52.6), st_, .4); box_((-.8, -6.3, 47.6), (.8, -4., 51.6), st_, .4)
+        for s in (-1, 1): bead((s * 2., -4.35, 50.3), .95, dk); bead((s * 2., -5.05, 50.2), .30, gl); cyl((s * 8.6, 0, 40), (s * 10.5, -5, 27), 3., st_, 2.5, 18); cyl((s * 10.5, -5, 27), (s * 1.6, -12.5, 25.5), 2.5, st_, 1.9, 18); bead((s * 1.4, -12.8, 25.4), 2.3, st_)
+        for k in range(5): x = (k - 2) * 1.35; cyl((x, -3.9, 47.2), (x * .55, -6.6, 37 + abs(k - 2) * 2.2), 1.15, st_, .25, 10)
+        spin((0, 0, 53.4), [(4.5, 0), (4.9, .5), (4.6, 1.2), (4.9, 3.0), (4.6, 3.0), (4.2, 0)], gd, 32); [cyl((4.7 * math.sin(TAU * k / 7), -4.7 * math.cos(TAU * k / 7), 56), (5.6 * math.sin(TAU * k / 7), -5.6 * math.cos(TAU * k / 7), 61.5), 1.35, gd, .08, 8) for k in range(7)]
+        box_((-1.5, -13.5, -4), (1.5, -12.6, 23), gd, .3); box_((-6, -14, 21.8), (6, -12.2, 23.6), gd, .4); bead((0, -13, 30), 1.5, gd)
+    for i in range(n): a = TAU * i / n; copy(shape("kcol", col), (R * math.sin(a), R * math.cos(a), 0)); b = a + TAU / n / 2; copy(shape("karch", arch), (R * math.sin(b), R * math.cos(b), 0), -math.degrees(b), 1.2); copy(shape("kking", king_), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 0), -math.degrees(b)); area("kl", (R * .80 * math.sin(b), R * .80 * math.cos(b), 6), (R * 1.16 * math.sin(b), R * 1.16 * math.cos(b), 42), 7., ((1., .52, .20), (.45, .42, 1.))[i % 2], (150000, 100000)[i % 2])
     spin((0, 0, -7), [(0, 0), (135, 0), (135, 110)], st_, 48)
 def nameword(t, k, at):   # one word made of black smoke. Nobody can read it
     rg = np.random.default_rng(2); ink = once("ink", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.001, .001, .003, 1), Roughness=.62, Coat_Weight=.04)))(N("ink"))); S = []; a = Vector(at)
