@@ -36,8 +36,23 @@ Not found: comments or reviews about the big "what if" videos; how people like t
 
 Sources: https://sportskeeda.com/anime/what-walls-attack-titan , https://en.wikipedia.org/wiki/Laomedon , https://en.wikipedia.org/wiki/Cassandra , https://www.gutenberg.org/ebooks/829 , https://www.webtoons.com/en/canvas/medusa-perseus/list?title_no=621829 , https://tvtropes.org/pmwiki/pmwiki.php/Main/GentleGiant , https://www.creatorhandbook.net/kurzgesagt-says-youtube-mistook-its-animation-for-ai-slop/
 
+## Third round (27 December 2026): test the script against data
+| Found | Change in version 2 |
+|---|---|
+| YouTube Help: "intro" = how many people still watch after 30 seconds. Good when the start matches title and cover | Giant + Troy + horse are in the first 15 seconds. Cover = the same picture |
+| Berger and Milkman, about 7,000 New York Times articles: more awe = 30% better odds to be shared a lot, anger 34%, anxiety 21%, sadness 16% LESS likely. Articles sent by e-mail, not videos: a hint, no proof | Sad part is short. The unfair king makes people angry ("After the next one", "He did not cost me one coin"). Biggest picture = seven mountains stand up |
+| South Park writers: scenes joined by "but" or "therefore", never "and then" | Every job has a result later: tower falls, flour becomes the costume, captain knows the secret. Children climb the tower to say good morning, therefore they are in it |
+| Hitchcock: a bomb that people know about is better than a surprise | Cassandra tells the secrets early, we wait for the others to understand |
+| The Iron Giant: the sacrifice works because its words were prepared before | "in the way", "good morning", "still here", staring contest |
+| Our own test: a thousand mirrors against "second look takes it back" made no sense | New rule, see below. The white fingertip is now a clue that everybody can see |
+| The Odyssey film: about half of the audience was 18 to 34; EPIC The Musical: billions of streams | Greek stories work for young people, not only for school |
+| Medusa inside the Trojan Horse: nothing found | Our own idea, as far as we can see |
+| YouTube "made for kids": such videos have no comments. Cartoon characters are one of many signs; "animated content that appeals to everyone" is general audience | Upload as "not made for kids". No nursery look, no kids words in title or tags |
+
+Sources: https://support.google.com/youtube/answer/9314415 , https://support.google.com/youtube/answer/9528076 , https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf , https://nofilmschool.com/2015/04/tony-zhou-storytelling-video-essay-f-fake-therefore-but-and-then , https://nofilmschool.com/alfred-hitchcock-and-francois-truffaut-explain-surprise-vs-suspense , https://www.manilatimes.net/2026/07/20/entertainment-lifestyle/nolans-the-odyssey-storms-the-box-office-with-a-2641-million-global-debut/2387290 , https://www.broadwayworld.com/article/What-to-Know-About-EPIC-If-You-Havent-Followed-the-Viral-Musicals-Creation-on-TikTok-for-Years-20260508
+
 ## The magic rule (only one)
-One look from Medusa makes stone. The next look takes it back. Nobody knows it, because she always ran away after the first one. A man turns to stone at once, a giant only a fingertip.
+The first look from Medusa makes stone. The second look takes it back, for good. Nobody knows it, because she always ran away. A man is stone after one blink. A giant loses one fingertip in a blink, everything in a long look.
 
 ## Script
-`troy/story.txt` (v1), easy version `troy/story-to-read.md`, prompt for the review `docs/story-5-review-prompt.txt`.
+`troy/story.txt` (version 2), easy version `troy/story-to-read.md`, prompt for the review `docs/story-5-review-prompt.txt`.

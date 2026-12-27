@@ -2,8 +2,8 @@
 import re, json, sys, pathlib
 R = pathlib.Path(__file__).parent
 q = [l for l in json.load(open(R.parent / 'shadow/lines.json'))['lines'] if l['who'] != 'FX']; rate = sum(len(l['text']) for l in q) / sum(l['end'] - l['start'] for l in q)
-WHO = dict(N='NARRATOR', W='WEXBY', M='MEDUSA', L='SNAKE LEFT', R='SNAKE RIGHT', K='KEVIN', G='GENERAL', C='CASSANDRA', A='KING', S='GREEK CAPTAIN', U='VERY DEEP VOICE')
-FX = dict(fingers='Two giant white fingers come down from the sky and pick up the horse.', shake='Rattle, rattle.', sneeze='ACHOO!', splash='SPLASH.', gust='A gust of wind.', stone='A quiet crack.', bigsneeze='AAACHOOO!', mirrors='Light flashes everywhere.', crack='CRACK.', catch='A deep rumble, and then silence.', shieldfall='A shield falls on the stones.', tie='The end of the tie moves.', lastsneeze='...CHOOO!', mountains='The ground shakes. The mountains stand up.', sea='The sea at night.', shipshake='Two fingers, as big as towers, lift the ship. And shake it.')
+WHO = dict(N='NARRATOR', W='WEXBY', M='MEDUSA', L='SNAKE LEFT', R='SNAKE RIGHT', K='KEVIN', G='GENERAL', C='CASSANDRA', A='KING', S='GREEK CAPTAIN', D='CHILD', U='VERY DEEP VOICE')
+FX = dict(fingers='Two giant white fingers come down from the sky and pick up the horse.', shake='Rattle, rattle.', sneeze='ACHOO!', blow='WHOOOSH!', gust='A gust of wind.', stone='A quiet crack.', bigsneeze='AAACHOOO!', mirrors='Light flashes everywhere.', crack='CRACK.', catch='A deep rumble. Stone on stone. Then silence.', shieldfall='A shield falls on the stones.', tie='The end of the tie moves.', lastsneeze='...CHOOO!', mountains='The ground shakes. The mountains stand up.', sea='The sea at night.', shipshake='Two fingers, as big as towers, lift the ship. And shake it.')
 T = 'What If You Woke Up as a Giant in Troy?'
 t = w = c = 0; part = 0; o = [f'# {T}', '', 'Lines without a name are the narrator. Text in brackets is what we see or hear.']; z = []; ch = {}
 for x in (R / 'story.txt').read_text().splitlines():
