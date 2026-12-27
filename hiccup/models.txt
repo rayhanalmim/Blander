@@ -28,8 +28,11 @@ pot_enamel_01
 potted_plant_01
 potted_plant_02
 potted_plant_04
+rock_07
 round_wooden_table_02
+shrub_02
 shrub_03
+shrub_04
 standing_chalkboard_01
 strawberry_chocolate_cake
 vintage_cabinet_01
@@ -37,5 +40,7 @@ vintage_telephone_wall_clock
 wicker_basket_01
 wine_barrel_01
 wine_bottles_01
+wooden_barrels_01
 wooden_bucket_01
 wooden_crate_01
+wooden_stool_01

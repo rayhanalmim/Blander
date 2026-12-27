@@ -5,7 +5,7 @@ How to make the full film on the computer with the graphics card. Written for th
 ## Once
 1. Python 3.13: `pip install bpy==5.3.1 pillow scipy numpy` (the same Python as for film 1 or 2 is fine).
 2. In the repo: `npm install` and `npx playwright install chromium` (the browser that poses the hero; already there if film 1 or 2 was made here), and `ffmpeg` must work in the terminal.
-3. The models, clothes and hair are the same folder as for film 2 (`python hiccup/setup.py C:/film2`, about 4 GB, all CC0). If film 2 was made here, there is nothing to load.
+3. The models, clothes and hair are the same folder as for film 2 (`python hiccup/setup.py C:/film2`, about 4 GB, all CC0). Run it again also when film 2 was made here: it keeps what is there and loads the few models that are new in film 3.
 4. `export HIC_DATA=C:/film2` (Git Bash; needed in every new window).
 
 ## Measure first (a few minutes)
@@ -28,5 +28,6 @@ Ctrl+C stops it. The same command goes on where it stopped. It prints the hours 
 
 ## The files
 - `scenes.js` joins the shots (`part1.js` to `part8.js`; part 6 also holds story part 7, part 8 also holds story part 9). `kit.js` has the tools for the shots.
-- `film.py` draws. The places are in `halls.py`, `places3.py`, `deep.py`, `oldcity.py`, `lantern.py`, `dark4.py`, `desert.py`, `sea3.py`; people, metal, the living shadow and the small sun are in `stage.py`.
+- `film.py` draws. The places are in `halls.py`, `places3.py`, `deep.py`, `oldcity.py`, `lantern.py`, `dark4.py`, `desert.py`, `city3.py`, `sea3.py`; people, metal, the living shadow and the small sun are in `stage.py`.
 - After a change of the shots: `python shadow/shots.py`. After a change of the words: `python shadow/captions.py`.
+- The cover: `node cine/dump.js ../shadow/cover OUT 1 2`, then `python shadow/film.py OUT PICS 1280 720 64 0/1 -`.
