@@ -22,6 +22,7 @@ def sky3(p):
     import desert; tod = p.get("tod", "eve"); f, l, s, c = SKY3[tod]; k = p.get("day", 1.); world(f, rot=p.get("skyrot", desert.ROT.get(f, 0.)), light=l * k, show=s * k, sat=1.15, tint=c)
 def tri_make(d): pass
 def tri_move(p, t, d, C, hd):
+    if p.get("tod") == "noon": import beach; beach.horizonclouds()
     from places3 import ocean, seaface; sky3(p); tod = p.get("tod", "eve"); r = p.get("rise", 1.); cl = p.get("close", 0.); at = Vector((0, 260, -H_ * 1.12 * (1 - r) - 2.)); dirt = p.get("dirt", 1. if 0 < r < 1 else .4)
     def ring(X, Y): q = np.hypot(X, Y - 260); return 3.4 * dirt * np.exp(-((q - R_ * 1.12) / 9) ** 2) * (1 + .5 * np.sin(np.arctan2(Y - 260, X) * 9 + t * 3)) + 1.8 * dirt * np.sin(q * .16 - t * 3.2) * np.exp(-np.maximum(q - R_, 0) / 90) * (q > R_ * .9)
     ocean(1500., 460 if bpy.context.scene.render.resolution_x > 1000 else 320, .9, 0., t, seaface(*((("#04141d", "#0e3c44"),) if tod != "noon" else (("#05455c", "#17a0a8"),))), ring)
@@ -41,8 +42,9 @@ def coast_make(d):
     import desert; n = 360; u = np.linspace(-1, 1, n); x = np.sign(u) * np.abs(u) ** 2.2 * 900; y = np.sign(u) * np.abs(u) ** 2.2 * 700; X, Y = np.meshgrid(x, y); i0 = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); keep = (Y.ravel()[i0] < 60); i0 = i0[keep]; mesh("sand", np.stack([X, Y, sandz(X, Y)], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + n + 1, i0 + n], 1), mat=desert.m_sand(), smooth=True); rg = np.random.default_rng(17)
     for i in range(26):
         x, y = rg.uniform(-60, 60), rg.uniform(-46, -13)
-        if abs(x) < 6: continue
+        if abs(x) < 6 or (abs(x + 6) < 12 and y < -26): continue
         put(("shrub_02", "shrub_03", "rock_07", "boulder_01")[i % 4], (x, y, float(sandz(np.array(x), np.array(y))) - .08), rg.uniform(0, 360), rg.uniform(.6, 1.5))
+    import beach; beach.make()
 def foamline(t, big_=1.):   # the edge of the water: comes and goes
     n = N("foam"); u = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(u); p = n.pos(); a = n("TexNoise", Vector=n.scale(p, .55 / big_), Scale=1., Detail=8., Distortion=.8).outputs[0]; v = n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=n.scale(p, 1.6 / big_), Scale=1.).outputs["Distance"]; k = n.math("MULTIPLY", n.math("MULTIPLY", n.rng(y, 0., .10), n.rng(y, 1., .15)), n.math("MAXIMUM", n.rng(v, .10, .02), n.rng(n.math("SUBTRACT", a, n.math("MULTIPLY", y, .25)), .36, .50))); m = n.end(n("MixShader", i0=n.math("MULTIPLY", k, .9), i1=n("BsdfTransparent"), i2=n("BsdfDiffuse", Color=(.86, .92, .94, 1)))); P = []; U = []; X = np.linspace(-300, 300, 240)
     for w in range(2):
@@ -61,6 +63,7 @@ def coast_move(p, t, d, C, hd):
     if p.get("sunh") is not None:   # the big sun goes down over the sea
         e = p["sunh"]; k = min(1., max(0., (e + 1.) / 3)); v = Vector((p.get("sunx", .16), 1, math.tan(math.radians(e)))).normalized() * 2400; o = ball("redsun", v, 88., once("redsun", lambda: (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n.xyz(n.obj())[2], -90, 90), (1., .16, .03, 1), (1., .50, .14, 1)), Strength=3.2)))(N("redsun"))), 64); hidden(o); hidden(cards("sunglow", blob(1.8), [(v * .985, Vector((520, 0, 0)), Vector((0, 0, 380)), (1., .34, .10))], .5 * k)); k > 0 and sun(-Vector((v.x, v.y, max(v.z, 90))), 3.4 * k, (1, .50, .24), .6)
     if p.get("moonh") is not None: v = Vector((p.get("moonx", -.10), 1, math.tan(math.radians(p["moonh"])))).normalized() * 2300; hidden(ball("moon3", v, 62., once("moon3", lambda: (lambda n: n.end(n("Emission", Color=n.mix(n.rng(n("TexNoise", Vector=n.scale(n.obj(), .022), Scale=1., Detail=8.).outputs[0], .35, .7), (.95, .96, 1., 1), (.55, .60, .74, 1)), Strength=1.7)))(N("moon3"))), 64)); hidden(cards("moonglow", blob(2.), [(v * .985, Vector((300, 0, 0)), Vector((0, 0, 300)), (.40, .52, .9))], .5)); sun(-v, p.get("moonk", 1.5), (.62, .76, 1.), .8)
+    if tod == "dusk": import beach; beach.night()
     if p.get("handk") is not None: handcard(p["handk"], t)
     dark4.sunny(p, t); fog(C, [(220, .06), (500, .13), (1000, .26)], (.80, .48, .38) if tod in ("eve", "dusk") else (.05, .08, .16)) if not p.get("nofog") else None
     if hd is not None: p3.beauty_(C, hd, p, W=.20, key=(1., .78, .58), rim=(.70, .74, 1.))
@@ -76,10 +79,7 @@ def space_move(p, t, d, C, hd):
         except ReferenceError: SP.remove(v)
     far.stars(.16, .6); a = p.get("sunaz", 1.2); sun((-math.sin(a), math.cos(a), -.12), 4.4, (1, .93, .84), .5); hidden(ball("air", (0, 0, 0), 61.2, far.haze(60., 61.2, .55), 256))
 # ---- above the clouds, in the middle of the night
-def clouds_make(d):
-    n = 430; rg = np.random.default_rng(8); Z = np.zeros((n, n))
-    for o, k in ((5, 1.), (11, .62), (23, .40), (47, .22), (95, .12)): q = ndimage.zoom(rg.random((o + 4, o + 4)), n / o, order=3)[:n, :n]; Z += k * (1 - np.abs(2 * q - 1) ** 1.2)
-    Z = (Z - Z.min()) / (Z.max() - Z.min()); x = np.linspace(-900, 900, n); X, Y = np.meshgrid(x, x + 420); i0 = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); mesh("clouds", np.stack([X, Y, 74 * Z - 74], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + n + 1, i0 + n], 1), mat=once("cloudm", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.62, .66, .78, 1), Roughness=1., Subsurface_Weight=.0, Normal=n("Bump", Strength=.8, Distance=9., Height=n("TexNoise", Vector=n.scale(n.pos(), .035), Scale=1., Detail=9., Roughness=.6).outputs[0]).outputs[0])))(N("cloudm"))), smooth=True)
+def clouds_make(d): import beach; beach.cloudsea()
 def clouds_move(p, t, d, C, hd):
     import dark4; world("qwantani_night_puresky", rot=1.0, light=.5, show=1.5, sat=1.25, tint=(.55, .62, 1.5, 1)); sun((.75, .35, -.42), .55, (.55, .68, 1.), 1.); li = max(0., math.sin(t * 2.1)) ** 4; area("li", (-260, 520, -60), (-200, 500, 60), 160., (.5, .7, 1.), 3e6 * li); dark4.sunny(p, t)
     if p.get("sun"): x, y, z = p["sun"][:3]; l = bpy.data.lights.new("cl", "POINT"); l.energy = 2.2e5 * p.get("shine", 1.); l.color = (1, .55, .22); l.shadow_soft_size = 3.; o = bpy.data.objects.new("cl", l); bpy.context.scene.collection.objects.link(o); o.location = (x, y, z)
