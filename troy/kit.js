@@ -7,7 +7,8 @@ export const TOD = { now: "day" };
 export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v });   // v: how the world is built (city, horse, grass, ships), o: what changes in every picture
 // Wexby. x, y in metres, dir: 0 he looks to the sea (-y), 90 to +x ...; foot: height of his feet (null: on the ground)
 export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
-export const cam = (c, u, a, b, a2, b2, roll) => K4.go(c, u, m(...a), m(...b), m(...(a2 ?? a)), m(...(b2 ?? b)), roll);
+const up_ = (a, b) => { const d = Math.max(0, gz(a[0], a[1]) + .85 - a[2]); return [[a[0], a[1], a[2] + d], [b[0], b[1], b[2] + d]]; };   // the eye never sinks into the ground: then the whole look goes up
+export const cam = (c, u, a, b, a2, b2, roll) => { const [p, q] = up_(a, b), [p2, q2] = up_(a2 ?? a, b2 ?? b); return K4.go(c, u, m(...p), m(...q), m(...p2), m(...q2), roll); };
 export const folk = (s, id, pose, x, y, rz = 0, o = {}) => (s.post.folk ??= []).push([id, Array.isArray(pose) ? pose : [pose], x, y, o.z ?? null, rz, o]);
 export const crowd = (s, L, pose, d = 0) => { const v = d * (pose === "run" ? 4.2 : 1.2); (s.post.crowd ??= []).push(...L.map(q => { const a = deg(q[2]); return [q[0] + Math.sin(a) * v, q[1] - Math.cos(a) * v, q[2], q[3]]; })); if (pose) s.post.crowdpose = pose; };   // d: seconds since they started to walk or run
 const put_ = (s, k, o) => { s.post[k] = [...(s.post[k] ?? []), ...Object.entries(o)]; };   // only lists travel to Blender
