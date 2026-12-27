@@ -76,7 +76,7 @@ def last(raw, fn, d, i):   # the last touch, then the words on top: they stay sh
 if __name__ == "__main__":
     from concurrent.futures import ThreadPoolExecutor; pool = ThreadPoolExecutor(1); jobs = []; made = 0; more = int(os.environ.get("CINE_MORE", 0))
     todo = [i for i in range(len(fm.ts)) if i % PART[1] == PART[0] and not (ONLY and min(abs(fm.ts[i] - x) for x in ONLY) > .021)]
-    if os.environ.get("HIC_SORT"): pk = {i: str(fm.frame(i)["post"]["place"]) for i in todo}; todo.sort(key=lambda i: (pk[i], i))
+    if os.environ.get("HIC_SORT"): pk = {i: (lambda p: str(p["place"]) + json.dumps(p.get("v")))(fm.frame(i)["post"]) for i in todo}; todo.sort(key=lambda i: (pk[i], i))
     for i in todo:
         fn = f"{OUT}/{round(fm.ts[i] * 24):06d}.jpg"
         if os.path.exists(fn): continue

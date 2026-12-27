@@ -14,6 +14,9 @@ _cam = bl.camera
 def camera(d, W, H, f=None, focus=None):   # the eye itself is not big, only its way is
     o = _cam(d, W, H, f, focus); l, q, _ = o.matrix_world.decompose(); o.matrix_world = Matrix.Translation(l) @ q.to_matrix().to_4x4(); o.data.clip_start = .02; return o
 mn.camera = st.camera = camera
+_drop = mn.drop
+def drop5(L): g = {o for c in bpy.data.collections if c.name.startswith(("p6_", "px_")) for o in c.objects}; _drop([o for o in L if o not in g])   # people and things that are kept as groups stay for the next picture
+mn.drop = drop5
 # ---------- his cloth and skin belong to a body of 50 metres, and he can turn to stone
 FX = {}   # value nodes of all his materials: stone, stone_z, tip (x y z), tip_r, flour
 def giant_mat(m):   # bumps and skin light K times bigger; a layer of flour or ash; a layer of stone that climbs
@@ -31,11 +34,11 @@ def giant_mat(m):   # bumps and skin light K times bigger; a layer of flour or a
     nx, ny, nz = n.xyz(n("NewGeometry").outputs["Normal"])
     fl = val("flour", 0.); fk = n.rng(n.math("ADD", n.math("ADD", n.math("MULTIPLY", nz, .30), n.math("MULTIPLY", a, .55)), n.math("ADD", n.math("MULTIPLY", b, .25), n.math("MULTIPLY", fl, 1.1))), .80, .98); fcol = n.mix(b, lin("#e6e0d4"), lin("#fbf8f0")); fcol = n.mix(val("ash", 0.), fcol, n.mix(b, lin("#8f8d88"), lin("#c2bfb7"))); fb = n("BsdfPrincipled", Base_Color=fcol, Roughness=.95, Sheen_Weight=.3); s1 = n("MixShader", i0=n.math("MULTIPLY", fk, n.math("GREATER_THAN", fl, .001)), i1=src, i2=fb)
     lv = n.math("ADD", z, n.math("MULTIPLY", n.math("SUBTRACT", a, .5), 9.)); lv = n.math("ADD", lv, n.math("MULTIPLY", n.math("SUBTRACT", b, .5), 1.6)); k1 = n.rng(n.math("SUBTRACT", val("stone", -1e4), lv), -.05, .25); edge = n.math("MULTIPLY", n.rng(n.math("SUBTRACT", val("stone", -1e4), lv), -.9, -.05), n.math("SUBTRACT", 1., k1))
-    tp = n("CombineXYZ", X=val("tx", 0.), Y=val("ty", 0.), Z=val("tz", -1e4)).outputs[0]; dt = n("VectorMath", {"operation": "DISTANCE"}, i0=p, i1=tp).outputs[1]; k2 = n.rng(n.math("SUBTRACT", n.math("ADD", val("tr", 0.), n.math("MULTIPLY", n.math("SUBTRACT", b, .5), .8)), dt), -.03, .10); k = n.math("MAXIMUM", k1, k2, clamp=True); k = n.math("MULTIPLY", k, n.math("SUBTRACT", 1., val("free", 0.)))
+    tp = n("CombineXYZ", X=val("tx", 0.), Y=val("ty", 0.), Z=val("tz", -1e4)).outputs[0]; dt = n("VectorMath", {"operation": "DISTANCE"}, i0=p, i1=tp).outputs[1]; k2 = n.rng(n.math("SUBTRACT", n.math("ADD", val("tr", 0.), n.math("MULTIPLY", n.math("SUBTRACT", b, .5), .8)), dt), -.03, .10); iv = val("inv", 0.); k = n.math("MAXIMUM", k1, n.math("MULTIPLY", k2, n.math("SUBTRACT", 1., iv)), clamp=True); k = n.math("MULTIPLY", k, n.math("SUBTRACT", 1., n.math("MULTIPLY", k2, iv)))
     vv = n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=n("VectorMath", {"operation": "ADD"}, i0=n.scale(p, .16), i1=n.scale(n("TexNoise", Vector=n.scale(p, .5), Scale=1., Detail=6.).outputs[1], .8)).outputs[0], Scale=1.).outputs[0]; cr = n.rng(vv, .022, .004); sc = n.mix(a, lin("#6f706e"), lin("#a9a69d")); sc = n.mix(n.math("MULTIPLY", b, .6), sc, lin("#c9c4b6")); sc = n.mix(n.math("MULTIPLY", c, .5), sc, n.scale(sc, .55)); sc = n.mix(cr, sc, lin("#2e2c29")); mo = n.math("MULTIPLY", n.rng(n.math("ADD", n.math("MULTIPLY", nz, .4), a), .72, .88), .5); sc = n.mix(mo, sc, lin("#5d6a38"))
     h = n.math("ADD", n.math("ADD", n.math("MULTIPLY", b, .9), n.math("MULTIPLY", c, .22)), n.math("MULTIPLY", cr, -.5)); sb = n("BsdfPrincipled", Base_Color=sc, Roughness=.9, Normal=n("Bump", Strength=.8, Distance=.30, Height=h)); s2 = n("MixShader", i0=k, i1=s1, i2=sb); gl = n("Emission", Color=lin("#59ff9a"), Strength=n.math("MULTIPLY", edge, val("glow", 0.))); n.set(out.inputs["Surface"], n("AddShader", i0=s2, i1=gl))
 def fx5(p, tie=()):   # sets his state: post.fx = {stone: level in metres, tip: [x, y, z, r], flour: 0..1, ash: 0..1, glow, tie: 0..1}
-    f = dict(p.get("fx") or {}); tp = f.get("tip") or (0, 0, -1e4, 0); FX.clear(); FX.update(stone=f.get("stone", -1e4), tx=tp[0], ty=tp[1], tz=tp[2], tr=tp[3], flour=f.get("flour", 0.), ash=f.get("ash", 0.), glow=f.get("glow", 0.), free=0.)
+    f = dict(p.get("fx") or {}); tp = f.get("tip") or (0, 0, -1e4, 0); FX.clear(); FX.update(stone=f.get("stone", -1e4), tx=tp[0], ty=tp[1], tz=tp[2], tr=tp[3], flour=f.get("flour", 0.), ash=f.get("ash", 0.), glow=f.get("glow", 0.), inv=f.get("inv", 0.))
 def apply_fx(objs, p):
     f = dict(p.get("fx") or {})
     for o in objs:
@@ -50,9 +53,13 @@ def wexby(fm, d, cam, t):
     b0 = set(bpy.data.objects); _wex(fm, d, cam, t); fx5(d["post"]); apply_fx([o for o in bpy.data.objects if o not in b0], d["post"])
 wd.wexby = wexby
 # ---------- light on faces
-def beauty(C, hd, p, tod, r=None):   # soft film light. r: how big the head is (metres)
+def beauty(C, hd, p, tod, r=None, only=None):   # soft film light. r: how big the head is (metres)
     if hd is None or p.get("nokey"): return
-    k = p.get("key", 1.); s = p.get("ks", -1); rt, fw, up = Vector(C.col[0][:3]).normalized(), -Vector(C.col[2][:3]).normalized(), Vector((0, 0, 1)); q = r or (K if p.get("star", "wexby") == "wexby" else 1.); kc, rc, kw, rw = {"night": ((.70, .82, 1.), (.55, .72, 1.), 26, 150), "dusk": ((1., .86, .72), (.55, .7, 1.), 36, 120), "fire": ((1., .80, .62), (1., .55, .28), 60, 200), "eve": ((1., .80, .62), (1., .55, .28), 60, 200)}.get(tod, ((1., .95, .88), (1., .92, .80), 40, 90)); area("key", hd + rt * 1.5 * s * q + up * .9 * q - fw * 1.8 * q, hd, 1.1 * q, p.get("keyc", kc), kw * k * q * q); area("rimk", hd - rt * 1.2 * s * q + up * .8 * q + fw * 1.5 * q, hd, .7 * q, p.get("rimc", rc), rw * k * p.get("rim", 1.) * q * q)
+    k = p.get("key", 1.); s = p.get("ks", -1); rt, fw, up = Vector(C.col[0][:3]).normalized(), -Vector(C.col[2][:3]).normalized(), Vector((0, 0, 1)); q = r or (K if p.get("star", "wexby") == "wexby" else 1.); kc, rc, kw, rw = {"night": ((.70, .82, 1.), (.55, .72, 1.), 26, 150), "dusk": ((1., .86, .72), (.55, .7, 1.), 36, 120), "fire": ((1., .80, .62), (1., .55, .28), 60, 200), "eve": ((1., .80, .62), (1., .55, .28), 60, 200)}.get(tod, ((1., .95, .88), (1., .92, .80), 40, 90)); b0 = set(bpy.data.objects); area("key", hd + rt * 1.5 * s * q + up * .9 * q - fw * 1.8 * q, hd, 1.1 * q, p.get("keyc", kc), kw * k * q * q); area("rimk", hd - rt * 1.2 * s * q + up * .8 * q + fw * 1.5 * q, hd, .7 * q, p.get("rimc", rc), rw * k * p.get("rim", 1.) * q * q)
+    if only:   # this light is only for him: sand and grass next to him stay as the sun makes them
+        c = bpy.data.collections.get("onlyhim") or bpy.data.collections.new("onlyhim"); [c.objects.unlink(o) for o in list(c.objects)]; [c.objects.link(o) for o in only if o.type in ("MESH", "CURVES")]
+        for o in bpy.data.objects:
+            if o not in b0: o.light_linking.receiver_collection = c
 # ---------- the world
 def troy_make(d):
     p = d["post"]; v = dict(p.get("v") or {}); tod = p.get("tod", "day"); AIR["night"] = {"fire": .75, "eve": .8, "dusk": 1., "night": 1.}.get(tod, 0.); AIR["night"] = v.get("lamps", AIR["night"]); hs = v.get("horse")
@@ -70,10 +77,18 @@ def x_beach(v, d):   # the beach of the thousand threads
     crates = prop("wooden_crate_01", .7)[:1] + prop("wooden_barrels_01", 1.)[:2] + prop("wicker_basket_01", .5)[:1]; rg = rgf(4); [copy(crates[i % len(crates)], (x + rg.normal(0, 2.4), y + rg.normal(0, 1.6), float(gz5(x, y)) - .03), rg.uniform(0, 360), rg.uniform(.9, 1.3), "camp") for i in range(26) for x, y in (((-26, -268), (34, -270))[i % 2],)]
 EXTRA = dict(beach=x_beach)
 def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, z (None: on the ground), rz, o(ptions)
+    FOLKHEAD.clear()
     for id, ps, x, y, z, rz, o in p.get("folk", []):
-        z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z; M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
+        z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z
+        if o.get("stone"): stoneman(id, ps, x, y, z, rz); FOLKHEAD[id] = Vector((x, y, z + 1.6)); continue
+        M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
+def m_stoneman(): return once("stoneman", lambda: (lambda n: (lambda a, b: n.end(n("BsdfPrincipled", Base_Color=n.mix(a, lin("#77776f"), lin("#b4b1a6")), Roughness=.9, Normal=n("Bump", Strength=.6, Distance=.006, Height=b))))(n("TexNoise", Vector=n.scale(n.obj(), 6.), Scale=1., Detail=8.).outputs[0], n("TexNoise", Vector=n.scale(n.obj(), 60.), Scale=1., Detail=8.).outputs[0]))(N("stoneman")))
+def stoneman(id, ps, x, y, z, rz):   # one of the people as a gray statue
+    col = stamp6(id, POSES[ps[0]](ps[1] if len(ps) > 1 else 0.), f"{ps[0]}_st"); M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z")
+    for o in col.objects:
+        q = bpy.data.objects.new("stoneman", o.data.copy()); bpy.context.scene.collection.objects.link(q); q.matrix_world = M @ o.matrix_world; q.data.materials.clear(); q.data.materials.append(m_stoneman()); [setattr(s_, "link", "OBJECT") or setattr(s_, "material", m_stoneman()) for s_ in q.material_slots]
 def fishon(b, M, t): H = M @ b.hd if hasattr(b.hd, "translation") else M @ Matrix.Translation((0, 0, 1.7)); fish(Matrix.Translation(H.translation + Vector((0, 0, .34))) @ Matrix.Rotation(M.to_euler().z + .5 + .2 * math.sin(t * 9), 4, "Z") @ Matrix.Scale(.30, 4), t)
 FLY = dict(hl=hand(.52, -.1, 1.22, (.8, -.2, .6), (0, -1, 0), .1), hr=hand(-.50, .05, 1.28, (-.8, 0, .6), (0, -1, 0), .1), fl=(.22, -.10, .10), fr=(-.20, .16, .16), nod=-12); LAUGH = dict(lean=-14, nod=-22, hl=hand(.06, -.20, .84, (-.8, -.3, 0), (0, 1, 0), .4), hr=hand(-.06, -.20, .80, (.8, -.3, 0), (0, 1, 0), .4)); ORDER = dict(hr=dict(hand(-.26, -.44, 1.10, (-.15, -1, .15), (0, 0, -1), .9), point=1), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=4, twist=8); ARMSUP = dict(hl=hand(.30, -.04, 1.40, (.2, 0, 1), (0, -1, 0), .15), hr=hand(-.30, -.04, 1.40, (-.2, 0, 1), (0, -1, 0), .15), nod=-10); CALM = dict(hl=hand(.05, -.17, .72, (-.8, -.2, -.3), (0, 1, 0), .4), hr=hand(-.05, -.18, .74, (.8, -.2, -.3), (0, 1, 0), .4))
 SHIELDY = dict(hl=hand(.12, -.26, .94, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-.10, -.25, .90, (.9, -.2, .2), (0, 1, 0), .8))
@@ -112,7 +127,7 @@ def threads(q, t, d, C):   # q: dict(a: [x, y] and b: [x, y] the line of his bod
         else: tube(pts, q.get("r", .035), rope, 5, "thread")
         for e in (0, -1): copy(peg, (pts[e][0], pts[e][1], float(gz5(pts[e][0], pts[e][1]))), rg.uniform(0, 360), 1., "peg")
 def troy_move(p, t, d, C, hd):
-    tod = p.get("tod", "day"); p["ev"] = p.get("ev", 0.) + sk.SKY5[tod][12]; q = dict(p.get("sea") or {}); BODY[0] = Body(d.get("wex") or ()) if (any(len(q) < 9 for q in p.get("army", ())) or p.get("m_threads") or any(q[6].get("on") for q in p.get("folk", ()))) else None
+    tod = p.get("tod", "day"); p["ev"] = p.get("ev", 0.) + sk.SKY5[tod][12]; q = dict(p.get("sea") or {}); BODY[0] = Body([o for o in d.get("wex") or () if not any(m.material and any(k in m.material.name for k in ("silk", "c0141f")) for m in o.material_slots)]) if (any(len(q) < 9 for q in p.get("army", ())) or p.get("m_threads") or any(q[6].get("on") for q in p.get("folk", ()))) else None
     if q: at = C.translation; f = -Vector(C.col[2][:3]); sea6(t, tuple(at), (f.x, f.y), beach=q.get("beach", True), rings=[tuple(r) for r in q.get("rings", ())], ways=[tuple(r) for r in q.get("ways", ())])
     flour(p.get("flour", 0.)); folk5(p, t, C)
     for id, ps, k, g, x, y, rz, hi, *r in p.get("army", ()):   # hi: he stands on what is under this height; or r = (z, tilt, roll): he flies
@@ -124,7 +139,9 @@ def troy_move(p, t, d, C, hd):
     for k in MOVE:
         if p.get("m_" + k): MOVE[k]({**dict(p["m_" + k])}, t, d, C)
     p.get("cows") and cows(p["cows"], t); p.get("puffs") and puff7(p["puffs"], t)
-    s = p.get("star", "wexby"); beauty(C, FOLKHEAD.get(s, hd) if s != "wexby" else hd, p, tod); sk.air5(Matrix.Translation(C.translation) @ C.to_quaternion().to_matrix().to_4x4(), tod, p.get("haze", 1.))
+    s = p.get("star", "wexby"); c_ = bpy.context.scene.camera.data
+    if s in FOLKHEAD and s != "wexby": q_ = FOLKHEAD[s] - C.translation; c_.dof.use_dof = True; c_.dof.focus_object = None; c_.dof.focus_distance = max(.3, -(C.inverted() @ FOLKHEAD[s]).z); c_.dof.aperture_fstop = p.get("f") or 2.8
+    beauty(C, FOLKHEAD.get(s, hd) if s != "wexby" else hd, p, tod, only=d.get("wex") if s == "wexby" else None); sk.air5(Matrix.Translation(C.translation) @ C.to_quaternion().to_matrix().to_4x4(), tod, p.get("haze", 1.))
 def boat7(q, t, d, C):   # his own small boat, blue, with his name. s: metres long
     M = hmat(q); L = q.get("L", 74.)
     def make():
@@ -138,6 +155,6 @@ def ships7(q, t, d, C):   # ships that move: [number, x, y, turned, sail 0..1, p
         zz = -1. + .6 * float(height6(t, x, y)) if z is None else z; M = Matrix.Translation((x, y, zz)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(pi), 4, "X") @ Matrix.Rotation(math.radians(ro), 4, "Y") @ Matrix.Scale(s, 4); o = copy(shape(f"ship6m_{i % 6}_{sail}", lambda i=i, sail=sail: ship6(i % 6, sail=sail)), (0, 0, 0), 0, 1., "ship7"); o.matrix_world = M; cr and crew6(M, i, cr)
 def lines7(q, t, d, C):   # tight or loose ropes: [x y z], [x y z], how much it hangs, thick
     for a, b, sag, r in q["L"]: a, b = A(a), A(b); tube([tuple(a + (b - a) * u - A((0, 0, 1)) * sag * 4 * u * (1 - u) + A((0, 0, 1)) * .05 * math.sin(u * 40 + t * 30) * (sag < .5)) for u in np.linspace(0, 1, 40)], r, rope5(), 6, "line")
-MOVE = dict(shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
+MOVE = dict(fire=fire7, shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
 def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}

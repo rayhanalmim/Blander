@@ -4,7 +4,9 @@ from horse6 import *
 from giants5 import fastskin
 PROTO = {}
 def proto(key, make):   # many objects kept as one group; every use is one light copy
-    if key not in PROTO or PROTO[key].name not in bpy.data.collections:
+    try: ok = len(PROTO[key].objects) > 0
+    except (KeyError, ReferenceError): ok = False
+    if not ok:
         b0 = set(bpy.data.objects); make(); new = [o for o in bpy.data.objects if o not in b0]; c = bpy.data.collections.new("px_" + str(key)); c.use_fake_user = True
         for o in new:
             [q.objects.unlink(o) for q in list(o.users_collection)]; c.objects.link(o)
@@ -87,3 +89,17 @@ def puff7(L, t, d=None, C=None):   # each: x, y, z, r (metres), thick 0..1, colo
         m = f(); o = ball("puff7", (0, 0, 0), 1., m, 20); o.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Diagonal((r, r, r * .8, 1))
 def drops7(q, t, d, C):   # flying water: at, r, k (0..1 of the time), n
     rg = rgf(q.get("seed", 2)); x, y, z = q["at"]; k = q["k"]; n = q.get("n", 900); r = q["r"]; a = rg.uniform(0, TAU, n); e = rg.uniform(.35, 1.45, n); v = r * rg.uniform(.5, 1.6, n); P = np.stack([x + np.cos(a) * np.cos(e) * v * k * 1.4, y + np.sin(a) * np.cos(e) * v * k * 1.4, z + np.sin(e) * v * (2.6 * k - 2.7 * k * k)], 1); g = P[:, 2] > z - .5; scatter(shape("drop7", lambda: ball("drop", (0, 0, 0), 1., once("water7", lambda: (lambda n_: n_.end(n_("BsdfPrincipled", Base_Color=(.82, .95, .98, 1), Roughness=.08, Transmission_Weight=.5, IOR=1.33)))(N("water7"))), 8)), P[g], (r * .012 * rg.uniform(.3, 1.8, n) * (1 - .5 * k))[g], name="drops", seed=3)
+
+# ---------- a camp fire: logs, tongues of fire, sparks, warm light
+def m_fire7():
+    def f():
+        n = N("fire7"); p = n.obj(); x, y, z = n.xyz(p); v = n("Value"); v.label = "time7"; TIMES.append(v); up = n("CombineXYZ", X=n.math("MULTIPLY", x, 1.4), Y=n.math("MULTIPLY", y, 1.4), Z=n.math("SUBTRACT", n.math("MULTIPLY", z, .75), n.math("MULTIPLY", v.outputs[0], 1.7))).outputs[0]; a = n("TexNoise", Vector=up, Scale=2.6, Detail=5., Roughness=.6, Distortion=.6).outputs[0]
+        r = n.math("SQRT", n.math("ADD", n.math("MULTIPLY", x, x), n.math("MULTIPLY", y, y))); h = n.rng(z, -1., 1.); wd_ = n.math("SUBTRACT", .78, n.math("MULTIPLY", h, .72)); q = n.math("ADD", n.math("SUBTRACT", wd_, r), n.math("MULTIPLY", n.math("SUBTRACT", a, .52), n.math("ADD", .55, n.math("MULTIPLY", h, 1.5)))); d = n.rng(q, .0, .30); c = n.mix(n.rng(q, .05, .55), lin("#ff3a06"), lin("#ffc65a")); return n.end(vol=n("Emission", Color=c, Strength=n.math("MULTIPLY", d, 9.)))
+    return once("fire7", f)
+def fire7(q, t, d, C):   # at, s: metres
+    M = Matrix.Translation(q["at"]); s = q.get("s", 1.); k = q.get("k", 1.); rg = rgf(5)
+    def logs(): w = plain_("#2a1a10", .95); [tube([(1.1 * math.cos(a), 1.1 * math.sin(a), .08), (-.18 * math.cos(a), -.18 * math.sin(a), .55)], [.13, .10], w, 12, "log") for a in np.linspace(0, TAU, 8)[:-1]]; [ball("coal", (.5 * math.cos(a * 2.4), .5 * math.sin(a * 2.4), .05), .12, m_glow("#ff5a14", 2.2), 10) for a in range(14)]
+    use("logs7", logs, M @ Matrix.Scale(s, 4)); o = ball("fire7", (0, 0, 0), 1., m_fire7(), 16); o.matrix_world = M @ Matrix.Translation((0, 0, 1.45 * s)) @ Matrix.Diagonal((s, s, 1.55 * s, 1)); f = 1 + .10 * math.sin(t * 13) + .07 * math.sin(t * 23 + 2)
+    l = bpy.data.lights.new("fire7", "POINT"); l.color = (1., .50, .18); l.energy = 420 * s * s * k * f; l.shadow_soft_size = .5 * s; o = bpy.data.objects.new("fire7l", l); bpy.context.scene.collection.objects.link(o); o.location = M @ Vector((0, 0, 1.6 * s))
+    sp = shape("spark7", lambda: ball("sp", (0, 0, 0), 1., m_glow("#ffa040", 9.), 6))
+    for i in range(46): u = (t * .32 + rg.random()) % 1; a, b = rg.uniform(0, TAU), rg.uniform(.1, .8); copy(sp, (q["at"][0] + s * (b * math.cos(a) + .5 * math.sin(u * 7 + i)), q["at"][1] + s * b * math.sin(a), q["at"][2] + s * (1.2 + 5. * u)), 0, s * .022 * (1 - u), "spark")
