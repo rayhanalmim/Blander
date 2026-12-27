@@ -1,4 +1,4 @@
-# Third video, round 3 (27 December 2026). Status: waiting for the owner's yes.
+# Third video, round 3 (27 December 2026). Status: kept as second choice; the owner asked for Bermuda Triangle or Area 51, see ideas-video-3d.md.
 Owner's rule from now on: pure fantasy. NO real-life fact as the base. The type he likes: "What if you became stronger", "secretly trained in the Bermuda Triangle", "your grandfather secretly ...".
 The formula of that type: weak person + strange secret place + many years + big return.
 Taken already (titles seen in search, no videos watched): Bermuda Triangle (at least 4 with the same title), Area 51, 10x and 1,000x gravity, underwater, bottom of the ocean, every planet, "your whole family secretly trained you", "your grandpa secretly trained you" (also in the dark, ninja, chess), grew up in Hell, King of Hell.
