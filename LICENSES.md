@@ -65,3 +65,12 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 - **Earth picture**: hiccup/art/earth.jpg, NASA Blue Marble, public domain. The city lights on it are made in code and do not show real cities.
 - **Halls, doors, sea on the ceiling, giant, old kingdom, city of lanterns, small sun, crowns, desert, city, triangle, clouds, the living shadow**: our own code (`shadow/*.py`).
 - **shadow/art/mask.png and vega0-2.jpg**: pictures from our own film.
+
+## Film 4 (`pyramid/`)
+| Item | Where from | Licence |
+|---|---|---|
+| All voices (Callum, Will, Teddy Twinkle, Bob Velvet, Harry) | Our own ElevenLabs account, model Eleven v4 (paid plan, 27 December 2026) | Commercial use included in the paid plan |
+| All sound effects, also the cat | Made in code, `pyramid/sound.py` | Our own |
+| Music: "Ibn Al-Noor", "Tabuk", "March of the Spoons", "Zanzibar", "The Other Side of the Door", "The Chamber", "Curse of the Scarab", "Arcadia", "Frozen Star", "Second Coming - no percussion", "Promises to Keep", "Impending Boom", "Relent", "The Escalation", "Procession of the King", "Dreamy Flashback" | Kevin MacLeod, incompetech.com (licence read from the site's own list, 27 December 2026) | CC BY 4.0, credit needed in the video description, text in `pyramid/README.md` |
+
+Looked at and not used: the FreePD collection on archive.org. The FreePD site is closed and the copy names no licence.

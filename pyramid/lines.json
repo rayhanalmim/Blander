@@ -1,0 +1,1314 @@
+{
+"dur": 546.6,
+"lines": [
+{
+"part": 1,
+"start": 0.6,
+"end": 5.63,
+"who": "N",
+"text": "Every morning, for five thousand years, a note comes out of this pyramid."
+},
+{
+"part": 1,
+"start": 5.93,
+"end": 6.94,
+"who": "N",
+"text": "Move the stone."
+},
+{
+"part": 1,
+"start": 7.29,
+"end": 8.28,
+"who": "N",
+"text": "Count the sand."
+},
+{
+"part": 1,
+"start": 8.63,
+"end": 10.75,
+"who": "N",
+"text": "Hold your breath until I say stop."
+},
+{
+"part": 1,
+"start": 11.35,
+"end": 12.81,
+"who": "N",
+"text": "He forgot to say stop."
+},
+{
+"part": 1,
+"start": 13.41,
+"end": 15.83,
+"who": "N",
+"text": "You always thought it was just a boring job."
+},
+{
+"part": 1,
+"start": 16.23,
+"end": 19.14,
+"who": "N",
+"text": "But this morning, the note has only one word."
+},
+{
+"part": 1,
+"start": 19.64,
+"end": 20.27,
+"who": "N",
+"text": "Run."
+},
+{
+"part": 1,
+"start": 20.57,
+"end": 20.57,
+"who": "FX",
+"text": "quake"
+},
+{
+"part": 2,
+"start": 22.17,
+"end": 26.28,
+"who": "N",
+"text": "Five thousand years ago, this city is white and gold."
+},
+{
+"part": 2,
+"start": 26.58,
+"end": 28.5,
+"who": "N",
+"text": "And everybody is running out of it."
+},
+{
+"part": 2,
+"start": 28.95,
+"end": 30.89,
+"who": "N",
+"text": "Only one man is walking in."
+},
+{
+"part": 2,
+"start": 31.39,
+"end": 32.99,
+"who": "N",
+"text": "You need a job."
+},
+{
+"part": 2,
+"start": 33.59,
+"end": 36.3,
+"who": "W",
+"text": "Hello? I saw the sign. Help wanted?"
+},
+{
+"part": 2,
+"start": 36.8,
+"end": 42.02,
+"who": "N",
+"text": "On the throne sits a mask of gold. Its voice is as deep as a mountain."
+},
+{
+"part": 2,
+"start": 42.42,
+"end": 47.97,
+"who": "M",
+"text": "One gold coin a day. Do what the notes say. Never ask why."
+},
+{
+"part": 2,
+"start": 48.47,
+"end": 50.24,
+"who": "M",
+"text": "And never look behind you."
+},
+{
+"part": 2,
+"start": 50.74,
+"end": 51.52,
+"who": "W",
+"text": "For how long?"
+},
+{
+"part": 2,
+"start": 51.72,
+"end": 51.72,
+"who": "FX",
+"text": "bigdoor"
+},
+{
+"part": 2,
+"start": 53.12,
+"end": 54.36,
+"who": "N",
+"text": "The door closes."
+},
+{
+"part": 2,
+"start": 54.76,
+"end": 57.41,
+"who": "N",
+"text": "Strange. The lock is on your side."
+},
+{
+"part": 3,
+"start": 58.21,
+"end": 61.32,
+"who": "N",
+"text": "Day one. Carry the stone to the left."
+},
+{
+"part": 3,
+"start": 61.67,
+"end": 64.17,
+"who": "N",
+"text": "Day two. Carry it to the right."
+},
+{
+"part": 3,
+"start": 64.52,
+"end": 69.01,
+"who": "N",
+"text": "Day three. Put it on top of the other one. And walk backwards."
+},
+{
+"part": 3,
+"start": 69.51,
+"end": 72.94,
+"who": "N",
+"text": "With every note comes one grain of golden sand."
+},
+{
+"part": 3,
+"start": 73.24,
+"end": 76.05,
+"who": "N",
+"text": "You think it is pretty. You keep it in a jar."
+},
+{
+"part": 3,
+"start": 76.45,
+"end": 80.78,
+"who": "N",
+"text": "And your gold coin? The note says: I keep it safe for you."
+},
+{
+"part": 3,
+"start": 81.28,
+"end": 83.27,
+"who": "N",
+"text": "Day four. A kitten."
+},
+{
+"part": 3,
+"start": 83.57,
+"end": 83.57,
+"who": "FX",
+"text": "meow"
+},
+{
+"part": 3,
+"start": 84.37,
+"end": 90.89,
+"who": "N",
+"text": "You call her Biscuit. She has nine lives, and she sleeps through most of them. On your jar."
+},
+{
+"part": 3,
+"start": 91.39,
+"end": 93.26,
+"who": "N",
+"text": "One night, the thieves come."
+},
+{
+"part": 3,
+"start": 93.56,
+"end": 94.8,
+"who": "T",
+"text": "Is there gold in there?"
+},
+{
+"part": 3,
+"start": 95.1,
+"end": 96.82,
+"who": "W",
+"text": "Yes. A lot."
+},
+{
+"part": 3,
+"start": 97.22,
+"end": 98.34,
+"who": "T",
+"text": "Will you open the door?"
+},
+{
+"part": 3,
+"start": 98.64,
+"end": 99.15,
+"who": "W",
+"text": "No."
+},
+{
+"part": 3,
+"start": 99.65,
+"end": 102.93,
+"who": "N",
+"text": "You never lie. You think it is your only talent."
+},
+{
+"part": 3,
+"start": 103.33,
+"end": 105.67,
+"who": "N",
+"text": "They push you. You do not notice."
+},
+{
+"part": 3,
+"start": 106.17,
+"end": 109.1,
+"who": "N",
+"text": "Every stone is a little bigger than the last one."
+},
+{
+"part": 3,
+"start": 109.5,
+"end": 110.54,
+"who": "N",
+"text": "And behind you..."
+},
+{
+"part": 3,
+"start": 111.24,
+"end": 111.24,
+"who": "FX",
+"text": "rise"
+},
+{
+"part": 3,
+"start": 112.74,
+"end": 115.33,
+"who": "N",
+"text": "Well. You promised not to look."
+},
+{
+"part": 4,
+"start": 116.13,
+"end": 120.13,
+"who": "N",
+"text": "A hundred years. You count all the sand in the desert."
+},
+{
+"part": 4,
+"start": 120.53,
+"end": 120.53,
+"who": "FX",
+"text": "wind"
+},
+{
+"part": 4,
+"start": 121.43,
+"end": 123.78,
+"who": "N",
+"text": "The wind comes. You start again."
+},
+{
+"part": 4,
+"start": 124.38,
+"end": 129.26,
+"who": "N",
+"text": "A thousand years. An army comes, with two hundred elephants."
+},
+{
+"part": 4,
+"start": 129.66,
+"end": 132.41,
+"who": "W",
+"text": "Excuse me. You are standing on my stone."
+},
+{
+"part": 4,
+"start": 133.11,
+"end": 138.29,
+"who": "N",
+"text": "Nobody moves. So you move them. One elephant under each arm."
+},
+{
+"part": 4,
+"start": 139.09,
+"end": 142.06,
+"who": "N",
+"text": "The army remembers that it has to be somewhere else."
+},
+{
+"part": 4,
+"start": 142.56,
+"end": 146.6,
+"who": "N",
+"text": "Two thousand years. Biscuit does not fit into the house."
+},
+{
+"part": 4,
+"start": 147.0,
+"end": 151.01,
+"who": "N",
+"text": "Three thousand years. Biscuit does not fit into the street."
+},
+{
+"part": 4,
+"start": 151.51,
+"end": 156.14,
+"who": "N",
+"text": "She lies down for a nap. People come, and they think she is a statue."
+},
+{
+"part": 4,
+"start": 156.54,
+"end": 158.22,
+"who": "N",
+"text": "They call her the Sphinx."
+},
+{
+"part": 4,
+"start": 158.82,
+"end": 160.46,
+"who": "N",
+"text": "You still call her Biscuit."
+},
+{
+"part": 4,
+"start": 161.06,
+"end": 167.69,
+"who": "N",
+"text": "Four thousand years. Empires come. Empires go. Nobody else wants your job."
+},
+{
+"part": 4,
+"start": 168.29,
+"end": 172.58,
+"who": "N",
+"text": "And you never get one day older. You think it is the fresh air."
+},
+{
+"part": 5,
+"start": 173.48,
+"end": 176.46,
+"who": "N",
+"text": "And then, this morning. Run."
+},
+{
+"part": 5,
+"start": 177.16,
+"end": 177.86,
+"who": "Y",
+"text": "Wexby."
+},
+{
+"part": 5,
+"start": 178.56,
+"end": 183.64,
+"who": "N",
+"text": "A voice. Behind the door. The first one in five thousand years."
+},
+{
+"part": 5,
+"start": 184.04,
+"end": 186.69,
+"who": "Y",
+"text": "The work is done, my friend. Open the door."
+},
+{
+"part": 5,
+"start": 187.19,
+"end": 187.19,
+"who": "FX",
+"text": "note"
+},
+{
+"part": 5,
+"start": 187.69,
+"end": 190.44,
+"who": "N",
+"text": "A new note. It says: don't."
+},
+{
+"part": 5,
+"start": 191.14,
+"end": 194.48,
+"who": "W",
+"text": "I have a question. What is my cat's name?"
+},
+{
+"part": 5,
+"start": 195.08,
+"end": 195.66,
+"who": "Y",
+"text": "Biscuit."
+},
+{
+"part": 5,
+"start": 196.36,
+"end": 201.12,
+"who": "N",
+"text": "Nobody else in the world knows that name. For you, that is enough."
+},
+{
+"part": 5,
+"start": 201.52,
+"end": 202.59,
+"who": "N",
+"text": "You turn the lock."
+},
+{
+"part": 5,
+"start": 202.89,
+"end": 202.89,
+"who": "FX",
+"text": "lock"
+},
+{
+"part": 5,
+"start": 204.09,
+"end": 206.41,
+"who": "N",
+"text": "And then one last note falls out."
+},
+{
+"part": 5,
+"start": 207.01,
+"end": 207.87,
+"who": "N",
+"text": "You have a cat?"
+},
+{
+"part": 5,
+"start": 209.47,
+"end": 211.82,
+"who": "N",
+"text": "The king went in before the cat came."
+},
+{
+"part": 5,
+"start": 212.42,
+"end": 214.55,
+"who": "N",
+"text": "So who was listening at that door?"
+},
+{
+"part": 5,
+"start": 215.05,
+"end": 215.05,
+"who": "FX",
+"text": "dooropen"
+},
+{
+"part": 6,
+"start": 216.85,
+"end": 219.56,
+"who": "Y",
+"text": "Good morning. I am Yesterday."
+},
+{
+"part": 6,
+"start": 220.16,
+"end": 223.66,
+"who": "N",
+"text": "It touches a brand new bus, very softly."
+},
+{
+"part": 6,
+"start": 224.16,
+"end": 224.16,
+"who": "FX",
+"text": "ruin"
+},
+{
+"part": 6,
+"start": 225.16,
+"end": 227.59,
+"who": "N",
+"text": "Now the bus is a thousand years old."
+},
+{
+"part": 6,
+"start": 228.19,
+"end": 233.32,
+"who": "Y",
+"text": "Every day that ever ended is inside me. And I am still hungry."
+},
+{
+"part": 6,
+"start": 234.02,
+"end": 234.89,
+"who": "N",
+"text": "It comes for you."
+},
+{
+"part": 6,
+"start": 235.39,
+"end": 237.65,
+"who": "N",
+"text": "And then the Sphinx opens her eyes."
+},
+{
+"part": 6,
+"start": 238.15,
+"end": 238.15,
+"who": "FX",
+"text": "roar"
+},
+{
+"part": 6,
+"start": 239.95,
+"end": 243.66,
+"who": "N",
+"text": "The biggest cat of all time against the biggest snake of all time."
+},
+{
+"part": 6,
+"start": 244.16,
+"end": 244.16,
+"who": "FX",
+"text": "fight"
+},
+{
+"part": 6,
+"start": 245.76,
+"end": 247.23,
+"who": "N",
+"text": "It takes one of her lives."
+},
+{
+"part": 6,
+"start": 248.03,
+"end": 249.44,
+"who": "N",
+"text": "She has eight more."
+},
+{
+"part": 6,
+"start": 249.94,
+"end": 250.89,
+"who": "N",
+"text": "And you run."
+},
+{
+"part": 6,
+"start": 251.19,
+"end": 252.71,
+"who": "N",
+"text": "Not away. In."
+},
+{
+"part": 7,
+"start": 253.41,
+"end": 256.98,
+"who": "N",
+"text": "Past a hall full of gold. And down."
+},
+{
+"part": 7,
+"start": 257.38,
+"end": 262.73,
+"who": "N",
+"text": "Under the pyramid hangs a second pyramid, upside down. Tip to tip."
+},
+{
+"part": 7,
+"start": 263.23,
+"end": 268.25,
+"who": "N",
+"text": "It is a sand clock, as big as a mountain. And it is almost empty."
+},
+{
+"part": 7,
+"start": 268.85,
+"end": 272.33,
+"who": "N",
+"text": "Next to it sits the great pharaoh, and writes a note."
+},
+{
+"part": 7,
+"start": 272.73,
+"end": 274.02,
+"who": "M",
+"text": "You should have run."
+},
+{
+"part": 7,
+"start": 274.52,
+"end": 276.06,
+"who": "W",
+"text": "You should have said stop."
+},
+{
+"part": 7,
+"start": 276.96,
+"end": 278.78,
+"who": "M",
+"text": "Oh. Stop."
+},
+{
+"part": 7,
+"start": 279.18,
+"end": 279.18,
+"who": "FX",
+"text": "breath"
+},
+{
+"part": 7,
+"start": 280.58,
+"end": 282.45,
+"who": "N",
+"text": "Then he takes off the mask."
+},
+{
+"part": 7,
+"start": 284.05,
+"end": 286.51,
+"who": "N",
+"text": "The great pharaoh is nine years old."
+},
+{
+"part": 7,
+"start": 287.71,
+"end": 290.33,
+"who": "B",
+"text": "Everybody ran away. You came in."
+},
+{
+"part": 7,
+"start": 290.93,
+"end": 292.93,
+"who": "W",
+"text": "You were alone here, all the time?"
+},
+{
+"part": 7,
+"start": 293.33,
+"end": 295.37,
+"who": "B",
+"text": "If I leave, it wakes up."
+},
+{
+"part": 7,
+"start": 295.87,
+"end": 296.8,
+"who": "B",
+"text": "I got used to it."
+},
+{
+"part": 7,
+"start": 297.3,
+"end": 298.35,
+"who": "W",
+"text": "That is worse."
+},
+{
+"part": 7,
+"start": 299.15,
+"end": 303.45,
+"who": "B",
+"text": "It sleeps as long as the sand falls. But I knew the sand would end one day."
+},
+{
+"part": 7,
+"start": 303.85,
+"end": 306.27,
+"who": "B",
+"text": "So I needed somebody very strong."
+},
+{
+"part": 7,
+"start": 306.77,
+"end": 307.25,
+"who": "W",
+"text": "Who?"
+},
+{
+"part": 7,
+"start": 308.15,
+"end": 308.75,
+"who": "B",
+"text": "You."
+},
+{
+"part": 7,
+"start": 309.25,
+"end": 312.1,
+"who": "W",
+"text": "I am not strong. I only move stones."
+},
+{
+"part": 7,
+"start": 312.7,
+"end": 314.13,
+"who": "B",
+"text": "You can look behind you now."
+},
+{
+"part": 7,
+"start": 314.93,
+"end": 319.28,
+"who": "N",
+"text": "And for the first time in five thousand years, you turn around."
+},
+{
+"part": 7,
+"start": 319.68,
+"end": 319.68,
+"who": "FX",
+"text": "reveal"
+},
+{
+"part": 7,
+"start": 321.68,
+"end": 322.69,
+"who": "W",
+"text": "Who built that?"
+},
+{
+"part": 7,
+"start": 323.49,
+"end": 324.13,
+"who": "B",
+"text": "You did."
+},
+{
+"part": 7,
+"start": 324.73,
+"end": 326.34,
+"who": "W",
+"text": "I thought I was tidying up."
+},
+{
+"part": 8,
+"start": 327.34,
+"end": 329.05,
+"who": "W",
+"text": "Why did I never get old?"
+},
+{
+"part": 8,
+"start": 329.85,
+"end": 334.82,
+"who": "N",
+"text": "He looks at the clock. And there it is. The same golden sand."
+},
+{
+"part": 8,
+"start": 335.62,
+"end": 336.9,
+"who": "B",
+"text": "Those are my days."
+},
+{
+"part": 8,
+"start": 337.7,
+"end": 339.7,
+"who": "B",
+"text": "Every morning, I gave you one."
+},
+{
+"part": 8,
+"start": 340.3,
+"end": 345.0,
+"who": "B",
+"text": "The days in your jar kept you young. The days in the clock kept it asleep."
+},
+{
+"part": 8,
+"start": 345.7,
+"end": 346.88,
+"who": "W",
+"text": "But why me?"
+},
+{
+"part": 8,
+"start": 347.58,
+"end": 349.24,
+"who": "B",
+"text": "I did not want you to leave."
+},
+{
+"part": 8,
+"start": 350.54,
+"end": 354.51,
+"who": "N",
+"text": "He gave every single day away. So he stayed nine."
+},
+{
+"part": 8,
+"start": 355.11,
+"end": 358.55,
+"who": "N",
+"text": "Five thousand years. Not one birthday."
+},
+{
+"part": 8,
+"start": 359.35,
+"end": 361.08,
+"who": "B",
+"text": "I only wanted to be ten."
+},
+{
+"part": 8,
+"start": 362.28,
+"end": 365.64,
+"who": "N",
+"text": "And all his birthdays are in a jar, under your cat."
+},
+{
+"part": 8,
+"start": 366.64,
+"end": 367.59,
+"who": "W",
+"text": "Take them back."
+},
+{
+"part": 8,
+"start": 368.09,
+"end": 370.48,
+"who": "B",
+"text": "If they come in here, it eats them all."
+},
+{
+"part": 8,
+"start": 371.08,
+"end": 374.52,
+"who": "N",
+"text": "And the clock is almost empty. One minute of sand."
+},
+{
+"part": 8,
+"start": 375.02,
+"end": 376.07,
+"who": "W",
+"text": "How do we stop it?"
+},
+{
+"part": 8,
+"start": 376.47,
+"end": 381.02,
+"who": "B",
+"text": "Everything is afraid of time. But time is afraid of the pyramids."
+},
+{
+"part": 8,
+"start": 381.52,
+"end": 383.17,
+"who": "W",
+"text": "Then why did it come out of this one?"
+},
+{
+"part": 8,
+"start": 383.57,
+"end": 384.67,
+"who": "B",
+"text": "This one has a door."
+},
+{
+"part": 8,
+"start": 385.37,
+"end": 386.31,
+"who": "W",
+"text": "Sorry."
+},
+{
+"part": 8,
+"start": 386.81,
+"end": 389.22,
+"who": "B",
+"text": "Build a new one, around it. With no door."
+},
+{
+"part": 8,
+"start": 389.72,
+"end": 390.73,
+"who": "W",
+"text": "I can do that."
+},
+{
+"part": 8,
+"start": 391.23,
+"end": 395.77,
+"who": "B",
+"text": "But it has to stay still. And time never waits. Not for anybody."
+},
+{
+"part": 9,
+"start": 396.77,
+"end": 401.07,
+"who": "Y",
+"text": "Little king. One last day. Then you are mine."
+},
+{
+"part": 9,
+"start": 401.57,
+"end": 402.95,
+"who": "N",
+"text": "You step in front of him."
+},
+{
+"part": 9,
+"start": 403.45,
+"end": 408.93,
+"who": "W",
+"text": "He has one day. I have almost two million. Outside, in a jar."
+},
+{
+"part": 9,
+"start": 409.73,
+"end": 412.77,
+"who": "Y",
+"text": "I have listened to you for five thousand years."
+},
+{
+"part": 9,
+"start": 413.17,
+"end": 414.91,
+"who": "Y",
+"text": "You never told one lie."
+},
+{
+"part": 9,
+"start": 415.41,
+"end": 416.03,
+"who": "W",
+"text": "No."
+},
+{
+"part": 9,
+"start": 416.73,
+"end": 420.87,
+"who": "N",
+"text": "It follows you out. To a square of stones in the sand."
+},
+{
+"part": 9,
+"start": 421.47,
+"end": 423.49,
+"who": "W",
+"text": "Wait here. I will be right back."
+},
+{
+"part": 9,
+"start": 424.49,
+"end": 425.93,
+"who": "Y",
+"text": "For you, I will."
+},
+{
+"part": 9,
+"start": 426.83,
+"end": 429.02,
+"who": "N",
+"text": "Time waits for nobody."
+},
+{
+"part": 9,
+"start": 430.32,
+"end": 431.72,
+"who": "N",
+"text": "It waits for you."
+},
+{
+"part": 10,
+"start": 432.72,
+"end": 432.72,
+"who": "FX",
+"text": "tick"
+},
+{
+"part": 10,
+"start": 433.52,
+"end": 434.95,
+"who": "B",
+"text": "Carry the stone to the left."
+},
+{
+"part": 10,
+"start": 435.25,
+"end": 436.14,
+"who": "B",
+"text": "Now to the right."
+},
+{
+"part": 10,
+"start": 436.44,
+"end": 437.57,
+"who": "B",
+"text": "On top of the other one."
+},
+{
+"part": 10,
+"start": 437.87,
+"end": 440.42,
+"who": "N",
+"text": "The last pyramid took you five thousand years."
+},
+{
+"part": 10,
+"start": 440.72,
+"end": 442.19,
+"who": "N",
+"text": "This one has one minute."
+},
+{
+"part": 10,
+"start": 442.69,
+"end": 443.76,
+"who": "Y",
+"text": "What are you building?"
+},
+{
+"part": 10,
+"start": 444.16,
+"end": 445.27,
+"who": "W",
+"text": "A house."
+},
+{
+"part": 10,
+"start": 445.67,
+"end": 446.31,
+"who": "Y",
+"text": "For whom?"
+},
+{
+"part": 10,
+"start": 446.71,
+"end": 447.83,
+"who": "W",
+"text": "For you."
+},
+{
+"part": 10,
+"start": 448.83,
+"end": 450.98,
+"who": "Y",
+"text": "Nobody ever built me anything."
+},
+{
+"part": 10,
+"start": 451.78,
+"end": 455.6,
+"who": "N",
+"text": "It touches the stone. And for the first time, nothing breaks."
+},
+{
+"part": 10,
+"start": 456.1,
+"end": 457.27,
+"who": "B",
+"text": "Faster, Wexby!"
+},
+{
+"part": 10,
+"start": 457.57,
+"end": 460.4,
+"who": "N",
+"text": "Ten seconds. One stone is missing. The top."
+},
+{
+"part": 10,
+"start": 460.7,
+"end": 460.7,
+"who": "FX",
+"text": "push"
+},
+{
+"part": 10,
+"start": 461.6,
+"end": 462.39,
+"who": "N",
+"text": "Biscuit has it."
+},
+{
+"part": 10,
+"start": 463.09,
+"end": 465.95,
+"who": "Y",
+"text": "Wexby? You said you would be right back."
+},
+{
+"part": 10,
+"start": 466.95,
+"end": 467.6,
+"who": "W",
+"text": "I know."
+},
+{
+"part": 10,
+"start": 468.1,
+"end": 468.1,
+"who": "FX",
+"text": "boom"
+},
+{
+"part": 10,
+"start": 470.1,
+"end": 471.5,
+"who": "N",
+"text": "It was your first lie."
+},
+{
+"part": 10,
+"start": 472.3,
+"end": 475.57,
+"who": "N",
+"text": "And in the clock, the last grain stops in the air."
+},
+{
+"part": 11,
+"start": 476.77,
+"end": 480.72,
+"who": "N",
+"text": "Nobody has to feed the clock now. So you give him the jar."
+},
+{
+"part": 11,
+"start": 481.22,
+"end": 483.91,
+"who": "B",
+"text": "All of them? But then you will get old."
+},
+{
+"part": 11,
+"start": 484.41,
+"end": 485.43,
+"who": "W",
+"text": "I hope so."
+},
+{
+"part": 11,
+"start": 486.33,
+"end": 489.61,
+"who": "N",
+"text": "He keeps enough days to grow up. And to grow old."
+},
+{
+"part": 11,
+"start": 490.11,
+"end": 492.39,
+"who": "N",
+"text": "The rest, he throws into the wind."
+},
+{
+"part": 11,
+"start": 492.79,
+"end": 492.79,
+"who": "FX",
+"text": "golden"
+},
+{
+"part": 11,
+"start": 494.79,
+"end": 498.57,
+"who": "N",
+"text": "And for one morning, the old city is white and gold again."
+},
+{
+"part": 11,
+"start": 499.57,
+"end": 502.69,
+"who": "B",
+"text": "I still have to pay you. One gold coin a day."
+},
+{
+"part": 11,
+"start": 503.29,
+"end": 506.14,
+"who": "N",
+"text": "The hall full of gold was never the king's treasure."
+},
+{
+"part": 11,
+"start": 506.74,
+"end": 507.95,
+"who": "N",
+"text": "It is your salary."
+},
+{
+"part": 11,
+"start": 508.55,
+"end": 511.33,
+"who": "N",
+"text": "One million, eight hundred thousand coins."
+},
+{
+"part": 11,
+"start": 512.13,
+"end": 514.25,
+"who": "W",
+"text": "I really only wanted a day off."
+},
+{
+"part": 12,
+"start": 515.25,
+"end": 518.6,
+"who": "N",
+"text": "That evening, there is bread, with one candle."
+},
+{
+"part": 12,
+"start": 519.1,
+"end": 522.56,
+"who": "N",
+"text": "After five thousand years, the king turns ten."
+},
+{
+"part": 12,
+"start": 523.36,
+"end": 525.11,
+"who": "N",
+"text": "His present is in a box."
+},
+{
+"part": 12,
+"start": 525.51,
+"end": 525.51,
+"who": "FX",
+"text": "meow"
+},
+{
+"part": 12,
+"start": 526.41,
+"end": 527.84,
+"who": "B",
+"text": "I have a cat?"
+},
+{
+"part": 12,
+"start": 528.94,
+"end": 533.41,
+"who": "N",
+"text": "And you find one grey hair. You have never been so happy."
+},
+{
+"part": 12,
+"start": 534.21,
+"end": 538.61,
+"who": "N",
+"text": "And every evening, a very polite voice comes out of the small pyramid."
+},
+{
+"part": 12,
+"start": 539.21,
+"end": 541.11,
+"who": "Y",
+"text": "Wexby? How much longer?"
+},
+{
+"part": 12,
+"start": 541.81,
+"end": 542.8,
+"who": "W",
+"text": "Five minutes!"
+},
+{
+"part": 12,
+"start": 543.6,
+"end": 543.6,
+"who": "FX",
+"text": "kittenroar"
+}
+]
+}

@@ -1,6 +1,6 @@
 # 1 | RUN
 Morning. White desert, a huge pyramid, one tiny man in a black suit. A note falls out of a small hole next to a giant door.
-N Every morning, for five thousand years, a note comes out of this pyramid. | .3
+N [calm, mysterious] Every morning, for five thousand years, a note comes out of this pyramid. | .3
 N Move the stone. | .35
 N Count the sand. | .35
 N Hold your breath until I say stop. | .6
@@ -15,9 +15,9 @@ N Five thousand years ago, this city is white and gold. | .3
 N And everybody is running out of it. | .45
 N Only one man is walking in. | .5
 N You need a job. | .6
-W Hello? I saw the sign. Help wanted? | .5
+W [friendly] Hello? I saw the sign. Help wanted? | .5
 N On the throne sits a mask of gold. Its voice is as deep as a mountain. | .4
-M One gold coin a day. Do what the notes say. Never ask why. | .5
+M [slow, serious, royal] One gold coin a day. Do what the notes say. Never ask why. | .5
 M And never look behind you. | .5
 W For how long? | .2
 FX bigdoor | 1.4
@@ -35,8 +35,8 @@ N Day four. A kitten. | .3
 FX meow | .8
 N You call her Biscuit. She has nine lives, and she sleeps through most of them. On your jar. | .5
 N One night, the thieves come. | .3
-T Is there gold in there? | .3
-W Yes. A lot. | .4
+T [rough whisper] Is there gold in there? | .3
+W [honest] Yes. A lot. | .4
 T Will you open the door? | .3
 W No. | .5
 N You never lie. You think it is your only talent. | .4
@@ -51,7 +51,7 @@ N A hundred years. You count all the sand in the desert. | .4
 FX wind | .9
 N The wind comes. You start again. | .6
 N A thousand years. An army comes, with two hundred elephants. | .4
-W Excuse me. You are standing on my stone. | .7
+W [polite] Excuse me. You are standing on my stone. | .7
 N Nobody moves. So you move them. One elephant under each arm. | .8
 N The army remembers that it has to be somewhere else. | .5
 N Two thousand years. Biscuit does not fit into the house. | .4
@@ -63,18 +63,18 @@ N Four thousand years. Empires come. Empires go. Nobody else wants your job. | .
 N And you never get one day older. You think it is the fresh air. | .9
 # 5 | THE WRONG VOICE
 Today. Red morning light. The word RUN in his hand. The ground still shakes.
-N And then, this morning. Run. | .7
+N [tense] And then, this morning. Run. | .7
 Y [warm, very deep] Wexby. | .7
 N A voice. Behind the door. The first one in five thousand years. | .4
 Y The work is done, my friend. Open the door. | .5
 FX note | .5
 N A new note. It says: don't. | .7
-W I have a question. What is my cat's name? | .6
+W [careful] I have a question. What is my cat's name? | .6
 Y [gentle, at once] Biscuit. | .7
 N Nobody else in the world knows that name. For you, that is enough. | .4
 N You turn the lock. | .3
 FX lock | 1.2
-N And then one last note falls out. | .6
+N [slow] And then one last note falls out. | .6
 N You have a cat? | 1.6
 N The king went in before the cat came. | .6
 N [whispering] So who was listening at that door? | .5
@@ -86,8 +86,8 @@ N It touches a brand new bus, very softly. | .5
 FX ruin | 1.0
 N Now the bus is a thousand years old. | .6
 Y Every day that ever ended is inside me. And I am still hungry. | .7
-N It comes for you. | .5
-N And then the Sphinx opens her eyes. | .5
+N [fast] It comes for you. | .5
+N [amazed] And then the Sphinx opens her eyes. | .5
 FX roar | 1.8
 N The biggest cat of all time against the biggest snake of all time. | .5
 FX fight | 1.6
@@ -101,15 +101,15 @@ N Past a hall full of gold. And down. | .4
 N Under the pyramid hangs a second pyramid, upside down. Tip to tip. | .5
 N It is a sand clock, as big as a mountain. And it is almost empty. | .6
 N Next to it sits the great pharaoh, and writes a note. | .4
-M You should have run. | .5
-W You should have said stop. | .9
-M ...Oh. Stop. | .4
+M [serious] You should have run. | .5
+W [dry] You should have said stop. | .9
+M [embarrassed] Oh. Stop. | .4
 FX breath | 1.4
 N Then he takes off the mask. | 1.6
-N The great pharaoh is nine years old. | 1.2
+N [soft] The great pharaoh is nine years old. | 1.2
 B [small voice] Everybody ran away. You came in. | .6
 W You were alone here, all the time? | .4
-B If I leave, it wakes up. | .5
+B [serious] If I leave, it wakes up. | .5
 B I got used to it. | .5
 W [quiet] That is worse. | .8
 B It sleeps as long as the sand falls. But I knew the sand would end one day. | .4
@@ -121,29 +121,29 @@ B You can look behind you now. | .8
 N And for the first time in five thousand years, you turn around. | .4
 FX reveal | 2.0
 W [very quiet] Who built that? | .8
-B You did. | .6
-W I thought I was tidying up. | 1.0
+B [gentle] You did. | .6
+W [amazed] I thought I was tidying up. | 1.0
 # 8 | ONE GRAIN EVERY MORNING
 Everything slows down. Only the sand makes a sound.
-W Why did I never get old? | .8
+W [quiet] Why did I never get old? | .8
 N He looks at the clock. And there it is. The same golden sand. | .8
 B [soft] Those are my days. | .8
 B Every morning, I gave you one. | .6
 B The days in your jar kept you young. The days in the clock kept it asleep. | .7
 W But why me? | .7
 B [very quiet] I did not want you to leave. | 1.3
-N He gave every single day away. So he stayed nine. | .6
+N [soft, moved] He gave every single day away. So he stayed nine. | .6
 N Five thousand years. Not one birthday. | .8
-B I only wanted to be ten. | 1.2
+B [sad] I only wanted to be ten. | 1.2
 N And all his birthdays are in a jar, under your cat. | 1.0
 W [breaking] Take them back. | .5
 B If they come in here, it eats them all. | .6
 N And the clock is almost empty. One minute of sand. | .5
 W How do we stop it? | .4
-B Everything is afraid of time. But time is afraid of the pyramids. | .5
+B [serious] Everything is afraid of time. But time is afraid of the pyramids. | .5
 W Then why did it come out of this one? | .4
 B This one has a door. | .7
-W ...Sorry. | .5
+W [embarrassed] Sorry. | .5
 B Build a new one, around it. With no door. | .5
 W I can do that. | .5
 B [sad] But it has to stay still. And time never waits. Not for anybody. | 1.0
@@ -152,60 +152,60 @@ The dark fills with golden eyes. The snake is all around them.
 Y [soft] Little king. One last day. Then you are mine. | .5
 N You step in front of him. | .5
 W He has one day. I have almost two million. Outside, in a jar. | .8
-Y ...I have listened to you for five thousand years. | .4
+Y [slow, thinking] I have listened to you for five thousand years. | .4
 Y You never told one lie. | .5
 W No. | .7
 N It follows you out. To a square of stones in the sand. | .6
-W Wait here. I will be right back. | 1.0
-Y For you, I will. | .9
-N Time waits for nobody. | 1.3
+W [kind] Wait here. I will be right back. | 1.0
+Y [trusting] For you, I will. | .9
+N [slow] Time waits for nobody. | 1.3
 N [whispering] It waits for you. | 1.0
 # 10 | ONE MINUTE
 The new pyramid: small, white, smooth, no door anywhere. A clock on the screen: 60. The notes come back, but now we hear who wrote them.
 FX tick | .8
-B Carry the stone to the left. | .3
+B [fast, focused] Carry the stone to the left. | .3
 B Now to the right. | .3
 B On top of the other one. | .3
-N The last pyramid took you five thousand years. | .3
+N [fast, exciting] The last pyramid took you five thousand years. | .3
 N This one has one minute. | .5
-Y What are you building? | .4
-W A house. | .4
+Y [curious] What are you building? | .4
+W [out of breath] A house. | .4
 Y For whom? | .4
 W For you. | 1.0
 Y [touched] Nobody ever built me anything. | .8
 N It touches the stone. And for the first time, nothing breaks. | .5
-B Faster, Wexby! | .3
+B [shouting] Faster, Wexby! | .3
 N Ten seconds. One stone is missing. The top. | .3
 FX push | .9
 N Biscuit has it. | .7
 Y [from the dark] Wexby? You said you would be right back. | 1.0
 W [quiet] I know. | .5
 FX boom | 2.0
-N It was your first lie. | .8
+N [quiet] It was your first lie. | .8
 N And in the clock, the last grain stops in the air. | 1.2
 # 11 | ONE GOLD COIN A DAY
 Silence. Then the sun comes up.
-N Nobody has to feed the clock now. So you give him the jar. | .5
-B All of them? But then you will get old. | .5
+N [warm] Nobody has to feed the clock now. So you give him the jar. | .5
+B [surprised] All of them? But then you will get old. | .5
 W [warm] I hope so. | .9
 N He keeps enough days to grow up. And to grow old. | .5
 N The rest, he throws into the wind. | .4
 FX golden | 2.0
 N And for one morning, the old city is white and gold again. | 1.0
 B I still have to pay you. One gold coin a day. | .6
-N The hall full of gold was never the king's treasure. | .6
+N [amused] The hall full of gold was never the king's treasure. | .6
 N It is your salary. | .6
 N One million, eight hundred thousand coins. | .8
 W [shy] I really only wanted a day off. | 1.0
 # 12 | TEN
 Evening. Bread with one candle. LAST PICTURE: the tiny kitten in the boy's arms opens her mouth, and out comes the giant roar of the Sphinx. Everybody looks at her. END
-N That evening, there is bread, with one candle. | .5
+N [warm] That evening, there is bread, with one candle. | .5
 N After five thousand years, the king turns ten. | .8
 N His present is in a box. | .4
 FX meow | .9
 B [whispering, very happy] I have a cat? | 1.1
 N And you find one grey hair. You have never been so happy. | .8
 N And every evening, a very polite voice comes out of the small pyramid. | .6
-Y Wexby? How much longer? | .7
-W Five minutes! | .8
+Y [polite] Wexby? How much longer? | .7
+W [cheerful, calling] Five minutes! | .8
 FX kittenroar | 2.2

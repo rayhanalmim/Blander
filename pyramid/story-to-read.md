@@ -120,7 +120,7 @@ It is a sand clock, as big as a mountain. And it is almost empty.
 Next to it sits the great pharaoh, and writes a note.  
 **PHARAOH:** You should have run.  
 **WEXBY:** You should have said stop.  
-**PHARAOH:** ...Oh. Stop.  
+**PHARAOH:** Oh. Stop.  
 *(Wexby finally breathes out.)*  
 Then he takes off the mask.  
 The great pharaoh is nine years old.  
@@ -162,18 +162,18 @@ And the clock is almost empty. One minute of sand.
 **BOY:** Everything is afraid of time. But time is afraid of the pyramids.  
 **WEXBY:** Then why did it come out of this one?  
 **BOY:** This one has a door.  
-**WEXBY:** ...Sorry.  
+**WEXBY:** Sorry.  
 **BOY:** Build a new one, around it. With no door.  
 **WEXBY:** I can do that.  
 **BOY:** But it has to stay still. And time never waits. Not for anybody.  
 
-## 9. THE LIE (6:51)
+## 9. THE LIE (6:50)
 *(The dark fills with golden eyes. The snake is all around them.)*
 
 **SNAKE:** Little king. One last day. Then you are mine.  
 You step in front of him.  
 **WEXBY:** He has one day. I have almost two million. Outside, in a jar.  
-**SNAKE:** ...I have listened to you for five thousand years.  
+**SNAKE:** I have listened to you for five thousand years.  
 **SNAKE:** You never told one lie.  
 **WEXBY:** No.  
 It follows you out. To a square of stones in the sand.  
@@ -182,7 +182,7 @@ It follows you out. To a square of stones in the sand.
 Time waits for nobody.  
 It waits for you.  
 
-## 10. ONE MINUTE (7:26)
+## 10. ONE MINUTE (7:25)
 *(The new pyramid: small, white, smooth, no door anywhere. A clock on the screen: 60. The notes come back, but now we hear who wrote them.)*
 
 *(Tick, tick, tick.)*  
@@ -207,7 +207,7 @@ Biscuit has it.
 It was your first lie.  
 And in the clock, the last grain stops in the air.  
 
-## 11. ONE GOLD COIN A DAY (8:15)
+## 11. ONE GOLD COIN A DAY (8:14)
 *(Silence. Then the sun comes up.)*
 
 Nobody has to feed the clock now. So you give him the jar.  

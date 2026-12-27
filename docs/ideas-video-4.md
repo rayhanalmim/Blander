@@ -1,4 +1,4 @@
-# Fourth video: pyramid and pharaoh, FINAL story (27 December 2026). Story approved by the owner. Full script v2 (after the ChatGPT review, see `story-4-review-notes.md`): `pyramid/story.txt` (waits for the owner's OK; no voices recorded).
+# Fourth video: pyramid and pharaoh, FINAL story (27 December 2026). Story approved by the owner. Full script v2 (after the ChatGPT review, see `story-4-review-notes.md`): `pyramid/story.txt` (voices recorded 27 December 2026 with the owner's OK).
 
 ## Title
 **What If a Pharaoh Secretly Trained You for 5,000 Years?**
