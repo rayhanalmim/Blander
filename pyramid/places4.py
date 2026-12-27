@@ -13,8 +13,8 @@ def giza_make(d):
     pots((-10.6, 8.2), 5); pots((-4.6, 8.4), 3, 4); rg = np.random.default_rng(6)
     for i in range(60): a, r = rg.uniform(0, TAU), rg.uniform(14, 90); x, y = r * math.cos(a), r * math.sin(a) + 12; abs(x) > 6 and y < DY - 5 and put(("rock_07", "boulder_01", "moon_rock_03")[i % 3], (x, y, float(dune(x, y)) - .1), rg.uniform(0, 360), rg.uniform(.15, .7))
 def giza_move(p, t, d, C, hd):
-    from inside import flame
-    key, rim, W = sky(p.get("tod", "morn"), C, t, p.get("amb", 1.)); v = dict(p.get("v") or {}); v.get("bowls", 1) and p.get("tod") in ("eve", "red", "night", "dark") and [flame((s * 6.3, y, float(dune(s * 6.3, y)) + 2.35), t, 1.5, .9, int(y) + s) for s in (-1, 1) for y in ar.BOWLY]; door(p.get("door", 0.), p.get("lock", 0.)); p.get("np") is not None and newpyr(p["np"], lift=p.get("lift")); p.get("top") and topstone(*p["top"]); things(p, t, C); beauty(C, hd, p, key, rim, W)
+    from inside import flame, passage
+    key, rim, W = sky(p.get("tod", "morn"), C, t, p.get("amb", 1.)); v = dict(p.get("v") or {}); v.get("bowls", 1) and p.get("tod") in ("eve", "red", "night", "dark") and [flame((s * 6.3, y, float(dune(s * 6.3, y)) + 2.35), t, 1.5, .9, int(y) + s) for s in (-1, 1) for y in ar.BOWLY]; door(p.get("door", 0.), p.get("lock", 0.)); p.get("door", 0.) > .02 and passage(t); p.get("np") is not None and newpyr(p["np"], lift=p.get("lift")); p.get("top") and topstone(*p["top"]); things(p, t, C); beauty(C, hd, p, key, rim, W)
 def things(p, t, C):   # everything that can be in any place: cats, the snake, jars, stones, notes
     for c in p.get("cats", []):
         ct.cat(**c)

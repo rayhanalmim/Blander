@@ -54,6 +54,15 @@ def lioncat():   # a stone bowl on a foot, fire burns in it
     gd = m_gold(.2); spin((0, 0, 0), [(0, 0), (.42, 0), (.40, .08), (.10, .16), (.08, 1.3), (.20, 1.4), (.55, 1.62), (.60, 1.74), (.52, 1.72), (.1, 1.55), (0, 1.55)], gd, 40)
 def flame(at, t, s=1., k=1., seed=0, li=1.):   # a small fire: soft tongues, and light
     x, y, z = at; f = 1 + .12 * math.sin(t * 13 + seed) + .08 * math.sin(t * 23 + seed * 2); L = [(Vector((x + .03 * s * math.sin(t * 7 + i), y - .02 * i, z + (.10 + .13 * i) * s)), Vector((.17 * s * (1 - .2 * i), 0, 0)), Vector((0, 0, (.20 + .06 * i) * s * f)), ((1., .32, .05), (1., .55, .14), (1., .80, .42))[min(i, 2)]) for i in range(3)]; cards(f"fl{seed}", blob(1.7), L, 5. * k); l = bpy.data.lights.new("fl", "POINT"); l.energy = 95 * s * s * k * f * li; l.color = (1, .52, .18); l.shadow_soft_size = .16 * s; o = bpy.data.objects.new("fl", l); bpy.context.scene.collection.objects.link(o); o.location = (x, y - .05, z + .30 * s)
+def passage(t):   # the dark way behind the open door: painted walls, fire bowls, a golden end far away
+    y0, y1, X, H_ = DY + 10.8, DY + 64., 5.35, 14.45
+    def f():
+        for i in range(2):
+            a, b = y0 + i * 26.6, y0 + (i + 1) * 26.6; q = m_paint(mural.wall(26, 14.4, 61 + i, 1800, 4, OLD, "pass"), "#c9a477", gold=1., dark=.5); quad([(-X, a, 0), (-X, b, 0), (-X, b, H_), (-X, a, H_)], q); quad([(X, b, 0), (X, a, 0), (X, a, H_), (X, b, H_)], q)
+        st_ = pbr("sandstone_cracks", .3, "#8d6c49", .8, .9, (.5, .9), .5, .02); box_((-X - .6, y0 - 11, H_), (X + .6, y1, H_ + .5), st_, .05); box_((-X - .6, y0 - 10, -.3), (X + .6, y1, .06), st_, .02); box_((-X, y1, 0), (X, y1 + .4, H_), plain_("#050302", .9), .02)
+        [box_((s * X - .55, y - .6, 0), (s * X + .55, y + .6, H_), m_white_(), .06) for s in (-1, 1) for y in (y0 + 9, y0 + 21, y0 + 33)]; [box_((-X, y - .5, H_ - 1.1), (X, y + .5, H_), m_gold(.3), .06) for y in (y0 + 9, y0 + 21, y0 + 33)]
+    copy(shape("passage", f), (0, 0, 0), name="passage"); bw = shape("firebowl", ar.bowl); Y = (y0 + 3, y0 + 15, y0 + 27)
+    [copy(bw, (s * 4.3, y, .05), 0, .8, "bowl") for s in (-1, 1) for y in Y]; [flame((s * 4.3, y, 1.93), t, 1.25, .9, int(y) + s, 1.1) for s in (-1, 1) for y in Y]; area("passend", (0, y1 - 2, 6.), (0, y0, 3.), 6., (1., .62, .25), 900)
 def rays(ys, k=.05, z=17., col=(1., .80, .50), sl=2.2):   # light that falls through the slit in the roof
     for i, y in enumerate(ys): shaft((sl * .5, y, z), .9, 2.4, z, col, k, 40)
 def dustair(C, n=260, seed=3, box=9., col=(1., .72, .36), k=2.2, t=0.):   # golden dust that hangs in the air
