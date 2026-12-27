@@ -37,4 +37,6 @@ export const king = (s, t, q, L, o = {}) => shade(s, t, { ...q, at: V(0, 0, 0), 
 export const lil = (s, at, k, o = {}) => { const l = o.look ?? V(0, 0, 1); s.post.sun = [at.x, -at.z, at.y, k, l.x, -l.z, l.y, o.lid ?? 1, o.mouth ?? "o", o.sad ?? 0, o.size ?? 1]; };
 export const off = (p, ry, x, y, z) => V(p.x + x * Math.cos(ry) + z * Math.sin(ry), p.y + y, p.z - x * Math.sin(ry) + z * Math.cos(ry));   // a point that belongs to his body
 export const LIPS = (t, a, b, o = {}) => ({ ...o, mouth_open: t > a && t < b ? .16 + .34 * Math.abs(Math.sin(t * 9.5)) * (.6 + .4 * Math.sin(t * 3.7)) : 0 });
+import { tieUp } from "../toon/rig.js";
+export const tieB = t => tieUp(t, .8).map(([x, y, z]) => [-x, y, z - .02]);   // the tie on the other side of his head, for pictures from his left
 export const WALLR = X => [[X, 0, 0], [0, 1, 0], [0, 0, 1]];

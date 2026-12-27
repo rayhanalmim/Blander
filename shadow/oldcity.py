@@ -1,9 +1,9 @@
 """The old kingdom, ten thousand years ago: a great square between columns, a palace on steps, a throne. Gold evening for the memory of the throne, dark for the night when the hand was lifted."""
-from stage import *; from stage import _m; import halls
+from stage import *; from stage import _m; import halls, rich
 from halls import shape
-def stone(col="#e2b983", k=.35): return pbr("white_rough_plaster", k, col, .9, 1.05, (.55, .95), .55, .02)
+def stone(col="#e2b983", k=.35): return rich.m_cut(col)
 def column():
-    st_ = stone("#e8c491"); gd = m_metal("#d9a03c", .25); box_((-1.1, -1.1, 0), (1.1, 1.1, .7), st_, .06); P = []
+    st_ = rich.m_cut("#e8c491", 1.6, 40., .8); gd = m_metal("#d9a03c", .25); box_((-1.1, -1.1, 0), (1.1, 1.1, .7), st_, .06); P = []
     n = 60; pr = [(1.0, .7), (1.0, .95), (.82, 1.05), (.80, 6.), (.70, 11.), (.95, 11.5), (1.2, 11.9)]; o = spin((0, 0, 0), pr, st_, 60)
     for v in o.data.vertices:
         a = math.atan2(v.co.y, v.co.x); r = 1 - .055 * max(0, math.sin(a * 15)) ** 2 * (1.1 < v.co.z < 11.2); v.co.x *= r; v.co.y *= r
@@ -22,7 +22,7 @@ def blockhouse(seed):   # a house of the old city: cubes with flat roofs, small 
         z += h; w *= rg.uniform(.62, .95); d *= rg.uniform(.62, .95)
     if seed % 3 == 0: spin((0, 0, z), [(w * .42, 0), (w * .42, .8), (w * .40, 1.4), (w * .30, 2.4), (w * .16, 3.1), (0, 3.4)], bl if seed % 2 else gd, 40); cyl((0, 0, z + 3.3), (0, 0, z + 4.8), .08, gd, .02, 8)
 def plaza():
-    fl = pbr("cobblestone_floor_04", .16, "#eccb9a", .55, 1.35, (.35, .8), .5, .02); box_((-70, -150, -.4), (70, 60, 0), fl, 0); gd = m_metal("#d9a03c", .25)
+    fl = rich.m_cut("#dcb587", 1.5, 2.2, 1., True); box_((-70, -150, -.4), (70, 60, 0), fl, 0); gd = m_metal("#d9a03c", .25)
     for x in (-17, 17):
         for i in range(14): copy(shape("column", column), (x, 6 - i * 6, 0)); copy(shape("beam", beam_), (x, 3 - i * 6, 0), 90 if x < 0 else -90)
         for i in range(7): copy(shape("banner" + ("r" if i % 2 else "b"), (lambda c: lambda: banner(c))("#9c1f2b" if i % 2 else "#1c4f7c")), (x - math.copysign(1.7, x), 3 - i * 12, 11.2), 90 if x > 0 else -90)
@@ -37,7 +37,13 @@ def plaza():
     box_((-8, -97, 15), (8, -89, 21), g, .3); board((0, -88.9, 18), 5, 5, m_sign("#8a4a1c", .0, .5), (-1, 0, 0))
     # the palace steps and the throne at y = 0 .. 20, 6 m high
     for i in range(16): box_((-11 - (16 - i) * .25, -9 + i * .55, i * .38), (11 + (16 - i) * .25, 24, (i + 1) * .38), stone("#f0d2a0", .4), .04)
-    box_((-60, 23, 0), (60, 30, 34), stone("#d8ad76"), .3); [copy(shape("column", column), (x, 19, 6), 0, 1.5) for x in (-22, -15, -8.5, 8.5, 15, 22)]
+    box_((-60, 23, 0), (60, 30, 34), stone("#d8ad76"), .3); [copy(shape("column", column), (x, 19, 6), 0, 1.5) for x in (-22, -15, -8.5, 8.5, 15, 22)]; Y = 22.96; gd = m_metal("#d9a03c", .25); dk = plain_("#2a1810", .9)
+    for z0, z1 in ((9.2, 11.4), (26.5, 29.2)): rich.frieze((-60, Y - .02), (60, Y - .02), z0, z1); [box_((-60, Y - .25, z - .14), (60, Y + .1, z + .14), gd, .04) for z in (z0 - .1, z1 + .1)]   # painted bands with golden edges
+    for x in (-52, -44, -36, -29, 29, 36, 44, 52): box_((x - 2., Y - .1, 12.5), (x + 2., Y + .02, 22), dk, .02); [box_((x + s * 2.0 - .2, Y - .4, 12.3), (x + s * 2.0 + .2, Y + .1, 22.2), gd, .04) for s in (-1, 1)]; box_((x - 2.4, Y - .5, 22.1), (x + 2.4, Y + .1, 22.7), gd, .05)
+    [copy(shape("banner" + c, (lambda q: lambda: banner(q))(h)), (x, Y - .5, 25.8), 0, 1.75) for x, c, h in ((-18.6, "r", "#9c1f2b"), (-11.8, "b", "#1c4f7c"), (11.8, "b", "#1c4f7c"), (18.6, "r", "#9c1f2b"))]
+    board((0, Y - .15, 20), 9.5, 9.5, m_sign("#c98f2c", .1, .3)); box_((-3.2, Y - .3, 6), (3.2, Y + .02, 14.6), dk, .03); [box_((s * 3.2 - .35, Y - .6, 6), (s * 3.2 + .35, Y + .1, 15), gd, .06) for s in (-1, 1)]; box_((-3.9, Y - .7, 14.6), (3.9, Y + .1, 15.4), gd, .06)
+    [copy(shape("firebowl", rich.firebowl), (s * x, y, z), 0, 1., name="bowl") for s in (-1, 1) for x, y, z in ((13.2, -10.5, 0), (14.6, 1.5, 0), (13.6, -26, 0), (13.6, -50, 0), (6.6, 6.5, 6.08))]
+    [rich.frieze((x0, -87.96), (x1, -87.96), 9, 11.2) for x0, x1 in ((18.4, 7.6), (-7.6, -18.4))]
 def thronechair():
     bk = plain_("#15100e", .25, .4, .6); gd = m_metal("#d9a03c", .25)
     for s in (-1, 1): box_((s * .62, -1.35, 6.08), (s * 1.06, .5, 7.02), bk, .05); box_((s * .58, -1.42, 7.0), (s * 1.10, .5, 7.10), gd, .03); ball("knob", (s * .84, -1.42, 7.04), .20, gd, 32)

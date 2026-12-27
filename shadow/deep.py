@@ -108,11 +108,11 @@ def updrops(t, n=240, near=False):   # water that falls up
     for i in range(n):
         x, y = rg.uniform(-9, 9), rg.uniform(-3.8, 26); v = rg.uniform(3., 6.); z = (rg.uniform(0, 14) + v * t) % 14 - 4
         if abs(x) < 3.2 and y < 5 and z < 0: continue
-        o = ball("drop", (x, y, z), (.011 + .010 * rg.random()) * (1 if y > 1 else .6) if y < 8 else .035, m, 12); o.scale = (1, 1, 3.4)
+        o = ball("drop", (x, y, z), (.006 + .005 * rg.random()) * (1 if y > 1 else .6) if y < 8 else .012, m, 12); o.scale = (1, 1, 8. + 5. * rg.random()); o.visible_shadow = False
 def upfalls(t):   # three rivers climb into the ceiling
-    def f(): n = N("fall"); u = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(u); c = clock(n); w = n("TexNoise", Vector=n("CombineXYZ", X=n.math("MULTIPLY", x, 26.), Y=n.math("SUBTRACT", n.math("MULTIPLY", y, 9.), n.math("MULTIPLY", c, 1.1))), Scale=1., Detail=7., Roughness=.65, Distortion=.4).outputs[0]; a = n.math("MULTIPLY", n.rng(w, .36, .66), n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), .5, .30), n.rng(y, 1., .94))); return n.end(n("MixShader", i0=n.math("MULTIPLY", a, .85), i1=n("BsdfTransparent"), i2=n("Emission", Color=(.42, .95, 1., 1), Strength=.85)))
+    def f(): n = N("fall"); u = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(u); c = clock(n); w = n("TexNoise", Vector=n("CombineXYZ", X=n.math("MULTIPLY", x, 34.), Y=n.math("SUBTRACT", n.math("MULTIPLY", y, 5.), n.math("MULTIPLY", c, 1.1))), Scale=1., Detail=7., Roughness=.65, Distortion=.4).outputs[0]; a = n.math("MULTIPLY", n.rng(w, .24, .78, .10, 1.), n.math("MULTIPLY", n.rng(n.math("ADD", n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), n.math("MULTIPLY", n.math("SUBTRACT", w, .5), .30)), .50, .22), n.rng(y, 1., .90))); return n.end(n("MixShader", i0=n.math("MULTIPLY", a, .85), i1=n("BsdfTransparent"), i2=n("Emission", Color=n.mix(n.rng(w, .4, .75), (.10, .48, .56, 1), (.60, 1., 1., 1)), Strength=.80)))
     m = once("fall", f)
-    for x, y, w in ((-40, 100, 13), (56, 150, 20), (-120, 230, 30), (12, 290, 26)): o = mesh("upfall", [(x - w / 2, y, -120), (x + w / 2, y, -120), (x + w * .9, y, Z0 + 2), (x - w * .9, y, Z0 + 2)], F=[(0, 1, 2, 3)], mat=m, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False); hidden(o)
+    for x, y, w in ((-40, 100, 13), (56, 150, 20), (-120, 230, 30), (12, 290, 26)): o = mesh("upfall", [(x - w / 2, y, -120), (x + w / 2, y, -120), (x + w * .9, y, Z0 + 2), (x - w * .9, y, Z0 + 2)], F=[(0, 1, 2, 3)], mat=m, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False); hidden(o); hidden(cards("fallmist", blob(1.5), [(Vector((x + w * 1.1 * math.sin(i * 2.4 + t * .3), y - 3, Z0 - 3 - 5 * (i % 3))), Vector((w * .8, 0, 0)), Vector((0, 0, w * .42)), (.24, .62, .68)) for i in range(7)], .34))
 def seahall_move(p, t, d, C, hd):
     import places3 as p3
     for i, (x, y, a, s) in enumerate(SHIPS):

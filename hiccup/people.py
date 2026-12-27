@@ -69,6 +69,9 @@ def apron(P, col):   # cut from the front of the clothes, a little bigger: it mo
     nb = [[e.other_vert(v).index for e in v.link_edges] for v in b.verts]
     for _ in range(12): q[:, 1] = .5 * q[:, 1] + .5 * np.array([q[n, 1].mean() if n else q[i, 1] for i, n in enumerate(nb)])
     [setattr(v, "co", Vector(p)) for v, p in zip(b.verts, q)]; b.to_mesh(o.data); b.free(); m = bpy.data.materials.new("apron"); m.use_nodes = True; q = m.node_tree.nodes["Principled BSDF"]; q.inputs["Base Color"].default_value = lin(col); q.inputs["Roughness"].default_value = .85; q.inputs["Sheen Weight"].default_value = .35; o.data.materials.append(m); s_ = o.modifiers.new("thick", "SOLIDIFY"); s_.thickness = .006; s_.offset = 1; P["all"].append(o); P["apron"] = o
+    w = src.copy(); w.data = src.data.copy(); w.name = "wrap"; bpy.context.scene.collection.objects.link(w); w.data.materials.clear(); w.data.materials.append(m); b = bmesh.new(); b.from_mesh(w.data)   # the same cloth goes all the way round her skirt, also behind
+    def low(f): c = f.calc_center_median(); return .30 < c.z / H < .60 and abs(c.x) < .205
+    bmesh.ops.delete(b, geom=[f for f in b.faces if not low(f)], context="FACES"); b.normal_update(); [setattr(v, "co", v.co + Vector((v.normal.x, v.normal.y, 0)) * .009) for v in b.verts]; b.to_mesh(w.data); b.free(); s_ = w.modifiers.new("thick", "SOLIDIFY"); s_.thickness = .004; s_.offset = 1; P["all"].append(w)
 def cap(P):   # no hair through the cap, and no long lashes
     import bmesh; hat = next(o for o in P["all"] if "fedora" in o.name); z = [v.co.z for v in hat.data.vertices]; lo = min(z) + .06 * (max(z) - min(z))
     for o in P["all"]:

@@ -299,8 +299,10 @@ def face_skin():
 def steam(at, cam, t, k=1.):   # soft real steam: thin veils that climb and turn
     n = N("steam"); uv = n("TexCoord").outputs["UV"]; x, y, _ = n.xyz(uv); v = n("Mapping", Vector=uv, Location=(0, -t * .55, t * .12), Scale=(2.4, 1.25, 1)).outputs[0]; a = n("TexNoise", Vector=v, Scale=1.6, Detail=4., Distortion=1.6).outputs[0]; w = n.math("POWER", n.math("SUBTRACT", 1., n.math("MULTIPLY", n.math("ABSOLUTE", n.math("SUBTRACT", a, .5)), 7.)), 2., clamp=True); g = n.math("MULTIPLY", n.rng(n.math("ABSOLUTE", n.math("SUBTRACT", x, .5)), .48, .08), n.math("MULTIPLY", n.rng(y, 0., .12), n.rng(y, 1., .35))); al = n.math("MULTIPLY", n.math("MULTIPLY", w, g), .42 * k); m = n.end(n("MixShader", i0=al, i1=n("BsdfTransparent"), i2=n("Emission", Color=(1, .95, .88, 1), Strength=.95)))
     rt = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); o = board(Vector(at) + Vector((0, 0, .12)), .15, .26, m, tuple(rt)); o.visible_shadow = False
+def shirt2():   # clean cool white cloth: it must never look like skin
+    n = N("shirt2"); co = n.obj(); g = n("TexNoise", Vector=n.scale(co, (1., .5, 1.)), Scale=22., Detail=3., Distortion=1.2).outputs[0]; w = n("TexWave", {"bands_direction": "X"}, Vector=co, Scale=240.).outputs[1]; return n.end(n("BsdfPrincipled", Base_Color=(.80, .88, 1., 1), Roughness=.72, Sheen_Weight=.3, Emission_Color=(.70, .82, 1., 1), Emission_Strength=.035, Normal=n("Bump", Strength=.25, Distance=.0006, Height=w, Normal=n("Bump", Strength=.45, Distance=.014, Height=g))))
 def wexby(fm, d, cam, t):
-    _m["wool#12131b"] = once("suit", suit); _m["skin#fbf7f4"] = once("face_skin", face_skin)
+    _m["wool#12131b"] = once("suit", suit); _m["skin#fbf7f4"] = once("face_skin", face_skin); _m["cot#ffffff"] = once("shirt2", shirt2)
     st = [o for o in d["obj"] if o["mat"].get("c") == "#eaf7ff"]; d["obj"] = [o for o in d["obj"] if o["mat"].get("c") != "#eaf7ff"]; actor(fm, d); st and steam((UP @ mat4(st[0]["m"])).translation - Vector((0, 0, .03)), cam, t)
     ch = [o for o in d["obj"] if not o.get("act") and o["mat"].get("c") == "#e0a01c"]
     if ch:   # a real old chair, painted yellow

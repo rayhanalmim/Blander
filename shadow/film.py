@@ -5,7 +5,7 @@ import sys, os, json, time, math, glob; HERE = os.path.dirname(os.path.abspath(_
 from stage import *; import stage as st, post, world as wd; from bl import _m; from sets import *; from sets import drop
 import importlib; PLACES = importlib.import_module(os.environ.get("FILM_PLACES", "places3")).PLACES   # film 4 brings its own places
 HERE = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]; SRC, OUT, W, H, SM = A[0], A[1], int(A[2]), int(A[3]), int(A[4]); PART = [int(x) for x in (A[5] if len(A) > 5 else "0/1").split("/")]; GPU = A[6] if len(A) > 6 and A[6] != "-" else None; ONLY = [float(x) for x in A[7:]]; os.makedirs(OUT, exist_ok=True)
-clear(); settings(SM, gpu=GPU); sc = bpy.context.scene; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.compression = 0; sc.render.resolution_percentage = int(os.environ.get("CINE_SIZE", 100)); pp.start(os.environ["HIC_MPFB"]); fm = Film(SRC); TAB = {}; NOW = dict(key=None, keep=set())
+clear(); settings(SM, gpu=GPU); sc = bpy.context.scene; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.compression = 0; sc.render.resolution_percentage = int(os.environ.get("CINE_SIZE", 100)); sc.cycles.transparent_max_bounces = 64; pp.start(os.environ["HIC_MPFB"]); fm = Film(SRC); TAB = {}; NOW = dict(key=None, keep=set())
 if os.environ.get("HIC_THREADS"): sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ["HIC_THREADS"])
 for f in glob.glob(SRC + "/x/cams-*.json"):
     for t, sh, m, fov in json.load(open(f)): TAB.setdefault(sh, []).append((t, m, fov))
