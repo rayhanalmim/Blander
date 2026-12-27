@@ -1,6 +1,7 @@
 """The land of Troy: plain, beach, fields, groves, seven green hills, far mountains, sea, sky. One unit is one metre.
 The city stands at (0, 0). South (-y) is the beach and the sea, north (+y) are the seven hills."""
 from fig import *
+import bmesh
 from places3 import ocean, seaface
 SHORE = -300.   # here the sea begins
 def ease_(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
@@ -10,6 +11,10 @@ def noise2(x, y, s, seed=0):   # soft hills of numbers, -1..1
     if seed not in _N: _N[seed] = ndimage.gaussian_filter(rgf(seed).normal(size=(256, 256)), 1.2, mode="wrap") * 3.2
     x, y = np.asarray(x, float) / s, np.asarray(y, float) / s; return ndimage.map_coordinates(_N[seed], [np.ravel(x) % 255, np.ravel(y) % 255], order=1, mode="wrap").reshape(np.shape(x))
 from scipy import ndimage
+_B5 = {}
+def ball(name, at, r, mat, seg=128, rot=(0, 0, 0)):   # the same ball as in far.py, but made without Blender's slow buttons
+    if (r, seg) not in _B5: bm = bmesh.new(); bm.loops.layers.uv.new("UVMap"); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=r, calc_uvs=True); me = bpy.data.meshes.new("ball"); bm.to_mesh(me); bm.free(); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.materials.append(None); me.use_fake_user = True; _B5[r, seg] = me
+    o = bpy.data.objects.new(name, _B5[r, seg]); bpy.context.scene.collection.objects.link(o); o.location = at; o.rotation_euler = rot; o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = mat; return o
 CR = 92.   # the wall of the city: half its width
 def wallr(a): return CR * (1 + .045 * np.sin(3 * np.asarray(a) + .6) + .03 * np.sin(5 * np.asarray(a) + 2.))   # a: angle, 0 is east
 def mound(x, y): r2 = ((x + 2) / 62.) ** 2 + ((y - 24) / 50.) ** 2; return 25. * np.exp(-r2 ** 1.35)   # the city climbs up to the palace
@@ -35,10 +40,11 @@ def m_land():
         fc = n.ramp(idn, [(0, lin("#d8b24a")), (.16, lin("#7f9a3a")), (.32, lin("#e3c878")), (.46, lin("#6b4a2c")), (.58, lin("#a9b04a")), (.72, lin("#c99a3c")), (.86, lin("#8f7fb0")), (.95, lin("#e6cf86"))], "CONSTANT"); fc = n.mix(n.math("MULTIPLY", row, .55), fc, n.scale(fc, .45)); fc = n.mix(n.math("MULTIPLY", fine, .25), fc, n.scale(fc, 1.5)); fc = n.mix(hed, fc, lin("#2f4a1c")); c = n.mix(a[3] if len(a) > 3 else 0., gr, fc)
         fl = n("Attribute", {"attribute_name": "f"}).outputs["Fac"]; c = n.mix(fl, gr, fc)
         fw = n("TexVoronoi", Vector=n.scale(p, 1.6), Scale=1.).outputs; dot = n.math("MULTIPLY", n.rng(fw["Distance"], .20, .12), n.math("MULTIPLY", n.math("GREATER_THAN", n("SeparateColor", i0=fw["Color"]).outputs[0], .55), n.rng(big, .50, .60))); c = n.mix(n.math("MULTIPLY", dot, n.math("SUBTRACT", 1., fl)), c, n.mix(n.math("GREATER_THAN", n("SeparateColor", i0=fw["Color"]).outputs[1], .5), lin("#f6f0d8"), lin("#f0c53a")))
-        sd = n.mix(.6, n("HueSaturation", Color=T("coast_sand_01", .16), Saturation=.55, Value=1.9).outputs[0], n.mix(mid, lin("#e6d3ac"), lin("#f8efdc"))); wet = n.rng(pz, .85, .10); sd = n.mix(n.math("MULTIPLY", wet, .75), sd, lin("#a98f68")); c = n.mix(sand, c, sd); dirt = n.mix(n.rng(mid, .3, .7), lin("#b9935f"), lin("#dcbf8c")); c = n.mix(road, c, n.mix(.4, dirt, T("coast_sand_01", .3))); pv = n("HueSaturation", Color=T("cobblestone_floor_04", .30), Saturation=.45, Value=1.35).outputs[0]; c = n.mix(city, c, n.mix(.45, pv, lin("#b99c70"))); h = n.math("ADD", n.math("MULTIPLY", fine, .6), n.math("MULTIPLY", T("leafy_grass", .35, "Displacement"), .8)); hs = T("coast_sand_01", .16, "Displacement"); r = n.math("SUBTRACT", .92, n.math("MULTIPLY", n.math("MULTIPLY", wet, sand), .72))
+        sd = n.mix(.6, n("HueSaturation", Color=T("coast_sand_01", .16), Saturation=.55, Value=1.9).outputs[0], n.mix(mid, lin("#e6d3ac"), lin("#f8efdc"))); wet = n.rng(pz, .85, .10); sd = n.mix(n.math("MULTIPLY", wet, .75), sd, lin("#a98f68")); c = n.mix(sand, c, sd); dirt = n.mix(n.rng(mid, .3, .7), lin("#b9935f"), lin("#dcbf8c")); c = n.mix(road, c, n.mix(.72, dirt, n("HueSaturation", Color=T("rocky_trail", .22), Saturation=.85, Value=1.7).outputs[0])); pv = n("HueSaturation", Color=T("cobblestone_floor_04", .30), Saturation=.45, Value=1.35).outputs[0]; c = n.mix(city, c, n.mix(.45, pv, lin("#b99c70"))); h = n.math("ADD", n.math("MULTIPLY", fine, .6), n.math("MULTIPLY", T("leafy_grass", .35, "Displacement"), .8)); h = n.mix(road, n("CombineXYZ", X=h).outputs[0], n("CombineXYZ", X=n.math("MULTIPLY", T("rocky_trail", .22, "Displacement"), 1.6)).outputs[0]); h = n.xyz(h)[0]; hs = T("coast_sand_01", .16, "Displacement"); r = n.math("SUBTRACT", .92, n.math("MULTIPLY", n.math("MULTIPLY", wet, sand), .72))
         return fin(n, n("BsdfPrincipled", Base_Color=c, Roughness=r, Sheen_Weight=.10, Coat_Weight=n.math("MULTIPLY", n.math("MULTIPLY", wet, sand), .5), Coat_Roughness=.12, Normal=n("Bump", Strength=.55, Distance=.16, Height=n.mix(sand, n("CombineXYZ", X=h).outputs[0], n("CombineXYZ", X=n.math("MULTIPLY", hs, .5)).outputs[0]))))
     return once("land5", f)
-def fields(x, y): r = np.hypot(x, y); w = wallr(np.arctan2(y, x)); m = ease_((r - w - 34) / 18.) * ease_((y - shore(x) - 84) / 24.) * ease_((300 - r) / 40.); return m * ease_((noise2(x, y, 120., 4) + .55) / .25) * (1 - ease_((np.exp(-(((x - 168) / 70) ** 2 + ((y + 62) / 34) ** 2)) - .2) / .3))
+def fields(x, y): return fields_(x, y) * ease_((np.hypot((np.asarray(x) - 0) / 75., (np.asarray(y) + 165) / 62.) - .85) / .3)   # no fields before the gate: a meadow
+def fields_(x, y): r = np.hypot(x, y); w = wallr(np.arctan2(y, x)); m = ease_((r - w - 34) / 18.) * ease_((y - shore(x) - 84) / 24.) * ease_((300 - r) / 40.); return m * ease_((noise2(x, y, 120., 4) + .55) / .25) * (1 - ease_((np.exp(-(((x - 168) / 70) ** 2 + ((y + 62) / 34) ** 2)) - .2) / .3))
 def axis(lo, hi, c0, c1, fine_, far_): a = np.arange(c0, c1, fine_); q = [c0]; s = fine_; R = [c1]
 def grid1(lo, c0, c1, hi, st, g=1.10):   # fine in the middle, wide outside
     a = list(np.arange(c0, c1 + st, st)); s = st; x = a[0]

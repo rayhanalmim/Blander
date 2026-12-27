@@ -12,8 +12,8 @@ def flour(k):
 def fin(n, bs, up=.35):   # the last step of every paint: flour lies on everything that looks up
     v = n("Value"); v.label = "flour"; v.outputs[0].default_value = 0.; FLOUR.append(v); nz = n.xyz(n("NewGeometry").outputs["Normal"])[2]; a = n("TexNoise", Vector=n.scale(n.obj(), 5.), Scale=1., Detail=5., Roughness=.7).outputs[0]
     k = n.math("MULTIPLY", n.rng(v.outputs[0], 0., .15), n.rng(n.math("ADD", n.math("MULTIPLY", nz, up), n.math("ADD", n.math("MULTIPLY", a, .8), n.math("SUBTRACT", n.math("MULTIPLY", v.outputs[0], 1.5), 1.2))), .02, .42)); w = n("BsdfPrincipled", Base_Color=(.86, .83, .76, 1), Roughness=.95, Subsurface_Weight=.15, Subsurface_Scale=.02, Normal=n("Bump", Strength=.5, Distance=.01, Height=a)); return n.end(n("MixShader", i0=k, i1=bs, i2=w))
-def color(o, c):
-    a = o.data.color_attributes.new("c", "FLOAT_COLOR", "POINT"); q = np.ones((len(c), 4), np.float32); q[:, :3] = c; a.data.foreach_set("color", q.ravel())
+def color(o, c, name="c"):
+    a = o.data.color_attributes.new(name, "FLOAT_COLOR", "POINT"); q = np.ones((len(c), 4), np.float32); q[:, :3] = c; a.data.foreach_set("color", q.ravel())
 CACHE = os.path.join(__import__("tempfile").gettempdir(), "troy5"); os.makedirs(CACHE, exist_ok=True)
 def kept(name, f):   # clay that was calculated once is kept on the disk for the next start
     import hashlib; g = f"{CACHE}/{hashlib.md5(name.encode()).hexdigest()[:16]}.npz"

@@ -21,6 +21,12 @@ def rock(p, c, r, R, seed, d, k):   # adds one rock with flat sides to the shape
     out[near] = e * min(r); return sm(d, out, k)
 def turnto(v, up=(0, -1, 0)):   # a turn whose z goes along v
     z = A(v) / (np.linalg.norm(v) + 1e-9); x = np.cross(A(up), z); x /= np.linalg.norm(x) + 1e-9; return np.stack([x, np.cross(z, x), z], 1)
+def dome5(p, dome, i):
+    if i == 2 and dome > 0:   # this hill looks a little like a hand: four fingers and a thumb under the grass
+        m = egg(p, (0, .10, -.02), (.30, .25, .22))
+        for j in range(4): b = (j - 1.5) * .135; m = sm(m, limb(p, (b * .85, .02, .17), (b * 1.15, -.30, .05), .075, .060), .045); m = sm(m, egg(p, (b * .98, -.12, .16), (.066, .07, .055)), .03)
+        return sm(m, limb(p, (.24, .12, .10), (.44, -.10, .04), .080, .062), .05) + .10 * (1 - dome)
+    R_ = np.array((.33, .36, .31)) * (.55 + .45 * dome); return egg(p, (0, .02, -.02), tuple(R_)) + .06 * (1 - dome)
 def giant_f(k, J, i, kid):   # a mountain that is alive: big rocks for the chest, the arms and the legs, a face with a heavy brow
     big = 1.62 if kid else 1.34; I = np.eye(3); fat = (1.0, 1.14, .94, 1.2, 1.06, 1.0, 1.12)[i % 7]; s0 = i * 97; x = J; mel = .016 + .05 * max(0, 1 - k * 2)
     L = [(x["pel"] + (0, .01, .0), (.150 * fat, .125 * fat, .105), I), (x["pel"] * .5 + x["che"] * .5 + (0, -.015, .0), (.165 * fat, .135 * fat, .125), I), (x["che"] + (.085, -.02, .015), (.150 * fat, .135 * fat, .125), I), (x["che"] + (-.085, -.015, .02), (.150 * fat, .135 * fat, .130), I), (x["che"] + (0, .06, .055), (.215 * fat, .115, .105), I)]
@@ -28,6 +34,9 @@ def giant_f(k, J, i, kid):   # a mountain that is alive: big rocks for the chest
         a, e, h, kn, ft, hip = x["s" + s], x["e" + s], x["h" + s], x["k" + s], x["f" + s], x["pel"] + (q * .085, 0, -.03); R1, R2, R3, R4 = turnto(e - a), turnto(h - e), turnto(kn - hip), turnto(ft + (0, .01, .02) - kn); l1, l2, l3, l4 = (np.linalg.norm(v) for v in (e - a, h - e, kn - hip, ft - kn))
         L += [(a + (0, 0, .012), (.098 * fat, .092, .088), R1), (a * .45 + e * .55, (.068, .068, l1 * .50), R1), (e, (.066, .064, .060), R2), (e * .55 + h * .45, (.076, .070, l2 * .52), R2), (e * .12 + h * .88, (.068, .060, .055), R2), (hip * .60 + kn * .40, (.098 * fat, .092, l3 * .62 + .02), R3), (kn + (0, -.012, 0), (.076, .078, .064), R4), (kn * .45 + ft * .55, (.084, .084, l4 * .55), R4), (ft + (0, -.035, .002), (.085, .128, .052), I), (ft + (q * .012, -.12, -.008), (.066, .050, .036), I)]
     hc = x["hea"]
+    def hill(p):   # quiet: only a hill
+        m = dome5(p, 1., i); n1 = noise3(p * 5.5 + i * 7.); n2 = noise3(p * 15. + i * 3., 1); return m + .021 * n1 + .009 * n2
+    if k < .015: return hill
     def f(p):
         d = np.full(p.shape[:-1], 9.)
         for j, (c, r, R) in enumerate(L): d = rock(p, c, r, R, s0 + j, d, mel)
@@ -39,14 +48,10 @@ def giant_f(k, J, i, kid):   # a mountain that is alive: big rocks for the chest
         d = sm(d, limb(p, tuple(x["che"] + (0, 0, .07)), tuple(hc + (0, .03, -.05)), .085, .075), .03); q = (p - hc) / big; a = np.stack([np.abs(q[..., 0]), q[..., 1], q[..., 2]], -1)
         hd = rock(q, A((0, .012, .012)), (.092, .092, .098), I, s0 + 70, np.full(q.shape[:-1], 9.), .01); hd = rock(q, A((0, -.022, -.052)), (.080, .066, .050), I, s0 + 71, hd, .014); hd = sm(hd, limb(a, (.010, -.094, .029), (.076, -.064, .034), .021, .018), .008); hd = sm(hd, limb(q, (0, -.084, .026), (0, -.118, -.012), .015, .027), .010); hd = sm(hd, egg(a, (.060, -.066, -.022), (.030, .022, .022)), .014); hd = sm(hd, egg(a, (.098, .008, -.002), (.016, .026, .036)), .010); hd = cut(hd, egg(a, (.038, -.098, .009), (.024, .034, .015)), .008); u = q[..., 0]
         hd = cut(hd, np.sqrt((np.clip(np.abs(q[..., 1] + .085) - .030, 0, 1)) ** 2 + (q[..., 2] + .056 - 7. * u ** 2) ** 2) - .0062 + np.clip(np.abs(u) - .046, 0, 1), .004)
-        for j in range(9): b = (j - 4) * .017; hd = sm(hd, limb(q, (b, -.074 + 3.2 * b * b, -.094), (b * 1.15, -.082 + 5. * b * b, -.128 - .030 * math.cos(b * 22) - .008 * (j % 2)), .0135, .0055), .008)   # a beard of moss
+        for j in range(9): b = (j - 4) * .017; hd = sm(hd, limb(q, (b * .95, -.066 + 4.5 * b * b, -.078 + 3. * b * b), (b * .80, -.074 + 6. * b * b, -.112 - .040 * math.cos(b * 22) - .007 * (j % 2)), .0145, .0050), .012)   # a beard of moss
         d = sm(d, hd * big, .018 + .03 * (1 - k)); dome = max(0., 1 - k * 2.6)
         if dome > 0:
-            R_ = A((.33, .36, .31)) * (.55 + .45 * dome); m = egg(p, (0, .02, -.02), tuple(R_)) + .06 * (1 - dome)
-            if i == 2:   # this hill looks a little like a hand: four fingers and a thumb under the grass
-                m = egg(p, (0, .10, -.02), (.30, .25, .22))
-                for j in range(4): b = (j - 1.5) * .135; m = sm(m, limb(p, (b * .85, .02, .17), (b * 1.15, -.30, .05), .075, .060), .045); m = sm(m, egg(p, (b * .98, -.12, .16), (.066, .07, .055)), .03)
-                m = sm(m, limb(p, (.24, .12, .10), (.44, -.10, .04), .080, .062), .05)
+            m = dome5(p, dome, i)
             d = sm(d, m, .02 + .10 * dome)
         w = k * .7 + .3; n1 = noise3(p * 5.5 + i * 7.); n2 = noise3(p * 15. + i * 3., 1); n3 = noise3(p * 38. + i, 2); z = p[..., 2] * 30. + 1.2 * n1; led = np.abs((z % 1.) - .5) * 2; return d + .013 * n1 * (1.6 - .6 * k) + .0075 * n2 + .0032 * n3 * w - .0042 * led ** 3 * w
     return f
@@ -57,16 +62,20 @@ def noise3(p, seed=0):
 def m_giant():   # living rock in layers, and a thick coat of grass on everything that looks up
     def f():
         n = N("giant5"); p = n.obj(); g = n("NewGeometry"); nz = n.xyz(g.outputs["Normal"])[2]; T = lambda t, k, kind="Diffuse": n.tex(ph(t, kind), p, k, kind != "Diffuse", .3); a = n("TexNoise", Vector=n.scale(p, 9.), Scale=1., Detail=9., Roughness=.68).outputs[0]; b = n("TexNoise", Vector=n.scale(p, 40.), Scale=1., Detail=8., Roughness=.7).outputs[0]; k = n("Attribute", {"attribute_name": "c"}); kk = n("SeparateColor", i0=k.outputs["Color"]).outputs
-        rk = n("HueSaturation", Color=n.mix(.5, T("cliff_side", 3.2), T("rock_face_03", 5.)), Saturation=.75, Value=1.35).outputs[0]; rk = n.mix(n.math("MULTIPLY", n.rng(a, .35, .7), .5), rk, n.mix(1., rk, lin("#c9a878"), "MULTIPLY")); gr = n.mix(n.rng(a, .32, .68), lin("#48701f"), lin("#7f8f38")); gr = n.mix(n.math("MULTIPLY", n.rng(b, .40, .70), .65), gr, n.scale(lin("#35571c")[:3], .9)); gr = n.mix(n.math("MULTIPLY", n.rng(b, .60, .70), .30), gr, lin("#d9c860"))
+        rk = n("HueSaturation", Color=n.mix(.5, T("cliff_side", 3.2), T("rock_face_03", 5.)), Saturation=.75, Value=1.35).outputs[0]; rk = n.mix(n.math("MULTIPLY", n.rng(a, .35, .7), .5), rk, n.mix(1., rk, lin("#c9a878"), "MULTIPLY")); gr = n.mix(n.rng(a, .32, .68), lin("#3f6420"), lin("#8a8f42")); gr = n.mix(n.math("MULTIPLY", n.rng(b, .40, .70), .65), gr, n.scale(lin("#35571c")[:3], .9)); gr = n.mix(n.math("MULTIPLY", n.rng(b, .60, .70), .30), gr, lin("#d9c860"))
         up = n.rng(n.math("ADD", n.math("ADD", nz, n.math("MULTIPLY", n.math("SUBTRACT", a, .5), 1.1)), kk[0]), .10, .30); c = n.mix(up, rk, gr); c = n.mix(n.math("MULTIPLY", kk[1], .85), c, (.012, .010, .010, 1)); h = n.mix(up, n("CombineXYZ", X=n.math("ADD", T("cliff_side", 3.2, "Displacement"), n.math("MULTIPLY", b, .5))).outputs[0], n("CombineXYZ", X=n.math("MULTIPLY", b, 1.4)).outputs[0])
         return fin(n, n("BsdfPrincipled", Base_Color=c, Roughness=.92, Sheen_Weight=n.math("MULTIPLY", up, .35), Specular_IOR_Level=.25, Normal=n("Bump", Strength=.9, Distance=.010, Height=h)), .3)
     return once("giant5", f)
+def fastskin(f, lo, hi, n, st=4):   # the same skin as clay.skin, but the shape is only calculated near its surface (about ten times faster)
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float); h = float((hi - lo).max()) / n; m = np.ceil((hi - lo) / h).astype(int) + 1; c = np.ceil(m / st).astype(int) + 1; cx = [lo[i] + h * st * (np.arange(c[i]) + .5) for i in range(3)]; C = np.concatenate([f(np.stack(np.meshgrid(cx[0][i:i + 12], cx[1], cx[2], indexing="ij"), -1)) for i in range(0, c[0], 12)], 0); near = np.abs(C) < h * st * 1.25; D = np.repeat(np.repeat(np.repeat(C.astype(np.float32), st, 0), st, 1), st, 2); B = np.argwhere(near) * st; o = np.stack(np.meshgrid(*[np.arange(st)] * 3, indexing="ij"), -1).reshape(-1, 3)
+    for i in range(0, len(B), 3000): q = (B[i:i + 3000, None] + o[None]).reshape(-1, 3); D[q[:, 0], q[:, 1], q[:, 2]] = f(lo + h * q)
+    return clay.skin(lambda p: D[tuple(np.rint((p[..., j] - lo[j]) / h).astype(int) for j in range(3))], tuple(lo), tuple(hi), n)
 def giantmesh(i, k, pz=None, res=150, kid=False):
-    J = bones(k, pz); f = giant_f(k, J, i, kid); L = np.array(list(J.values())); lo = L.min(0) - (.36 * max(0, 1 - k * 2.2) + .20, .30 * max(0, 1 - k * 2.2) + .30, .10); hi = L.max(0) + (.36 * max(0, 1 - k * 2.2) + .20, .32 * max(0, 1 - k * 2.2) + .18, .24); lo[2] = -.06; return f, J, clay.skin(f, tuple(lo), tuple(hi), res)
+    J = bones(k, pz); f = giant_f(k, J, i, kid); L = np.array(list(J.values())); lo = L.min(0) - (.36 * max(0, 1 - k * 2.2) + .20, .30 * max(0, 1 - k * 2.2) + .30, .10); hi = L.max(0) + (.36 * max(0, 1 - k * 2.2) + .20, .32 * max(0, 1 - k * 2.2) + .18, .24); lo[2] = -.06; return f, J, fastskin(f, lo, hi, res)
 def treepts(i, n=150): rg = rgf(i + 400); a, r = rg.uniform(0, TAU, n), np.sqrt(rg.random(n)); return r * np.cos(a) * .30, r * np.sin(a) * .31 + .03, rg.uniform(.75, 1.3, n), rg.integers(0, 5, n), rg.uniform(.05, .55, n)
 def giant(i, k=0., pz=None, H=None, t=0., res=None, look=None, smile=0., eye=None, at=None, rz=None, trees=True):   # one of the seven. H: his height when he stands
     X, Y, a, b, h = HILLS[i]; H = H or h * 2.55; at = at or (X, Y); gz_ = 1.6; rz = math.degrees(math.atan2(-at[1], -at[0])) + 90 if rz is None else rz; kid = i == 5; H = H * (.72 if kid and k > 0 else 1.); M = Matrix.Translation((*at, gz_ - .01 * H)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(H, 4); res = res or (120 if bpy.context.scene.render.resolution_x < 1000 else 210)
-    key = ("giant", i, round(k, 3), json_(pz), res); f, J, (P, F) = giantmesh(i, k, pz, res, kid); hd = J["hea"]; o = mesh("giant5", P, F=F, mat=m_giant(), M=M, smooth=True); q = np.asarray(P) - hd; big = 1.62 if kid else 1.34; q = q / big; mo = np.exp(-((q[:, 2] + .056 - 7. * q[:, 0] ** 2) / .0052) ** 2) * (np.abs(q[:, 0]) < .050) * (q[:, 1] < -.03) * min(1., k * 4); ey = np.exp(-(((np.abs(q[:, 0]) - .038) / .021) ** 2 + ((q[:, 1] + .080) / .022) ** 2 + ((q[:, 2] - .006) / .016) ** 2)) * min(1., k * 4); face_ = np.exp(-((q[:, 0] / .07) ** 2 + ((q[:, 1] + .09) / .05) ** 2 + ((q[:, 2] + .01) / .07) ** 2)) * min(1, k * 3); beard = np.clip((-.080 - q[:, 2]) / .010, 0, 1) * (np.abs(q[:, 0]) < .085) * (q[:, 1] < -.055) * (q[:, 2] > -.17) * min(1, k * 3); color(o, np.stack([-.55 * face_ + .25 * (1 - k) + .9 * beard, np.maximum(ey, mo), ey * 0], 1))
+    f, J, (P, F) = giantmesh(i, k, pz, res, kid); hd = J["hea"]; o = mesh("giant5", P, F=F, mat=m_giant(), M=M, smooth=True); q = np.asarray(P) - hd; big = 1.62 if kid else 1.34; q = q / big; mo = np.exp(-((q[:, 2] + .056 - 7. * q[:, 0] ** 2) / .0052) ** 2) * (np.abs(q[:, 0]) < .050) * (q[:, 1] < -.03) * min(1., k * 4); ey = np.exp(-(((np.abs(q[:, 0]) - .038) / .021) ** 2 + ((q[:, 1] + .080) / .022) ** 2 + ((q[:, 2] - .006) / .016) ** 2)) * min(1., k * 4); face_ = np.exp(-((q[:, 0] / .07) ** 2 + ((q[:, 1] + .09) / .05) ** 2 + ((q[:, 2] + .01) / .07) ** 2)) * min(1, k * 3); beard = np.clip((-.076 + 3. * q[:, 0] ** 2 - q[:, 2]) / .008, 0, 1) * (np.abs(q[:, 0]) < .085) * (q[:, 1] < -.055) * (q[:, 2] > -.17) * min(1, k * 3); color(o, np.stack([-.55 * face_ + .25 * (1 - k) + .9 * beard, np.maximum(ey, mo), ey * 0], 1))
     e = (.55 + .45 * k if k > .04 else 0.) if eye is None else eye
     if e > .02:   # old, friendly eyes: amber light deep in the stone
         lk = look or (0, 0); hM = M @ Matrix.Translation(hd) @ Matrix.Scale(big, 4)
