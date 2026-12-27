@@ -61,13 +61,7 @@ def hill(d, y0, y1, n, seed=3):   # houses that climb up the mountains around th
     for i in range(n): x = rg.uniform(-190, 190); y = rg.uniform(y0, y1); z = ground(x, y); copy(shape(f"lh{i % 6}", (lambda q: lambda: lhouse(q))(i % 6)), (x, y, z - 1.), rg.uniform(-40, 40), rg.uniform(1., 1.5), name="house")
 def ground(x, y): r = math.hypot(x, y - 60); return max(0., (r - 120) * .42) + (6 * math.sin(x * .03) * math.cos(y * .025) if r > 120 else 0)
 def city_make(d):   # the whole city from above; the tower stands in the middle, its top platform is at 0, 0, TOP
-    n = 120; x = np.linspace(-520, 520, n); X, Y = np.meshgrid(x, x + 60); Z = np.vectorize(ground)(X, Y) - .5; i0 = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); mesh("land", np.stack([X, Y, Z], -1).reshape(-1, 3), F=np.stack([i0, i0 + 1, i0 + n + 1, i0 + n], 1), mat=once("land", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n("TexNoise", Vector=n.scale(n.pos(), .06), Scale=1., Detail=8.).outputs[0], lin("#1b2f38"), lin("#4a5a4a")), Roughness=.8)))(N("land"))), smooth=True)
-    rg = np.random.default_rng(11); L = []
-    for i in range(900):
-        a, r = rg.uniform(0, TAU), 16 + 330 * rg.random() ** .70; ring_ = round(r / 15) * 15 + rg.uniform(-2.5, 2.5); x, y = ring_ * math.sin(a), ring_ * math.cos(a) + 0; z = ground(x, y); copy(shape(f"lh{i % 6}", (lambda q: lambda: lhouse(q))(i % 6)), (x, y, z - .6), -math.degrees(a) + rg.uniform(-10, 10) + 180 * (i % 2), rg.uniform(.9, 1.35), name="house")
-        if i % 1 == 0: L.append((x + rg.uniform(-6, 6), y + rg.uniform(-6, 6), z + rg.uniform(3, 7)))
-    for p in L: copy(lanternm(int(rg.integers(3))), p, 0, 1.7, name="lan")
-    copy(shape("ltower", tower_), (0, 0, 0), 0, name="tower"); platform_()
+    import city4; city4.make(d); copy(shape("ltower", tower_), (0, 0, 0), 0, name="tower"); platform_()
 def platform_():
     wood = pbr("weathered_brown_planks", .6, "#8a3a26", 1.1, 1., (.35, .7), .5, .005); fl = pbr("oak_wood_planks", .4, "#7a5a4a", .8, .9, (.15, .5), .4, .004); gd = m_metal("#d9a03c", .3); z = TOP + 1.3; box_((-5, -5, TOP - .4), (5, 5, z), fl, .05)
     for x in np.linspace(-4.8, 4.8, 9): [box_((x - .05, s * 4.8 - .05, z), (x + .05, s * 4.8 + .05, z + .95), wood, .01) for s in (-1, 1)]; [box_((s * 4.8 - .05, x - .05, z), (s * 4.8 + .05, x + .05, z + .95), wood, .01) for s in (-1, 1)]
@@ -126,7 +120,7 @@ def city_move(p, t, d, C, hd):
     if p.get("open", 0.) > .02: stormout((0, 1.5, TOP + 2.85), t, min(1., p["open"] * 1.02))
     if p.get("hand") is not None: darkhand(p, t)
     if p.get("thread"): thread(p["thread"], p.get("tk", 1.), .010, t)
-    fog(C, [(110, .10), (190, .16), (300, .26), (460, .40)], (.12, .10, .24) if not day else (.85, .66, .50))
+    fog(C, [(140, .06), (240, .10), (360, .16), (520, .26)], (.13, .10, .22) if not day else (.85, .66, .50))
     if hd is not None: p3.beauty_(C, hd, p, W=.45, key=(1., .80, .58), rim=(.50, .72, 1.))
 def nightover(p):   # the wave of darkness: which part of the city still has light
     pass

@@ -12,7 +12,12 @@ def join(objs, name, bev=0.):   # many small parts become one shape that can be 
         bm.from_mesh(me); bpy.data.meshes.remove(me)
     out = bpy.data.meshes.new(name); bm.to_mesh(out); bm.free(); [out.materials.append(m) for m in mats]; [bpy.data.objects.remove(o) for o in list(objs)]; return out
 def kitbash(f, name):   # builds something with f() at the origin and returns it as one shape
-    b = set(bpy.data.objects); f(); return join([o for o in bpy.data.objects if o not in b], name)
+    b = set(bpy.data.objects); f(); new = [o for o in bpy.data.objects if o not in b]
+    for o in new:   # balls carry their paint on the object: put it on the shape, or it is lost when all becomes one
+        if o.type == "MESH" and any(q.link == "OBJECT" for q in o.material_slots):
+            L = [q.material for q in o.material_slots]; o.data = o.data.copy()
+            for i, m in enumerate(L): o.material_slots[i].link = "DATA"; o.data.materials[i] = m
+    return join(new, name)
 SHAPES = {}
 def shape(name, f):   # a thing that is built once and kept
     if name not in SHAPES: SHAPES[name] = kitbash(f, name); SHAPES[name].use_fake_user = True
