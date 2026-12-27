@@ -61,7 +61,26 @@ def beauty(C, hd, p, tod, r=None, only=None):   # soft film light. r: how big th
         for o in bpy.data.objects:
             if o not in b0: o.light_linking.receiver_collection = c
 # ---------- the world
+def ready():   # every person of these pictures is made first, while the world is still empty (a full city makes that very slow)
+    if READY: return
+    READY.append(1); ids, st_, cr = {}, {}, {}
+    for i in getattr(mn, "todo", range(len(mn.fm.ts))):
+        q = mn.fm.frame(i)["post"]; t = mn.fm.ts[i]
+        for id, ps, k, g, *_ in q.get("army", ()): st_[(id, ps, round(k, 2), g)] = 1
+        for c in q.get("crowd", ()): cr[crowdman(int(c[3]), q.get("crowdpose"), t, get=False)] = 1
+        for f in q.get("folk", ()):
+            if f[6].get("stone"): st_[(f[0], f[1][0], 0., "stone")] = 1
+            else: ids[f[0]] = 1
+    v_ = [(FOLK6[i % 10], *crowdman(i, get=False)[1:]) for i in range(16)]; cr.update({c: 1 for c in v_ if c[1] != "walk"}); has = lambda id, key: os.path.exists(os.path.join(CACHE, f"p6_{id}_{key}.blend"))
+    for id, ps, k in cr:
+        key = f"{ps}{float(k) if ps == 'walk' else k}"; has(id, key) or print("person", id, key, flush=True) or stamp6(id, CROWDP[ps](k), key, {"mouth-corner-puller": .5})
+    for id, ps, k, g in st_:
+        if g == "stone": has(id, ps + "_st") or stamp6(id, POSES[ps](0.), ps + "_st")
+        else: has(id, f"{ps}{k}{g}") or print("person", id, ps, k, g, flush=True) or soldier(id, ps, k, g)
+    for id in ids: P = make(id); pp.show(P, False)
+READY = []
 def troy_make(d):
+    ready()
     p = d["post"]; v = dict(p.get("v") or {}); tod = p.get("tod", "day"); AIR["night"] = {"fire": .75, "eve": .8, "dusk": 1., "night": 1.}.get(tod, 0.); AIR["night"] = v.get("lamps", AIR["night"]); hs = v.get("horse")
     v.get("city", 1) and city6(0., v.get("shut", -1.), v.get("gate", 0.), v.get("stalls", 1), v.get("people", 0), v.get("keep"))
     if hs: x, y, rz = hs[:3]; hm = horse(Matrix.Translation((x, y, hs[3] if len(hs) > 3 else float(gz5(x, y)))) @ Matrix.Rotation(math.radians(rz), 4, "Z"), v.get("door", 0.))
@@ -141,7 +160,7 @@ def troy_move(p, t, d, C, hd):
         if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
         if g == "mirror" and p.get("greens"): e_ = copy(shape("geyes5", greeneyes), (0, 0, 0), 0, 1., "geyes"); e_.matrix_world = o.matrix_world
     for x, y, z, rz in p.get("shields", ()): copy(shape("shieldlie", lambda: shield(Matrix.Translation((0, 0, .06)) @ Matrix.Rotation(math.radians(90), 4, "X"), True, .42)), (x, y, z), rz * 7., 1., "shieldlie")
-    p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"))
+    p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"), t); sway6(t)
     for i, k, pz, _, gt, *r in p.get("hillsup", ()):   # the seven: number, how far up, places of the hands, time, height, look, place
         H_, lk, at = (list(r) + [None] * 3)[:3]; giant(i, round(min(k, 1.) * 40) / 40, {a: tuple(b) for a, b in pz.items()} if pz else None, H_, gt, look=tuple(lk) if lk else None, at=tuple(at) if at else None, rz=0. if at and at[1] < -100 else None, trees=not at)
     if dict(p.get("v") or {}).get("city", 1): p["m_shut"] = p.get("m_shut") or [["k", float(dict(p.get("v") or {}).get("shut", -1.))]]; p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]

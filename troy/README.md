@@ -1,5 +1,5 @@
 # Film 5: "What If You Woke Up as a Giant in Troy?" (9:56)
-State: script version 3 approved, voices recorded, sound finished. No pictures yet.
+State: script version 3 approved, voices recorded, sound finished. All 255 shots are written, they are being checked now. **No final render before the owner says yes.**
 
 | File | What |
 |---|---|
@@ -8,6 +8,17 @@ State: script version 3 approved, voices recorded, sound finished. No pictures y
 | `say.py` | Records missing voices (costs credits, only with the owner's OK). `raw/` = the recordings |
 | `sound.py` | Voices + effects + music = `story.mp3`, and `lines.json` with the time of every line |
 | `hear.py` | Listens to the finished sound: is every word clear? |
+| `clay` (from `pyramid/`), `fig.py` | Soft shapes from numbers, hands, poses, cloth, helmets, feathers |
+| `real5.py`, `cast6.py`, `wear6.py` | The real people: faces, skin, hair, clothes; Medusa and her snakes. `cast5.py` = shields, spears, older parts |
+| `land5.py`, `sky5.py`, `wild6.py` | The land with roads and fields, the seven hours of the day, meadows, trees, mountains, beach |
+| `troy5.py`, `city6.py` | The city: wall, gate, palace, square, houses, windmills, old tower; plants, flags, market, people |
+| `horse5.py`, `horse6.py`, `ships5.py`, `ships6.py`, `sea6.py`, `giants5.py` | The wooden horse, the ships, the sea, the seven hills that are giants |
+| `props5.py` | Things that move: horse in his hand, cloth, cows, plates, dust, fire, fingers |
+| `places5.py` | Joins everything for the drawing program `shadow/film.py` (set `FILM_PLACES=places5` and `PYTHONPATH=troy` and `pyramid`): the giant, stone and flour on him, light on faces |
+| `kit.js`, `ground.js` | Tools for the shots; the heights of the land (made by `ground.py`) |
+| `part1.js` to `part12.js`, `scenes.js` | All shots, and the list that joins them. `test.js`, `test2.js` = test pictures |
+| `models.txt` | The scanned models this film needs (polyhaven.com, CC0): `python hiccup/get_models.py FOLDER/ph 1k` and the names of this list |
+| `shots.js`, `captions.py`, `make.py` | The same as in film 4 |
 
 **Voices are recorded and approved in text. Do not record again.** All words are clear (the "Neigh" of the king was taken again once, with the OK of the owner: `raw/12A1`).
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.

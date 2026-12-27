@@ -91,9 +91,16 @@ def vary(col):   # every man of the crowd wears his own colours, with older, pal
 def who6(col, x, y, z=None, rz=0., s=1.): o = bpy.data.objects.new("man6", None); o.instance_type = "COLLECTION"; o.instance_collection = col; bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x, y, float(gz5(x, y)) + .02 if z is None else z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(s, 4); return o
 TALKP = dict(hl=hand(.22, -.26, .92, (.1, -.9, .35), (0, .2, 1), .25), hr=hand(-.16, -.10, .74, (.5, -.5, -.2), (0, 1, 0), .4), twist=6, turn=10); CARRY = dict(hl=hand(.13, -.27, .80, (-.6, -.7, 0), (0, 0, 1), .5), hr=hand(-.13, -.27, .80, (.6, -.7, 0), (0, 0, 1), .5), lean=-4); POINTP = dict(hr=dict(hand(-.30, -.36, 1.12, (-.3, -.9, .3), (0, 0, -1), .9), point=1), turn=-8, nod=-10); LOOKUP = dict(nod=-26, hl=hand(.10, -.17, 1.02, (-.5, -.3, .8), (0, 1, 0), .5), turn=4)
 FOLK6 = ("man1", "wom1", "man2", "wom2", "man3", "wom3", "man4", "kid1", "kid2", "kid3")
-def crowd6(L, pose=None, step=0., poses=("walk", "talk", "carry", "stand", "point")):   # L: (x, y, rz, i)
-    for x, y, rz, i in L:
-        id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = (i % 4) / 4 if ps == "walk" else 0; pz = {"walk": walk5(k), "run": run5(k), "talk": TALKP, "carry": CARRY, "stand": {}, "point": POINTP, "up": LOOKUP}[ps]; who6(vary(stamp6(id, pz, f"{ps}{k}", {"mouth-corner-puller": .5})), x, y, rz=rz, s=.96 + .08 * ((i * 37) % 10) / 10)
+CROWDP = {"talk": lambda k: TALKP, "carry": lambda k: CARRY, "stand": lambda k: {}, "point": lambda k: POINTP, "up": lambda k: LOOKUP, "walk": lambda k: walk5(k), "run": lambda k: run5(k)}
+def crowdman(i, pose=None, t=0., poses=("stand", "talk", "carry", "stand", "point"), get=True):   # who is number i, and in which step of his walk is he at this time
+    id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = int(((t * (1.7 if ps == "run" else .95) + i * .37) % 1) * 8) / 8 if ps in ("walk", "run") else 0
+    return stamp6(id, CROWDP[ps](k), f"{ps}{float(k) if ps == 'walk' else k}", {"mouth-corner-puller": .5}) if get else (id, ps, k)
+def crowd6(L, pose=None, t=0.):   # L: (x, y, rz, i)
+    for x, y, rz, i in L: who6(vary(crowdman(int(i), pose, t)), x, y, rz=rz, s=.96 + .08 * ((i * 37) % 10) / 10)
+def sway6(t):   # nobody stands like a stone: every man of the crowd moves a little
+    for j, o in enumerate([o for o in bpy.context.scene.objects if o.name.startswith("man6")]):
+        if "m0" not in o: o["m0"] = [v for r in o.matrix_world for v in r]
+        m = o["m0"]; M = Matrix([m[i * 4:i * 4 + 4] for i in range(4)]); f = 1.1 + .5 * ((j * 7) % 5) / 5; o.matrix_world = M @ Matrix.Rotation(.055 * math.sin(t * f + j * 1.7), 4, "Z") @ Matrix.Rotation(.016 * math.sin(t * f * 1.6 + j), 4, "X") @ Matrix.Rotation(.014 * math.sin(t * f * 1.2 + j * 2.1), 4, "Y")
 def townlife(n=70, seed=4, kinds=10, keep=None):   # people on the square and in the main street: small groups that talk, buyers at the stalls, walkers. keep: (x, y, r) stays free for the camera
     rg = rgf(seed); L = []; tries = 0; ok = lambda x, y, d=.7: all(math.hypot(x - q[0], y - q[1]) > d for q in L) and math.hypot(x - 15.5, y - AG[1] - 7.5) > 3.4 and (keep is None or math.hypot(x - keep[0], y - keep[1]) > keep[2])
     look = lambda x, y, tx, ty: math.degrees(math.atan2(ty - y, tx - x)) + 90

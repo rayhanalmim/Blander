@@ -3,7 +3,7 @@
 #   python shadow/make.py out_folder width height samples fps film out.mp4 [end_second]      puts pictures and sound together
 #   needs: python hiccup/setup.py FOLDER once, then HIC_DATA=FOLDER; node with playwright (chromium); ffmpeg
 import sys, os, json, subprocess, shutil, time
-FILM = os.environ.get("MAKE_FILM", "shadow"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, FILM); os.chdir(ROOT); A = sys.argv[1:]; OUT, W, H, SM, FPS = os.path.abspath(A[0]), int(A[1]), int(A[2]), int(A[3]), int(A[4]); LIST = [s for s in json.load(open(HERE + "/shots.json")) if s[0] < 900]; END = {"shadow": 498.0, "pyramid": 546.6}[FILM]
+FILM = os.environ.get("MAKE_FILM", "shadow"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, FILM); os.chdir(ROOT); A = sys.argv[1:]; OUT, W, H, SM, FPS = os.path.abspath(A[0]), int(A[1]), int(A[2]), int(A[3]), int(A[4]); LIST = [s for s in json.load(open(HERE + "/shots.json")) if s[0] < 900]; END = {"shadow": 498.0, "pyramid": 546.6, "troy": 597.0}[FILM]
 if (d := os.environ.get("HIC_DATA")):   # the folder of hiccup/setup.py
     for k, v in (("HIC_MODELS", "ph"), ("HIC_MPFB", "mpfb.zip"), ("HIC_SKY", "sky"), ("BLENDER_USER_RESOURCES", "bcfg")): os.environ.setdefault(k, os.path.join(os.path.abspath(d), v))
 os.environ.setdefault("MALLOC_ARENA_MAX", "2")

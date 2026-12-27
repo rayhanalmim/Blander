@@ -9,7 +9,7 @@ export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v });   // v
 export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
 export const cam = (c, u, a, b, a2, b2, roll) => K4.go(c, u, m(...a), m(...b), m(...(a2 ?? a)), m(...(b2 ?? b)), roll);
 export const folk = (s, id, pose, x, y, rz = 0, o = {}) => (s.post.folk ??= []).push([id, Array.isArray(pose) ? pose : [pose], x, y, o.z ?? null, rz, o]);
-export const crowd = (s, L, pose) => { (s.post.crowd ??= []).push(...L); if (pose) s.post.crowdpose = pose; };
+export const crowd = (s, L, pose, d = 0) => { const v = d * (pose === "run" ? 4.2 : 1.2); (s.post.crowd ??= []).push(...L.map(q => { const a = deg(q[2]); return [q[0] + Math.sin(a) * v, q[1] - Math.cos(a) * v, q[2], q[3]]; })); if (pose) s.post.crowdpose = pose; };   // d: seconds since they started to walk or run
 const put_ = (s, k, o) => { s.post[k] = [...(s.post[k] ?? []), ...Object.entries(o)]; };   // only lists travel to Blender
 export const fx = (s, o) => put_(s, "fx", o), sea = (s, o = {}) => put_(s, "sea", { on: 1, ...o }), move = (s, k, o) => { s.post["m_" + k] = Object.entries(o); };
 export const at5 = v => [v.x * K, -v.z * K, v.y * K];   // js point back to metres
