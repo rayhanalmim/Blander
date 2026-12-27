@@ -32,6 +32,7 @@ export const herd = (s, L) => { (s.post.herd ??= []).push(...L.map(([id, ps, x, 
 export const eles = (s, L) => { s.post.eles = L.map(([x, z, ry = 0, up = 0, y = 0, k = 1]) => [x, -z, y, ry, k, up]); };
 export const army = (s, x, z, ry, o = {}) => { s.post.army = { x0: x, y0: -z, rz: ry, ...o }; };
 export const bus = (s, x, y, z, ry, old = 0) => { s.post.bus = { at: [x, -z, y], rz: ry, old }; };
+export const foc = (s, at, f = 4) => { s.post.focus = B(at); s.post.f = f; };   // what the camera sees sharp
 export const grain = (s, at, r = .006) => add_(s, "grains", [B(at), r]), glow = (s, at, r, col = [1, .62, .20], k = 1) => add_(s, "glows", [B(at), r, col, k]), flow = (s, path, o = {}) => add_(s, "flows", { path: path.map(B), ...o });
 export const bread = (s, at, k = 1, size = 1) => add_(s, "breads", { at: B(at), k, s: size }), box = (s, at, ry = 0, open = 0, size = 1) => add_(s, "boxes", { at: B(at), rz: ry * 180 / Math.PI, open_: open, s: size });
 export const coin = (s, at, size = .03, turn = 0) => add_(s, "coins", [...B(at), size, turn]), rain = (s, at, o = {}) => { s.post.rain = { at: B(at), ...o }; };
