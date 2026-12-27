@@ -96,11 +96,11 @@ def strips_arm(b, sd, col):   # short leather strips under the shoulder plates
 def cut_robe(b, P): under(b, P, b.w["c"], -.08, .10, b.w.get("neck", .006), b.w.get("fat", .014))
 def wear_robe(b, w, t):
     sandals(b, b.P, lea6(), 1, GD())
-    m = m_cloth5(w["c"], w.get("trim", "#e2ac48"), w.get("reps", 22), w.get("band", (.90, .975)), stripes=w.get("stripes"), silk=w.get("silk", 0.)); zb = b.zbelt + w.get("zb", .0); wi = b.pose.get("wind", (0, 0)); skirt6(b, zb, w.get("hem", .035), m, "robe", flare=w.get("flare", .13), off=.012, t=t, wind=wi, pleat=w.get("pleat", .017), n=w.get("n", 28), k_hip=w.get("k_hip", .018), k=241, m=60); mu = m_cloth5(w["c"], w.get("trim", "#e2ac48"), 8, (.86, .97), silk=w.get("silk", 0.)); [sleeve6(b, sd, mu, w.get("sl", 1.7), .075, w.get("sr", .15)) for sd in (1, -1)]; belt6(b, zb + .004, .040, w["belt"]() if w.get("belt") else GD(), .016); w.get("front") and front6(b, w, t); w.get("over") and w["over"](b, w, t)
+    m = m_cloth5(w["c"], w.get("trim", "#e2ac48"), w.get("reps", 22), w.get("band", (.90, .975)), stripes=w.get("stripes"), silk=w.get("silk", 0.)); zb = b.zbelt + w.get("zb", .0); wi = b.pose.get("wind", (0, 0)); skirt6(b, zb, w.get("hem", .035), m, "robe", flare=w.get("flare", .13), off=.012, t=t, wind=wi, pleat=w.get("pleat", .017), n=w.get("n", 28), k_hip=w.get("k_hip", .018), k=241, m=60); mu = m_cloth5(w["c"], w.get("trim", "#e2ac48"), 8, (.86, .97), silk=w.get("silk", 0.)); [sleeve6(b, sd, mu, w.get("sl", 1.7), .075, w.get("sr", .15) * .92) for sd in (1, -1)]; belt6(b, zb + .004, .040, w["belt"]() if w.get("belt") else GD(), .016); w.get("front") and front6(b, w, t); w.get("over") and w["over"](b, w, t)
     rim(b.P, b.P["wear"]["under"], .0040, m_cloth5(w.get("trim", "#e2ac48")), "collar", lambda c: c.z > b.zneck - .16 and abs(c.x) < .08)
 def over_king(b, w, t): cape6(b, m_cloth5("#4b1f6f", "#e9b64c", 18, (.90, .975)), 1.42, .36, b.pose.get("wind", (0, .04)), t, shoulder=.19); sash6(b, m_cloth5("#5a2a86", "#e9b64c", 14, (.02, .16)), 1, .17, .018); crown6(b); chain6(b)
 def front6(b, w, t):   # a woven golden panel down the front of the robe
-    G_ = skirtgrid(b, b.zbelt - .01, .16, flare=w.get("flare", .13) + .01, off=.046, t=t, pleat=.004, n=9, k=181, m=40, k_hip=.02); j = 10; R_ = np.concatenate([G_[:, -1 - j:-1], G_[:, :j + 1]], 1); loft(R_, m_brocade(), "panel", M=b.M, thick=.004)
+    G_ = skirtgrid(b, b.zbelt - .01, .16, flare=w.get("flare", .13) + .01, off=.046, t=t, pleat=.004, n=9, k=181, m=40, k_hip=.02); j = 10; R_ = G_[:, 90 - j:91 + j]; loft(R_, m_brocade(), "panel", M=b.M, thick=.004)
     for q in (R_[:, 0], R_[:, -1], R_[-1]): tube([Vector(p) for p in q], .0048, GD(), 8, "panelrim")
 def m_brocade(c1="#4b1f6f", c2="#e2ac48"):   # heavy cloth with woven golden suns
     def f():
@@ -117,12 +117,14 @@ def crown6(b):
         e = ball("gem", (0, 0, 0), .055 * s, plain_("#7a35c8" if i % 2 else "#1fa08c", .05, 0., 1.), 18); e.matrix_world = Matrix.Translation(R_(a, .60, 1.09)) @ Matrix.Scale(.055 * s, 4)
 def chain6(b):
     T = b.J["spine01"]; bv = b.bvt
-    for rr, n in ((.0, 26), (.045, 34)):
+    for rr, n in ((.0, 46), (.045, 62)):
         for i in range(n):
             u = i / (n - 1) * 2 - 1; a = u * (.98 + rr * 2); z = b.zneck - .070 - rr * .8 - (.115 + rr * 1.3) * math.cos(u * 1.57) ** 1.3; r = around(bv, T, z, a) + .030; e = ball("chain", (0, 0, 0), 1., GD(), 14); e.matrix_world = T @ Matrix.Translation((r * math.sin(a), .01 - r * math.cos(a), z)) @ Matrix.Diagonal((.0095, .0060, .0080, 1))
 def over_medusa(b, w, t):   # her snakes look around on their own
     sash6(b, m_cloth5("#1f6f6a", "#e2ac48", 14, (.02, .14)), -1, .15, .012); M = b.hd; G_ = b.pose.get
-    snakes6(b, w.get("snakes", 62), 0., G_("angry", 0.))
+    scalpsnakes(b); snakes6(b, w.get("snakes", 60), 0., G_("angry", 0.)); C = {"L": ("#16402a", "#6fa044", "#cfd6a0"), "R": ("#0c343c", "#3f9a98", "#c4dccb"), "K": ("#5a3a10", "#d8a63a", "#efe0ae")}; w1, w2, w3 = (math.sin(t * f + p) for f, p in ((1.7, 0), (1.3, 2), (2.1, 4)))   # Left, Right and Kevin: bigger, brighter, and they talk
+    PT = {"L": [(1.4, 1.2, 3.0), (2.3, .6, 4.3), (3.7 + .2 * w1, .2, 4.4), (4.1, -.3, 3.3), (3.5, -1.1 + .2 * w2, 2.7), (3.9 + .2 * w1, -2.3, 2.9 + .25 * w3)], "R": [(-1.4, 1.2, 3.0), (-2.2, .6, 4.5), (-3.5, .3, 5.0 + .2 * w2), (-4.5, -.2, 4.1), (-4.0 + .2 * w3, -1.1, 3.3), (-3.6, -2.4 + .2 * w1, 3.7)], "K": [(.1, 1.0, 3.6), (.6, .6, 5.0), (1.5 + .2 * w3, .4, 6.2), (.7, .1, 7.1), (-.5 + .2 * w1, -.4, 6.7), (-.3, -1.5, 6.1 + .2 * w2)]}; sl, so, sp = G_("sl", {}), G_("so", {}), G_("sp", {})
+    for k, d in (("L", (-.12, -1, -.12)), ("R", (.12, -1, -.05)), ("K", (.05, -1, -.22))): snake6(M, sp.get(k, PT[k]), .50, m_snake(*C[k]), 1.12, True, sl.get(k, d), round(so.get(k, 0.) * 5) / 5, eye=("#5a1c02", "#ffb02a"), tongue=1. if math.sin(t * 2.3 + ord(k)) > .3 and not so.get(k) else 0.)
     w.get("bf") and blindfold6(b, m_cloth5("#c9bfa8"), w.get("slip", 0.))
 def over_cass(b, w, t): cape6(b, m_star6(), 1.36, .34, b.pose.get("wind", (0, .05)), t, shoulder=.155)
 def m_star6(): return once("star6", lambda: (lambda n: (lambda uv: fin(n, n("BsdfPrincipled", Base_Color=n.mix(n.math("LESS_THAN", n("TexVoronoi", Vector=n.scale(uv, (26., 20., 1.)), Scale=1.).outputs["Distance"], .10), lin("#1b2a4e"), lin("#e8cf8a")), Roughness=.75, Sheen_Weight=.4, Normal=n("Bump", Strength=.15, Distance=.001, Height=n("TexNoise", Vector=n.scale(uv, 400.), Scale=1.).outputs[0]).outputs[0])))(n("UVMap", {"uv_map": "u"}).outputs[0]))(N("star6")))

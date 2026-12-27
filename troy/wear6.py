@@ -101,13 +101,13 @@ def around(bv, T, z, a, r1=.6):   # from outside to the middle: where is the clo
     d = T.to_3x3() @ Vector((math.sin(a), -math.cos(a), 0)); c = T @ Vector((0, .01, z)); h = bv.ray_cast(c + d * r1, -d, r1); return (h[0] - c).length if h[0] is not None else .12
 def bvh(*obs): V, F, n = [], [], 0; [None for _ in ()]; return BVHTree.FromPolygons(*(lambda L: (sum([[tuple(map(float, p)) for p in x] for x, _ in L], []), sum([[tuple(int(i) + k for i in t) for t in T] for k, T in zip(np.cumsum([0] + [len(x) for x, _ in L[:-1]]), [t for _, t in L])], [])))([evald(o) for o in obs]))
 def skirtgrid(b, z0, z1, flare=.10, off=.012, t=0., wind=(0, 0), k=181, m=40, pleat=.014, n=26, seed=1., k_hip=.030):   # cloth from the belt to its hem, over both legs. World space is the space of the person
-    J = b.J; pl = J["root"]; feet, kn, h0 = [J["leg"][s][2] for s in (1, -1)], [J["leg"][s][1] for s in (1, -1)], [J["leg"][s][0] for s in (1, -1)]; A_ = np.linspace(0, TAU, k); w0 = np.array([around(b.bv, pl, z0, a) for a in A_]); w0 = np.array([np.median(np.take(w0, range(i - 5, i + 6), mode="wrap")) for i in range(k)]); R_ = []
+    J = b.J; pl = J["root"]; feet, kn, h0 = [J["leg"][s][2] for s in (1, -1)], [J["leg"][s][1] for s in (1, -1)], [J["leg"][s][0] for s in (1, -1)]; A_ = np.linspace(math.pi, 3 * math.pi, k); w0 = np.array([around(b.bv, pl, z0, a) for a in A_]); w0 = np.array([np.median(np.take(w0, range(i - 5, i + 6), mode="wrap")) for i in range(k)]); R_ = []
     for i in range(m):
         v = i / (m - 1); z = z0 + (z1 - z0) * v; c0 = pl @ Vector((0, .01, z)); pts = []
         for s in (0, 1): H_, K_, F_ = h0[s], kn[s], feet[s]; sg = (H_, K_) if c0.z > K_.z else (K_, F_); d = sg[1].z - sg[0].z; u = min(1, max(0, (c0.z - sg[0].z) / d)) if abs(d) > .02 else 1.; pts.append(sg[0].lerp(sg[1], u))
         cx, cy = c0.x * (1 - v) + (pts[0].x + pts[1].x) / 2 * v, c0.y * (1 - v) + (pts[0].y + pts[1].y) / 2 * v; hipb = k_hip * math.sin(math.pi * min(1, v * (z0 - z1) / .34)) ** .8 if z0 - z1 > .1 else 0; ring = []; drop = (z0 - z) / .9; fl = flare * drop ** 1.1; lr_ = np.interp(c0.z, [.1, .45, .55, .85], [.075, .085, .098, .118]) + off
         for j, a in enumerate(A_):
-            f = 1 + .55 * math.sin(a * 2 + seed) * .3; r = w0[j] + off + hipb + fl; r = max(r, sup([(p.x - cx, p.y - cy) for p in pts], a, (lr_, lr_)) if v > .10 else 0); p_ = pleat * (.30 + min(1., drop * 2.2)) ; big = math.sin(a * n + 1.6 * math.sin(a * 3 + seed) + .5 * math.sin(v * 2.4 + a * 2)); r += p_ * (abs(big) ** .75 * math.copysign(1, big) + .40 * math.sin(a * (n * 2 + 3) + seed * 2 + v)) + .016 * v * math.sin(a * 5 + seed + t * 1.7)
+            f = 1 + .55 * math.sin(a * 2 + seed) * .3; r = w0[j] + off * (.25 + .75 * top_) + hipb + fl; r = max(r, sup([(p.x - cx, p.y - cy) for p in pts], a, (lr_, lr_)) if v > .10 else 0); top_ = min(1., (z0 - z) / .05); p_ = pleat * (.10 + .20 * top_ + min(1., drop * 2.2) * top_); big = math.sin(a * n + 1.6 * math.sin(a * 3 + seed) + .5 * math.sin(v * 2.4 + a * 2)); r += p_ * (abs(big) ** .75 * math.copysign(1, big) + .40 * math.sin(a * (n * 2 + 3) + seed * 2 + v)) + .016 * v * math.sin(a * 5 + seed + t * 1.7)
             ring.append((cx + r * math.sin(a) + wind[0] * v * v * (.6 + .4 * math.sin(t * 5 + a)), cy - r * math.cos(a) + wind[1] * v * v * (.6 + .4 * math.sin(t * 5.6 + a)), c0.z + .012 * v * math.sin(a * n * .5 + 2)))
         R_.append(ring)
     return np.array(R_)
@@ -123,13 +123,14 @@ def strips6(b, z0, L, mat, n=20, rows=2, off=.030, name="strip"):   # leather st
         o = mesh(name, P_, F=F, mat=mat, uv=U, M=b.M, smooth=True); s = o.modifiers.new("s", "SOLIDIFY"); s.thickness = .005; s.offset = 1; s = o.modifiers.new("b", "BEVEL"); s.width = .0018; s.segments = 2
 def belt6(b, z, h, mat, off=.012, name="belt", T=None):
     T = T or b.J["root"]; A_ = np.linspace(0, TAU, 120); w = np.array([around(b.bv, T, z, a) for a in A_]); w = np.array([np.max(np.take(w, range(i - 4, i + 5), mode="wrap")) for i in range(120)]); w[-1] = w[0]; R_ = [[tuple(T @ Vector(((r + o_) * math.sin(a), .01 - (r + o_) * math.cos(a), z + dz))) for a, r in zip(A_, w)] for dz, o_ in ((-h / 2, off * .2), (-h / 2, off), (-h * .2, off + .004), (h * .2, off + .004), (h / 2, off), (h / 2, off * .2))]; return loft(R_, mat, name, M=b.M)
-def sleeve6(b, sd, mat, l=1.0, r0=.085, r1=.16, drop=1., n=30, name="sleeve"):   # l: 1 = to the elbow, 2 = to the hand
-    s, e, h = b.J["arm"][sd]; K = 73; path = cv([s - (e - s).normalized() * .05 + Vector((-sd * .02, 0, .012)), s.lerp(e, .5), e, e.lerp(h, .5), h], 60); X = None; R_ = []
+def sleeve6(b, sd, mat, l=1.0, r0=.085, r1=.16, drop=1., n=44, name="sleeve"):   # l: 1 = to the elbow, 2 = to the hand. The cloth lies on the arm and falls flat in folds
+    s, e, h = b.J["arm"][sd]; K = 145; T = b.J["spine01"].to_3x3(); lat = T @ Vector((sd, 0, 0)); s0 = s + T @ Vector((-sd * .052, .002, .010)); path = cv([s0, s + T @ Vector((-sd * .004, 0, .004)), s.lerp(e, .5), e, e.lerp(h, .5), h], 90); X = None; R_ = []; dn = Vector((0, 0, -1))
     for i in range(n):
-        v = i / (n - 1); u = min(59, int(v * min(1, l * .5) * 59)); d = (Vector(path[min(59, u + 1)]) - Vector(path[max(0, u - 1)])).normalized(); p = Vector(path[u]); X = (d.orthogonal().normalized() if X is None else (X - d * X.dot(d)).normalized()); Y = d.cross(X); ra = r0 + (r1 - r0) * v ** 1.5; ring = []
-        for j in range(K): a = TAU * j / (K - 1); f = .075 * math.sin(a * 9 + sd + 2 * v) * (.3 + v) + .05 * math.sin(a * 4 + v * 5) + .035 * math.sin(v * 26 + 2.2 * math.sin(a)) * (1 - v); q = p + (X * math.cos(a) + Y * math.sin(a)) * ra * (1 + f); q.z -= max(0, ra - r0) * 1.1 * drop * (1 - abs(d.z)); ring.append(tuple(q))
+        v = i / (n - 1); u = min(89, int(v * (.13 + .87 * min(1, l * .5)) * 89)); d = (Vector(path[min(89, u + 2)]) - Vector(path[max(0, u - 2)])).normalized(); p = Vector(path[u]); X = lat - d * lat.dot(d); X = X.normalized() if X.length > .25 else (T @ Vector((0, 0, 1))).cross(d).normalized(); Y = d.cross(X); fit = .054 + .010 * math.sin(min(1, v * 6) * 1.57); ra = fit + (r1 - fit) * max(0., (v - .10) / .90) ** 1.35; up = abs(d.z); ring = []
+        for j in range(K):
+            a = TAU * j / (K - 1); ca, sa = math.cos(a), math.sin(a); wide = ra * (1 - .50 * up * min(1., (ra - fit) / .06)); g = min(1., max(0., (ra - fit) / .05)); f = g * (.20 * abs(math.sin(a * 5.5 + sd * 1.3 + 1.2 * math.sin(v * 3 + a))) + .07 * math.sin(a * 17 + v * 4)) + .030 * math.sin(v * 34 + 2.5 * math.sin(a * 2 + v * 3)) * (1 - v * .6); q = p + X * ca * wide * (1 - .6 * f) + Y * sa * ra * (1 - f); q += dn * (ra - fit) * .95 * drop * (1 - up); q.z -= .022 * g * (.5 + .5 * math.sin(a * 5.5 + sd)); ring.append(tuple(q))
         R_.append(ring)
-    return loft(R_, mat, name, M=b.M, thick=.004)
+    return loft(R_, mat, name, M=b.M, thick=.003)
 def cape6(b, mat, L=1.2, wid=.30, wind=(0, .10), t=0., low=.03, name="cape", pinmat=None, shoulder=.17):   # hangs from the shoulders, lies on the back, moves in the wind
     T = b.J["spine01"]; m, k = 46, 121; R_ = []; zt = b.zneck - .055
     for i in range(m):
@@ -143,7 +144,7 @@ def sash6(b, mat, side=1, w=.16, off=.012, name="sash", tail=.55, t=0.):   # a w
     T = b.J["spine02"]; K = 160; R_ = []; zs, zw = b.zneck - .055, b.zbelt + .01
     for i in range(22):
         v = i / 21; row = []
-        for a in np.linspace(0, TAU, K): u = .5 + .5 * math.sin(a); z = zw + (zs - zw) * u ** 1.05 + (v - .5) * w * (1 - .45 * u ** 3); z = min(z, b.zneck - .035); r = around(b.bvt, T, z, a) + off + .007 * abs(math.sin(v * 15 + a * 1.5 + 1.1 * math.sin(a * 3))) + .004 * math.sin(v * 31 + a * 4); row.append((r * math.sin(a) * side, .01 - r * math.cos(a), z + .012 * max(0, u - .85) / .15))
+        for a in np.linspace(math.pi, 3 * math.pi, K): u = .5 + .5 * math.sin(a); z = zw + (zs - zw) * u ** 1.05 + (v - .5) * w * (1 - .45 * u ** 3); z = min(z, b.zneck - .035); r = around(b.bvt, T, z, a) + off + .007 * abs(math.sin(v * 15 + a * 1.5 + 1.1 * math.sin(a * 3))) + .004 * math.sin(v * 31 + a * 4); row.append((r * math.sin(a) * side, .01 - r * math.cos(a), z + .012 * max(0, u - .85) / .15))
         R_.append(row)
     R_ = np.array(R_); S_ = R_.copy()
     for _ in range(3): R_[1:-1, 1:-1] = (R_[1:-1, 1:-1] * 2 + R_[:-2, 1:-1] + R_[2:, 1:-1] + R_[1:-1, :-2] + R_[1:-1, 2:]) / 6
@@ -250,3 +251,12 @@ def snakes6(b, n=62, calm=0., angry=0., seed=7):   # a whole head of living snak
             if ds < .50: y = y + e[1] * (.50 - ds)
             P_.append(y)
         fr = Vector((0, -1, 0)); lk = (out * .55 + fr * (.75 if d.y < .45 else .25) + Vector((.35 * math.sin(t * w * .7 + ph), 0, .22 * math.sin(t * w * .9 + ph * 2) - .10))).normalized(); r = .25 + .16 * rr[6] ** 1.5; op = angry * (.5 + .5 * math.sin(t * 2.2 + ph)) if angry else (.7 if rr[7] > .84 else 0.); snake6(M, P_, r, m_snake(*SNCOL[int(rr[8] * 5.99)]), r * 2.05, i % 1 == 0 and r > .30, tuple(lk), round(max(0., op) * 5) / 5, tongue=1. if math.sin(t * 2.3 + ph * 3) > .35 else 0.)
+
+def scalpsnakes(b, n=30, seed=11):   # the lower layer: snakes that lie on her head like combed hair, so no bare skin is seen
+    M = b.hd; t = b.t; rg = np.random.default_rng(seed); X, T = evald(b.P["body"]); q = tohead(X, M); near = (np.abs(q) < 8).all(1); bv = BVHTree.FromPolygons([tuple(map(float, p)) for p in q], [tuple(map(int, i)) for i in T[near[T].all(1)]]); c = Vector((0, 2.5, 1.0)); tilt = Matrix.Rotation(math.radians(-10), 3, "X")
+    def at(th, az): d = tilt @ Vector((math.sin(th) * math.sin(az), -math.sin(th) * math.cos(az), math.cos(th))); h = bv.ray_cast(c + d * 9, -d, 9); return (h[0], h[1], d) if h[0] is not None else (c + d * 2.8, d, d)
+    for i in range(n):
+        az = TAU * (i + .5) / n + rg.uniform(-.06, .06); fr = math.cos(az); end = math.radians(66 if fr > .55 else 66 + (108 - 66) * min(1., (.55 - fr) / .9)); r = rg.uniform(.34, .42); ph = rg.uniform(0, TAU); th0 = math.radians(rg.uniform(2, 30) if i % 2 else rg.uniform(0, 8)); P_ = []; m = 13; up = .30 + (.16 if i % 2 else 0.)
+        for j in range(m):
+            v = j / (m - 1); th = th0 + (end - th0) * v; a = az + (.17 * math.sin(v * 9 + ph + .5 * math.sin(t * .8 + ph)) / max(.45, math.sin(th))) * min(1., v * 3); h, nn, d = at(th, a); P_.append(h + d * (up + .10 * math.sin(v * 8 + ph)))
+        h, nn, d = at(end + .10, az); w = math.sin(t * 1.3 + ph); out = Vector((d.x, d.y, 0)).normalized(); P_.append(h + d * (up + .45) + Vector((.12 * w, 0, 0))); P_.append(h + d * (up + .95) + out * .35 + Vector((.22 * w, 0, .10 + .08 * math.sin(t * 1.1 + ph)))); lk = (out + Vector((.30 * w, 0, -.15 + .15 * math.sin(t + ph * 2)))).normalized(); snake6(M, P_, r, m_snake(*SNCOL[int(rg.uniform(0, 5.99))]), r * 2.0, False, tuple(lk), 0., tongue=1. if math.sin(t * 2.1 + ph * 5) > .5 else 0.)

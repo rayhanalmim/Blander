@@ -19,7 +19,11 @@ for f in sorted(R.glob('raw/*.json')):
     d = json.loads(f.read_text()); x = rd(f.with_suffix('.mp3'))[:, 0]; env = np.sqrt(np.convolve(x ** 2, np.ones(441) / 441, 'same')); pos = 0; b = []
     for l in d['lines']: p = d['c'].index(l, pos); pos = p + len(l); b.append((d['s'][p], d['e'][pos - 1]))
     E = [0] + [(lambda a, c: a + int(np.argmin(env[a:max(c, a + 10)])))(int(SR * (b[i][1] - .05)), int(SR * (b[i + 1][0] + .05))) for i in range(len(b) - 1)] + [len(x)]
-    for i, l in enumerate(d['lines']): V[d['who'], d['part'], l] = trim(x[E[i]:E[i + 1]])
+    for i, l in enumerate(d['lines']):
+        y = x[E[i]:E[i + 1]]
+        if 'and three snakes' in l:   # she has a whole head of snakes now: the word "three" is cut out (no new recording)
+            p = d['c'].index('three snakes'); q = [int(SR * d['s'][k]) - E[i] for k in (p, p + 6)]; q = [k - 500 + int(np.argmin(env[E[i] + k - 500:E[i] + k + 500])) for k in q]; f = np.linspace(0, 1, 400); y = np.concatenate([y[:q[0] - 400], y[q[0] - 400:q[0]] * (1 - f) + y[q[1] - 400:q[1]] * f, y[q[1]:]])
+        V[d['who'], d['part'], l] = trim(y)
 r0 = np.median([lv(y) for (w, *_), y in V.items() if w == 'N']); V = {k: y * (r0 / lv(y)) ** (.75 if lv(y) > .4 * r0 else .9) for k, y in V.items()}
 FAST = dict(N=1.07, W=1.05, C=1.06, A=1.06, M=1.04, K=1.05, L=1.05, R=1.05, G=1.04, S=1.04, D=1., U=1.)
 def tempo(y, k):   # a little faster, same height of the voice
@@ -94,7 +98,7 @@ for n in P:
         w, _, x, gap = s; s0 = t; gap = gap if w == 'FX' else max(gap * (.88 if gap < .8 else 1) - .12, .04)
         if w == 'FX': add(fx(x), t, ef, dict(catch=.72, shipshake=.68, mountains=.82, sneeze=.85, lastsneeze=.85, crack=.8).get(x, 1.))
         else: y = V[w, n, x]; add(person(w, n, x, y), t, vo, 1., PAN[w]); t += len(y) / SR
-        A.setdefault(f'{n}FX {x}' if w == 'FX' else f'{n}{w} {x}', s0); LOG.append(dict(part=n, start=round(s0, 2), end=round(t, 2), who=w, text=x)); t += gap
+        A.setdefault(f'{n}FX {x}' if w == 'FX' else f'{n}{w} {x}', s0); LOG.append(dict(part=n, start=round(s0, 2), end=round(t, 2), who=w, text=x.replace('and three snakes', 'and snakes'))); t += gap
 D = t + .8
 def a(k): q = [v for q, v in A.items() if q.startswith(k)]; assert k in A or len(q) == 1, (k, len(q)); return A.get(k, q[0])
 def end(k): s = a(k); return next(l['end'] for l in LOG if abs(l['start'] - s) < .011)
