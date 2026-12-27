@@ -1,4 +1,4 @@
-# Film 5: "What If You Woke Up as a Giant in Troy?" (10:01)
+# Film 5: "What If You Woke Up as a Giant in Troy?" (9:56)
 State: script version 3 approved, voices recorded, sound finished. No pictures yet.
 
 | File | What |
@@ -9,7 +9,7 @@ State: script version 3 approved, voices recorded, sound finished. No pictures y
 | `sound.py` | Voices + effects + music = `story.mp3`, and `lines.json` with the time of every line |
 | `hear.py` | Listens to the finished sound: is every word clear? |
 
-**Voices are recorded and approved in text. Do not record again.**
+**Voices are recorded and approved in text. Do not record again.** Open: the word "Neigh" of the king (`raw/12A0`) is not clear, one new take needs the OK of the owner.
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.
 
 ## Text for the video description (needed)

@@ -9,7 +9,7 @@ def fil(x, f, kind='low', n=2): return sosfilt(butter(n, f, kind, fs=SR, output=
 def noise(d, lo, hi): return fil(rng.standard_normal(int(d * SR)), [lo, hi], 'band')
 def smooth(x, k): c = np.cumsum(np.pad(x, (k // 2 + 1, k - k // 2 - 1), 'edge')); return np.append(c[k:] - c[:-k], 0)[:len(x)] / k
 def ends(y, a=200, b=1200): y = y.copy(); a, b = min(a, len(y)), min(b, len(y)); y[:a] *= np.linspace(0, 1, a); y[-b:] *= np.linspace(1, 0, b); return y
-def trim(x): e = np.sqrt(smooth(x ** 2, 441) + 1e-12); k = np.where(e > e.max() * .03)[0]; return ends(x[max(0, k[0] - 900):k[-1] + 3000])
+def trim(x): e = np.sqrt(smooth(x ** 2, 441) + 1e-12); k = np.where(e > e.max() * .03)[0]; return ends(x[max(0, k[0] - 900):k[-1] + 5000])
 def hall(y, d, wet, dull=3500):   # a room round a sound
     h = rng.standard_normal(int(d * SR)) * np.exp(-T(d) * 6.9 / d); h = fil(h, dull); h /= np.sqrt((h ** 2).sum()); return np.append(y, np.zeros(len(h) - 1)) + wet * fftconvolve(y, h)
 lv = lambda y: np.sqrt((y[np.abs(y) > .008] ** 2).mean())
@@ -23,7 +23,7 @@ for f in sorted(R.glob('raw/*.json')):
 r0 = np.median([lv(y) for (w, *_), y in V.items() if w == 'N']); V = {k: y * (r0 / lv(y)) ** (.75 if lv(y) > .4 * r0 else .9) for k, y in V.items()}
 FAST = dict(N=1.07, W=1.05, C=1.06, A=1.06, M=1.04, K=1.05, L=1.05, R=1.05, G=1.04, S=1.04, D=1., U=1.)
 def tempo(y, k):   # a little faster, same height of the voice
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k}:pitchq=quality', '-f', 'f32le', '-'], input=np.pad(y, (0, 4000)).astype(np.float32).tobytes(), capture_output=True, check=True); return ends(np.frombuffer(p.stdout, np.float32).astype(float)[:int(len(y) / k) + 1500])
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k}:pitchq=quality', '-f', 'f32le', '-'], input=np.pad(y, (0, 4000)).astype(np.float32).tobytes(), capture_output=True, check=True); return ends(np.frombuffer(p.stdout, np.float32).astype(float)[:int(len(y) / k) + 5500], 200, 2500)
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(3) as X: V = dict(X.map(lambda q: (q[0], tempo(q[1], FAST[q[0][0]]) if FAST[q[0][0]] != 1 else q[1]), V.items()))
 def octave(y, k):   # the same words lower or higher, same length (short grains)
@@ -40,7 +40,7 @@ def person(w, n, l, y):
     if w == 'M': return hall(clear(y, 1.), .5, .30, 2600) if n == 1 else hall(y, 1.2, .10) if n in (6, 7) else hall(y, .9, .10)
     if w == 'G': return hall(clear(tune(y, 1.16), 1.), .6, .10)
     if w == 'C': return hall(clear(tune(y, 1.04), 1.), .6, .08)
-    if w == 'A': return inside(y, 1.05) if n == 12 else hall(clear(y, 1.02), 1.3, .16)
+    if w == 'A': return hall(y * 1.25, .35, .22, 2600) if n == 12 else hall(clear(y, 1.02), 1.3, .16)
     if w == 'D': return hall(clear(tune(y, 1.10), .95), 1.4, .20)
     if w == 'S': return hall(clear(fil(y, 320, 'high'), .86), 2.0, .30, 3800)
     if w == 'U': return hall(clear(fil(tune(y, .72) + .35 * tune(y, .36), 4200), 1.15), 2.8, .30, 1800)
@@ -91,7 +91,7 @@ for n in P:
     A[f'part{n}'] = t
     for l in P[n][1:]:
         if not (s := split(l)): continue
-        w, _, x, gap = s; s0 = t; gap *= .88 if gap < .8 and w != 'FX' else 1
+        w, _, x, gap = s; s0 = t; gap = gap if w == 'FX' else max(gap * (.88 if gap < .8 else 1) - .12, .04)
         if w == 'FX': add(fx(x), t, ef, dict(catch=.72, shipshake=.68, mountains=.82, sneeze=.85, lastsneeze=.85, crack=.8).get(x, 1.))
         else: y = V[w, n, x]; add(person(w, n, x, y), t, vo, 1., PAN[w]); t += len(y) / SR
         A.setdefault(f'{n}FX {x}' if w == 'FX' else f'{n}{w} {x}', s0); LOG.append(dict(part=n, start=round(s0, 2), end=round(t, 2), who=w, text=x)); t += gap
@@ -105,7 +105,7 @@ music('TempleoftheManes', 0, a('1FX shake'), 0, 4, .1, .05)                     
 music('TempleoftheManes', a('1N A small') - .2, a('part2') - .15, 57.5, 0, .8, .7)
 music('UmbrellaPants', a('part2') + .1, a('2FX sneeze'), 0, 3, .3, .04)
 music('UmbrellaPants', a('2N This is Cass') - .2, end('2N See?') + .3, 38, 2, .5, .6)
-music('RoyalCoupling', a('2N You sit') - .2, end('2N And around') + .15, 16 - (a('2N White') - a('2N You sit')) - .2, 4, .4, .25)
+music('RoyalCoupling', a('2N You sit') - .2, end('2N And around') - 2.3, 16 - (a('2N White') - a('2N You sit')) - .2, 3, .4, 1.)
 music('MasteroftheFeast', a('part3') - .3, end('3A She says') + .7, 0, 2, .2, .5)
 music('AdventuresinAdventureland', a('part4') - .1, a('4N Job two') - .1, 0, 3, .2, .06)              # "No wind.": nothing at all
 music('Morning', a('4N And something') - .3, end('4N At home') + .6, 0, 3, 1., 1.)
@@ -125,7 +125,7 @@ music('FortheFallen', a('9N One blink') - .2, end('9N The last') + .3, 47.2 - (a
 music('TheParting', a('10FX shieldfall') + .9, a('10A What') - .1, 0, 2, .8, .3)
 music('LongRoadAhead', a('10K You looked') - .1, a('11FX tie') - .05, 0, 3, 1., .5)
 music('LongRoadAhead', a('11N And then') - .2, end('11N The youngest') + 1.2, 101. - (a('11FX mountains') - a('11N And then')) - .2, 6, .8, 1.6)   # the big part starts when the mountains stand up
-music('TheForestandtheTrees', a('part12') - .1, end('12K That is') + .3, 0, 3, .4, .4)
+music('TheForestandtheTrees', a('part12') - .1, a('12G Hello') + .1, 0, 3, .4, .8)
 music('RanzdesVaches', a('12C Goodbye') + .1, a('12FX sea') + .6, 4, 2, .8, 1.2)
 def put(y, at, g=1., pan=0): add(y, at, ef, g, pan)
 def bed(x0, x1, lo, hi, p, w=1.7):   # air of a place

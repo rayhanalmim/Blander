@@ -1,1445 +1,1445 @@
 {
-"dur": 601.49,
+"dur": 596.62,
 "lines": [
 {
 "part": 1,
 "start": 0.6,
-"end": 2.51,
+"end": 2.6,
 "who": "N",
 "text": "Everybody knows this horse."
 },
 {
 "part": 1,
-"start": 2.77,
-"end": 8.83,
+"start": 2.74,
+"end": 8.9,
 "who": "N",
 "text": "Soldiers hide inside. The city opens its gate. And in the morning, there is no city."
 },
 {
 "part": 1,
-"start": 9.19,
-"end": 11.76,
+"start": 9.13,
+"end": 11.8,
 "who": "N",
 "text": "But this time, there is one small problem."
 },
 {
 "part": 1,
-"start": 12.11,
-"end": 12.11,
+"start": 12.03,
+"end": 12.03,
 "who": "FX",
 "text": "fingers"
 },
 {
 "part": 1,
-"start": 13.31,
-"end": 13.83,
+"start": 13.23,
+"end": 13.84,
 "who": "N",
 "text": "You."
 },
 {
 "part": 1,
-"start": 14.27,
-"end": 17.08,
+"start": 14.16,
+"end": 17.06,
 "who": "N",
 "text": "You pick up the Trojan Horse. And you shake it."
 },
 {
 "part": 1,
-"start": 17.25,
-"end": 17.25,
+"start": 17.12,
+"end": 17.12,
 "who": "FX",
 "text": "shake"
 },
 {
 "part": 1,
-"start": 18.15,
-"end": 18.85,
+"start": 18.02,
+"end": 18.81,
 "who": "R",
 "text": "Ow!"
 },
 {
 "part": 1,
-"start": 19.38,
-"end": 21.07,
+"start": 19.22,
+"end": 21.01,
 "who": "W",
 "text": "...Did the horse just say ow?"
 },
 {
 "part": 1,
-"start": 21.42,
-"end": 22.72,
+"start": 21.24,
+"end": 22.64,
 "who": "L",
 "text": "Did he hear us?"
 },
 {
 "part": 1,
-"start": 22.86,
-"end": 24.73,
+"start": 22.68,
+"end": 24.64,
 "who": "R",
 "text": "Be a horse!"
 },
 {
 "part": 1,
-"start": 24.95,
-"end": 26.8,
+"start": 24.74,
+"end": 26.69,
 "who": "K",
 "text": "Neigh?"
 },
 {
 "part": 1,
-"start": 27.42,
-"end": 32.6,
+"start": 27.19,
+"end": 32.47,
 "who": "N",
 "text": "A small door opens. No soldiers. Only one voice, in the dark."
 },
 {
 "part": 1,
-"start": 32.95,
-"end": 36.62,
+"start": 32.7,
+"end": 36.46,
 "who": "M",
 "text": "Please. Whatever you do. Do not look at me."
 },
 {
 "part": 2,
-"start": 37.52,
-"end": 40.91,
+"start": 37.24,
+"end": 40.72,
 "who": "N",
 "text": "One week earlier, you fall asleep in your little boat."
 },
 {
 "part": 2,
-"start": 41.17,
-"end": 44.38,
+"start": 40.87,
+"end": 44.17,
 "who": "N",
 "text": "You wake up on a beach. And you cannot move."
 },
 {
 "part": 2,
-"start": 44.73,
-"end": 49.0,
+"start": 44.4,
+"end": 48.76,
 "who": "N",
 "text": "A thousand threads. And on your chest stands an army."
 },
 {
 "part": 2,
-"start": 49.35,
-"end": 51.4,
+"start": 48.99,
+"end": 51.14,
 "who": "N",
 "text": "The general is as big as your thumb."
 },
 {
 "part": 2,
-"start": 51.67,
-"end": 53.22,
+"start": 51.28,
+"end": 52.93,
 "who": "G",
 "text": "Surrender, monster!"
 },
 {
 "part": 2,
-"start": 53.57,
-"end": 55.16,
+"start": 53.16,
+"end": 54.85,
 "who": "W",
 "text": "Can I scratch my nose first?"
 },
 {
 "part": 2,
-"start": 55.78,
-"end": 58.01,
+"start": 55.35,
+"end": 57.63,
 "who": "C",
 "text": "He is going to sneeze."
 },
 {
 "part": 2,
-"start": 58.37,
-"end": 60.01,
+"start": 57.86,
+"end": 59.61,
 "who": "N",
 "text": "Everybody laughs at the girl."
 },
 {
 "part": 2,
-"start": 60.19,
-"end": 60.19,
+"start": 59.66,
+"end": 59.66,
 "who": "FX",
 "text": "sneeze"
 },
 {
 "part": 2,
-"start": 62.19,
-"end": 64.06,
+"start": 61.66,
+"end": 63.63,
 "who": "C",
 "text": "I said he was going to sneeze."
 },
 {
 "part": 2,
-"start": 64.42,
-"end": 69.37,
+"start": 63.86,
+"end": 68.91,
 "who": "N",
 "text": "This is Cassandra. She always tells the truth. And nobody ever believes her."
 },
 {
 "part": 2,
-"start": 69.81,
-"end": 71.29,
+"start": 69.23,
+"end": 70.8,
 "who": "W",
 "text": "Why am I so big?"
 },
 {
 "part": 2,
-"start": 71.55,
-"end": 73.82,
+"start": 70.95,
+"end": 73.31,
 "who": "C",
 "text": "You are not big. You are medium."
 },
 {
 "part": 2,
-"start": 74.43,
-"end": 76.33,
+"start": 73.8,
+"end": 75.8,
 "who": "N",
 "text": "See? Strange girl."
 },
 {
 "part": 2,
-"start": 76.77,
-"end": 81.39,
+"start": 76.12,
+"end": 80.83,
 "who": "N",
 "text": "You sit up. A thousand threads break. And then you see it."
 },
 {
 "part": 2,
-"start": 81.75,
-"end": 86.81,
+"start": 81.06,
+"end": 86.22,
 "who": "N",
 "text": "White walls. Golden roofs. Troy. It goes up to your knee."
 },
 {
 "part": 2,
-"start": 87.25,
-"end": 92.21,
+"start": 86.54,
+"end": 91.6,
 "who": "N",
 "text": "And around it, seven green hills. One of them looks a little bit like a hand."
 },
 {
 "part": 2,
-"start": 92.57,
-"end": 93.84,
+"start": 91.83,
+"end": 93.2,
 "who": "C",
 "text": "Those are not hills."
 },
 {
 "part": 3,
-"start": 94.28,
-"end": 96.6,
+"start": 93.52,
+"end": 95.93,
 "who": "N",
 "text": "The king of Troy is very friendly."
 },
 {
 "part": 3,
-"start": 96.86,
-"end": 100.06,
+"start": 96.07,
+"end": 99.37,
 "who": "A",
 "text": "Welcome, my enormous friend! Where is your boat?"
 },
 {
 "part": 3,
-"start": 100.33,
-"end": 101.68,
+"start": 99.51,
+"end": 100.96,
 "who": "W",
 "text": "It was right here."
 },
 {
 "part": 3,
-"start": 101.94,
-"end": 105.98,
+"start": 101.1,
+"end": 105.19,
 "who": "A",
 "text": "Oh, what a pity. The sea must have taken it."
 },
 {
 "part": 3,
-"start": 106.2,
-"end": 107.16,
+"start": 105.29,
+"end": 106.35,
 "who": "C",
 "text": "You took it."
 },
 {
 "part": 3,
-"start": 107.6,
-"end": 114.25,
+"start": 106.67,
+"end": 113.41,
 "who": "A",
 "text": "Children! Do three small jobs for me. And I will give you a ship as big as you are. My family always pays."
 },
 {
 "part": 3,
-"start": 114.47,
-"end": 116.08,
+"start": 113.51,
+"end": 115.21,
 "who": "C",
 "text": "Our family never pays."
 },
 {
 "part": 3,
-"start": 116.43,
-"end": 117.4,
+"start": 115.44,
+"end": 116.51,
 "who": "W",
 "text": "What did she say?"
 },
 {
 "part": 3,
-"start": 117.62,
-"end": 118.47,
+"start": 116.61,
+"end": 117.55,
 "who": "A",
 "text": "She says hello."
 },
 {
 "part": 4,
-"start": 119.09,
-"end": 122.86,
+"start": 118.05,
+"end": 121.91,
 "who": "N",
 "text": "One step, and every plate in Troy jumps off the table."
 },
 {
 "part": 4,
-"start": 123.12,
-"end": 127.36,
+"start": 122.06,
+"end": 126.39,
 "who": "N",
 "text": "So you walk on your toes. And you ask every cow to move."
 },
 {
 "part": 4,
-"start": 127.62,
-"end": 128.59,
+"start": 126.53,
+"end": 127.59,
 "who": "W",
 "text": "Excuse me."
 },
 {
 "part": 4,
-"start": 129.03,
-"end": 135.2,
+"start": 127.91,
+"end": 134.18,
 "who": "N",
 "text": "Job one. The old tower is falling over. You push it straight. With one finger."
 },
 {
 "part": 4,
-"start": 135.46,
-"end": 138.02,
+"start": 134.32,
+"end": 136.97,
 "who": "A",
 "text": "Wonderful! I will have it repaired tomorrow."
 },
 {
 "part": 4,
-"start": 138.24,
-"end": 139.27,
+"start": 137.07,
+"end": 138.2,
 "who": "C",
 "text": "He will not."
 },
 {
 "part": 4,
-"start": 139.71,
-"end": 147.91,
+"start": 138.52,
+"end": 146.81,
 "who": "N",
 "text": "Job two. No wind. The windmills stand still, and the city has no bread. So you help. A little."
 },
 {
 "part": 4,
-"start": 148.17,
-"end": 148.17,
+"start": 146.95,
+"end": 146.95,
 "who": "FX",
 "text": "blow"
 },
 {
 "part": 4,
-"start": 149.77,
-"end": 152.09,
+"start": 148.55,
+"end": 150.97,
 "who": "N",
 "text": "Now they have bread. Everywhere."
 },
 {
 "part": 4,
-"start": 152.62,
-"end": 155.92,
+"start": 151.38,
+"end": 154.77,
 "who": "N",
 "text": "And something changes. They stop running away from you."
 },
 {
 "part": 4,
-"start": 156.19,
-"end": 163.77,
+"start": 154.91,
+"end": 162.59,
 "who": "N",
 "text": "The general takes his nap in your pocket. And every morning, the children climb the old tower. Just to tell you one thing."
 },
 {
 "part": 4,
-"start": 164.03,
-"end": 165.71,
+"start": 162.73,
+"end": 164.45,
 "who": "D",
 "text": "Good morning, giant!"
 },
 {
 "part": 4,
-"start": 166.23,
-"end": 170.74,
+"start": 164.86,
+"end": 169.46,
 "who": "N",
 "text": "At home, you were always in the way. Nobody ever climbed a tower for you."
 },
 {
 "part": 4,
-"start": 171.36,
-"end": 173.97,
+"start": 169.96,
+"end": 172.66,
 "who": "N",
 "text": "Job three. A thousand ships."
 },
 {
 "part": 4,
-"start": 174.23,
-"end": 177.01,
+"start": 172.8,
+"end": 175.68,
 "who": "A",
 "text": "The Greeks! They want to destroy my city!"
 },
 {
 "part": 4,
-"start": 177.28,
-"end": 183.19,
+"start": 175.82,
+"end": 181.83,
 "who": "N",
 "text": "You still have the threads. So you walk the ships out to sea. Like very angry dogs."
 },
 {
 "part": 4,
-"start": 183.63,
-"end": 186.33,
+"start": 182.15,
+"end": 184.95,
 "who": "S",
 "text": "Count the hills! Where is our friend?"
 },
 {
 "part": 4,
-"start": 186.68,
-"end": 187.42,
+"start": 185.18,
+"end": 186.01,
 "who": "W",
 "text": "What did he say?"
 },
 {
 "part": 4,
-"start": 187.64,
-"end": 189.62,
+"start": 186.11,
+"end": 188.19,
 "who": "G",
 "text": "Something very rude, sir."
 },
 {
 "part": 4,
-"start": 189.88,
-"end": 191.77,
+"start": 188.33,
+"end": 190.31,
 "who": "C",
 "text": "He said, count the hills."
 },
 {
 "part": 4,
-"start": 192.03,
-"end": 193.12,
+"start": 190.45,
+"end": 191.64,
 "who": "N",
 "text": "But nobody does."
 },
 {
 "part": 5,
-"start": 193.92,
-"end": 197.65,
+"start": 192.32,
+"end": 196.14,
 "who": "N",
 "text": "Three jobs. All done. Tonight, the king pays."
 },
 {
 "part": 5,
-"start": 198.0,
-"end": 199.51,
+"start": 196.37,
+"end": 197.97,
 "who": "W",
 "text": "That is not a ship."
 },
 {
 "part": 5,
-"start": 199.77,
-"end": 206.95,
+"start": 198.11,
+"end": 205.38,
 "who": "A",
 "text": "It is a gift. Wait until it is dark. Open it alone. And look inside. Very closely."
 },
 {
 "part": 5,
-"start": 207.39,
-"end": 211.27,
+"start": 205.7,
+"end": 209.69,
 "who": "N",
 "text": "And one after the other, all the windows of Troy close."
 },
 {
 "part": 5,
-"start": 211.63,
-"end": 213.33,
+"start": 209.92,
+"end": 211.71,
 "who": "C",
 "text": "Do not look inside."
 },
 {
 "part": 5,
-"start": 213.68,
-"end": 214.45,
+"start": 211.95,
+"end": 212.82,
 "who": "W",
 "text": "What did she say?"
 },
 {
 "part": 5,
-"start": 214.89,
-"end": 217.13,
+"start": 213.14,
+"end": 215.47,
 "who": "G",
 "text": "...Good night. She said good night, sir."
 },
 {
 "part": 5,
-"start": 217.57,
-"end": 222.48,
+"start": 215.79,
+"end": 220.79,
 "who": "N",
 "text": "You pull off the cloth. A wooden horse. You pick it up. You shake it."
 },
 {
 "part": 5,
-"start": 222.74,
-"end": 223.82,
+"start": 220.93,
+"end": 222.1,
 "who": "N",
 "text": "You know this part."
 },
 {
 "part": 6,
-"start": 224.26,
-"end": 225.79,
+"start": 222.42,
+"end": 224.05,
 "who": "W",
 "text": "Why should I not look at you?"
 },
 {
 "part": 6,
-"start": 226.05,
-"end": 229.08,
+"start": 224.19,
+"end": 227.32,
 "who": "M",
 "text": "Because people who look at me get very quiet."
 },
 {
 "part": 6,
-"start": 229.3,
-"end": 230.94,
+"start": 227.42,
+"end": 229.15,
 "who": "R",
 "text": "And very gray."
 },
 {
 "part": 6,
-"start": 231.12,
-"end": 232.77,
+"start": 229.21,
+"end": 230.96,
 "who": "K",
 "text": "And then birds sit on them!"
 },
 {
 "part": 6,
-"start": 233.21,
-"end": 239.04,
+"start": 231.28,
+"end": 237.2,
 "who": "N",
 "text": "Her name is Medusa. She has a blindfold, a bad temper, and three snakes."
 },
 {
 "part": 6,
-"start": 239.26,
-"end": 241.94,
+"start": 237.3,
+"end": 240.07,
 "who": "N",
 "text": "Left. Right. And Kevin."
 },
 {
 "part": 6,
-"start": 242.47,
-"end": 242.47,
+"start": 240.48,
+"end": 240.48,
 "who": "FX",
 "text": "gust"
 },
 {
 "part": 6,
-"start": 243.47,
-"end": 243.47,
+"start": 241.48,
+"end": 241.48,
 "who": "FX",
 "text": "stone"
 },
 {
 "part": 6,
-"start": 244.67,
-"end": 250.66,
+"start": 242.68,
+"end": 248.77,
 "who": "M",
 "text": "No. No, no, no. I am so sorry. Say something. Please say something!"
 },
 {
 "part": 6,
-"start": 251.19,
-"end": 251.61,
+"start": 249.18,
+"end": 249.7,
 "who": "W",
 "text": "...Huh."
 },
 {
 "part": 6,
-"start": 252.14,
-"end": 258.81,
+"start": 250.1,
+"end": 256.87,
 "who": "N",
 "text": "One blink turns a man into stone. But you are a giant. One blink, one fingertip."
 },
 {
 "part": 6,
-"start": 259.25,
-"end": 260.43,
+"start": 257.19,
+"end": 258.47,
 "who": "M",
 "text": "You are still here?"
 },
 {
 "part": 6,
-"start": 260.79,
-"end": 261.78,
+"start": 258.7,
+"end": 259.8,
 "who": "W",
 "text": "I am still here."
 },
 {
 "part": 6,
-"start": 262.31,
-"end": 264.2,
+"start": 260.21,
+"end": 262.18,
 "who": "M",
 "text": "Nobody is ever still here."
 },
 {
 "part": 6,
-"start": 264.72,
-"end": 266.94,
+"start": 262.59,
+"end": 264.91,
 "who": "W",
 "text": "Can I stay a little? If I am not in the way?"
 },
 {
 "part": 6,
-"start": 267.38,
-"end": 269.09,
+"start": 265.23,
+"end": 267.03,
 "who": "M",
 "text": "You are sitting on a forest."
 },
 {
 "part": 6,
-"start": 269.53,
-"end": 270.12,
+"start": 267.35,
+"end": 268.04,
 "who": "M",
 "text": "Stay."
 },
 {
 "part": 6,
-"start": 270.74,
-"end": 274.94,
+"start": 268.54,
+"end": 272.83,
 "who": "N",
 "text": "She talks half the night. She saved it up for a hundred years."
 },
 {
 "part": 6,
-"start": 275.29,
-"end": 277.02,
+"start": 273.06,
+"end": 274.88,
 "who": "W",
 "text": "You know what you would be really good at?"
 },
 {
 "part": 6,
-"start": 277.28,
-"end": 277.75,
+"start": 275.03,
+"end": 275.59,
 "who": "M",
 "text": "What?"
 },
 {
 "part": 6,
-"start": 278.01,
-"end": 279.35,
+"start": 275.74,
+"end": 277.17,
 "who": "W",
 "text": "A staring contest."
 },
 {
 "part": 6,
-"start": 280.45,
-"end": 284.92,
+"start": 278.15,
+"end": 282.71,
 "who": "N",
 "text": "And Medusa laughs. She laughs so hard that the blindfold slips."
 },
 {
 "part": 6,
-"start": 285.27,
-"end": 287.15,
+"start": 282.94,
+"end": 284.92,
 "who": "K",
 "text": "Hey! Hey! His finger!"
 },
 {
 "part": 6,
-"start": 287.28,
-"end": 288.58,
+"start": 284.96,
+"end": 286.35,
 "who": "L",
 "text": "Not now, Kevin."
 },
 {
 "part": 7,
-"start": 289.38,
-"end": 297.27,
+"start": 287.03,
+"end": 295.02,
 "who": "M",
 "text": "I have to tell you something. I am not a gift. I look at you, you turn to stone, and he never has to pay."
 },
 {
 "part": 7,
-"start": 297.71,
-"end": 301.22,
+"start": 295.34,
+"end": 298.95,
 "who": "M",
 "text": "Only one giant, he said. Then you can go home."
 },
 {
 "part": 7,
-"start": 301.57,
-"end": 303.16,
+"start": 299.18,
+"end": 300.86,
 "who": "W",
 "text": "How many times did he say that?"
 },
 {
 "part": 7,
-"start": 303.68,
-"end": 304.25,
+"start": 301.27,
+"end": 301.93,
 "who": "M",
 "text": "Seven."
 },
 {
 "part": 7,
-"start": 305.25,
-"end": 308.91,
+"start": 302.81,
+"end": 306.56,
 "who": "N",
 "text": "You look up. At the hill that looks a little bit like a hand."
 },
 {
 "part": 7,
-"start": 309.44,
-"end": 310.4,
+"start": 306.97,
+"end": 308.02,
 "who": "N",
 "text": "It is a hand."
 },
 {
 "part": 7,
-"start": 311.7,
-"end": 316.02,
+"start": 309.2,
+"end": 313.62,
 "who": "M",
 "text": "He promised them all a ship. And a stone never asks for its ship."
 },
 {
 "part": 7,
-"start": 316.54,
-"end": 318.7,
+"start": 314.03,
+"end": 316.27,
 "who": "W",
 "text": "Did you ever go back to them? And look?"
 },
 {
 "part": 7,
-"start": 319.05,
-"end": 322.98,
+"start": 316.51,
+"end": 320.53,
 "who": "M",
 "text": "I close my eyes. And I run. I never look back."
 },
 {
 "part": 7,
-"start": 323.5,
-"end": 328.44,
+"start": 320.94,
+"end": 325.97,
 "who": "N",
 "text": "Then you see letters on the belly of the horse. Half of a name. Your name."
 },
 {
 "part": 7,
-"start": 328.88,
-"end": 330.11,
+"start": 326.29,
+"end": 327.61,
 "who": "W",
 "text": "This is my boat."
 },
 {
 "part": 7,
-"start": 330.64,
-"end": 331.21,
+"start": 328.02,
+"end": 328.69,
 "who": "L",
 "text": "Run."
 },
 {
 "part": 7,
-"start": 331.35,
-"end": 334.09,
+"start": 328.73,
+"end": 331.57,
 "who": "R",
 "text": "He has legs like towers! Run!"
 },
 {
 "part": 7,
-"start": 334.36,
-"end": 335.13,
+"start": 331.72,
+"end": 332.58,
 "who": "N",
 "text": "You could."
 },
 {
 "part": 7,
-"start": 335.65,
-"end": 338.01,
+"start": 332.99,
+"end": 335.44,
 "who": "W",
 "text": "And what happens to you? And to the next one?"
 },
 {
 "part": 7,
-"start": 338.62,
-"end": 345.55,
+"start": 335.93,
+"end": 342.96,
 "who": "W",
 "text": "Tomorrow I am a statue. He thinks it worked. And he has to let you go. How long can you be quiet?"
 },
 {
 "part": 7,
-"start": 345.82,
-"end": 348.08,
+"start": 343.1,
+"end": 345.46,
 "who": "K",
 "text": "I am very good at being quiet!"
 },
 {
 "part": 7,
-"start": 348.21,
-"end": 349.93,
+"start": 345.5,
+"end": 347.32,
 "who": "R",
 "text": "No, he is not."
 },
 {
 "part": 8,
-"start": 350.55,
-"end": 357.81,
+"start": 347.81,
+"end": 355.17,
 "who": "N",
 "text": "In the morning, there is a new statue in Troy. Do not move. Do not breathe. Do not blink."
 },
 {
 "part": 8,
-"start": 358.16,
-"end": 360.6,
+"start": 355.4,
+"end": 357.93,
 "who": "A",
 "text": "Magnificent! And so cheap!"
 },
 {
 "part": 8,
-"start": 360.86,
-"end": 362.35,
+"start": 358.07,
+"end": 359.66,
 "who": "M",
 "text": "Then let me go home."
 },
 {
 "part": 8,
-"start": 362.61,
-"end": 365.05,
+"start": 359.8,
+"end": 362.34,
 "who": "A",
 "text": "Of course, my dear! After the next one."
 },
 {
 "part": 8,
-"start": 365.58,
-"end": 368.93,
+"start": 362.74,
+"end": 366.18,
 "who": "N",
 "text": "The children climb the old tower. Like every morning."
 },
 {
 "part": 8,
-"start": 369.19,
-"end": 370.76,
+"start": 366.33,
+"end": 367.94,
 "who": "D",
 "text": "Good morning, giant."
 },
 {
 "part": 8,
-"start": 371.56,
-"end": 373.2,
+"start": 368.62,
+"end": 370.34,
 "who": "N",
 "text": "And you cannot say it back."
 },
 {
 "part": 8,
-"start": 373.82,
-"end": 374.92,
+"start": 370.83,
+"end": 372.03,
 "who": "A",
 "text": "General, check him."
 },
 {
 "part": 8,
-"start": 375.19,
-"end": 379.05,
+"start": 372.18,
+"end": 376.13,
 "who": "N",
 "text": "The general climbs up your arm. He stops in front of your eye."
 },
 {
 "part": 8,
-"start": 379.4,
-"end": 380.05,
+"start": 376.36,
+"end": 377.1,
 "who": "N",
 "text": "You blink."
 },
 {
 "part": 8,
-"start": 380.85,
-"end": 382.73,
+"start": 377.78,
+"end": 379.76,
 "who": "G",
 "text": "He is stone, my king!"
 },
 {
 "part": 8,
-"start": 383.17,
-"end": 387.77,
+"start": 380.08,
+"end": 384.77,
 "who": "N",
 "text": "Last night, he lied for his king. This morning, he lies for you."
 },
 {
 "part": 8,
-"start": 388.21,
-"end": 392.69,
+"start": 385.09,
+"end": 389.67,
 "who": "N",
 "text": "But on his helmet is a long, soft feather. Right under your nose."
 },
 {
 "part": 8,
-"start": 393.04,
-"end": 394.71,
+"start": 389.9,
+"end": 391.66,
 "who": "C",
 "text": "He is going to sneeze."
 },
 {
 "part": 8,
-"start": 395.06,
-"end": 395.06,
+"start": 391.89,
+"end": 391.89,
 "who": "FX",
 "text": "bigsneeze"
 },
 {
 "part": 9,
-"start": 397.46,
-"end": 399.55,
+"start": 394.29,
+"end": 396.47,
 "who": "A",
 "text": "What a pity. Shields."
 },
 {
 "part": 9,
-"start": 399.9,
-"end": 405.12,
+"start": 396.71,
+"end": 402.02,
 "who": "N",
 "text": "A thousand soldiers turn their shields around. On the inside, they are mirrors."
 },
 {
 "part": 9,
-"start": 405.38,
-"end": 406.59,
+"start": 402.16,
+"end": 403.47,
 "who": "M",
 "text": "Close your eyes!"
 },
 {
 "part": 9,
-"start": 406.77,
-"end": 406.77,
+"start": 403.52,
+"end": 403.52,
 "who": "FX",
 "text": "mirrors"
 },
 {
 "part": 9,
-"start": 407.77,
-"end": 411.91,
+"start": 404.52,
+"end": 408.76,
 "who": "N",
 "text": "Wherever you look, there she is. So you close your eyes."
 },
 {
 "part": 9,
-"start": 412.35,
-"end": 417.96,
+"start": 409.08,
+"end": 414.78,
 "who": "N",
 "text": "Now you are safe. And now you are a blind giant in a very small city."
 },
 {
 "part": 9,
-"start": 418.4,
-"end": 418.4,
+"start": 415.1,
+"end": 415.1,
 "who": "FX",
 "text": "crack"
 },
 {
 "part": 9,
-"start": 419.8,
-"end": 422.35,
+"start": 416.5,
+"end": 419.14,
 "who": "G",
 "text": "The tower! The children are in the tower!"
 },
 {
 "part": 9,
-"start": 422.79,
-"end": 424.01,
+"start": 419.46,
+"end": 420.78,
 "who": "N",
 "text": "He never repaired it."
 },
 {
 "part": 9,
-"start": 424.45,
-"end": 426.22,
+"start": 421.1,
+"end": 422.96,
 "who": "A",
 "text": "Then open your eyes, my friend."
 },
 {
 "part": 9,
-"start": 427.02,
-"end": 431.64,
+"start": 423.64,
+"end": 428.35,
 "who": "N",
 "text": "One blink is a fingertip. But you cannot catch a tower in one blink."
 },
 {
 "part": 9,
-"start": 432.17,
-"end": 434.43,
+"start": 428.76,
+"end": 431.12,
 "who": "N",
 "text": "At home, you were always in the way."
 },
 {
 "part": 9,
-"start": 434.87,
-"end": 436.76,
+"start": 431.44,
+"end": 433.42,
 "who": "N",
 "text": "Today, you get in the way."
 },
 {
 "part": 9,
-"start": 437.37,
-"end": 437.37,
+"start": 433.92,
+"end": 433.92,
 "who": "FX",
 "text": "catch"
 },
 {
 "part": 9,
-"start": 439.77,
-"end": 444.78,
+"start": 436.32,
+"end": 441.42,
 "who": "N",
 "text": "You see the tower. You see the children. You see a thousand green eyes."
 },
 {
 "part": 9,
-"start": 445.14,
-"end": 446.52,
+"start": 441.65,
+"end": 443.13,
 "who": "N",
 "text": "And you do not blink."
 },
 {
 "part": 9,
-"start": 447.32,
-"end": 450.17,
+"start": 443.81,
+"end": 446.75,
 "who": "N",
 "text": "The last thing that stops moving is your tie."
 },
 {
 "part": 10,
-"start": 452.37,
-"end": 452.85,
+"start": 448.83,
+"end": 449.4,
 "who": "A",
 "text": "Eight."
 },
 {
 "part": 10,
-"start": 453.29,
-"end": 455.67,
+"start": 449.72,
+"end": 452.2,
 "who": "A",
 "text": "And he did not cost me one coin."
 },
 {
 "part": 10,
-"start": 456.47,
-"end": 460.31,
+"start": 452.88,
+"end": 456.81,
 "who": "N",
 "text": "The general looks at the children. And he puts down his shield."
 },
 {
 "part": 10,
-"start": 460.57,
-"end": 460.57,
+"start": 456.95,
+"end": 456.95,
 "who": "FX",
 "text": "shieldfall"
 },
 {
 "part": 10,
-"start": 461.57,
-"end": 464.61,
+"start": 457.95,
+"end": 461.09,
 "who": "N",
 "text": "Then another one. Then a thousand."
 },
 {
 "part": 10,
-"start": 464.96,
-"end": 466.88,
+"start": 461.32,
+"end": 463.34,
 "who": "A",
 "text": "What are you doing? Pick them up!"
 },
 {
 "part": 10,
-"start": 467.32,
-"end": 470.61,
+"start": 463.66,
+"end": 467.04,
 "who": "N",
 "text": "Medusa closes her eyes. And she runs."
 },
 {
 "part": 10,
-"start": 470.96,
-"end": 472.8,
+"start": 467.27,
+"end": 469.2,
 "who": "C",
 "text": "You will look at him again."
 },
 {
 "part": 10,
-"start": 473.06,
-"end": 473.74,
+"start": 469.34,
+"end": 470.12,
 "who": "M",
 "text": "Never."
 },
 {
 "part": 10,
-"start": 474.01,
-"end": 477.1,
+"start": 470.26,
+"end": 473.46,
 "who": "C",
 "text": "Of course. Nobody ever believes me."
 },
 {
 "part": 10,
-"start": 477.46,
-"end": 479.78,
+"start": 473.69,
+"end": 476.1,
 "who": "K",
 "text": "I believe you! Look at his finger!"
 },
 {
 "part": 10,
-"start": 479.91,
-"end": 481.19,
+"start": 476.14,
+"end": 477.52,
 "who": "L",
 "text": "Not now, K..."
 },
 {
 "part": 10,
-"start": 481.46,
-"end": 481.78,
+"start": 477.67,
+"end": 478.09,
 "who": "M",
 "text": "Wait."
 },
 {
 "part": 10,
-"start": 482.4,
-"end": 483.27,
+"start": 478.59,
+"end": 479.55,
 "who": "M",
 "text": "What did he say?"
 },
 {
 "part": 10,
-"start": 483.71,
-"end": 487.26,
+"start": 479.87,
+"end": 483.51,
 "who": "N",
 "text": "In a hundred years, nobody has ever asked Kevin."
 },
 {
 "part": 10,
-"start": 487.7,
-"end": 492.74,
+"start": 483.83,
+"end": 488.98,
 "who": "K",
 "text": "You looked at that finger two times. The rest of him, only once."
 },
 {
 "part": 10,
-"start": 493.94,
-"end": 499.09,
+"start": 490.06,
+"end": 495.3,
 "who": "N",
 "text": "The first look makes stone. The second look takes it back. For good."
 },
 {
 "part": 10,
-"start": 499.53,
-"end": 501.7,
+"start": 495.62,
+"end": 497.87,
 "who": "N",
 "text": "And Medusa never looked back."
 },
 {
 "part": 11,
-"start": 502.7,
-"end": 504.3,
+"start": 498.75,
+"end": 500.41,
 "who": "M",
 "text": "Please still be here."
 },
 {
 "part": 11,
-"start": 504.83,
-"end": 506.18,
+"start": 500.82,
+"end": 502.26,
 "who": "N",
 "text": "She opens her eyes."
 },
 {
 "part": 11,
-"start": 507.78,
-"end": 508.45,
+"start": 503.74,
+"end": 504.51,
 "who": "N",
 "text": "Nothing."
 },
 {
 "part": 11,
-"start": 509.45,
-"end": 510.94,
+"start": 505.39,
+"end": 506.97,
 "who": "M",
 "text": "I cannot do this."
 },
 {
 "part": 11,
-"start": 511.2,
-"end": 512.35,
+"start": 507.11,
+"end": 508.36,
 "who": "K",
 "text": "Do not blink."
 },
 {
 "part": 11,
-"start": 513.95,
-"end": 513.95,
+"start": 509.84,
+"end": 509.84,
 "who": "FX",
 "text": "tie"
 },
 {
 "part": 11,
-"start": 515.55,
-"end": 516.23,
+"start": 511.44,
+"end": 512.21,
 "who": "W",
 "text": "Did I win?"
 },
 {
 "part": 11,
-"start": 517.13,
-"end": 519.57,
+"start": 512.99,
+"end": 515.53,
 "who": "M",
 "text": "You are still here."
 },
 {
 "part": 11,
-"start": 520.18,
-"end": 522.62,
+"start": 516.03,
+"end": 518.55,
 "who": "W",
 "text": "I am still h... aah..."
 },
 {
 "part": 11,
-"start": 522.88,
-"end": 523.41,
+"start": 518.7,
+"end": 519.32,
 "who": "A",
 "text": "No."
 },
 {
 "part": 11,
-"start": 523.67,
-"end": 524.52,
+"start": 519.46,
+"end": 520.41,
 "who": "W",
 "text": "Aaah..."
 },
 {
 "part": 11,
-"start": 524.78,
-"end": 525.86,
+"start": 520.55,
+"end": 521.72,
 "who": "C",
 "text": "I told you."
 },
 {
 "part": 11,
-"start": 525.95,
-"end": 528.34,
+"start": 521.76,
+"end": 524.25,
 "who": "N",
 "text": "You turn your head away. To be polite."
 },
 {
 "part": 11,
-"start": 528.47,
-"end": 528.47,
+"start": 524.29,
+"end": 524.29,
 "who": "FX",
 "text": "lastsneeze"
 },
 {
 "part": 11,
-"start": 530.87,
-"end": 531.54,
+"start": 526.69,
+"end": 527.45,
 "who": "W",
 "text": "Sorry."
 },
 {
 "part": 11,
-"start": 532.15,
-"end": 535.83,
+"start": 527.95,
+"end": 531.72,
 "who": "N",
 "text": "And then Medusa does something new. She looks back."
 },
 {
 "part": 11,
-"start": 536.27,
-"end": 537.45,
+"start": 532.04,
+"end": 533.3,
 "who": "N",
 "text": "At the first hill."
 },
 {
 "part": 11,
-"start": 538.25,
-"end": 538.99,
+"start": 533.98,
+"end": 534.82,
 "who": "M",
 "text": "Good morning."
 },
 {
 "part": 11,
-"start": 539.89,
-"end": 539.89,
+"start": 535.6,
+"end": 535.6,
 "who": "FX",
 "text": "mountains"
 },
 {
 "part": 11,
-"start": 543.89,
-"end": 545.57,
+"start": 539.6,
+"end": 541.38,
 "who": "N",
 "text": "Seven mountains stand up."
 },
 {
 "part": 11,
-"start": 546.77,
-"end": 549.59,
+"start": 542.46,
+"end": 545.37,
 "who": "N",
 "text": "And for the first time this week, you have to look up."
 },
 {
 "part": 11,
-"start": 550.59,
-"end": 551.74,
+"start": 546.25,
+"end": 547.5,
 "who": "W",
 "text": "Count the hills."
 },
 {
 "part": 11,
-"start": 552.01,
-"end": 552.73,
+"start": 547.64,
+"end": 548.46,
 "who": "C",
 "text": "Yes."
 },
 {
 "part": 11,
-"start": 553.53,
-"end": 557.43,
+"start": 549.14,
+"end": 553.14,
 "who": "S",
 "text": "We never wanted your city! We wanted our friend back!"
 },
 {
 "part": 11,
-"start": 557.87,
-"end": 562.28,
+"start": 553.46,
+"end": 557.96,
 "who": "N",
 "text": "The youngest giant picks up the little ship. And holds it against his heart."
 },
 {
 "part": 12,
-"start": 563.08,
-"end": 566.05,
+"start": 558.64,
+"end": 561.7,
 "who": "N",
 "text": "Seven giants build a ship in one afternoon."
 },
 {
 "part": 12,
-"start": 566.31,
-"end": 570.04,
+"start": 561.84,
+"end": 565.66,
 "who": "N",
 "text": "And Medusa looks at everybody in Troy. Two times."
 },
 {
 "part": 12,
-"start": 570.3,
-"end": 571.26,
+"start": 565.81,
+"end": 566.87,
 "who": "G",
 "text": "I go first!"
 },
 {
 "part": 12,
-"start": 571.44,
-"end": 571.44,
+"start": 566.92,
+"end": 566.92,
 "who": "FX",
 "text": "stone"
 },
 {
 "part": 12,
-"start": 572.34,
-"end": 574.44,
+"start": 567.82,
+"end": 570.01,
 "who": "N",
 "text": "She never needs a blindfold again."
 },
 {
 "part": 12,
-"start": 574.96,
-"end": 577.64,
+"start": 570.42,
+"end": 573.19,
 "who": "G",
 "text": "Hello? Who is in there?"
 },
 {
 "part": 12,
-"start": 577.99,
-"end": 578.87,
+"start": 573.42,
+"end": 574.4,
 "who": "A",
 "text": "...Neigh."
 },
 {
 "part": 12,
-"start": 579.14,
-"end": 580.56,
+"start": 574.54,
+"end": 576.06,
 "who": "K",
 "text": "That is my line!"
 },
 {
 "part": 12,
-"start": 581.09,
-"end": 582.8,
+"start": 576.47,
+"end": 578.27,
 "who": "C",
 "text": "Goodbye, medium man."
 },
 {
 "part": 12,
-"start": 583.33,
-"end": 584.83,
+"start": 578.68,
+"end": 580.29,
 "who": "M",
 "text": "Do not look back."
 },
 {
 "part": 12,
-"start": 585.27,
-"end": 586.09,
+"start": 580.61,
+"end": 581.52,
 "who": "N",
 "text": "You look back."
 },
 {
 "part": 12,
-"start": 586.62,
-"end": 587.45,
+"start": 581.92,
+"end": 582.85,
 "who": "N",
 "text": "Two times."
 },
 {
 "part": 12,
-"start": 588.55,
-"end": 588.55,
+"start": 583.83,
+"end": 583.83,
 "who": "FX",
 "text": "sea"
 },
 {
 "part": 12,
-"start": 589.95,
-"end": 592.26,
+"start": 585.23,
+"end": 587.64,
 "who": "N",
 "text": "That night, you sleep very well."
 },
 {
 "part": 12,
-"start": 592.7,
-"end": 594.93,
+"start": 587.96,
+"end": 590.28,
 "who": "N",
 "text": "And then something picks up your ship."
 },
 {
 "part": 12,
-"start": 595.11,
-"end": 595.11,
+"start": 590.33,
+"end": 590.33,
 "who": "FX",
 "text": "shipshake"
 },
 {
 "part": 12,
-"start": 596.31,
-"end": 597.03,
+"start": 591.53,
+"end": 592.36,
 "who": "W",
 "text": "Ow!"
 },
 {
 "part": 12,
-"start": 598.03,
-"end": 600.25,
+"start": 593.24,
+"end": 595.5,
 "who": "U",
 "text": "...Did the boat just say ow?"
 }
