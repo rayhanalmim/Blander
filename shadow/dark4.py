@@ -30,8 +30,14 @@ def sunny(p, t, C=None):   # the small sun as the shot list wants it: [x, y, z (
     x, y, z, k, a, b, c, lid, m, sad, size = q; sh = p.get("shiver", 0.) * .006 * math.sin(t * 57); tiny((x + sh, y, z + sh * .5), (a, b, c), k, .062 * size, lid, m, sad, t, asleep=lid < .15, shine=p.get("shine", 1.))
 def lampat(q, W):   # its light in the whole room
     l = bpy.data.lights.new("warm", "POINT"); l.energy = W; l.color = (1, .50, .18); l.shadow_soft_size = .3; o = bpy.data.objects.new("warm", l); bpy.context.scene.collection.objects.link(o); o.location = (q[0], q[1] + .02, q[2] + .9)
+def linked(o, obs, state):   # which things a lamp shines on
+    c = bpy.data.collections.get("link_" + state) or bpy.data.collections.new("link_" + state); [c.objects.unlink(q) for q in list(c.objects)]; o.light_linking.receiver_collection = c
+    for q in obs or (): c.objects.link(q)
+    for q in c.collection_objects: q.light_linking.link_state = state
+def notfor(o, obs): obs and linked(o, obs, "EXCLUDE")   # he wears black: the strong light from the door must not make his suit blue
+def only(o, obs): linked(o, obs, "INCLUDE") if obs else o.hide_set(True); o.hide_render = not obs
 def darkroom_move(p, t, d, C, hd):
-    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); area("doorlight", (0, -7.6, 2.2), (0, 6, 3.4), 1.6, (.42, .62, 1.), 1900 * p.get("door", 1.)); q = p.get("sun"); q and lampat(q, 95 * q[3]); motes(C, t)
+    import places3 as p3; p3.light0((.30, .42, .75), .010 + .9 * p.get("noon", 0.)); cage(p.get("cage", 0.)); sunny(p, t); dl = area("doorlight", (0, -7.6, 2.2), (0, 6, 3.4), 1.6, (.42, .62, 1.), 1900 * p.get("door", 1.)); notfor(dl, d.get("wex")); only(area("doorself", (0, -7.6, 3.2), (0, 0, 1.2), 1.6, (.66, .79, 1.), 420 * p.get("door", 1.)), d.get("wex")); q = p.get("sun"); q and lampat(q, 95 * q[3]); motes(C, t)
     if p.get("noon"): area("noon", (0, -1, 5.), (0, 0, 0), 7., (1., .95, .84), 2600 * p["noon"])
     if p.get("screen"): screen(p, t)
     if hd is not None: p3.beauty_(C, hd, p, W=.12 + .5 * p.get("noon", 0.), key=(.62, .76, 1.), rim=(.5, .7, 1.))

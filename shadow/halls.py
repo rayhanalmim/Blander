@@ -130,7 +130,7 @@ def m_floor3():
 def corridor(n0=-6, n1=6, w=5.4, h=4.3, red=False, doors=(), shut=(), milk=False):   # doors: [side, y] steel doors in the wall. shut: places without a window. milk: the right windows are milky glass, so that his shadow is easy to see on them
     import cells   # every second piece has windows: behind them is what they keep here
     for i in range(n0, n1):
-        cut = [i % 2 == 1 and not any(sd == s and 4 * i - 1.6 < y < 4 * i + 5.6 for sd, y in (*doors, *shut)) for s in (-1, 1)]; k = tuple(map(int, cut)); copy(shape(f"bay{w}{h}{red}{k}", lambda: bay(w, h, 4., red, k)), (0, i * 4., 0), name="bay")
+        cut = [i % 2 == 1 and not any(sd == s and 4 * i - 1.1 < y < 4 * i + 5.1 for sd, y in (*doors, *shut)) for s in (-1, 1)]; k = tuple(map(int, cut)); copy(shape(f"bay{w}{h}{red}{k}", lambda: bay(w, h, 4., red, k)), (0, i * 4., 0), name="bay")
         for s, c in zip((-1, 1), cut): c and cells.put(s, w, i * 4., (i // 2) * 2 + (s > 0), milk and s > 0)
     if doors: dm = kitbash(lambda: door_panel(3.0, 3.2), "sidedoor"); [copy(dm, (s * (w / 2 - .30), y, 0), 90 if s < 0 else -90, name="sidedoor") for s, y in doors]
 def lampover(y=0., z=3.3, on=1., W=260):   # one lamp straight above the way
