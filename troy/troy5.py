@@ -127,8 +127,13 @@ def lots(seed=8):   # where every house stands: rings that follow the wall, smal
         a = .13 * q; end_ = a + TAU
         while a < end_ - 6.0 / r0:
             r = r0 * float(wallr(a)) / CR + rg.uniform(-.7, .7); x, y = r * math.cos(a), r * math.sin(a); step = rg.uniform(8.9, 10.2) + (3.4 if rg.random() < .16 else 0); a += step / r0; n += 1
-            if ((x - AG[0]) / (AG[2] + 6.5)) ** 2 + ((y - AG[1]) / (AG[3] + 6.)) ** 2 < 1 or (abs(x) < 9 and y < 6) or math.hypot(x - TOWER[0], y - TOWER[1]) < 12.5 or ((x + 2) / 33) ** 2 + ((y - 26) / 27) ** 2 < 1: continue
+            if ((x - AG[0]) / (AG[2] + 6.5)) ** 2 + ((y - AG[1]) / (AG[3] + 6.)) ** 2 < 1 or (abs(x + 2 * (y > -39)) < 10.5 and y < 9) or math.hypot(x - TOWER[0], y - TOWER[1]) < 12.5 or ((x + 2) / 31) ** 2 + ((y - 27) / 23) ** 2 < 1: continue
             face = math.degrees(math.atan2(y, x)) + 90 + (180 if rg.random() < .18 else 0) + rg.uniform(-6, 6); L.append((x, y, face, n * 5 % NH, rg.random()))
+    P = [(a[0], a[1]) for a in L]   # small houses fill the gaps
+    for _ in range(5000):
+        a, r = rg.uniform(0, TAU), 85 * math.sqrt(rg.random()); x, y = r * math.cos(a), r * math.sin(a)
+        if r > float(wallr(a)) - 8.5 or min(math.hypot(x - q[0], y - q[1]) for q in P) < 8.6 or ((x - AG[0]) / (AG[2] + 5.)) ** 2 + ((y - AG[1]) / (AG[3] + 4.8)) ** 2 < 1 or (abs(x + 2 * (y > -39)) < 10.5 and y < 9) or math.hypot(x - TOWER[0], y - TOWER[1]) < 11 or ((x + 2) / 30) ** 2 + ((y - 27) / 22.) ** 2 < 1: continue
+        P.append((x, y)); n += 1; L.append((x, y, math.degrees(a) + 90 * rg.integers(0, 4) + rg.uniform(-8, 8), n * 5 % NH, rg.random()))
     return L
 def houses(shut=-1., order=None):   # shut: 0 all windows open .. 1 all closed, one after the other
     for j, (x, y, a, i, r) in enumerate(lots()): copy(houseshape(i, r < shut), (x, y, float(gz5(x, y)) + .1), a, 1. + .10 * math.sin(j * 7.7), "house")
@@ -154,7 +159,7 @@ def m_banner(c, g):
         n = N("banner5"); t = n("TexImage"); im = im.transpose(Image.FLIP_TOP_BOTTOM); p = os.path.join(CACHE, f"ban{c[1:]}.png"); im.save(p); t.image = bpy.data.images.load(p); n.set(t.inputs[0], n("CombineXYZ", X=n.xyz(uvc(n))[0], Y=n.math("SUBTRACT", 1., n.xyz(uvc(n))[1]))); u, v, _ = n.xyz(uvc(n)); w_ = n("Bump", Strength=.3, Distance=.01, Height=n.math("SINE", n.math("MULTIPLY", u, 900.)))
         return n.end(n("MixShader", i0=.22, i1=n("BsdfPrincipled", Base_Color=t.outputs[0], Roughness=.75, Sheen_Weight=.4, Normal=w_), i2=n("BsdfTranslucent", Color=t.outputs[0])))
     return once(("banner5", c), f)
-def m_wall(): return m_ash("white_sandstone_bricks_03", .16, "#ffeccb", 1.35, 1.05, True)
+def m_wall(): return m_ash("white_sandstone_bricks_03", .16, "#fff3dc", 1.75, .72, True)
 def cone5(at, r, h, n=26, mat=None):   # a round pointed roof of tiles
     mat = mat or m_tile5("#e0a040"); x, y, z = at; P, U = [], []; nu = 12 * n; nv = max(8, int(h / .38))
     for j in range(nv):
@@ -210,7 +215,7 @@ def col5(h, r, mat=None, gold=True):   # a column with grooves, a rolled foot an
     mesh("shaft5", P, F=[(j * 97 + i, j * 97 + i + 1, (j + 1) * 97 + i + 1, (j + 1) * 97 + i) for j in range(9) for i in range(96)], mat=mat, smooth=True); spin((0, 0, 0), [(r * 1.55, 0), (r * 1.55, h * .018), (r * 1.4, h * .02), (r * 1.45, h * .035), (r * 1.2, h * .045), (r * 1.25, h * .058), (r * 1.0, h * .062)], mat, 40); g = m_bronze5("#efb648", .18, .5) if gold else mat
     spin((0, 0, h * .90), [(r * .88, 0), (r * 1.0, h * .006), (r * .88, h * .012), (r * 1.05, h * .03), (r * 1.45, h * .065), (r * 1.5, h * .072), (0, h * .072)], g, 40); [tube([(r * 1.32 * math.cos(b), r * 1.32 * math.sin(b), h * .935 + r * .16 * math.sin(c)) if False else (r * (.92 + .5 * u ** 2) * math.cos(b), r * (.92 + .5 * u ** 2) * math.sin(b), h * (.905 + .062 * u)) for u in np.linspace(0, 1, 6)], np.linspace(.10, .05, 6) * r, g, 6, "leafg") for b in np.arange(16) * TAU / 16 for c in (0,)]; box_((-r * 1.55, -r * 1.55, h * .972), (r * 1.55, r * 1.55, h), mat, .02)
 def gate(open_=0., t=0.):   # two strong towers, the arch, bronze doors, and above it the balcony where the king stands at the height of the giant's knee
-    w = m_ash("white_sandstone_bricks_03", .16, "#ffeccb", 1.35, 1.05); tr = m_ash("white_sandstone_blocks_02", .30, "#fbeccc", 1.25); gd = m_bronze5("#efb648", .18, .5); mar = m_mar()
+    w = m_ash("white_sandstone_bricks_03", .16, "#fff3dc", 1.75, .72); tr = m_ash("white_sandstone_blocks_02", .30, "#fbeccc", 1.25); gd = m_bronze5("#efb648", .18, .5); mar = m_mar()
     arch5(9.2, 10.8, GY - 1.6, GY + 6.5, w, -6.4, 6.4, 13.3); box_((-6.4, GY - 1.6, 13.2), (6.4, GY + 6.5, 13.7), tr, .05)
     for i in range(23):   # stones of the arch
         b = math.pi * (i + .5) / 23; o = box_((-.30, GY - 2.05, 4.62), (.30, GY - 1.4, 5.62 if i != 11 else 6.2), tr if i % 2 else mar, .04); o.matrix_world = Matrix.Translation((0, 0, 6.2)) @ Matrix.Rotation(b - math.pi / 2, 4, "Y") @ o.matrix_world
@@ -226,7 +231,7 @@ def gate(open_=0., t=0.):   # two strong towers, the arch, bronze doors, and abo
         o = ball("sunknob", (0, 0, 0), 1., gd, 28); o.matrix_world = piv @ Matrix.Translation((s_ * 2.3, -.05, 4.6)) @ Matrix.Diagonal((.75, .16, .75, 1))
     x0, x1, yb = -7.6, 7.6, GY - 7.4   # the balcony
     k = Kit(Matrix()); k.box((x0, yb, 12.95), (x1, GY - 1.2, 13.7), mar); k.box((x0 - .2, yb - .2, 13.45), (x1 + .2, GY - 1.2, 13.62), gd); k.box((x0, yb, 14.55), (x1, yb + .45, 14.80), mar); [k.box((q, yb, 14.55), (q + (.45 if q < 0 else -.45), GY - 4.4, 14.80), mar) for q in (x0, x1)]; k.end(.04); [copy(shape("baluster", baluster), (x, yb + .22, 13.68), 0, 1., "bal") for x in np.arange(x0 + .4, x1, .52)]; [copy(shape("baluster", baluster), (x, y, 13.68), 0, 1., "bal") for x in (x0 + .22, x1 - .22) for y in np.arange(yb + .7, GY - 4.5, .52)]
-    for x in np.linspace(x0 + 1.2, x1 - 1.2, 5): tube(cv([(x, GY - 1.6, 9.6), (x, GY - 3.0, 11.4), (x, yb + 1.3, 12.9)], 10), np.linspace(.42, .30, 10), mar, 12, "console"); ball("cg", (x, yb + 1.0, 12.82), .28, gd, 16)
+    for x in (x0 + .7, x0 + 1.9, x1 - 1.9, x1 - .7): tube(cv([(x, GY - 1.6, 9.6), (x, GY - 3.0, 11.4), (x, yb + 1.3, 12.9)], 10), np.linspace(.42, .30, 10), mar, 12, "console"); ball("cg", (x, yb + 1.0, 12.82), .28, gd, 16)
     board((0, yb - .012, 13.2), 0, 0, mar) if False else None; P = [(x, yb - .02, z) for z in (12.98, 13.42) for x in (x0, x1)]; mesh("bfr", P, F=[(0, 1, 3, 2)], mat=m_frieze(), uv=[(x * 2.6, v) for v in (.1, 1.2) for x in (x0, x1)], smooth=False)
     pu = m_awn("#5b2a86", "#e8b040", 1.1); [tube([(x, y, 13.7), (x, y, 18.6)], .11, gd, 12, "gp") for x in (-3.6, 3.6) for y in (yb + .8, GY - 2.0)]; P, U = [], []; m = 15   # purple roof on golden poles
     for j in range(m):
@@ -248,8 +253,9 @@ def palace():
     tiles(Matrix.Translation((X - W / 2, ym - h - .3, z2)) @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Translation((-W, 0, 0)), W, l, t, rs); tiles(Matrix.Translation((X - W / 2, ym + h + .3, z2)), W, l, t, rs); zr = z2 + h * math.tan(rs); tube([(X - W / 2, ym, zr + .3), (X + W / 2, ym, zr + .3)], .35, gd, 12, "ridge")
     for s_ in (-1, 1): x = X + s_ * (W / 2 - .7); mesh("ped", [(x, ym - h, z2), (x, ym + h, z2), (x, ym, zr), (x - s_ * .5, ym - h, z2), (x - s_ * .5, ym + h, z2), (x - s_ * .5, ym, zr)], tri=PRISM, mat=mar, smooth=False); o = ball("psun", (0, 0, 0), 1., gd, 32); o.matrix_world = Matrix.Translation((x + s_ * .1, ym, z2 + 1.9)) @ Matrix.Diagonal((.25, 1.4, 1.4, 1)); [ball("ak", (x, ym + q * h, z2 + .6 + (zr - z2) * (1 - abs(q))), .5, gd, 16) for q in (-1, 0, 1)]
     for i in range(5): x = X - 13.6 + i * 6.8; box_((x - 1.1, Y - 8.12, z0), (x + 1.1, Y - 7.9, z0 + 4.8), m_paint("#1f4f96", .5, .3), .03); [box_((x + q - .2, Y - 8.4, z0), (x + q + .2, Y - 7.9, z0 + 5.0), mar, .03) for q in (-1.3, 1.3)]; box_((x - 1.8, Y - 8.5, z0 + 5.), (x + 1.8, Y - 7.9, z0 + 5.6), gd, .04)
-    k = Kit(Matrix()); n = 60; ya, yb_ = AG[1] + AG[3] + 2, Y - 17; [k.box((X - 5.4, yb_ - (yb_ - ya) * (i + 1) / n, -2), (X + 5.4, yb_ - (yb_ - ya) * i / n + .1, (g + .3) * (1 - i / n) + 3.0 * (i / n)), tr if i % 6 else mar) for i in range(n)]; k.end(.03)   # the great stairs
-    for q in (-1, 1): [(lambda f: (box_((X + q * 6.6 - .7, y - .7, -2), (X + q * 6.6 + .7, y + .7, f + 2.0), tr, .06), copy(tree("cypress", int(abs(y)) % 3) if j % 2 else shape("pbowl", lambda: spin((0, 0, 0), [(0, 0), (.6, 0), (.2, .3), (.2, .9), (1.0, 1.4), (1.1, 1.55), (.9, 1.5), (0, 1.3)], gd, 32)), (X + q * 6.6, y, f + 2.0), 0, .62 if j % 2 else 1., "pst")))((g + .3) * (1 - (yb_ - y) / (yb_ - ya)) + 3.0 * (yb_ - y) / (yb_ - ya)) for j, y in enumerate(np.linspace(yb_ - 1.5, ya + 2, 7))]
+    sz_ = lambda y: max(float(gz5(X, y)), float(gz5(X + 5, y)), float(gz5(X - 5, y))) + .45; k = Kit(Matrix()); n = 60; ya, yb_ = AG[1] + AG[3] + 2, Y - 17; [k.box((X - 5.4, yb_ - (yb_ - ya) * (i + 1) / n, -2), (X + 5.4, yb_ - (yb_ - ya) * i / n + .1, sz_(yb_ - (yb_ - ya) * (i + .3) / n)), tr if i % 6 else mar) for i in range(n)]; k.end(.03)   # the great stairs
+    for q in (-1, 1): [(lambda f: (box_((X + q * 6.6 - .7, y - .7, -2), (X + q * 6.6 + .7, y + .7, f + 2.0), tr, .06), copy(tree("cypress", int(abs(y)) % 3) if j % 2 else shape("pbowl", lambda: spin((0, 0, 0), [(0, 0), (.6, 0), (.2, .3), (.2, .9), (1.0, 1.4), (1.1, 1.55), (.9, 1.5), (0, 1.3)], gd, 32)), (X + q * 6.6, y, f + 2.0), 0, .62 if j % 2 else 1., "pst")))(sz_(y)) for j, y in enumerate(np.linspace(yb_ - 1.5, ya + 2, 7))]
+    for q in (-1, 1): [copy(tree(k, j % 3), (X + q * (9.2 + .8 * (j % 2)), y, float(gz5(X + q * 9.2, y)) - .1), j * 50, sz, "garden") for j, (y, k, sz) in enumerate([(-34 + 3.3 * i, ("bush", "olive", "bush", "cypress")[i % 4], (1.5, .55, 1.4, .6)[i % 4]) for i in range(13)])]
     for q in (-1, 1): copy(shape("wtower0", lambda: walltower(0)), (X + q * 24, Y + 13, g - 9.5), 0, .95, "ptower"); copy(shape("bigban", lambda: banner5(w=3.4, h=9.4, k=2)), (X + q * 17.4, Y - 13.95, z1 - .2), 0, .62, "ban")
 # ---------- the old leaning tower
 def oldtower():   # stands at 0. Older than everything: grey-gold stone, cracks, plants, a broken crown and wooden props
