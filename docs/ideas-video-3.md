@@ -1,4 +1,4 @@
-# Third video: research and pick (27 December 2026). Status: waiting for the owner's yes.
+# Third video, round 1 (27 December 2026). Status: NOT LIKED by the owner ("basic history, I need real fantasy"). See ideas-video-3b.md.
 Goal: a better STORY, not a bigger number. Films 1 and 2 have clever rules, but Wexby is alone most of the time and nobody works against him.
 What we want now: two people, somebody working against them, a goal that turns round, a secret, a last picture that changes the first one.
 Why turns matter: in a study of films, TV, books and pitches, stories with more and bigger turns did better. It shows a link, not a cause. https://www.utoronto.ca/news/narrative-reversal-key-telling-great-story-books-film-and-tv-shows-study
