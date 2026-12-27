@@ -9,7 +9,7 @@ def gz(x, y):   # the height of the ground
     near = .22 * np.sin(x * .31 + .6 * np.sin(y * .13)) * np.cos(y * .23 + 1) * s(5, 22) + .9 * np.sin(x * .045 + 2) * np.sin(y * .05 + x * .01) * s(24, 70)
     hills = 30 * np.exp(-((y - 285) / 115) ** 2) * (.42 + .38 * np.sin(x * .016 + 1.2) * np.cos(x * .007 - y * .012) + .2 * np.sin(x * .034 + y * .02)); side = 60 * np.clip((np.abs(x) - 330) / 500, 0, 1) ** 1.4 * (1 + .4 * np.sin(x * .011 + y * .008))
     q = np.clip((y - 1500) / 900, 0, 1); mt = 330 * q * (.35 + .65 * np.abs(np.sin(x * .0031 + .8 * np.sin(y * .0017)) * np.cos(x * .0013 + 1))) + 26 * q * np.sin(x * .02 + y * .013) * np.cos(y * .017); back = 14 * np.clip((-y - 90) / 500, 0, 1) * (1 + .5 * np.sin(x * .012))
-    mesa = 15 * np.exp(-(((x - 15) / 17) ** 4 + ((y + 44) / 17) ** 4)); flat = 1 - np.exp(-((x - road(y)) / 26) ** 2) * (y > 20) * .72; return near * flat + hills * flat + side + mt + back + mesa
+    mesa = 15 * np.exp(-(((x - 15) / 17) ** 4 + ((y + 44) / 17) ** 4)) * (1 - np.clip((7.6 - np.abs(x - 15)) / 1.4, 0, 1) * np.clip((y + 40) / 2., 0, 1)); flat = 1 - np.exp(-((x - road(y)) / 26) ** 2) * (y > 20) * .72; return near * flat + hills * flat + side + mt + back + mesa
 def dunes(X, Y): return 1.6 * np.sin(X * .03 + np.sin(Y * .02)) * np.cos(Y * .025) + .8 * np.sin(X * .09 + Y * .05)
 def m_sand():
     def f():
@@ -49,7 +49,13 @@ def tower3(at):
     for h in range(4): w = 2.05 - h * .17; z0 = z + h * 2.2 + .3; [cyl((x + a * w, y + b * w, z0), (x + c * (w - .17), y + d_ * (w - .17), z0 + 2.2), .045, st_, seg=6) for a, b, c, d_ in ((-1, -1, 1, -1), (1, -1, -1, -1), (-1, 1, 1, 1), (1, 1, -1, 1), (-1, -1, -1, 1), (1, -1, 1, 1))]
     box_((x - 2.2, y - 2.2, z + 9), (x + 2.2, y + 2.2, z + 9.2), dk, .02); box_((x - 1.7, y - 1.7, z + 9.2), (x + 1.7, y + 1.7, z + 10.2), st_, .03); box_((x - 1.6, y - 1.6, z + 10.2), (x + 1.6, y + 1.6, z + 11.3), gl, .02); box_((x - 2.1, y - 2.1, z + 11.3), (x + 2.1, y + 2.1, z + 11.6), dk, .04)
 def bunker():   # the way out: a concrete mouth in a hill of sand
-    co = pbr("white_rough_plaster", .25, "#a08f7c", .7, .9, (.6, .95), .6, .02); dk = plain_("#07080a", .9); st_ = m_metal("#6f7680", .4); X, Y = 15., -27.; box_((X - 7.4, Y - 9, -1), (X - 4.2, Y + 3, 8.2), co, .1); box_((X + 4.2, Y - 9, -1), (X + 7.4, Y + 3, 8.2), co, .1); box_((X - 7.4, Y - 9, 5.8), (X + 7.4, Y + 3.4, 9.2), co, .1); box_((X - 4.2, Y - 8, -.2), (X + 4.2, Y - 7.8, 6), dk, 0); box_((X - 4.2, Y - 8, -.3), (X + 4.2, Y + 9, .06), co, .02); board((X, Y + 3.42, 7.5), 2.5, 2.5, m_sign("#2a211a", 0., .7), (-1, 0, 0)); [box_((X + s * 4.2 - .15, Y + .5, 0), (X + s * 4.2 + .15, Y + 1.1, 5.8), st_, .02) for s in (-1, 1)]
+    co = pbr("white_rough_plaster", .25, "#a08f7c", .7, .9, (.6, .95), .6, .02); dk = plain_("#07080a", .9); st_ = m_metal("#6f7680", .4); X, Y = 15., -27.; box_((X - 7.4, Y - 9, -1), (X - 4.2, Y + 3, 8.2), co, .1); box_((X + 4.2, Y - 9, -1), (X + 7.4, Y + 3, 8.2), co, .1); box_((X - 7.4, Y - 9, 5.8), (X + 7.4, Y + 3.4, 9.2), co, .1); box_((X - 4.2, Y - 8, -.3), (X + 4.2, Y + 6, .06), co, .02); board((X, Y + 3.42, 7.5), 2.5, 2.5, m_sign("#2a211a", 0., .7), (-1, 0, 0)); [box_((X + s * 4.2 - .15, Y + .5, 0), (X + s * 4.2 + .15, Y + 1.1, 5.8), st_, .02) for s in (-1, 1)]
+    wm = m_glow("#ffb469", 5.); cd = m_glow("#cfe6ff", 2.4); rd = m_glow("#ff2a18", 6.); yl = plain_("#e3a51d", .5); bk = plain_("#17181b", .6); cu = m_metal("#b87848", .28)   # inside: a lit way down, with ribs, pipes and the frame of the broken door
+    for q in range(4): y = Y + 1.6 - q * 2.5; [box_((X + s * 4.2 - .32, y - .22, 0), (X + s * 4.2 + .32, y + .22, 5.8), st_, .03) for s in (-1, 1)]; box_((X - 4.2, y - .22, 5.45), (X + 4.2, y + .22, 5.85), st_, .03); box_((X - 1.5, y - 1.35, 5.62), (X + 1.5, y - 1.15, 5.74), wm, 0); [box_((X + s * 4.17 - .04, y - 1.9, 2.5), (X + s * 4.17 + .04, y - .6, 2.62), wm, 0) for s in (-1, 1)]
+    [cyl((X + s * 3.95, Y - 8, z), (X + s * 3.95, Y + 2.8, z), .10, (cu, st_)[k_], seg=12) for s in (-1, 1) for k_, z in enumerate((4.5, 4.85))]; box_((X - 4.2, Y - 8.2, -.2), (X + 4.2, Y - 8.0, 6), bk, 0); box_((X - 2.5, Y - 8.0, .06), (X + 2.5, Y - 7.92, 4.4), cd, 0); [box_((X + s * 2.75 - .3, Y - 8.0, 0), (X + s * 2.75 + .3, Y - 7.5, 4.9), st_, .04) for s in (-1, 1)]; box_((X - 3.05, Y - 8.0, 4.4), (X + 3.05, Y - 7.5, 5.0), st_, .04)
+    [box_((X - 4.2 + .6 * q, Y + 3.38, 5.82), (X - 3.9 + .6 * q, Y + 3.44, 6.22), yl, 0) for q in range(14)]; [(box_((X + s * 4.45 - .22, Y + 2.98, .5 * q), (X + s * 4.45 + .22, Y + 3.04, .5 * q + .25), yl, 0)) for s in (-1, 1) for q in range(11)]
+    for s in (-1, 1): cyl((X + s * 5.8, Y + 3.0, 5.0), (X + s * 5.8, Y + 3.3, 5.0), .34, bk, seg=20); ball("bred", (X + s * 5.8, Y + 3.36, 5.0), .24, rd, 20); box_((X + s * 5.8 - .5, Y + 2.98, 2.0), (X + s * 5.8 + .5, Y + 3.10, 3.3), st_, .03); box_((X + s * 5.8 - .36, Y + 3.10, 2.6), (X + s * 5.8 + .36, Y + 3.12, 3.1), cd, 0); cyl((X + s * 3.0, Y - 1, 9.2), (X + s * 3.0, Y - 1, 10.6), .55, st_, seg=20); cyl((X + s * 3.0, Y - 1, 10.6), (X + s * 3.0, Y - 1, 10.8), .75, bk, seg=20)
+    cyl((X, Y - 3, 9.2), (X, Y - 3, 14.5), .07, st_, seg=8); ball("bred", (X, Y - 3, 14.6), .18, rd, 16)
 LAMP = []   # the electric light of the city: 1 is on
 def cactus(i):
     rg = np.random.default_rng(60 + i); m = once("cact", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=n.mix(n("TexNoise", Vector=n.obj(), Scale=3., Detail=5.).outputs[0], lin("#3f6b3a"), lin("#7d9450")), Roughness=.7)))(N("cact"))); h = rg.uniform(2.6, 4.4); r = .20
@@ -61,10 +67,10 @@ def cactus(i):
     rib([((0, 0, -.3), .9), ((0, 0, h * .4), 1.), ((0, 0, h * .8), 1.), ((0, 0, h * .95), .8), ((0, 0, h), .05)], r)
     for s in ((-1, 1) if i % 2 else (1,)): z = h * rg.uniform(.35, .55); ball("elb", (s * .55, 0, z + .02), .15, m, 20); cyl((s * .1, 0, z), (s * .55, 0, z + .02), .13, m, seg=16); rib([((s * .55, 0, z), .75), ((s * .57, 0, z + .7), .8), ((s * .57, 0, z + 1.1), .7), ((s * .57, 0, z + 1.2), .05)], .19)
 def make(d):
-    land(); copy(shape("droad", roadstrip), (0, 0, 0)); copy(shape("dpoles", polesline), (0, 0, 0)); copy(shape("dfence", fence), (0, 0, 0)); bunker(); import city3; city3.city(); rg = np.random.default_rng(33)
+    land(); copy(shape("droad", roadstrip), (0, 0, 0)); copy(shape("dpoles", polesline), (0, 0, 0)); copy(shape("dfence", fence), (0, 0, 0)); bunker(); import city3; city3.city(); import base5; base5.yard(); base5.around(); rg = np.random.default_rng(33)
     for i in range(130):
         r = 9 + 230 * rg.random() ** 1.6; a = rg.uniform(0, TAU); x, y = r * math.sin(a), r * math.cos(a)
-        if abs(x - float(road(y))) < 7 or (abs(x) < 4 and y > -6) or (abs(x - 15) < 12 and y < -10): continue
+        if (abs(x) > 24 and y < 36) or y < -34 or abs(x - float(road(y))) < 7 or (abs(x) < 4 and y > -6) or (-6 < x < 34 and y < -5): continue
         z = float(gz(x, y))
         if i % 3 == 0: copy(shape(f"cact{i % 4}", (lambda q: lambda: cactus(q))(i % 4)), (x, y, z), rg.uniform(0, 360), rg.uniform(.8, 1.3), name="cactus")
         elif i % 3 == 1: put("rock_07" if i % 2 else "boulder_01", (x, y, z - .15), rg.uniform(0, 360), rg.uniform(.5, 1.6))
@@ -87,6 +93,7 @@ def values(p):
             try: v.outputs[0].default_value = x
             except ReferenceError: L.remove(v)
 def move(p, t, d, C, hd):
+    import base5; base5.wings(t)
     import places3 as p3, dark4, lantern; tod = p.get("tod", "eve"); values(p); hot = dict(key=(1., .82, .62), rim=(1., .55, .28)); W = .30
     if tod == "eve":
         e = p.get("sunh", 5.); k = min(1., max(0., (e + 1.5) / 4)); world("belfast_sunset_puresky", rot=ROT["belfast_sunset_puresky"], light=.10 + .34 * k, show=.35 + .55 * k, sat=1.25, tint=(1.12, .84, .74, 1)); e > -1 and sun((.05, 1, -math.tan(math.radians(max(1.2, e)))), 4.6 * k, (1, .46, .20), .6); e > -3 and redsun(e, k=k); fog(C, [(260, .10), (560, .16), (1100, .30), (1900, .42)], (.86 * (.25 + .75 * k), .40 * (.25 + .75 * k), .24 * (.3 + .7 * k)))
