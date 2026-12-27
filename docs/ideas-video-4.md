@@ -1,4 +1,4 @@
-# Fourth video: pyramid and pharaoh, FINAL story (round 3, 27 December 2026). Waits for the owner's yes. No script, no voices yet.
+# Fourth video: pyramid and pharaoh, FINAL story (27 December 2026). Story approved by the owner. Full script v1: `pyramid/story.txt` (waits for the owner's OK; no voices recorded).
 
 ## Title
 **What If a Pharaoh Secretly Trained You for 5,000 Years?**
