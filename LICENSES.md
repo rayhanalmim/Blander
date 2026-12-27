@@ -81,3 +81,10 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 Hair elvs_unkempt_french_braid and rehmanpolanski_hair_bun_brown (films 2 and 3): the files still name an old licence (AGPL3), the official list of the pack hair01 says CC0 (static.makehumancommunity.org/assets/assetpacks/hair01.html, read 27 December 2026). Not used in film 4 because of the licence line in the file: wdg_mycenaean_tunic, grinsegold_corinthian_helmet.
 
 Looked at and not used: the FreePD collection on archive.org. The FreePD site is closed and the copy names no licence.
+
+## Film 5 (`troy/`), sound
+| Item | Where from | Licence |
+|---|---|---|
+| All voices (Callum, Will, Emma, Timmy, Valf, Jayjay, Harry, Fiona, Charlie, Teddy Twinkle, Edward, Father Ambrose) | Our own ElevenLabs account, model Eleven v4 (paid plan, 27 December 2026) | Commercial use included in the paid plan |
+| All sound effects, also the sneezes | Made in code, `troy/sound.py` | Our own |
+| Music: "Temple of the Manes", "Umbrella Pants", "Royal Coupling", "Master of the Feast", "Adventures in Adventureland", "Morning", "Call to Adventure", "Hidden Wonders", "Teller of the Tales", "Heavy Heart", "Midnight Tale", "Mary Celeste", "Private Reflection", "Hidden Agenda", "Five Armies", "For the Fallen", "The Parting", "Long Road Ahead", "The Forest and the Trees", "Ranz des Vaches" | Kevin MacLeod, incompetech.com (licence of every piece read from the site's own list, 27 December 2026) | CC BY 4.0, credit needed in the video description, text in `troy/README.md` |
