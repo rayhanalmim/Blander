@@ -9,7 +9,7 @@ def giza_make(d):
     if v.get("city"): city()
     if v.get("hut", 1): o = copy(shape("hut", hut), (-7.5, 11, float(dune(-7.5, 11)) - .02), -14)
     for i, (x, y) in enumerate(((-13, 15), (-11.5, 19), (14, 24), (17, 21), (-24, 30), (26, 33), (-30, 26), (31, 28))): copy(shape(f"palm{i % 3}", lambda i=i: palm(i % 3)), (x, y, float(dune(x, y)) - .1), i * 77, .8 + .1 * (i % 3), "palm")
-    ar.river(); v.get("home", 1) and v.get("hut", 1) and ar.home(); (ar.today(), ar.ruins()) if now else ar.work()
+    ar.river(); ar.ground_(); v.get("home", 1) and v.get("hut", 1) and ar.home(); (ar.today(), ar.ruins()) if now else ar.work()
     pots((-10.6, 8.2), 5); pots((-4.6, 8.4), 3, 4); rg = np.random.default_rng(6)
     for i in range(60): a, r = rg.uniform(0, TAU), rg.uniform(14, 90); x, y = r * math.cos(a), r * math.sin(a) + 12; abs(x) > 6 and y < DY - 5 and put(("rock_07", "boulder_01", "moon_rock_03")[i % 3], (x, y, float(dune(x, y)) - .1), rg.uniform(0, 360), rg.uniform(.15, .7))
 def giza_move(p, t, d, C, hd):
@@ -21,13 +21,16 @@ def things(p, t, C):   # everything that can be in any place: cats, the snake, j
         if c.get("s", 1) > 15:   # light for a giant: warm from the front, cool or red at the edge
             h = Vector(c["at"]) + Vector((0, 0, c["s"] * .62)); v = (C.translation - h).normalized(); r = v.cross(Vector((0, 0, 1))).normalized(); q = c["s"]; tod = p.get("tod", "morn"); w, e, k1, k2 = {"night": ((1., .66, .36), (.45, .65, 1.), 26., 120.), "red": ((1., .80, .62), (1., .45, .20), 26., 60.), "eve": ((1., .82, .62), (1., .6, .35), 14., 40.)}.get(tod, ((1., .9, .75), (1., .9, .75), 0., 0.))
             if k1: area("catkey", tuple(h + v * q * .9 - r * q * .9 - Vector((0, 0, q * .35))), tuple(h), q * .35, w, k1 * q * q); area("catrim", tuple(h - v * q * .8 + r * q * .8 + Vector((0, 0, q * .5))), tuple(h), q * .3, e, k2 * q * q)
-    for s in p.get("snakes", []): sn.snake(**{"t": t, **s})
+    for s in p.get("snakes", []):
+        sn.snake(**{"t": t, **s}); r = s.get("r", 1)
+        if r > 1.2:   # light for its face, and a cold edge
+            h = Vector(s["path"][0]); v = (C.translation - h).normalized(); q = v.cross(Vector((0, 0, 1))).normalized(); area("snkey", tuple(h + v * r * 5 + q * r * 3 + Vector((0, 0, r * 1.2))), tuple(h), r * 1.6, (1., .80, .55), 330 * r * r); area("snrim", tuple(h - v * r * 3 - q * r * 4 + Vector((0, 0, r * 4))), tuple(h), r * 1.5, (.50, .62, 1.), 900 * r * r)
     for j in p.get("jars", []): jar(*j)
     for s in p.get("stones", []): x, y, z, h, rz = s[:5]; rg = np.random.default_rng(int(s[5]) if len(s) > 5 else 1); bricks([(x, y, z + h)], [(h, h * .92, h)], [LIME * .55 + WARM * .45], m_block("sandstone_cracks", .55, .9), rz, "stone", h * .06)
 PLACES = {"giza": dict(make=giza_make, move=giza_move, look="High Contrast", ev=.1)}
 import inside
 PLACES["hall"] = dict(make=inside.hall_make, move=inside.hall_move, look="High Contrast", ev=-.12)
-PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.2)
+PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.02)
 import king as K, people as pp
 from mathutils import Vector as Vec
 def note_at(q): z = Vec(q["n"]); y = Vec(q["up"]); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); return Matrix(((x.x, y.x, z.x, q["at"][0]), (x.y, y.y, z.y, q["at"][1]), (x.z, y.z, z.z, q["at"][2]), (0, 0, 0, 1)))
@@ -36,7 +39,7 @@ def things(p, t, C):   # also the notes, and what the people wear
     _things(p, t, C)
     for q in p.get("notes", []): inside.note(note_at(q), q["txt"], q["seed"], q["w"], q["bend"])
     for g in p.get("great", []): import pharaoh; pharaoh.great(**g)
-    p.get("dust") and dustcloud(C, t, p["dust"])
+    p.get("fall") and sandfall(t, p["fall"]); p.get("dust") and dustcloud(C, t, p["dust"])
     for id, P in pp.ALL.items():
         if P["on"] and id in ("boy", "eg1", "eg2", "eg4"): K.collar(P, belt=id != "boy" or p.get("mask") != 1)
         if P["on"] and id == "boy":
