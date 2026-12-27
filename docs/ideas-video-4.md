@@ -1,4 +1,86 @@
-# Fourth video: pyramid and pharaoh (27 December 2026). Status: story idea, waits for the owner's yes. No script, no voices yet.
+# Fourth video: pyramid and pharaoh, round 2 (27 December 2026). Status: story rebuilt after real view numbers, waits for the owner's yes. No script, no voices yet.
+
+## Numbers (YouTube search pages, 27 December 2026, titles and views only, videos not watched)
+| Video | Views | Age |
+|---|---|---|
+| What If Your GRANDMA Had Been Secretly Training You for 10 YEARS... and YOU Had No Idea? (TOI) | 39.7M | 6 days |
+| What If You Wore 1,000-Pound Weights for 10 Years? (Miko) | 11.5M | 3 weeks |
+| What If You Secretly Trained in the Bermuda Triangle for 10 Years? (Miko and Niko) | 10.6M | 3 days |
+| What If Your Dad Secretly Trained You for 15 YEARS... and You Had No Idea? | 1.5M | 5 days |
+| Secretly trained in the Great Pyramid for 10 years (4 best of 8 or more copies) | 45K, 31K, 24K, 3K | 1 day |
+| What If You Were Born as Pharaoh? (best one; most others under 500) | 12.5K | 9 days |
+| What If You Guarded a Door ... (5 or more copies) | most under 200 | 1 to 3 days |
+| I Spent 100 Hours Inside The Pyramids! (MrBeast) | 287M | 1 year |
+
+What this says:
+1. "Somebody secretly trained you and you had no idea" is the strongest pattern now.
+2. The pyramid wave of this pattern started yesterday. All copies seen say "trained INSIDE for 10 years".
+3. "Born as pharaoh" and "guard a door" are weak. One door film has three rules, a knock, and a loved one behind the door (its own description). So round 1 (guard, knock at the start) was too close. Dropped.
+
+Also dropped: snake that dies because it eats too many days (near to Doctor Who, "The Rings of Akhaten") https://tvtropes.org/pmwiki/pmwiki.php/Recap/DoctorWhoS33E7TheRingsOfAkhaten ; the name "Time Eater" (from memory: a Sonic game uses it).
+
+## Title
+**What If a Pharaoh Secretly Trained You for 5,000 YEARS... and You Had No Idea?**
+
+## One line
+Every morning for 5,000 years a note comes out of the pyramid: move this stone, count the sand, hold your breath. Wexby thinks it is a boring job. This morning the note says: RUN.
+
+## Magic rules
+- Yesterday is a snake of sand. It eats days. What it touches becomes a ruin.
+- A pharaoh is born with ten thousand years.
+
+## First 20 seconds
+"Every morning, for five thousand years, a note comes out of this pyramid." / "Move the stone." / "Count the sand." / "Hold your breath until I say stop." / "He forgot to say stop." / "You thought it was just a boring job." / "This morning, the note has only one word." / RUN.
+
+## Story (about 9 minutes)
+| Time | What happens |
+|---|---|
+| 0:00 | The notes, the word RUN, the ground shakes. |
+| 0:22 | Day one. Everybody runs out of a white and gold city. Wexby runs in: he needs a job. Pharaoh with a gold mask and a very deep voice: "One gold coin a day. Do what the notes say. Never ask why." "How long?" The door is closed. |
+| 0:55 | Day 2: "Move the stone to the left." Day 3: "To the right." Day 4 a kitten comes: Biscuit. Every note brings one golden grain of sand. He thinks they are pretty and keeps them in a jar. |
+| 1:25 | Years run. The stones get bigger. He counts sand until he sees every grain move. He walks so softly that he leaves no track. An army comes; he moves its elephants aside, because they stand on his stone. He never gets old. The cat grows and grows. People think she is a statue: she is the Sphinx. |
+| 2:35 | Today. RUN. A deep warm voice behind the door: "Wexby. The work is done. Open." A new note: DON'T. Who is the real pharaoh? The lock is on his side. |
+| 2:55 | He asks: "What is my cat's name?" Voice, at once: "Biscuit." He turns the lock. Then the last note slides out, with a heart: "YOU HAVE A CAT???" TWIST 1: the pharaoh went in before the cat came. Only something that listened at the door for 5,000 years knows her name. |
+| 3:20 | Yesterday comes out. Temples become ruins in one second. The Sphinx opens her eyes. Giant cat against giant snake. It takes one of her lives. She has eight more. |
+| 4:05 | Wexby runs in, past a hall full of gold, down. Under the pyramid hangs a second one, tip to tip: a sand clock as big as a mountain, nearly empty. Under it sits the pharaoh and writes notes. |
+| 4:35 | The mask comes off. TWIST 2: a boy, nine years old. "Everybody ran away. You came IN." |
+| 4:55 | TWIST 3: "It was not a job. I knew the clock would stop one day. I needed somebody strong enough. So I trained you. Did you never look behind you?" Wexby looks out. A second pyramid, and the first row of a third. He built them. He thought he was tidying up. |
+| 5:25 | TWIST 4: the sand is the boy's own life. Ten thousand years. Half he fed to the snake so that it sleeps. The other half he gave to Wexby, one grain every morning. "So you would not have to leave." He has been nine for 5,000 years. One grain is left. |
+| 5:55 | The snake comes back for it. Wexby steps between. "My days are at home, in a jar. Millions." It is true. The snake has listened to him for 5,000 years. This man has never told a lie. |
+| 6:15 | He leads it outside, to the first row of the third pyramid. "Wait here. I will be right back." |
+| 6:20 | And it waits. Outside, Wexby takes the first stone. The first pyramid took him a thousand years. This one takes one minute. Every note comes back: left, right, no sound, no breath. |
+| 6:55 | The golden tip hangs over the snake. It looks up: "You said you would be right back." "I know." Boom. His first lie. |
+| 7:15 | Morning. He gives the jar to the boy. The boy keeps one normal life and lets the rest fly. The grains fall on the ruins, and for one morning the whole city is white and gold again. |
+| 7:40 | "What do I owe you?" One coin a day. TWIST 5: the hall of gold is not the king's treasure. It is Wexby's salary, about 1.8 million coins. |
+| 8:00 | Bread with one candle. The boy turns ten. Wexby finds one grey hair. For the first time in 5,000 years he is one day older. He smiles. |
+| 8:25 | Night. Both sit on the cat. From the small pyramid, a polite deep voice: "Wexby? How much longer?" Wexby: "Five minutes!" END |
+
+## Clues in plain sight
+Notes with children's letters and a small smiling sun in the corner. Mask too big, sleeves too long. The stones he moved are gone in the next picture. No note ever speaks about the cat. A golden grain with every note. The lock is on the outside.
+
+## Holes, closed
+- Why no warning on day one? The boy was afraid he would run like all the others. He says sorry for it.
+- Why does the snake believe him? It lies all day itself, but it knows this one man for 5,000 years.
+- Three pyramids: the boy's, the one Wexby built, and the small one. At 4:55 he sees one finished and one just begun: only its lowest row stands. That row is where the snake waits, and there he builds the trap.
+- Where does the cat's long life come from? She sleeps on the jar.
+
+## Not the same as film 3
+No lost memory, no hidden self, no shadow, no false friend, no power number. The lying voice is suspected at once and is over after 45 seconds.
+
+## Weak points
+- The title pattern is crowded. Our difference: outside, 5,000 years, a pharaoh, and a job.
+- The wave is fast. Nobody knows if it still runs when our film is ready.
+- Many reveals between 2:55 and 5:55. One clear picture for each, no long talk.
+- Some people get angry about "who built the pyramids". It is a joke in a fantasy film and is never told as fact.
+
+## Look
+Blue night full of stars, white shining stone, gold and turquoise; inside amber light and falling sand. Not the red desert of film 3.
+
+## Rules
+No real pharaoh by name, no real gods, no gore, nobody seen dying. New voices needed: boy, snake, pharaoh mask. Recording only after the owner's yes to the text.
+
+---
+# Round 1 (replaced)
 
 ## Research
 - Sealed door: Egypt's best known archaeologist promised a 2026 reveal about a 30-metre corridor in the Great Pyramid that ends at a door. No confirmed opening found. https://www.jpost.com/archaeology/article-873314
