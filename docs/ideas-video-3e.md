@@ -1,4 +1,4 @@
-# Third video, round 5 (27 December 2026): after the ChatGPT review. Status: waiting for the owner's yes.
+# Third video, round 5 (27 December 2026): after the ChatGPT review. Status: story LIKED by the owner; full script in script/shadow-king.md, waiting for review.
 
 ## Verdict on ChatGPT's ideas
 Right: our floors were like a video game and not connected; heavy room, training room, copy machine are weak; the mystery "why are they afraid of him" was dropped in the middle.
