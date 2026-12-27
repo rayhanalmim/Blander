@@ -84,6 +84,10 @@ def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, 
         M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
+def greeneyes():   # her two eyes, seen in a mirror
+    g = m_glow("#3dff8c", 5.); dk = plain_("#04140a", .1)
+    for s_ in (-1, 1): a = ball("ge", (0, 0, 0), 1., g, 20); a.matrix_world = Matrix.Translation((s_ * .115, EYEAT[1], EYEAT[2])) @ Matrix.Rotation(s_ * -.16, 4, "Y") @ Matrix.Diagonal((.074, .010, .034, 1)); b = ball("gp", (0, 0, 0), 1., dk, 14); b.matrix_world = Matrix.Translation((s_ * .115, EYEAT[1] - .006, EYEAT[2])) @ Matrix.Diagonal((.012, .010, .030, 1))
+EYEAT = (0, -.44, 1.10)   # the middle of the mirror in front of a soldier
 def m_stoneman(): return once("stoneman", lambda: (lambda n: (lambda a, b: n.end(n("BsdfPrincipled", Base_Color=n.mix(a, lin("#77776f"), lin("#b4b1a6")), Roughness=.9, Normal=n("Bump", Strength=.6, Distance=.006, Height=b))))(n("TexNoise", Vector=n.scale(n.obj(), 6.), Scale=1., Detail=8.).outputs[0], n("TexNoise", Vector=n.scale(n.obj(), 60.), Scale=1., Detail=8.).outputs[0]))(N("stoneman")))
 def stoneman(id, ps, x, y, z, rz):   # one of the people as a gray statue
     col = stamp6(id, POSES[ps[0]](ps[1] if len(ps) > 1 else 0.), f"{ps[0]}_st"); M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z")
@@ -96,7 +100,8 @@ HEART = dict(hl=hand(.02, -.17, 1.0, (-.8, .1, .3), (0, 1, 0), .25), hr=hand(-.3
 def polish5(k): a = TAU * k; return dict(hl=hand(.13, -.24, .92, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-.03 + .06 * math.cos(a), -.27, .97 + .06 * math.sin(a), (.5, -.2, .7), (0, -1, 0), .15), nod=20)
 WAVE = dict(hr=hand(-.30, -.10, 1.42, (-.15, -.1, 1), (0, -1, 0), .08), hl=hand(.22, -.05, .70, (0, -.3, -1), (-1, 0, 0), .4), nod=-6, lean=-2); SHOUT = dict(hl=hand(.10, -.17, 1.12, (-.6, -.2, .7), (-.3, .6, .4), .3), hr=dict(hand(-.34, -.34, 1.20, (-.4, -.8, .4), (0, 0, -1), .9), point=1), nod=-14, lean=-4)
 SCARE = dict(hl=hand(.10, -.22, 1.24, (-.4, -.1, 1), (0, 1, 0), .15), hr=hand(-.10, -.22, 1.24, (.4, -.1, 1), (0, 1, 0), .15), nod=8, lean=-4)
-POSES = dict(scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
+MIRR = dict(hl=hand(.17, -.34, 1.12, (-.85, -.2, .3), (0, -1, 0), .8), hr=hand(-.14, -.33, 1.08, (.85, -.2, .3), (0, -1, 0), .8), sup=12); BOWP = dict(lean=38, nod=22, hl=hand(.12, -.42, .46, (0, -.3, -1), (-1, 0, 0), .5), hr=hand(-.12, -.42, .46, (0, -.3, -1), (1, 0, 0), .5))
+POSES = dict(mirror=lambda k: MIRR, bow=lambda k: BOWP, scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
 # ---------- things that touch the giant: people on his chest, threads over his body
 from mathutils.bvhtree import BVHTree
 class Body:   # his skin and clothes of this moment, to stand on
@@ -133,6 +138,8 @@ def troy_move(p, t, d, C, hd):
     for id, ps, k, g, x, y, rz, hi, *r in p.get("army", ()):   # hi: he stands on what is under this height; or r = (z, tilt, roll): he flies
         o = who6(soldier(id, ps, k, g), x, y, z=r[0] if r else BODY[0].z(x, y, hi) - .03, rz=rz)
         if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
+        if g == "mirror" and p.get("greens"): e_ = copy(shape("geyes5", greeneyes), (0, 0, 0), 0, 1., "geyes"); e_.matrix_world = o.matrix_world
+    for x, y, z, rz in p.get("shields", ()): copy(shape("shieldlie", lambda: shield(Matrix.Translation((0, 0, .06)) @ Matrix.Rotation(math.radians(90), 4, "X"), True, .42)), (x, y, z), rz * 7., 1., "shieldlie")
     p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"))
     for h in p.get("hillsup", ()): giant(*h)
     if dict(p.get("v") or {}).get("city", 1): p["m_shut"] = p.get("m_shut") or [["k", float(dict(p.get("v") or {}).get("shut", -1.))]]; p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]
