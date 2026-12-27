@@ -9,7 +9,7 @@ State: script version 3 approved, voices recorded, sound finished. No pictures y
 | `sound.py` | Voices + effects + music = `story.mp3`, and `lines.json` with the time of every line |
 | `hear.py` | Listens to the finished sound: is every word clear? |
 
-**Voices are recorded and approved in text. Do not record again.** Open: the word "Neigh" of the king (`raw/12A0`) is not clear, one new take needs the OK of the owner.
+**Voices are recorded and approved in text. Do not record again.** All words are clear (the "Neigh" of the king was taken again once, with the OK of the owner: `raw/12A1`).
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.
 
 ## Text for the video description (needed)

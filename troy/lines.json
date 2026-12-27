@@ -1,5 +1,5 @@
 {
-"dur": 596.62,
+"dur": 597.52,
 "lines": [
 {
 "part": 1,
@@ -1362,84 +1362,84 @@
 {
 "part": 12,
 "start": 573.42,
-"end": 574.4,
+"end": 575.31,
 "who": "A",
-"text": "...Neigh."
+"text": "Neigh."
 },
 {
 "part": 12,
-"start": 574.54,
-"end": 576.06,
+"start": 575.45,
+"end": 576.97,
 "who": "K",
 "text": "That is my line!"
 },
 {
 "part": 12,
-"start": 576.47,
-"end": 578.27,
+"start": 577.38,
+"end": 579.18,
 "who": "C",
 "text": "Goodbye, medium man."
 },
 {
 "part": 12,
-"start": 578.68,
-"end": 580.29,
+"start": 579.59,
+"end": 581.19,
 "who": "M",
 "text": "Do not look back."
 },
 {
 "part": 12,
-"start": 580.61,
-"end": 581.52,
+"start": 581.51,
+"end": 582.42,
 "who": "N",
 "text": "You look back."
 },
 {
 "part": 12,
-"start": 581.92,
-"end": 582.85,
+"start": 582.83,
+"end": 583.76,
 "who": "N",
 "text": "Two times."
 },
 {
 "part": 12,
-"start": 583.83,
-"end": 583.83,
+"start": 584.74,
+"end": 584.74,
 "who": "FX",
 "text": "sea"
 },
 {
 "part": 12,
-"start": 585.23,
-"end": 587.64,
+"start": 586.14,
+"end": 588.54,
 "who": "N",
 "text": "That night, you sleep very well."
 },
 {
 "part": 12,
-"start": 587.96,
-"end": 590.28,
+"start": 588.86,
+"end": 591.19,
 "who": "N",
 "text": "And then something picks up your ship."
 },
 {
 "part": 12,
-"start": 590.33,
-"end": 590.33,
+"start": 591.24,
+"end": 591.24,
 "who": "FX",
 "text": "shipshake"
 },
 {
 "part": 12,
-"start": 591.53,
-"end": 592.36,
+"start": 592.44,
+"end": 593.26,
 "who": "W",
 "text": "Ow!"
 },
 {
 "part": 12,
-"start": 593.24,
-"end": 595.5,
+"start": 594.14,
+"end": 596.4,
 "who": "U",
 "text": "...Did the boat just say ow?"
 }

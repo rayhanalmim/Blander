@@ -232,7 +232,7 @@ FX stone | .9
 The general is stone, in a very brave pose. One blink later he is the general again.
 N She never needs a blindfold again. | .6
 G [knocks on wood] Hello? Who is in there? | .4
-A [sour] ...Neigh. | .3
+A [flat, giving up] Neigh. | .3
 K That is my line! | .6
 C Goodbye, medium man. | .6
 M Do not look back. | .5
