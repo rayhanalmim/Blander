@@ -55,4 +55,4 @@ Sources: https://support.google.com/youtube/answer/9314415 , https://support.goo
 The first look from Medusa makes stone. The second look takes it back, for good. Nobody knows it, because she always ran away. A man is stone after one blink. A giant loses one fingertip in a blink, everything in a long look.
 
 ## Script
-`troy/story.txt` (version 2), easy version `troy/story-to-read.md`, prompt for the review `docs/story-5-review-prompt.txt`.
+`troy/story.txt` (version 3, after the review: `script/review-5.md`), easy version `troy/story-to-read.md`, prompt for the review `docs/story-5-review-prompt.txt`.

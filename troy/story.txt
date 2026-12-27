@@ -12,7 +12,7 @@ W ...Did the horse just say ow? | .4
 Wexby holds the horse at his ear. Whispers inside.
 L [nervous whisper] Did he hear us? | .15
 R [hissing whisper] Be a horse! | .25
-K [cheerful, very bad acting] Neigh? | .7
+K [cheerful, bad acting] Neigh? | .7
 N A small door opens. No soldiers. Only one voice, in the dark. | .4
 M [quiet, serious] Please. Whatever you do. Do not look at me. | .9
 # 2 | A THOUSAND THREADS
@@ -37,13 +37,13 @@ N White walls. Golden roofs. Troy. It goes up to your knee. | .5
 N And around it, seven green hills. One of them looks a little bit like a hand. | .4
 C Those are not hills. | .5
 # 3 | A VERY FRIENDLY KING
-The king of Troy on his balcony, exactly at the height of Wexby's knee. Golden crown, a huge smile.
+The king of Troy on his balcony, exactly at the height of Wexby's knee. Golden crown, a warm smile. The soldiers behind him polish the inside of their shields.
 N The king of Troy is very friendly. | .3
 A [warm, charming] Welcome, my enormous friend! Where is your boat? | .3
 W It was right here. | .3
 A Oh, what a pity. The sea must have taken it. | .25
 C You took it. | .5
-A [laughs a little too long] Children! Do three small jobs for me. And I will give you a ship as big as you are. My family always pays. | .25
+A [laughing] Children! Do three small jobs for me. And I will give you a ship as big as you are. My family always pays. | .25
 C Our family never pays. | .4
 W What did she say? | .25
 A She says hello. | .7
@@ -65,12 +65,12 @@ D [happy, shouting] Good morning, giant! | .6
 N At home, you were always in the way. Nobody ever climbed a tower for you. | .7
 N Job three. A thousand ships. | .3
 A The Greeks! They want to destroy my city! | .3
-N You still have the threads. You tie one to every ship. And you walk them out to sea. Like very angry dogs. | .5
-S [far away, tiny, shouting against the wind] Count the hills! | .4
+N You still have the threads. So you walk the ships out to sea. Like very angry dogs. | .5
+S [shouting from far away] Count the hills! Where is our friend? | .4
 W What did he say? | .25
 G Something very rude, sir. | .3
 C He said, count the hills. | .3
-N Nobody counts the hills. | .8
+N But nobody does. | .8
 # 5 | THE GIFT
 Evening. Something tall stands under a big cloth in front of the city.
 N Three jobs. All done. Tonight, the king pays. | .4
@@ -81,9 +81,9 @@ C Do not look inside. | .4
 W What did she say? | .5
 G [ashamed, quiet] ...Good night. She said good night, sir. | .5
 N You pull off the cloth. A wooden horse. You pick it up. You shake it. | .3
-N You know this part. | .7
+N You know this part. | .5
 # 6 | ONE BLINK
-Night. The horse stands on Wexby's hand. In the small door sits a tiny woman with a blindfold.
+Night. The horse stands on Wexby's hand. In the small door sits a tiny woman with an old, thin blindfold. The knot is loose.
 W Why should I not look at you? | .3
 M Because people who look at me get very quiet. | .25
 R And very gray. | .2
@@ -99,8 +99,11 @@ W ...Huh. | .6
 N One blink turns a man into stone. But you are a giant. One blink, one fingertip. | .5
 M [very small voice] You are still here? | .4
 W I am still here. | .6
-M [almost crying] Nobody is ever still here. | .9
-N She talks half the night. She has saved it up for a hundred years. | .4
+M [almost crying] Nobody is ever still here. | .6
+W Can I stay a little? If I am not in the way? | .5
+M [dry, but touched] You are sitting on a forest. | .5
+M [soft] Stay. | .7
+N She talks half the night. She saved it up for a hundred years. | .4
 W You know what you would be really good at? | .3
 M What? | .3
 W A staring contest. | 1.1
@@ -110,26 +113,26 @@ K Hey! Hey! His finger! | .15
 L Not now, Kevin. | .8
 # 7 | SEVEN
 The fire is small now. Behind Wexby stand the hills, dark against the stars.
-M I have to tell you something. I am not a gift. I am how he pays. | .5
-M One night with the giant, he said. Then you can go home. | .4
+M I have to tell you something. I am not a gift. I look at you, you turn to stone, and he never has to pay. | .5
+M Only one giant, he said. Then you can go home. | .4
 W How many times did he say that? | .6
 M Seven. | 1.0
 N You look up. At the hill that looks a little bit like a hand. | .6
 N It is a hand. | 1.3
-M They all got the same promise. A stone never asks for its money. | .6
+M He promised them all a ship. And a stone never asks for its ship. | .6
 W Did you ever go back to them? And look? | .4
 M [ashamed] I close my eyes. And I run. I never look back. | .6
 N Then you see letters on the belly of the horse. Half of a name. Your name. | .5
 W This is my boat. | .6
 L Run. | .15
 R He has legs like towers! Run! | .3
-N You could. In the morning, you would be far away. | .5
-W And who gets the horse after me? | .7
+N You could. | .6
+W And what happens to you? And to the next one? | .7
 W Tomorrow I am a statue. He thinks it worked. And he has to let you go. How long can you be quiet? | .3
 K I am very good at being quiet! | .15
 R No, he is not. | .7
 # 8 | BE A STATUE
-Morning. Wexby stands next to the seven hills, one arm in the air, all gray from flour and ash. The whole city comes to look.
+Morning. Wexby stands next to the seven hills, one arm in the air, all gray from flour and ash. The horse stands on the square, its small door open. The whole city comes to look.
 N In the morning, there is a new statue in Troy. Do not move. Do not breathe. Do not blink. | .4
 A Magnificent! And so cheap! | .3
 M Then let me go home. | .3
@@ -140,15 +143,15 @@ N And you cannot say it back. | .7
 A General, check him. | .3
 N The general climbs up your arm. He stops in front of your eye. | .4
 N You blink. | .8
-G [loud, his voice shakes] He is stone, my king! | .5
+The general looks down at the children on the tower. Then at Wexby.
+G [loud, voice shaking] He is stone, my king! | .5
 N Last night, he lied for his king. This morning, he lies for you. | .5
 N But on his helmet is a long, soft feather. Right under your nose. | .4
 C He is going to sneeze. | .4
-N And then everybody runs. | .2
 FX bigsneeze | 2.4
 Flour and hats fly over the city. Wexby is black and white again. Behind the houses, the old tower begins to lean.
 # 9 | A THOUSAND MIRRORS
-The square is empty. The king is not smiling any more. In his hand he holds Medusa's rope.
+The square is empty, only the horse stands there with its open door. The king is not smiling any more. In his hand he holds Medusa's rope.
 A [cold] What a pity. Shields. | .4
 N A thousand soldiers turn their shields around. On the inside, they are mirrors. | .3
 M Close your eyes! | .2
@@ -169,12 +172,12 @@ N You see the tower. You see the children. You see a thousand green eyes. | .4
 N And you do not blink. | .8
 N The last thing that stops moving is your tie. | 2.2
 # 10 | NOT NOW, KEVIN
-No music. A gray giant kneels over the city. In his stone hands stands the tower. A small door opens and the children climb out, one by one.
+No music. A gray giant kneels over the city. In his stone hands stands the tower. Far away in the picture, if you look closely, one fingertip is white. A small door opens and the children climb out, one by one.
 A Eight. | .5
 A And he did not cost me one coin. | .8
 N The general looks at the children. And he puts down his shield. | .3
 FX shieldfall | 1.0
-N Then another one. And then a thousand. | .4
+N Then another one. Then a thousand. | .4
 A [losing control] What are you doing? Pick them up! | .5
 N Medusa closes her eyes. And she runs. | .4
 C You will look at him again. | .3
@@ -186,7 +189,7 @@ M Wait. | .7
 M What did he say? | .5
 N In a hundred years, nobody has ever asked Kevin. | .5
 Close: a mountain of gray stone. And at the end of one gray hand, one little fingertip. White.
-K [slowly, proud] You looked at that one two times. | 1.3
+K [slowly, proud] You looked at that finger two times. The rest of him, only once. | 1.2
 N The first look makes stone. The second look takes it back. For good. | .5
 N And Medusa never looked back. | 1.0
 # 11 | GOOD MORNING
@@ -221,7 +224,7 @@ A thousand ships come back over the sea.
 S We never wanted your city! We wanted our friend back! | .5
 N The youngest giant picks up the little ship. And holds it against his heart. | .8
 # 12 | THE WAY HOME
-Evening. A new ship, as big as Wexby. The seven giants hold it still. The whole city stands on the beach.
+Evening. A new ship, as big as Wexby. On its side stands the name: MEDIUM. The seven giants hold it still. The whole city stands on the beach.
 N Seven giants build a ship in one afternoon. | .3
 N And Medusa looks at everybody in Troy. Two times. | .3
 G [very brave] I go first! | .2
@@ -229,10 +232,10 @@ FX stone | .9
 The general is stone, in a very brave pose. One blink later he is the general again.
 N She never needs a blindfold again. | .6
 G [knocks on wood] Hello? Who is in there? | .4
-A [sour, from inside the horse] ...Neigh. | .3
+A [sour] ...Neigh. | .3
 K That is my line! | .6
 C Goodbye, medium man. | .6
-M Do not look back. It makes it harder. | .5
+M Do not look back. | .5
 N You look back. | .6
 N Two times. | 1.1
 FX sea | 1.4
@@ -241,4 +244,4 @@ N That night, you sleep very well. | .5
 N And then something picks up your ship. | .2
 FX shipshake | 1.2
 W Ow! | 1.0
-U [a voice as deep as thunder, surprised] ...Did the boat just say ow? | .5
+U [very deep, surprised] ...Did the boat just say ow? | .5
