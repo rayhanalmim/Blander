@@ -4,7 +4,7 @@ export const K = 28.57, m = (x, y, z) => V(x / K, z / K, -y / K);   // a point i
 export const gz = (x, y) => { const u = Math.max(0, Math.min(GZ.nx - 1.001, (x - GZ.x0) / GZ.s)), v = Math.max(0, Math.min(GZ.ny - 1.001, (y - GZ.y0) / GZ.s)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, z = (a, b) => GZ.z[b * GZ.nx + a] / 100; return (z(i, j) * (1 - f) + z(i + 1, j) * f) * (1 - g) + (z(i, j + 1) * (1 - f) + z(i + 1, j + 1) * f) * g; };
 export const deg = a => a * Math.PI / 180;
 export const TOD = { now: "day" };
-export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v });   // v: how the world is built (city, horse, grass, ships), o: what changes in every picture
+export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v: { ...v, tod: o.tod ?? "day" } });   // v: how the world is built (city, horse, grass, ships), o: what changes in every picture
 // Wexby. x, y in metres, dir: 0 he looks to the sea (-y), 90 to +x ...; foot: height of his feet (null: on the ground)
 export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
 const up_ = (a, b) => { const d = Math.max(0, gz(a[0], a[1]) + .85 - a[2]); return [[a[0], a[1], a[2] + d], [b[0], b[1], b[2] + d]]; };   // the eye never sinks into the ground: then the whole look goes up

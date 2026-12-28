@@ -265,9 +265,9 @@ def palace():
     for q in (-1, 1): copy(shape("wtower0", lambda: walltower(0)), (X + q * 24, Y + 13, g - 9.5), 0, .95, "ptower"); copy(shape("bigban", lambda: banner5(w=3.4, h=9.4, k=2)), (X + q * 17.4, Y - 13.95, z1 - .2), 0, .62, "ban")
 # ---------- the old leaning tower
 def stone_(a, b, mat, rg, name="stone"):   # one old stone: round edges, bumps, broken corners
-    a, b = np.array(a, float), np.array(b, float); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=7, use_grid_fill=True); c, h = (a + b) / 2, (b - a) / 2; sd = Vector(rg.uniform(-50, 50, 3)); r = .10 / h
+    a, b = np.array(a, float), np.array(b, float); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=13, use_grid_fill=True); c, h = (a + b) / 2, (b - a) / 2; sd = Vector(rg.uniform(-50, 50, 3)); r = .065 / h
     for v in bm.verts:
-        q = np.array(v.co); e = np.maximum(np.abs(q) - (1 - r), 0) / r; L = np.linalg.norm(e); q = np.where(e > 0, np.sign(q) * ((1 - r) + r * e / max(L, 1.)), q); p = Vector(c + q * h); k = mn_.fractal((p + sd) * 1.7, 1., 2., 4); p += Vector(q).normalized() * (.045 * k - .05 * max(0., k - .35) * 2); v.co = p
+        q = np.array(v.co); e = np.maximum(np.abs(q) - (1 - r), 0) / r; L = np.linalg.norm(e); q = np.where(e > 0, np.sign(q) * ((1 - r) + r * e / max(L, 1.)), q); p = Vector(c + q * h); k = mn_.fractal((p + sd) * 1.7, 1., 2., 4); p += Vector(q).normalized() * (.055 * k - .06 * max(0., k - .35) * 2 + .022 * mn_.fractal((p + sd) * 6.5, 1., 2., 3)); v.co = p
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat); [setattr(f, "use_smooth", True) for f in me.polygons]; o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def oldtower():   # stands at 0. Older than everything: grey-gold stone, cracks, plants, a broken crown and wooden props
     w = m_ash("old_stone_wall", .20, "#ffe9c6", 1.5, .8, True, .55); tr = m_ash("castle_brick_02_white", .22, "#f2dcb4", 1.1, .9, True, .3); H = 33.; prof = [(5.9, -4), (5.5, 1.2), (5.0, 1.5), (4.75, 12), (4.95, 12.1), (4.95, 12.9), (4.6, 13.), (4.35, 23), (4.6, 23.1), (4.6, 23.9), (4.3, 24.), (4.2, 30.4), (5.2, 31.8), (5.2, 33.), (4.5, 33.), (4.5, 32.), (0, 32.)]
