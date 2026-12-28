@@ -1,11 +1,12 @@
 # Draws film 3 with Blender, one picture for each moment in a folder made by cine/dump.js. Stops and continues: finished pictures are kept.
 #   python shadow/film.py dump_folder out_folder width height samples [part/parts] [GPU: OPTIX or CUDA, - for none] [only these times]
 #   needs: HIC_MODELS (Poly Haven models), HIC_MPFB (mpfb.zip), HIC_SKY
-import sys, os, json, time, math, glob; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import sys, os, re, json, time, math, glob; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from stage import *; import stage as st, post, world as wd; from bl import _m; from sets import *; from sets import drop
 import importlib; PLACES = importlib.import_module(os.environ.get("FILM_PLACES", "places3")).PLACES   # film 4 brings its own places
 HERE = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]; SRC, OUT, W, H, SM = A[0], A[1], int(A[2]), int(A[3]), int(A[4]); PART = [int(x) for x in (A[5] if len(A) > 5 else "0/1").split("/")]; GPU = A[6] if len(A) > 6 and A[6] != "-" else None; ONLY = [float(x) for x in A[7:]]; os.makedirs(OUT, exist_ok=True)
-clear(); settings(SM, gpu=GPU); sc = bpy.context.scene; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.compression = 0; sc.render.resolution_percentage = int(os.environ.get("CINE_SIZE", 100)); sc.cycles.transparent_max_bounces = 64; pp.start(os.environ["HIC_MPFB"]); fm = Film(SRC); TAB = {}; NOW = dict(key=None, keep=set())
+clear(); settings(SM, gpu=GPU); sc = bpy.context.scene; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.compression = 0; sc.render.resolution_percentage = int(os.environ.get("CINE_SIZE", 100)); sc.cycles.transparent_max_bounces = 64; pp.start(os.environ["HIC_MPFB"]); fm = Film(SRC); TAB = {}; NOW = dict(key=None, keep=set()); NOWSHOT = [None]
+sc.cycles.debug_use_compact_bvh = True; sc.cycles.debug_use_hair_bvh = False   # less memory on a computer without a graphics card
 if os.environ.get("CINE_TEX"): sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 6; sc.cycles.texture_limit_render = os.environ["CINE_TEX"]   # pictures on the things not bigger than this: saves memory
 if os.environ.get("HIC_THREADS"): sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ["HIC_THREADS"])
 for f in glob.glob(SRC + "/x/cams-*.json"):
@@ -18,6 +19,20 @@ def folks(): return {o for P in pp.ALL.values() for o in P["all"]}
 def wipe(keep):
     p = folks(); drop([o for o in bpy.data.objects if o not in keep and o not in p])
     old = [x for L in (bpy.data.materials, bpy.data.meshes, bpy.data.worlds, bpy.data.images, bpy.data.lights, bpy.data.cameras, bpy.data.hair_curves) for x in L if x.users == 0 and x.name not in ("Render Result", "Viewer Node")]; old and bpy.data.batch_remove(old)   # all at once: one by one took minutes in a big world
+def stat():   # what is heavy in this picture (FILM_STAT=1)
+    dg = bpy.context.evaluated_depsgraph_get(); G, I = {}, {}
+    for q in dg.object_instances:
+        o = q.object
+        if o.hide_render or o.type not in ("MESH", "CURVES"): continue
+        k = (o.type, o.data.name, o.original.name if o.original else o.name); I[k] = I.get(k, 0) + 1
+        if k not in G: G[k] = (len(o.data.polygons), len(o.data.vertices)) if o.type == "MESH" else (len(o.data.curves), len(o.data.points))
+    D = {}
+    for k in G: e = D.setdefault((k[0], k[1]), [0, G[k], 0]); e[0] += 1; e[2] += I[k]
+    fam = {}
+    for (ty, nm), e in D.items(): f = fam.setdefault((ty, re.sub(r"[._]?[0-9.]+$", "", nm)), [0, 0, 0]); f[0] += e[1][1]; f[1] += 1; f[2] += e[2]
+    print("STAT", len(D), "different things", sum(I.values()), "copies", round(sum(e[1][1] for e in D.values()) / 1e6, 1), "million points"); [print("STAT", k, "%.2f M points in %d things, %d copies" % (f[0] / 1e6, f[1], f[2])) for k, f in sorted(fam.items(), key=lambda q: -q[1][0])[:40]]
+    PK = []; bpy.app.handlers.render_stats.append(lambda s_, *a: PK.append(str(s_))); bpy.app.handlers.render_post.append(lambda *a: print("STAT", len(PK), [q for q in PK if "Mem" in q or "Peak" in q][-3:], PK[-2:], flush=True))
+    im = sorted(((i.size[0] * i.size[1] * 4 * (4 if i.is_float else 1) / 1e6, i.name, tuple(i.size), i.users) for i in bpy.data.images if i.users), reverse=True); print("STAT pictures", sum(i[0] for i in im), "MB"); [print("STAT", i) for i in im[:3]]; sys.stdout.flush()
 def clocks(t):
     for v in list(TIMES):
         try: v.outputs[0].default_value = t
@@ -39,7 +54,7 @@ def cast(p, t):   # everybody but Wexby: who is in the picture, where, and how
         if id not in on and P["on"]: pp.show(P, False)
     bpy.context.view_layer.update(); return [((lambda r: r.matrix_world @ r.pose.bones["head"].head)(pp.ALL[i]["rig"]) + Vector((0, 0, .13)), i) for i in on]
 def frame(i):
-    t = fm.ts[i]; dict.clear(fm.geo); d = fm.frame(i); d["t"] = t; p = d["post"]; pl = p["place"]; P_ = PLACES[pl]; d["last"] = sorted(TAB[d["shot"]], key=lambda e: e[0])[-1]
+    t = fm.ts[i]; dict.clear(fm.geo); d = fm.frame(i); d["t"] = t; p = d["post"]; pl = p["place"]; P_ = PLACES[pl]; NOWSHOT[0] = d["shot"]; d["last"] = sorted(TAB[d["shot"]], key=lambda e: e[0])[-1]
     ids = {s["id"] for s in p.get("shades", [])}; sd = dict(head=[h for h in d["head"] if h["id"] in ids], obj=[o for o in d["obj"] if (o.get("act") or {}).get("id") in ids]); d["head"] = [h for h in d["head"] if h["look"] == "wexby" and h["id"] not in ids]; d["obj"] = [o for o in d["obj"] if (o.get("act") or {}).get("id") not in ids]
     build(d); wipe(NOW["keep"]); KEYS.clear(); HELD["lit"] = []; heads = cast(p, t); C = UP @ mat4(d["cam"]["m"]); ci = C.inverted(); tn = math.tan(math.radians(d["cam"]["fov"]) / 2)
     if d["head"]: heads.append(((UP @ mat4(d["head"][0]["m"])).translation, "wexby"))
@@ -89,6 +104,6 @@ if __name__ == "__main__":
         try: t, d = frame(i)
         except Exception as e:
             import traceback; print("FAILED", fm.ts[i], traceback.format_exc()[-900:], flush=True); continue
-        b = time.time(); raw = f"{OUT}/raw{os.getpid()}_{made}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True); tidy(); jobs.append(pool.submit(last, raw, fn, d, i)); len(jobs) > 2 and jobs.pop(0).result(); print(f"{t:.2f} shot {d['shot']} {d['post']['place']} set {b - a:.1f}s, light {time.time() - b:.1f}s, memory {mem()}", flush=True)
+        os.environ.get("FILM_STAT") and stat(); b = time.time(); raw = f"{OUT}/raw{os.getpid()}_{made}.png"; sc.render.filepath = raw; bpy.ops.render.render(write_still=True); tidy(); jobs.append(pool.submit(last, raw, fn, d, i)); len(jobs) > 2 and jobs.pop(0).result(); print(f"{t:.2f} shot {d['shot']} {d['post']['place']} set {b - a:.1f}s, light {time.time() - b:.1f}s, memory {mem()}", flush=True)
     [j.result() for j in jobs]
     if made < 0: sys.exit(75)

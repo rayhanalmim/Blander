@@ -36,13 +36,18 @@ def scalemask(P, sc=True):   # where Medusa has scales
     X, _ = evald(P["body"]); M = headframe(P); b = P["body"]; k = b.data.shape_keys; n = len(b.data.vertices); q = np.empty(n * 3, np.float32); b.data.vertices.foreach_get("co", q); q = q.reshape(-1, 3); q = tohead(q @ np.array(b.matrix_world)[:3, :3].T + np.array(b.matrix_world)[:3, 3], M); x, y, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]; w = np.maximum.reduce([np.clip((x - 1.55) / .7, 0, 1) * np.clip((z + .9) / .6, 0, 1), np.clip((z - 1.55) / .8, 0, 1) * .9, np.clip((-2.9 - z) / 1.0, 0, 1) * np.clip((x - .3) / 1.2, 0, 1) * np.clip((z + 9.) / 2., 0, 1), np.clip((x - 3.6) / 2, 0, 1) * (z < -4) * .95]); w = np.maximum(w, np.maximum(np.clip((z - 2.15) / .5, 0, 1), np.clip((y - 1.9) / .5, 0, 1) * np.clip((z + 1.2) / .6, 0, 1)) * 1.1); w *= 1 - np.clip((1. - np.hypot(x - 1.0, z)) / .3, 0, 1); a = b.data.color_attributes.new("scale", "FLOAT_COLOR", "POINT"); c = np.ones((n, 4), np.float32); c[:, 0] = w * sc; c[:, 1] = np.exp(-((x - 1.) / .62) ** 2 - ((z - .12) / .42) ** 2) * (y < 1.6); c[:, 2] = 0; a.data.foreach_set("color", c.ravel())
 def mouthz(P, M):   # the line between the lips
     X, T = evald(P["body"]); q = tohead(X, M); s = q[(np.abs(q[:, 0]) < .12) & (q[:, 2] < -.9) & (q[:, 2] > -2.9) & (q[:, 1] < 1.2)]; b = np.linspace(-2.7, -1.0, 60); y = np.array([s[np.abs(s[:, 2] - z) < .10, 1].min() if (np.abs(s[:, 2] - z) < .10).any() else 9 for z in b]); lo = [(y[i], b[i]) for i in range(3, 57) if y[i] > y[i - 3] + .004 and y[i] > y[i + 3] + .004 and -2.3 < b[i] < -1.35]; return round(max(lo)[1], 2) if lo else -1.75
+HK = [1]   # how light the hair of the next person is: 1 near, 2 half as many hairs, 4 far away (always the same inside one shot)
+def thin(S):   # fewer and thicker hairs for people who are small in the picture: much less memory, the same look
+    k = HK[0]
+    if k == 1 or not len(S): return S, 1.
+    m = S.shape[1]; return S[::k][:, np.unique(np.linspace(0, m - 1, max(6, m // k)).round().astype(int))], k ** .7
 def grown(P, cut=None, look=(0., 0.), hair=True):   # hair, beard, brows and the look of the eyes, on the head as it is now
     L = LOOK[P["id"]]; M = headframe(P); c = L["hair"]; m = m_strand(c[0], c[1]); X, T = evald(P["body"]); q = tohead(X, M); near = (np.abs(q) < 5).all(1); T = T[near[T].all(1)]; gaze(P, look, M)
     if hair and "hair" in P["stands"]:
         S = P["stands"]["hair"]
         if cut is not None: S = S[S[:, :, 2].max(1) < cut]
-        len(S) and lay_hair(P, S, m, .0075, "hair6", M)
-    if "beard" in P["stands"]: lay_hair(P, P["stands"]["beard"], m, .0085, "beard6", M)
+        S, w = thin(S); len(S) and lay_hair(P, S, m, .0075 * w, "hair6", M)
+    if "beard" in P["stands"]: S, w = thin(P["stands"]["beard"]); lay_hair(P, S, m, .0085 * w, "beard6", M)
     brows(q, T, m, M, **L["brow"]); return M
 SKIRTN = {}
 def facewords(face, id, t):   # short words for the face, and everybody blinks now and then

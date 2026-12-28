@@ -76,7 +76,7 @@ def ready():   # every person of these pictures is made first, while the world i
     for id, ps, k, g in st_:
         if g == "stone": has(id, ps + "_st") or stamp6(id, POSES[ps](0.), ps + "_st")
         else: has(id, f"{ps}{k}{g}") or print("person", id, ps, k, g, flush=True) or soldier(id, ps, k, g)
-    for id in ids: P = make(id); pp.show(P, False)
+    for id in ids: P = make(id); pp.show(P, False); print("person", id, mn.mem(), flush=True)
     [crowdman(FOLK6.index(id), ps, 0.) if ps not in ("walk", "run") else stamp6(id, CROWDP[ps](k), f"{ps}{float(k)}") for id, ps, k in cr]; [soldier(id, ps, k, g) for id, ps, k, g in st_ if g != "stone"]   # from the disk into the memory
     things = {k[2:] for i in getattr(mn, "todo", range(len(mn.fm.ts))) for k, e in mn.fm.frame(i)["post"].items() if k.startswith("m_") and e}; vs = [dict(mn.fm.frame(i)["post"].get("v") or {}) for i in getattr(mn, "todo", range(len(mn.fm.ts)))]; b0 = set(bpy.data.objects)   # big things too
     ("horse" in things or any(v.get("horse") for v in vs)) and horse(Matrix.Identity(4), 0.); "boat" in things and boat7(dict(at=(0, 0, 0)), 0., None, None); "medium" in things and medium7(dict(at=(0, 0, 0)), 0., None, None); "table" in things and tables(dict(at=(0, 0, 0)), 0., None, None); "fingers" in things and fingers7(dict(at=(0, 0, 0)), 0., None, None)
@@ -109,7 +109,16 @@ def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, 
         z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z
         os.environ.get("ZLOG") and print("ZLOG", id, x, y, round(z, 2), flush=True)
         if o.get("stone"): stoneman(id, ps, x, y, z, rz); FOLKHEAD[id] = Vector((x, y, z + 1.6)); continue
-        M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
+        M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); HK[0] = hairs(id, x, y, z + 1.6); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
+def hairs(id, x, y, z):   # how big is this head in the whole shot, at the nearest moment (points of a full HD picture)?
+    try:
+        sh_ = mn.NOWSHOT[0]; T = sorted(mn.TAB[sh_], key=lambda e: e[0]); q = mn.fm.frame(min(range(len(mn.fm.ts)), key=lambda i: abs(mn.fm.ts[i] - T[0][0]))); f = next((f for f in q["post"].get("folk", ()) if f[0] == id), None) if q["shot"] == sh_ else None
+        if f: x, y = f[2], f[3]
+        px = 0.
+        for t, m, fov in T[::max(1, len(T) // 8)] + T[-1:]:
+            c = Vector((m[12], -m[14], m[13])) * K; px = max(px, .26 / max(.3, (c - Vector((x, y, z))).length) / math.tan(math.radians(fov) / 2) * 540)
+        return 1 if px > 230 else 2 if px > 95 else 4
+    except Exception as e: print("hairs", id, repr(e)[:80], flush=True); return 1
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
 def greeneyes():   # her two eyes, seen in a mirror: her skin round them, green light, a small line for the pupil
@@ -126,7 +135,7 @@ def m_stoneman(): return once("stoneman", lambda: (lambda n: (lambda a, b: n.end
 def stoneman(id, ps, x, y, z, rz):   # one of the people as a gray statue
     col = stamp6(id, POSES[ps[0]](ps[1] if len(ps) > 1 else 0.), f"{ps[0]}_st"); M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z")
     for o in col.objects:
-        q = bpy.data.objects.new("stoneman", o.data.copy()); bpy.context.scene.collection.objects.link(q); q.matrix_world = M @ o.matrix_world; q.data.materials.clear(); q.data.materials.append(m_stoneman()); [setattr(s_, "link", "OBJECT") or setattr(s_, "material", m_stoneman()) for s_ in q.material_slots]
+        q = bpy.data.objects.new("stoneman", o.data.copy()); bpy.context.scene.collection.objects.link(q); q.matrix_world = M @ o.matrix_basis; q.data.materials.clear(); q.data.materials.append(m_stoneman()); [setattr(s_, "link", "OBJECT") or setattr(s_, "material", m_stoneman()) for s_ in q.material_slots]
 def fishon(b, M, t):
     from cast5 import fish; H = M @ b.hd if hasattr(b.hd, "translation") else M @ Matrix.Translation((0, 0, 1.7)); fish(Matrix.Translation(H.translation + Vector((0, 0, .34))) @ Matrix.Rotation(M.to_euler().z + .5 + .2 * math.sin(t * 9), 4, "Z") @ Matrix.Scale(.30, 4), t)
 FLY = dict(hl=hand(.52, -.1, 1.22, (.8, -.2, .6), (0, -1, 0), .1), hr=hand(-.50, .05, 1.28, (-.8, 0, .6), (0, -1, 0), .1), fl=(.22, -.10, .10), fr=(-.20, .16, .16), nod=-12); LAUGH = dict(lean=-14, nod=-22, hl=hand(.06, -.20, .84, (-.8, -.3, 0), (0, 1, 0), .4), hr=hand(-.06, -.20, .80, (.8, -.3, 0), (0, 1, 0), .4)); ORDER = dict(hr=dict(hand(-.26, -.44, 1.10, (-.15, -1, .15), (0, 0, -1), .9), point=1), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=4, twist=8); ARMSUP = dict(hl=hand(.30, -.04, 1.40, (.2, 0, 1), (0, -1, 0), .15), hr=hand(-.30, -.04, 1.40, (-.2, 0, 1), (0, -1, 0), .15), nod=-10); CALM = dict(hl=hand(.05, -.17, .72, (-.8, -.2, -.3), (0, 1, 0), .4), hr=hand(-.05, -.18, .74, (.8, -.2, -.3), (0, 1, 0), .4))
