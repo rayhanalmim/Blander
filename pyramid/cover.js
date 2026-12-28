@@ -8,6 +8,8 @@ const WORD = (s, c, T, x, y, z, k = "wd") => { label(s, k, g => { g.save(); g.tr
 const X = 0, Z = 62, FOV = 46, EYE = V(X, 1.22, Z + 2.5), AIM = V(X, 1.70, Z);   // everybody stands far in front, so that the whole triangle is seen against the sky
 const T = Math.tan(FOV * Math.PI / 360), F = AIM.clone().sub(EYE).normalize(), R = V(1, 0, 0), U = R.clone().cross(F);
 const at = (x, y, d) => EYE.clone().addScaledVector(F, d).addScaledVector(R, x * d * T * 16 / 9).addScaledVector(U, y * d * T);   // a place in the picture: x, y from -1 to 1, d metres away
+// the snake lies on the sand in two rings, one on top of the other; its neck comes out of the upper one
+const COIL = n => { const L = [], cx = n.x + .7, cz = n.z - 4.7; for (let a = 48; a <= 545; a += 24) { const k = Math.min(1, Math.max(0, (a - 290) / 130)), m = k * k * (3 - 2 * k), r = 2.15 + 1.0 * m, h = a * Math.PI / 180; L.push(V(cx + r * Math.sin(h), 2.62 - 1.68 * m, cz + r * Math.cos(h))); } return L; };
 const WARM = [1, .74, .42], ICE = [.30, .66, 1];
 export const SHOTS = [
   sh(.5, 1.5, FOV, (c, t) => { const w = X - .02, st = V(w - .02, 2.115 + .56, Z + .26), s = sp("pic", t, { key: 1.7 });
@@ -15,7 +17,7 @@ export const SHOTS = [
       lights: [[[-1.2, .9, 6], [-.66, .4, 9], 2.5, WARM, 700], [[-.2, 1.0, 13], [-.66, .5, 9], 2, ICE, 900], [[.2, 1.0, 4], [.62, .0, 6], 1.2, WARM, 260], [[1.3, .6, 9], [.66, .1, 6], 1.5, ICE, 900], [[.75, .3, 3.2], [.05, .1, 2.5], .5, WARM, 26], [[-.7, .4, 3.4], [-.05, .1, 2.5], .5, ICE, 26], [[0, -.6, 2.3], [0, .7, 2.5], .5, [1, .55, .15], 4]] }];
     man(s, t, { at: V(w, 0, Z + .30), ry: .10, ...LIFT(1.80, .42, .02), head: [.02, .06, 0], face: YELL, feel: { to: V(1, .22, .25), k: 1 }, side: 1 });
     const h = at(-.66, .44, 9.0), k = .70; great(s, h.x, h.y - 13.1 * k, h.z, .42, { chair: false, s: k, nod: 5, turn_: 4 });
-    const n = at(.655, .02, 5.6), q = (x, y, z) => V(n.x + x, n.y + y, n.z + z); snake(s, [n, q(.5, .55, -1.3), q(1.25, .75, -2.9), q(1.9, -.5, -4.4), V(n.x + 1.4, -1.6, n.z - 6), V(n.x - .2, 1.3, n.z - 7.4), V(n.x - 1.9, 2.5, n.z - 8.4), V(n.x - 3.7, 1.0, n.z - 9.2), V(n.x - 5.2, -2.0, n.z - 10), V(n.x - 7.0, .4, n.z - 11), V(n.x - 9.2, 2.4, n.z - 12.4), V(n.x - 11.6, .8, n.z - 13.6), V(n.x - 14, -3, n.z - 15)], .90, { hood: 1.2, taper: false, lid: .86, op: 1.1, k: .3, fangs: 1, look: V(X + .3, 1.35, Z + 3.4) });
+    const n = at(.655, .02, 5.6), q = (x, y, z) => V(n.x + x, n.y + y, n.z + z); snake(s, [n, q(.45, .50, -1.3), ...COIL(n), V(n.x - 5.0, .90, n.z - 8.0), V(n.x - 8.0, .88, n.z - 6.4), V(n.x - 11, .80, n.z - 7.6), V(n.x - 14, .70, n.z - 6.4), V(n.x - 18, .60, n.z - 8)], .90, { hood: 1.2, taper: false, lid: .86, op: 1.1, k: .3, fangs: 1, look: V(X + .3, 1.35, Z + 3.4) });
     s.post.dust = [[n.x, -n.z + 1, 2.2, .10], [n.x - 4, -n.z + 8, 5, .08], [h.x, -h.z - 1, 3, .12]];
     look(c, EYE, AIM); WORD(s, c, "5,000", 345, 672, 192, "wa"); return WORD(s, c, "YEARS!", 372, 850, 192, "wb"); }),
 ];
