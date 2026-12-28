@@ -30,3 +30,5 @@ export const FL = { ...K4.FL, hands: [{ at: V(-.19, .375, .27), pole: V(-1, .1, 
 export const POCKET = V(.126, 1.232, .116);   // the pocket on his chest: the general stands in it
 export const inpocket = (s, h, rz) => move(s, "pocket", { at: [h[0], h[1], h[2] - 1.35], rz });   // the edge of the pocket, up to his belt
 export const camz = (dz, c, u, ...q) => cam(c, u, ...q.map(p => Array.isArray(p) ? [p[0], p[1], p[2] + dz] : p));   // the same camera, higher
+export const lp = (x, y, dir, p) => { const a = deg(dir), q = m(p[0] - x, p[1] - y, p[2] - (gz(x, y) - .25)), c = Math.cos(a), n = Math.sin(a); return V(q.x * c - q.z * n, q.y, q.x * n + q.z * c); };   // a point of the world (metres) in the body space of a giant who stands at x y and looks to dir
+export const mixp = (a, b, k) => ({ ...b, pelvis: a.pelvis.clone().lerp(b.pelvis, k), feet: a.feet.map((f, i) => ({ ...b.feet[i], at: f.at.clone().lerp(b.feet[i].at, k), pitch: lerp_(f.pitch ?? 0, b.feet[i].pitch ?? 0, k) })) });   // from one stand to another
