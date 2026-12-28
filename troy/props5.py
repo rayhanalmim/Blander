@@ -50,6 +50,26 @@ def pocket7(q, t, d, C):   # the edge of Wexby's breast pocket, a man can stand 
         wl = once("pocketwool", lambda: (lambda n: fin(n, n("BsdfPrincipled", Base_Color=lin("#101119"), Roughness=.8, Sheen_Weight=.5, Normal=n("Bump", Strength=.9, Distance=.03, Height=n.math("ADD", n("TexWave", Vector=n.scale(n.obj(), (5., 5., 5.)), Scale=1., Distortion=.3).outputs[1], n("TexNoise", Vector=n.scale(n.obj(), 30.), Scale=1., Detail=4.).outputs[0])))))(N("pocketwool"))); u, v = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(0, 1, 16), indexing="ij"); P = np.stack([u * 2.1, -.42 - .16 * np.cos(u * math.pi / 2) + .30 * np.abs(u) ** 6 * 1.4, -.45 + v * 1.40 + .10 * (1 - u ** 2) * v], -1); i = (np.arange(59)[:, None] * 16 + np.arange(15)[None]).ravel(); o = mesh("pocket", P.reshape(-1, 3), F=np.stack([i, i + 16, i + 17, i + 1], 1), mat=wl, smooth=True); m = o.modifiers.new("s", "SOLIDIFY"); m.thickness = .16; m = o.modifiers.new("b", "SUBSURF"); m.levels = m.render_levels = 1
         for v_, r in ((.985, .045), (.80, .016)): z = -.45 + v_ * 1.40; tube([(a * 2.1, -.42 - .16 * math.cos(a * math.pi / 2) + .42 * abs(a) ** 6 - (.10 if r < .03 else .02), z + .10 * (1 - a * a) * v_) for a in np.linspace(-.99, .99, 40)], r, plain_("#6d7196", .4), 8, "welt")
     use("pocket", make, hmat(q), "pocket")
+def lamp7(q, t, d, C):   # a soft light without a body. at, to, e: watt, s: size, col
+    l = bpy.data.lights.new("lamp7", "AREA"); l.energy = q.get("e", 100.); l.size = q.get("s", 1.); l.color = q.get("col", (1., .72, .45)); o = bpy.data.objects.new("lamp7", l); bpy.context.scene.collection.objects.link(o); p = Vector(q["at"]); o.matrix_world = Matrix.Translation(p) @ (Vector(q["to"]) - p).to_track_quat("-Z", "Y").to_matrix().to_4x4()
+def nightfires(tod, shut=0):   # fire bowls on the towers, the great stairs, at the gate and round the square. Warm lights in the blue night
+    if tod not in ("night", "dusk"): return
+    P = []; k = 1. if tod == "night" else .6
+    for o in list(bpy.context.scene.objects):
+        if o.type != "MESH": continue
+        n = o.data.name
+        if n.startswith("wtower1"): P.append((o.matrix_world @ Vector((0, 0, 18.3)), 1.5, 5200))
+        elif n.startswith("pbowl"): P.append((o.matrix_world @ Vector((0, 0, 1.35)), .95, 1500))
+    def bowl(): g = m_bronze5("#c08a42", .3, 1.); [tube([(.75 * math.cos(a), .75 * math.sin(a), 0), (.16 * math.cos(a + .5), .16 * math.sin(a + .5), 1.3), (.6 * math.cos(a + 1), .6 * math.sin(a + 1), 2.1)], .05, g, 8, "leg") for a in np.arange(3) * TAU / 3]; spin((0, 0, 2.0), [(0, 0), (.4, .02), (.72, .28), (.80, .48), (.74, .48), (.5, .3), (0, .25)], g, 28)
+    for x, y in ((-13.5, -47), (13.5, -47), (-15, -66), (15, -66), (-8.6, -101.5), (8.6, -101.5)):
+        z = float(gz5(x, y)); z = 2.84 if y > -70 else z; copy(shape("standbowl", bowl), (x, y, z), 0, 1.25, "sbowl"); P.append((Vector((x, y, z + 2.9)), .9, 1400))
+    def flame():
+        n = N("flame6"); p = n.obj(); z = n.xyz(p)[2]; q = n("LayerWeight", Blend=.35).outputs["Facing"]; c = n.ramp(n.rng(z, 0., 2.2), [(0, (1., .62, .20)), (.45, (1., .36, .06)), (1, (.85, .10, .01))]); f = n.math("MULTIPLY", n.rng(q, .35, .95, 1., 0.), n.rng(z, 1.2, 2.3, 1., .15)); m = n.end(n("MixShader", i0=f, i1=n("BsdfTransparent"), i2=n("Emission", Color=c, Strength=7.))); rg = rgf(3)
+        for i in range(7):
+            a = i * 2.4; r = .34 * (i > 0); h = (2.3 if i == 0 else rg.uniform(1.1, 1.8)); lean_ = rg.uniform(-.25, .25); pts = [(r * math.cos(a) * (1 - v) + lean_ * v * v + .10 * math.sin(v * 6 + i), r * math.sin(a) * (1 - v) + .08 * math.sin(v * 5 + i * 2), h * v) for v in np.linspace(0, 1, 14)]; tube(pts, [.34 * (1 - v) ** .8 * (.55 + 1.5 * v * (1 - v)) + .004 for v in np.linspace(0, 1, 14)], m, 14, "flame")
+    fl = shape("flame6", flame)
+    for i, (p, s, e) in enumerate(P):
+        copy(fl, tuple(p), i * 67, s, "flame"); l = bpy.data.lights.get(f"nl{int(e)}") or bpy.data.lights.new(f"nl{int(e)}", "POINT"); l.color = (1., .47, .15); l.energy = e * k; l.shadow_soft_size = .7; o = bpy.data.objects.new("nlo", l); bpy.context.scene.collection.objects.link(o); o.location = p + Vector((0, 0, 1.6 * s)); o.visible_glossy = False
 # ---------- a cow
 def cow_f(k, graze=0., ph_=0.):
     st = [math.sin(ph_ + a) for a in (0, math.pi, math.pi * .9, -.1)]

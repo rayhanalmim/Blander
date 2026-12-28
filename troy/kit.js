@@ -29,3 +29,4 @@ export const hin = (at, rz, p) => { const a = deg(rz), c = Math.cos(a), s = Math
 export const FL = { ...K4.FL, hands: [{ at: V(-.19, .375, .27), pole: V(-1, .1, -.4), dir: V(.10, -.55, 1), palm: V(0, -1, -.3), curl: .38 }, { at: V(.19, .365, .29), pole: V(1, .1, -.4), dir: V(-.10, -.55, 1), palm: V(0, -1, -.3), curl: .38 }] };   // he sits on the ground, the hands on the knees
 export const POCKET = V(.126, 1.232, .116);   // the pocket on his chest: the general stands in it
 export const inpocket = (s, h, rz) => move(s, "pocket", { at: [h[0], h[1], h[2] - 1.35], rz });   // the edge of the pocket, up to his belt
+export const camz = (dz, c, u, ...q) => cam(c, u, ...q.map(p => Array.isArray(p) ? [p[0], p[1], p[2] + dz] : p));   // the same camera, higher
