@@ -22,7 +22,13 @@ def pic(q, t, d, C):
             m["pic"] = 1; nt = m.node_tree; B_ = b.inputs["Base Color"]; mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.; nt.links.new(B_.links[0].from_socket, mx.inputs[6]); mx.inputs[7].default_value = (.05, 1.15, .16, 1); nt.links.new(mx.outputs[2], B_); nt.links.new(mx.outputs[2], b.inputs["Emission Color"]); [nt.links.remove(l) for l in list(f.links)]; f.default_value = q.get("burn", 1.5)   # all of the eye is green, with its dark slit
         for k, c in e.items(): p = c + (F0 - c).normalized() * .06; r = q.get("shine", .045); cards("eyeglow" + k, blob(2.4), [(p, rt * r, up * r, G)], q.get("glow", .30)); cards("eyeflare" + k, blob(3.), [(p + (F0 - c).normalized() * .004, rt * r * 2.6, up * r * .09, G)], q.get("glow", .30) * 2.6); o = bpy.data.lights.new("eyel", "POINT"); o.energy = q.get("eyew", .05); o.color = G; o.shadow_soft_size = .01; l = bpy.data.objects.new("eyel", o); bpy.context.scene.collection.objects.link(l); l.location = p
     rg = np.random.default_rng(3); n = int(q.get("sparks", 0))
-    if n: z = rg.uniform(.7, 12, n); sn.dots(A([tuple(view(rg.uniform(-1.05, 1.05), rg.uniform(-1, 1), k)) for k in z]), z * .0010 * rg.uniform(.5, 2.2, n), m_glow(q.get("sparkc", "#5dff7a"), 7.), 1.6, "sparks")
+    if n:   # glowing sparks that fly up: soft little streaks, none on a face
+        L = []
+        for _ in range(n):
+            x, y, z = rg.uniform(-1.05, 1.05), rg.uniform(-1, 1), rg.uniform(2., 12); a = rg.normal(.5, .45); l = z * .0042 * rg.uniform(.5, 1.9) ; c = rg.uniform(.25, .55)
+            if any(abs(x - X) < w_ and abs(y - Y) < h_ for X, Y, w_, h_ in q.get("nospark", ())): continue
+            u = rt * math.sin(a) + up * math.cos(a); v = rt * math.cos(a) - up * math.sin(a); L.append((view(x, y, z), v * l * .42, u * l * rg.uniform(.8, 2.4), (1., c, .08)))
+        cards("spark5", blob(1.6), L, 9.)
 def warhorse(M, C, burn=1., smoke=1.):   # what makes the wooden horse a monster: burning eyes under golden brows, a golden plate on its face, spikes in the mane, hot smoke
     import horse6 as h6; F0 = C.translation; W = C.to_quaternion().to_matrix(); rt, up = W.col[0].normalized(), W.col[1].normalized(); s = M.to_scale()[0]; dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); I = M.inverted()
     def skin(sd, y, z, off=0.):
