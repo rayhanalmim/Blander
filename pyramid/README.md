@@ -30,6 +30,8 @@ The set-up is the same as in `shadow/README.md` (part "Once"). Then, in Git Bash
 3. Only after the owner says yes: `python pyramid/make.py C:/film4/full 1920 1080 48 24 OPTIX`. Ctrl+C stops it, the same command goes on.
 4. Film with sound: `python pyramid/make.py C:/film4/full 1920 1080 48 24 film C:/film4/film4.mp4`
 
+The cover: `channel/cover-4.jpg` (1920x1080). To make it again: `export FILM_PLACES=places4 PYTHONPATH=$PWD/pyramid`, `node cine/dump.js ../pyramid/cover OUT 1`, `python shadow/film.py OUT PICS 1920 1080 72 0/1 -`, `python tools/grade.py PICS/000024.jpg channel/cover-4.jpg .28 1.2`. The pharaoh keeps his mask on there: the boy is the secret of the film. All things in it are the ones of the film (see LICENSES.md).
+
 **Voices are recorded and approved in text. Do not record again.** `raw/8B1` is the take from the casting for one line.
 
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.

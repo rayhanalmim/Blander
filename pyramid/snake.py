@@ -29,7 +29,7 @@ def m_goldeye(k=.5, slit=.16):   # two calm golden eyes
     return once(f"goldeye{k}{slit}", f)
 def smoothway(L, n):   # a soft line through points
     L = np.asarray(L, float); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); from scipy.interpolate import CubicSpline; q = np.linspace(0, s[-1], n); return CubicSpline(s, L, axis=0)(q), q
-def snake(path, r, look=None, hood=0., op=0., lid=.80, t=0., taper=True, k=.34, flow=1., seg=72, n=None, roll=0., falls=1., head=True, size=1.12, ax=None):
+def snake(path, r, look=None, hood=0., op=0., lid=.80, t=0., taper=True, k=.34, flow=1., seg=72, n=None, roll=0., falls=1., head=True, size=1.12, ax=None, fangs=0.):
     C, q = smoothway(path, n or 260); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; up = np.array([0, 0, 1.]); S_ = np.cross(np.broadcast_to(up, T.shape), T); l = np.linalg.norm(S_, axis=1)
     for i in range(len(S_)):   # where the body goes straight up, the side comes from its neighbour
         if l[i] < .35: S_[i] = S_[i - 1] if i else (np.array(ax, float) if ax is not None else S_[np.argmax(l > .35)])
@@ -49,8 +49,16 @@ def snake(path, r, look=None, hood=0., op=0., lid=.80, t=0., taper=True, k=.34, 
         if op <= .04:
             pass   # the mouth is part of the head
         else: v = ball("ymaw", (0, 0, 0), 1., m_glow("#ff7a18", 1.2), 32); v.matrix_world = HM @ Matrix.Translation((0, -.25, -.32)) @ Matrix.Diagonal((.40, .30, .05 + .16 * op, 1)); v.visible_diffuse = False
+        if fangs:   # only in the picture for YouTube: two long teeth of old gold, small ones between them, a split tongue
+            iv = once("fang", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.86, .66, .36, 1), Roughness=.28, Subsurface_Weight=.2, Subsurface_Scale=.05, Coat_Weight=.6)))(N("fang")))
+            for sd in (-1, 1):
+                L = [((sd * (.30 - .05 * (i / 13) ** 2), -1.22 + .30 * (i / 13) ** 1.6, -.16 - .62 * fangs * i / 13), .088 * (1 - i / 13) ** .75 + .003) for i in range(14)]; [tooth(HM, L, iv)]
+                for j in range(5): [tooth(HM, [((sd * (.42 + .035 * j), -1.0 + .20 * j, -.20 - .15 * i / 6), .036 * (1 - i / 6) + .002) for i in range(7)], iv)]
     if falls: grains(C, R, t, falls)
     return HM
+def tooth(M, L, m):   # a long round tooth. L: [(point, thickness)]
+    a = np.linspace(0, TAU, 17)[:16]; P = [(p[0] + r * math.cos(h), p[1] + r * math.sin(h), p[2]) for p, r in L for h in a]; n = 16
+    return mesh("tooth", P, F=[(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(L) - 1) for j in range(n)], mat=m, M=M, smooth=True)
 def grains(C, R, t, k=1., n=9000, seed=2):   # sand runs down from its body all the time
     rg = np.random.default_rng(seed); n = int(n * k); i = rg.integers(0, len(C), n); a = rg.uniform(0, TAU, n); life = rg.uniform(.5, 1.2, n); u = ((t + rg.random(n) * 9) / life) % 1; f = (u * life) ** 2 * 4.9 * np.maximum(1, R[i].max() ** .5); D = np.stack([np.cos(a), np.sin(a), np.zeros(n)], 1); P = C[i] + D * R[i][:, None] * (1.0 + .12 * u[:, None]); P[:, 2] -= f + R[i] * .5; ok = P[:, 2] > .02; s = R.max() * .006 * rg.uniform(.5, 2.2, n) ** 1.3; dots(P[ok], s[ok], once("grain", lambda: (lambda n_: n_.end(n_("BsdfPrincipled", Base_Color=lin("#a8753c"), Roughness=.8)))(N("grain"))), 3.)
 def dots(P, s, mat, long=1., name="dots", D=None):   # many small grains in one shape. long: stretched the way they fall
