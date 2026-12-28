@@ -22,12 +22,21 @@ def horse7(q, t, d, C):   # the horse in one of its states. door 0 / 1, eye: gre
 # ---------- a big old sail lies over the horse
 def cloth7(q, t, d, C):   # k: 0 it lies there .. 1 it is pulled up and away (to: where the hand holds it)
     M = hmat(q); k = q.get("k", 0.); key = "horsebvh"
-    if key not in PROTO:
-        P, F = fastskin(lambda p: np.minimum(torso_f(p), np.minimum(np.linalg.norm((p - A((0, -3.6, 7.3))) / A((1., 1.6, 1.6)), axis=-1) - 1., np.linalg.norm((p - A((0, -2.6, 6.2))) / A((1.1, 1.5, 2.)), axis=-1) - 1.)), (-2.6, -6., 2.6), (2.6, 4.6, 9.6), 80); PROTO[key] = (P, F)
-    P, F = PROTO[key]; from scipy.spatial import cKDTree; n = 150; X, Y = np.meshgrid(np.linspace(-6.4, 6.4, n), np.linspace(-8.2, 7.2, n), indexing="ij"); H = np.full((n, n), -1.); ix = np.round((P[:, 0] + 6.4) / 12.8 * (n - 1)).astype(int); iy = np.round((P[:, 1] + 8.2) / 15.4 * (n - 1)).astype(int); g = (ix >= 0) & (ix < n) & (iy >= 0) & (iy < n); np.maximum.at(H, (ix[g], iy[g]), P[g][:, 2]); B0 = np.maximum(H, .05)
-    Z = B0.copy(); gx = np.hypot(12.8 / (n - 1), 0); sl = 2.6 * 12.8 / (n - 1)
-    for _ in range(120): Z = np.maximum(B0, np.maximum.reduce([np.roll(Z, 1, 0), np.roll(Z, -1, 0), np.roll(Z, 1, 1), np.roll(Z, -1, 1)]) - sl)
-    Z = ndimage.gaussian_filter(Z, 1.4); a = np.arctan2(X, Y + .8); r = np.hypot(X, Y + .8); dr = np.clip(1 - Z / 5., 0, 1); fo = np.sin(a * 17 + 2 * np.sin(a * 5)) * dr * .30 + np.sin(a * 39 + 3 * np.sin(a * 7)) * dr * .10; Z = np.maximum(Z + .07, .06 + .10 * (1 + np.sin(a * 23)) * np.clip(1.6 - Z, 0, 1)); X2 = X * (1 + fo * .16) * .86; Y2 = Y * (1 + fo * .12) * .92
+    n = 230; X, Y = np.meshgrid(np.linspace(-5.6, 5.6, n), np.linspace(-8.6, 6.8, n), indexing="ij"); hx, hy = 11.2 / (n - 1), 15.4 / (n - 1)
+    if key not in PROTO:   # the cloth lies on the real horse: ears, neck, back and wheels can be seen under it
+        b0 = set(bpy.data.objects); horse(Matrix.Identity(4), 0.); bpy.context.view_layer.update(); H = np.full((n, n), -.0); from mathutils.bvhtree import BVHTree
+        for o in [o for o in bpy.data.objects if o not in b0]:
+            if o.type != "MESH": continue
+            m = o.matrix_world; me = o.data; V_ = [m @ v.co for v in me.vertices]; bv = BVHTree.FromPolygons(V_, [tuple(f.vertices) for f in me.polygons])
+            for a in range(n):
+                for c in range(n):
+                    q_ = bv.ray_cast(Vector((X[a, c], Y[a, c], 30.)), Vector((0, 0, -1)))
+                    if q_[0] is not None: H[a, c] = max(H[a, c], q_[0].z)
+        drop([o for o in bpy.data.objects if o not in b0]); B0 = ndimage.gaussian_filter(ndimage.grey_dilation(H, size=(5, 5)), 1.2) + .05; Z = B0.copy(); sl = lambda z: np.where(z > 2.2, 4.4, np.where(z > .9, 2.2, .9))
+        for _ in range(150): Z = np.maximum(B0, np.maximum.reduce([np.roll(Z, 1, 0) - sl(Z) * hx, np.roll(Z, -1, 0) - sl(Z) * hx, np.roll(Z, 1, 1) - sl(Z) * hy, np.roll(Z, -1, 1) - sl(Z) * hy]))
+        for _ in range(70): Z = np.maximum(B0, .25 * (np.roll(Z, 1, 0) + np.roll(Z, -1, 0) + np.roll(Z, 1, 1) + np.roll(Z, -1, 1)))   # it hangs tight between the high places
+        PROTO[key] = (ndimage.gaussian_filter(Z, .9), ndimage.gaussian_filter(Z, 9.))
+    Z, Zs = (z.copy() for z in PROTO[key]); g1, g2 = np.gradient(Zs, hx, hy); st_ = np.hypot(g1, g2); nx, ny = -g1 / (st_ + .05), -g2 / (st_ + .05); f_ = np.clip((st_ - .5) / 2.2, 0, 1) * np.clip(1.25 - Z / 9.5, .25, 1); a = np.arctan2(X, (Y + .8) * .62); w_ = np.sin(a * 21 + 2.2 * np.sin(a * 5) + .25 * Z); fo = f_ * (.24 * np.sign(w_) * np.abs(w_) ** .7 + .10 * np.sin(a * 47 + 3 * np.sin(a * 7) - .4 * Z)); wr = (1 - f_) * .035 * np.sin(X * 2.3 + 3 * np.sin(Y * 1.1)) * np.sin(Y * 1.9 + 2 * np.sin(X * .9)); X2 = X + nx * (fo + .10 * f_); Y2 = Y + ny * (fo + .10 * f_); Z = np.maximum(Z + wr + .06, .05 + .07 * (1 + np.sin(a * 23)) * np.clip(1.2 - Z, 0, 1))
     G = np.stack([X2, Y2, Z], -1)
     if k > 0:   # the hand takes it at the back and pulls: the nearer to the hand, the earlier it goes
         h = np.array(M.inverted() @ Vector(q["to"])); D = np.linalg.norm(G - A((0, 2.0, 8.)), axis=2) / 12.; s_ = np.clip(k * 1.9 - D * .9, 0, 1); s_ = s_ * s_ * (3 - 2 * s_); T = h + (G - A((0, 2., 8.))) * A((.30, .34, .55)) - np.stack([0 * D, 0 * D, D * 5.5], -1) + np.stack([np.sin(D * 9 + t * 5) * .5, np.cos(D * 8 + t * 4) * .5, 0 * D], -1); G = G * (1 - s_[..., None]) + T * s_[..., None] + np.stack([0 * D, 0 * D, np.sin(s_ * math.pi) * 1.2], -1)

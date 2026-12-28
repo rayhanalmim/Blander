@@ -2,7 +2,7 @@
 import * as Q from "./kit.js"; import { L5 } from "./part3.js"; import { SX, SY, SD, HAND, N6, sitN, steed, med, talk, at6, face6, RZ } from "./part6.js"; const { K, troy, giant, cam, folk, crowd, fx, sea, sh, pose, HARD, WOW, SMILE, KIND, SAD, gz, move, hp, list, army, V, lerp, clamp, seg, ease, says, mir, shake, FL, hin } = Q;
 const FX_ = SX + 25, FY = SY - 24, fire = s => move(s, "fire", { at: [FX_, FY, gz(FX_, FY)], s: 3.4 });
 const S7 = (t, o = {}) => { const s = N6(t, o); fire(s); return s; };
-const her = (t, c, u, e, o = {}) => { const s = S7(t, { star: "medusa", key: .9, keyc: [1, .74, .50] }), a = sitN(s, t), at = steed(s, a); med(s, at, { t, ...o }); e(at); return s; };
+const her = (t, c, u, e, o = {}) => { const s = S7(t, { star: "medusa", key: 2.0, keyc: [1, .74, .50] }), a = sitN(s, t), at = steed(s, a); med(s, at, { t, ...o }); e(at); return s; };
 const he = (t, c, u, o, m = {}) => { const s = S7(t), a = sitN(s, t, o), at = steed(s, a); med(s, at, { t, ...m }); face6(c, u); return s; };
 const SORROW = { eyebrows_left_inner_up: 1, eyebrows_right_inner_up: 1, mouth_corner_depressor: .4 };
 const HD = [-168, 318];   // the hill that is a hand

@@ -5,14 +5,14 @@ export const SX = -30, SY = -196, SD = 18, HAND = { at: V(-.13, .74, .56), pole:
 export const N6 = (t, o = {}, v = {}) => troy(t, { tod: "night", ...o }, { people: 0, shut: 1, ...v });
 export const sitN = (s, t, o = {}) => giant(s, t, SX, SY, SD, { p: FL, z: gz(SX, SY) + .4, r: HAND, head: [.16, -.10, 0], ...o });
 export const RZ = 108;   // the door (+x of the horse) looks at his face
-export const steed = (s, a, o = {}) => { const h = hp(a, HAND.at, 1.5), at = [h[0], h[1], h[2] + (o.up ?? 0)]; move(s, "horse", { at, rz: RZ, door: 1, lit: 1.1, col: [.45, 1, .60], ...(o.h ?? {}) }); return at; };
+export const steed = (s, a, o = {}) => { const h = hp(a, HAND.at, 1.5), at = [h[0], h[1], h[2] + (o.up ?? 0)]; move(s, "horse", { at, rz: RZ, door: 1, lit: .55, col: [.45, 1, .60], ...(o.h ?? {}) }); return at; };
 // Medusa sits / stands in the small door. o: bf 1 blindfold on, slip 0..1 how far it slid down, so: who talks, face
 export const FEET = [1.30, 0, 3.95];
 export const med = (s, at, o = {}) => { const p = hin(at, RZ, o.at ?? FEET); folk(s, "medusa", o.pose ?? "calm", p[0], p[1], RZ + 90 + (o.rz ?? 0), { z: p[2], s: .96, more: { bf: o.bf ?? 1, slip: o.slip ?? 0 }, face: o.face ?? {}, look: o.look ?? [0, .15], pose: { so: o.so ?? {}, wind: [.03 * Math.sin(o.t ?? 0), .10] } }); return p; };
 export const talk = t => .25 + .75 * Math.abs(Math.sin(t * 10));
 // the picture of her: a = metres in front of the door, b = sideways, c = height over her feet
 export const at6 = (at, a, b, c) => hin(at, RZ, [1.3 + a, b, 3.95 + c]);
-const both = (t, c, u, e, o = {}, g = {}) => { const s = N6(t, { star: "medusa", key: .9, ...(g.o ?? {}) }), a = sitN(s, t, g.w ?? {}), at = steed(s, a); med(s, at, { t, ...o }); e(s, at, a); return s; };
+const both = (t, c, u, e, o = {}, g = {}) => { const s = N6(t, { star: "medusa", key: 2.2, ...(g.o ?? {}) }), a = sitN(s, t, g.w ?? {}), at = steed(s, a); med(s, at, { t, ...o }); e(s, at, a); return s; };
 const W = [15, 15];
 export const wide = (c, u, s, k = 0) => cam(c, u, [SX + 40 - k, SY - 44 + k, 20], [SX + 4, SY - 4, 22.5], [SX + 37 - k, SY - 41 + k, 20.5], [SX + 4, SY - 4, 22.8]);
 export const face6 = (c, u, z = 0) => cam(c, u, [SX + 24, SY - 40, 29], [SX + .5, SY, 27.5], [SX + 22.4, SY - 37, 29], [SX + .5, SY, 27.6]);
