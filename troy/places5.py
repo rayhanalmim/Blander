@@ -121,11 +121,17 @@ def hairs(id, x, y, z):   # how big is this head in the whole shot, at the neare
     except Exception as e: print("hairs", id, repr(e)[:80], flush=True); return 1
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
-def greeneyes():   # her two eyes, seen in a mirror: her skin round them, green light, a small line for the pupil
-    g = m_glow("#3dff8c", 5.); dk = plain_("#04140a", .1); ln = plain_("#12201a", .6)
+def m_greeneye():   # light in the middle, deep green at the rim, fine lines like in a real iris
+    def f():
+        n = N("greeneye"); x, y, z = n.xyz(n.obj()); r = n.math("SQRT", n.math("ADD", n.math("MULTIPLY", x, x), n.math("MULTIPLY", z, z))); ln = n("TexNoise", Vector=n("CombineXYZ", X=n.math("MULTIPLY", n.math("ARCTAN2", z, x), 9.), Y=n.math("MULTIPLY", r, .8), Z=0.).outputs[0], Scale=1., Detail=3.).outputs[0]
+        k = n.math("ADD", r, n.math("MULTIPLY", n.math("SUBTRACT", ln, .5), .5)); c = n.mix(n.rng(k, .15, .60), lin("#d9ff8a"), lin("#2fe07a")); c = n.mix(n.rng(k, .55, .98), c, lin("#03341a")); return n.end(n("Emission", Color=c, Strength=2.6))
+    return once("greeneye5", f)
+def greeneyes():   # her two eyes, seen in a mirror: green light, a small line for the pupil, a dark lid. The mirror itself must not show them a second time
+    g = m_greeneye(); dk = plain_("#04140a", .1); ln = plain_("#0c1712", .6)
     for s_ in (-1, 1):
-        a = ball("ge", (0, 0, 0), 1., g, 20); a.matrix_world = Matrix.Translation((s_ * .125, 0, 0)) @ Matrix.Rotation(s_ * -.16, 4, "Y") @ Matrix.Diagonal((.080, .008, .034, 1)); b = ball("gp", (0, 0, 0), 1., dk, 14); b.matrix_world = Matrix.Translation((s_ * .125, -.006, 0)) @ Matrix.Diagonal((.012, .008, .031, 1))
-        tube([(s_ * .125 + .092 * math.cos(q), -.003, -s_ * .16 * -.092 * math.cos(q) + .044 * math.sin(q)) for q in np.linspace(.05, math.pi - .05, 18)], [.004 + .006 * math.sin(q) for q in np.linspace(.05, math.pi - .05, 18)], ln, 8, "lid")
+        a = ball("ge", (0, 0, 0), 1., g, 32); a.matrix_world = Matrix.Translation((s_ * .125, 0, 0)) @ Matrix.Rotation(s_ * -.16, 4, "Y") @ Matrix.Diagonal((.088, .008, .040, 1)); b = ball("gp", (0, 0, 0), 1., dk, 14); b.matrix_world = Matrix.Translation((s_ * .125, -.006, 0)) @ Matrix.Diagonal((.011, .008, .036, 1)); q_ = np.linspace(.02, math.pi - .02, 22)
+        c = tube([(s_ * .125 + .100 * math.cos(q), -.005, s_ * .16 * .100 * math.cos(q) + .046 * math.sin(q)) for q in q_], [.005 + .010 * math.sin(q) for q in q_], ln, 8, "lid"); e = tube([(s_ * .125 + .096 * math.cos(q), -.004, s_ * .16 * .096 * math.cos(q) - .042 * math.sin(q)) for q in q_], [.003 + .003 * math.sin(q) for q in q_], ln, 8, "lid")
+        for o in (a, b, c, e): o.visible_glossy = False
 def eyeplace(col):   # the middle of the mirror in front of this soldier
     if col.name not in EYEAT:
         q = next(o for o in col.objects if o.type == "MESH" and any(m and m.name.startswith("mirror5") for m in [*o.data.materials, *[x.material for x in o.material_slots]])); P = [q.matrix_world @ Vector(c) for c in q.bound_box]; a, b = [Vector(f(p[i] for p in P) for i in range(3)) for f in (min, max)]; EYEAT[col.name] = Vector(((a.x + b.x) / 2, a.y - .012, (a.z + b.z) / 2 + .06))
