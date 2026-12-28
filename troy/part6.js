@@ -5,7 +5,7 @@ export const SX = -30, SY = -196, SD = 18, HAND = { at: V(-.13, .74, .56), pole:
 export const N6 = (t, o = {}, v = {}) => troy(t, { tod: "night", ...o }, { people: 0, shut: 1, ...v });
 export const sitN = (s, t, o = {}) => giant(s, t, SX, SY, SD, { p: FL, z: gz(SX, SY) + .4, r: HAND, head: [.16, -.10, 0], ...o });
 export const RZ = 108;   // the door (+x of the horse) looks at his face
-export const steed = (s, a, o = {}) => { const h = hp(a, HAND.at, 1.5), at = [h[0], h[1], h[2] + (o.up ?? 0)]; move(s, "horse", { at, rz: RZ, door: 1, lit: .55, col: [.45, 1, .60], ...(o.h ?? {}) }); return at; };
+export const steed = (s, a, o = {}) => { const h = hp(a, HAND.at, 1.5), at = [h[0], h[1], h[2] - .85 + (o.up ?? 0)]; move(s, "horse", { at, rz: RZ, door: 1, lit: .55, col: [.45, 1, .60], ...(o.h ?? {}) }); return at; };
 // Medusa sits / stands in the small door. o: bf 1 blindfold on, slip 0..1 how far it slid down, so: who talks, face
 export const FEET = [1.30, 0, 3.95];
 export const med = (s, at, o = {}) => { const p = hin(at, RZ, o.at ?? FEET); folk(s, "medusa", o.pose ?? "calm", p[0], p[1], RZ + 90 + (o.rz ?? 0), { z: p[2], s: .96, more: { bf: o.bf ?? 1, slip: o.slip ?? 0 }, face: o.face ?? {}, look: o.look ?? [0, .15], pose: { so: o.so ?? {}, wind: [.03 * Math.sin(o.t ?? 0), .10] } }); return p; };
