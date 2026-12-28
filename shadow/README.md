@@ -38,3 +38,4 @@ Needs the set-up above. 472 pictures. It can stop (Ctrl+C) and go on with the sa
 Then join pictures, voice and words: `python shadow/short.py C:/film3/short 1080 1920 48 24 film C:/film3/short.mp4`
 The cut and the words are in `short.py`, the tall cameras in `short.js`. No new voice.
 Title: "Why is it called Area 51? #WhatIf #Shorts". Related video: film 3. Post it when film 3 is online.
+Picture for the Short: `channel/short-3.jpg` (1080x1920). To make it again: `export HIC_PLAIN=1`, `node cine/dump.js ../shadow/cover-short OUT 1`, `python shadow/film.py OUT PICS 1080 1920 56 0/1 -`, `python tools/grade.py PICS/000024.jpg G.jpg .40 1.25`, `python tools/words.py G.jpg channel/short-3.jpg "RUN!" 290 540 1640 4`.

@@ -51,6 +51,7 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 - **YouTube picture of film 4** (pyramid/cover.js, pyramid/pic4.py): the things of film 4 (table above), all our own; the sky is kloofendal_48d_partly_cloudy_puresky and the flying stones are rock_07, boulder_01 and moon_rock_03 from Poly Haven (CC0).
 - **YouTube picture of film 5** (troy/cover.js, troy/pic5.py): the things of film 5 (its table), nothing new from outside; the sky is citrus_orchard_road_puresky from Poly Haven (CC0). Eyes, brows and face plate of the horse, fire and sparks: made in our code.
 - **Picture of Short 1** (film/short1.js, tools/words.py): the things of film 1, nothing new from outside; words in Fredoka (OFL, listed with the fonts).
+- **Picture of the Short of film 3** (shadow/cover-short.js): the same things as on the cover of film 3, nothing new from outside.
 - **Earth of the YouTube picture of film 2** (all from NASA, Visible Earth / Blue Marble; NASA pictures are free to use, credit "NASA Earth Observatory"; no NASA logo is used, and NASA does not support or recommend this channel): hiccup/art/globe-day.jpg (Blue Marble Next Generation, July 2004, land and sea floor), hiccup/art/globe-height.jpg (heights, GEBCO_08, from the same NASA page), hiccup/art/globe-lights.jpg (Black Marble 2012, city lights). Made smaller by us.
 - **Clouds of that Earth** hiccup/art/globe-clouds.jpg: our own, calculated by hiccup/clouds.py.
 - **Earth picture** hiccup/art/earth.jpg: NASA Blue Marble, public domain (copy from the npm package three-globe).
