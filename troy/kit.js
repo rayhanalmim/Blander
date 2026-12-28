@@ -26,3 +26,4 @@ export const KNEEL = pose_({ pelvis: V(0, .47, -.04), feet: [foot_(-.15, .24, -.
 export const DUCK = (k = 1) => pose_({ pelvis: V(0, lerp_(.86, .52, k), -.05 * k), feet: [foot_(-.17, .10, -.25), foot_(.17, -.04, .25)] });
 export const PINCH = (x, y, z, d = V(.05, -.75, .65)) => ({ at: V(x, y, z), pole: V(-1, -.2, -.5), dir: d, palm: V(.9, .1, -.2), curl: [.35, .38, .55, .75] });   // two fingers hold something small
 export const hin = (at, rz, p) => { const a = deg(rz), c = Math.cos(a), s = Math.sin(a); return [at[0] + p[0] * c - p[1] * s, at[1] + p[0] * s + p[1] * c, at[2] + p[2]]; };   // a point of the horse (its own metres) in the world, when it is only turned round
+export const FL = { ...K4.FL, hands: [{ at: V(-.19, .375, .27), pole: V(-1, .1, -.4), dir: V(.10, -.55, 1), palm: V(0, -1, -.3), curl: .38 }, { at: V(.19, .365, .29), pole: V(1, .1, -.4), dir: V(-.10, -.55, 1), palm: V(0, -1, -.3), curl: .38 }] };   // he sits on the ground, the hands on the knees

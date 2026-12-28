@@ -57,6 +57,12 @@ SEEN = {}
 def light6(col):   # makes a stored person light: thin hair, and every picture only once in the memory
     for o in col.objects:
         if o.type == "CURVES" and (h := thin(o.data)): ms = [(s.link, s.material) for s in o.material_slots]; o.data = h; [(setattr(s, "link", l), setattr(s, "material", x)) for s, (l, x) in zip(o.material_slots, ms)]
+    for o in list(col.objects):
+        if o.type != "MESH": continue
+        o.vertex_groups.clear(); me = o.data; n = len(me.polygons)
+        if n > 60000 and me.users == 1:   # the shield alone had 150,000 faces, for every pose again
+            q = bpy.data.objects.new("dec6", me); bpy.context.scene.collection.objects.link(q); m = q.modifiers.new("d", "DECIMATE"); m.ratio = 30000 / n; bpy.context.view_layer.update(); w = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(q); o.data = w; bpy.data.meshes.remove(me); me = w
+        for k in [a.name for a in me.attributes if a.name.startswith((".select", ".uv_select"))]: me.attributes.remove(me.attributes[k])
     for m in {s.material for o in col.objects for s in o.material_slots if s.material and s.material.use_nodes}:
         for n in m.node_tree.nodes:
             if n.type == "TEX_IMAGE" and n.image and n.image.filepath: i = n.image; n.image = SEEN.setdefault((bpy.path.abspath(i.filepath), i.colorspace_settings.name), i); n.image.use_fake_user = True
