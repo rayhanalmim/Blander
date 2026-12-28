@@ -26,9 +26,9 @@ def blush(P):   # soft red on the cheeks, the nose and the ears, and the lips of
     if len(v) != len(q): print("blush: sizes", len(v), len(q)); return
     z0 = LIP[0]; w = np.clip(1 - np.abs(q[:, 0]) / LIP[1], 0, 1); hh = LIP[2] * w ** .55 + 1e-4; v[:, 0] = np.clip(g((1.35, -1.05), (.72, .55)) + .25 * g((0, -.95), (.30, .28)), 0, 1); v[:, 2] = np.clip((1.12 - np.abs(q[:, 2] - z0) / hh) / .35, 0, 1) * (w > 0) * (q[:, 1] < .6); v[:, 1] = np.exp(-((np.abs(q[:, 0]) - 1.) / .62) ** 2 - ((q[:, 2] - .12) / .42) ** 2) * (q[:, 1] < 1.6); a.data.foreach_set("color", v.ravel())
 LIP = (-1.98, .60, .20)
-def fringe(L=1.25):   # a short boy's cut: close at the sides, a little longer and wild on top, brushed up and to one side
+def fringe(L=1.12):   # a short boy's cut: close at the sides, a little longer and wild on top, brushed up and to one side
     def f(G, N_, rg):
-        n = len(G); x, y, z = G.T; top = np.clip((z - 1.2) / 1.5, 0, 1); fr = np.clip((1.9 - y) / 1.3, 0, 1); D = N_ * (.22 + .40 * top)[:, None] + np.stack([.75 * top + .10 * np.sign(x) * (1 - top), .55 * (1 - fr) - .55 * fr * top, .10 * top - .85 * (1 - top)], 1) + rg.normal(0, .10, (n, 3)); l = L * (.26 + .86 * top) * rg.uniform(.85, 1.12, n); return D, l, .35 + .35 * (1 - top), np.full(n, .05), rg.uniform(.6, 1.4, n), .07 + .20 * top * rg.uniform(.5, 1.3, n)
+        n = len(G); x, y, z = G.T; top = np.clip((z - 1.2) / 1.5, 0, 1); fr = np.clip((1.9 - y) / 1.3, 0, 1); D = N_ * (.20 + .12 * top)[:, None] + np.stack([.75 * top + .10 * np.sign(x) * (1 - top), .55 * (1 - fr) - .55 * fr * top, .10 * top - .85 * (1 - top)], 1) + rg.normal(0, .10, (n, 3)); l = L * (.26 + .86 * top) * rg.uniform(.85, 1.12, n); return D, l, .35 + .35 * (1 - top), np.full(n, .05), rg.uniform(.6, 1.4, n), .07 + .20 * top * rg.uniform(.5, 1.3, n)
     return f
 def kidhead(P, md, t, face=True, look=(0., 0.)):
     r = P["rig"]
@@ -43,7 +43,7 @@ def kidhead(P, md, t, face=True, look=(0., 0.)):
                     nt = m.node_tree; u = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"); a = u.inputs[0].links[0].from_socket; mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = .30; tr = nt.nodes.new("ShaderNodeBsdfTransparent"); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(a, mx.inputs[2]); nt.links.new(mx.outputs[0], u.inputs[0])
     flat_robe(P)
     if "hair6" not in P:
-        keep = [b.matrix_basis.copy() for b in r.pose.bones]; W = r.matrix_world.copy(); pp.mood(P, {}); bpy.context.view_layer.update(); X, T = evald(P["body"]); M = headframe(P); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; P["hair6"] = keptS("boyhair9", lambda: grow(q, T, scalp(q, **LOOK["line"]), fringe(), 46000, 1300, 14, 4, clump=.72, wild=.05)); skin5(P, **LOOK["skin"]); eyes5(P, *LOOK["eye"]); blush(P)
+        keep = [b.matrix_basis.copy() for b in r.pose.bones]; W = r.matrix_world.copy(); pp.mood(P, {}); bpy.context.view_layer.update(); X, T = evald(P["body"]); M = headframe(P); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; P["hair6"] = keptS("boyhair10", lambda: grow(q, T, scalp(q, **LOOK["line"]), fringe(), 46000, 1300, 14, 4, clump=.72, wild=.05)); skin5(P, **LOOK["skin"]); eyes5(P, *LOOK["eye"]); blush(P)
     k = {a.replace("_", "-"): v for a, v in md.items()}; b = (t * .37 + .15) % 1; bl = math.exp(-((b - .5) / .022) ** 2)
     if bl > .05: k["eye-left-closure"] = k["eye-right-closure"] = max(bl, k.get("eye-left-closure", 0))
     pp.mood(P, k); bpy.context.view_layer.update(); M = headframe(P); m = m_strand(*LOOK["hair"]); lay_hair(P, P["hair6"], m, .0095, "hair6", M); X, T = evald(P["body"]); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; face and brows(q, T, m, M, **LOOK["brow"]); gaze(P, look, M); face and plait(M, m)

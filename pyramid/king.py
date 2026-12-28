@@ -66,7 +66,7 @@ def collar(P, big=1., belt=True):   # a wide collar that lies on the shoulders, 
     for _ in range(12): E_[:, 1:-1] = np.minimum(D[:, 1:-1] + .004 * s, (E_[:, :-2] + E_[:, 2:] + 2 * E_[:, 1:-1]) / 4); E_[:, 0] = E_[:, -1] = (E_[:, 1] + E_[:, -2]) / 2; E_[1:-1] = np.minimum(D[1:-1] + .004 * s, (E_[:-2] + E_[2:] + 2 * E_[1:-1]) / 4)
     Q = np.array([[tuple(C0[j, i] - Vector((0, 0, E_[j, i] - .009 * s))) for i in range(m + 1)] for j in range(k)])
     F = [(j * (m + 1) + i, (j + 1) * (m + 1) + i, (j + 1) * (m + 1) + i + 1, j * (m + 1) + i + 1) for j in range(k - 1) for i in range(m)]; o = mesh("collar", Q.reshape(-1, 3), F=F, mat=m_beads(), uv=U, smooth=True); q = o.modifiers.new("s", "SOLIDIFY"); q.thickness = .007 * s; q.offset = -1; cord([tuple(v) for v in Q[-1]], .0065 * s, m_gold(.15), "edge"); cord([tuple(v) for v in Q[0]], .0065 * s, m_gold(.15), "edge")
-    if belt:
+    if belt and not (BOYBELT and P["c"]["age"] < .3):   # the new boy has a belt of linen
         c0 = B_("spine05") * .55 + B_("spine04") * .45; up2 = (B_("spine03") - B_("spine05")).normalized(); f2 = (fw - up2 * fw.dot(up2)).normalized(); r2 = up2.cross(f2) * -1; W_, U = [], []
         for j in range(5):
             for i in range(m + 1): U.append((i / m, j / 4))
@@ -81,6 +81,11 @@ def robe(P):   # white linen instead of the cloth of the kimono
 POSES = {}
 def p_sit(P, k): two(P, (.30, -.55, -.72), (-.05, -1, .05), (0, -1, -.2), 30); pp.turn(P, "head", 2, 0, 0)
 def p_jar(P, k): legs(P, .05); two(P, (.20, -.42, -.85), (-.52, -.95, .10), (-.5, -.6, .25), 25); pp.turn(P, "head", 16, 0, 0)   # both arms round something
+def reach(P, sd, T, pole):   # both bones of an arm, so that the wrist comes to T (in the space of the person)
+    B_ = P["rig"].pose.bones; bpy.context.view_layer.update(); S_, E_, W_ = (B_[f"{b}.{sd}"].head.copy() for b in ("upperarm01", "lowerarm01", "wrist")); a, b = (E_ - S_).length, (W_ - E_).length; d = Vector(T) - S_; L = min(d.length, (a + b) * .995); d.normalize(); c = (a * a + L * L - b * b) / (2 * a * L); h = Vector(pole); h = (h - d * h.dot(d)).normalized(); u = d * c + h * math.sqrt(max(0, 1 - c * c)); return u, (S_ + d * L - S_ - u * a).normalized()
+def p_jug(P, k):   # he holds a jar (k 0) or the kitten (k 1) with a hand on each side
+    legs(P, .05); pp.turn(P, "head", 16, 0, 0); q = P["rig"].scale[0]
+    for sd, m in (("L", 1), ("R", -1)): u, l = reach(P, sd, (m * (.178 - .045 * k) / q, -(.185 + .055 * k) / q, (.655 + .02 * k) / q), (m * 1., .5, -.6)); pp.arm(P, sd, u, l, (-m * .18, -1, .12), 14)
 def p_off(P, k): legs(P, .05); two(P, mixv((.45, -.60, -.10), (.24, -.35, -.95), k), mixv((-.25, -.55, .95), (-.20, -.80, -.42), k), mixv((-.2, .1, 1), (-.1, -1, .2), k), 25); pp.turn(P, "head", 4 + 8 * k, 0, 0)   # takes the mask off: k 0 hands at the mask .. 1 holds it in front of him
 def p_happy(P, k): legs(P, .07); w = .06 * math.sin(k * 9); two(P, (.62, -.30, .10 + w), (.10, -.35, 1), (.1, -.1, 1), 8); pp.turn(P, "head", -8, 0, 0)
 def p_sad(P, k): legs(P, .04); two(P, (.20, .02, -1), (.05, -.25, -1), (0, -.2, -1), 30); pp.turn(P, "head", 20, 0, 3); pp.turn(P, "spine03", 6, 0, 0)
@@ -88,4 +93,4 @@ def p_push(P, k): legs(P, .10, .18 * math.sin(k * 5)); two(P, (.26, -.95, -.10),
 def p_talk(P, k): legs(P, .05); pp.arm(P, "L", (.26, -.10, -1), (-.10, -.55, -.75), None, 25); pp.arm(P, "R", (-.30, -.35, -.85), (-.05, -.85, .25 + .12 * math.sin(k * 3)), (-.1, -.6, .4), 12); pp.turn(P, "head", -8, 0, 4 * math.sin(k * 1.1))
 def mixv(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 two, legs = wd.two, wd.legs
-wd.POSE.update(ksit=p_sit, jar=p_jar, off=p_off, happy=p_happy, sad=p_sad, push=p_push, talk=p_talk)
+wd.POSE.update(ksit=p_sit, jar=p_jar, jug=p_jug, off=p_off, happy=p_happy, sad=p_sad, push=p_push, talk=p_talk)
