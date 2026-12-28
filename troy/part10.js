@@ -1,5 +1,5 @@
 // Film 5, part 10 (448.4 to 498.3 s): one white fingertip, and the thing Kevin saw
-import * as Q from "./kit.js"; import { L5, SM, SLY, SORRY } from "./part3.js"; import { TW, tower, kids } from "./part4.js"; import { D_, steed8, king8, QZ } from "./part8.js"; import { ROWS, holder, LEAN, HX9, HY9, HOLD } from "./part9.js"; import { talk } from "./part6.js"; const { K, troy, giant, cam, folk, crowd, fx, sea, sh, pose, gz, move, hp, list, army, rnd, V, lerp, clamp, seg, ease, shake } = Q;
+import * as Q from "./kit.js"; import { L5, SM, SLY, SORRY } from "./part3.js"; import { TW, tower, kids } from "./part4.js"; import { D_, steed8, king8, QZ } from "./part8.js"; import { lane, ROWS, holder, LEAN, HX9, HY9, HOLD } from "./part9.js"; import { talk } from "./part6.js"; const { K, troy, giant, cam, folk, crowd, fx, sea, sh, pose, gz, move, hp, list, army, rnd, V, lerp, clamp, seg, ease, shake } = Q;
 export const TIPV = V(HOLD.l.at.x - .002, HOLD.l.at.y + .138, HOLD.l.at.z - .036);   // the end of his left first finger when he holds the tower
 export const stoned = (s, t, o = {}) => { const a = holder(s, t, { tie: Q.tie4(446.2), ...o }), h = hp(a, TIPV); fx(s, { stone: 90, tie: 90, tip: [h[0], h[1], h[2], 1.75], inv: 1, ...(o.fx ?? {}) }); return [a, h]; };
 const both = s => { tower(s, LEAN); };
