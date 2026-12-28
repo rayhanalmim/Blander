@@ -11,7 +11,8 @@ export const blink = t => { const a = (t * .37 + .3) % 1; return a > .955 ? .12 
 export function man(s, t, o = {}) {
   const p = o.p ?? pose(), br = .006 * Math.sin(t * 2.1), q = { ...p, pelvis: p.pelvis.clone().add(V(0, br * .5, 0)), head: (o.head ?? p.head ?? [0, 0, 0]).map((v, i) => v + .012 * Math.sin(t * (1.3 + i * .4) + i)), lean: o.lean ?? p.lean ?? 0, turn: o.tw ?? p.turn ?? 0 };
   if (o.r) q.hands = [o.r, q.hands[1]]; if (o.l) q.hands = [q.hands[0], o.l];
-  const f = { lid: .72, mouth: "flat", angle: -.02, ...o.face }; f.lid = f.lid * (o.noblink ? 1 : blink(t + (o.bs ?? 0)));
+  const f = { lid: .72, mouth: "flat", angle: -.02, ...o.face }; f.lid = f.lid * (o.noblink ? 1 : blink(t + (o.bs ?? 0))); if (f.lid < .2) f.lid -= 1.15 * (1 - f.lid / .2);   // nearly 0 means: really closed
+ 
   const a = put(s, o.id ?? "wexby", o.at ?? V(0, 0, 0), o.ry ?? 0, q, { t, face: f, wind: o.wind ?? .35, calm: o.calm, tie: o.tie, s: o.s }); a.rotation.set(o.rx ?? 0, o.ry ?? 0, o.rz ?? 0, "YXZ"); const H1 = q.hands[1], d = H1.dir.clone().normalize();
   if (o.id === undefined) { if (o.band === 0) BAND.visible = false; else { a.body.add(BAND); BAND.visible = true; const e = H1.at.clone().sub(a.body.elb[1]).normalize(); BAND.position.copy(H1.at).addScaledVector(e, -.030); BAND.quaternion.setFromUnitVectors(V(0, 1, 0), e); } } return a; }
 // his second body: only its shadow is drawn. wall: [point, x axis, y axis] in Blender space, light: point, or ["dir", x, y, z], box: x0 x1 y0 y1 on the wall
