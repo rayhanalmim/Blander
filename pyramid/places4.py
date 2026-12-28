@@ -51,3 +51,5 @@ def things(p, t, C):   # also the notes, and what the people wear
             if m != 1 and NEWBOY: h = K.headM(P).translation; v = C.translation - h; v.z = 0; v.normalize(); area("boylow", tuple(h + v * .95 - Vec((0, 0, .85))), tuple(h - Vec((0, 0, .38))), .6, (1., .92, .82), 7 if p["place"] != "giza" else 3)   # and one from below, for the undersides of his sleeves
             if m == 2:   # he holds it with both hands in front of him
                 bpy.context.view_layer.update(); r = P["rig"]; h = [r.matrix_world @ r.pose.bones[f"finger3-1.{s}"].head for s in "LR"]; f = r.matrix_world.to_3x3().normalized() @ Vec((0, -1, 0)); K.mask(Matrix.Translation((h[0] + h[1]) / 2 + f * .09 + Vec((0, 0, -.10))) @ Matrix.Rotation(r.rotation_euler.z, 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "X") @ Matrix.Scale(.150 * r.scale[0], 4))
+def _pic(f): return lambda *a: getattr(__import__("pic4"), f)(*a)
+PLACES["pic"] = dict(make=_pic("make"), move=_pic("move"), look="High Contrast", ev=.05)   # only the picture on YouTube

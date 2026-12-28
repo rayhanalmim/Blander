@@ -54,6 +54,8 @@ def snake(path, r, look=None, hood=0., op=0., lid=.80, t=0., taper=True, k=.34, 
             for sd in (-1, 1):
                 L = [((sd * (.30 - .05 * (i / 13) ** 2), -1.22 + .30 * (i / 13) ** 1.6, -.16 - .62 * fangs * i / 13), .088 * (1 - i / 13) ** .75 + .003) for i in range(14)]; [tooth(HM, L, iv)]
                 for j in range(5): [tooth(HM, [((sd * (.42 + .035 * j), -1.0 + .20 * j, -.20 - .15 * i / 6), .036 * (1 - i / 6) + .002) for i in range(7)], iv)]
+        if fangs:
+            import cat as ct_; tg = plain_("#b3121c", .25, 0., .8); W = lambda *p: tuple(HM @ Vector(p)); z0 = -.42; L = [(0, -.5 - .16 * i, z0 + .10 * math.sin(i * .7) - .012 * i * i) for i in range(9)]; e = L[-1]; ct_.cord([W(*p) for p in L], .075 * r * size, tg, "tongue", 10); [ct_.cord([W(e[0] + s_ * .05 * i, e[1] - .10 * i, e[2] - .03 * i + .022 * i * i) for i in range(6)], .045 * r * size, tg, "tongue", 8) for s_ in (-1, 1)]
     if falls: grains(C, R, t, falls)
     return HM
 def tooth(M, L, m):   # a long round tooth. L: [(point, thickness)]
