@@ -1,7 +1,7 @@
 // Film 5, part 10 (448.4 to 498.3 s): one white fingertip, and the thing Kevin saw
 import * as Q from "./kit.js"; import { L5, SM, SLY, SORRY } from "./part3.js"; import { TW, tower, kids } from "./part4.js"; import { D_, steed8, king8, QZ } from "./part8.js"; import { lane, ROWS, holder, LEAN, HX9, HY9, HOLD } from "./part9.js"; import { talk } from "./part6.js"; const { K, troy, giant, cam, folk, crowd, fx, sea, sh, pose, gz, move, hp, list, army, rnd, V, lerp, clamp, seg, ease, shake } = Q;
-export const TIPV = Q.lp(HX9, HY9, 128, [-72.9, -61.8, 31.9]);   // the end of the highest finger of his right hand when he holds the tower (looked up in the shape)
-export const stoned = (s, t, o = {}) => { const a = holder(s, t, { tie: Q.tie4(446.2), ...o }), h = hp(a, TIPV); fx(s, { stone: 90, tie: 90, tip: [h[0], h[1], h[2], 1.75], inv: 1, ...(o.fx ?? {}) }); return [a, h]; };
+export const TIPV = Q.lp(HX9, HY9, 128, [-72.15, -61.4, 30.85]);   // the end of the first finger of his right hand when he holds the tower (looked up in the shape)
+export const stoned = (s, t, o = {}) => { const a = holder(s, t, { tie: Q.tie4(446.2), ...o }), h = hp(a, TIPV); fx(s, { stone: 90, tie: 90, tip: [h[0], h[1], h[2], 1.0], inv: 1, ...(o.fx ?? {}) }); return [a, h]; };
 const both = s => { tower(s, LEAN); };
 // Medusa has run to his feet, before the wall; Cassandra waits there
 export const MX = -66, MY = -108, MZ = () => gz(MX, MY), CXX = -63.6, CYY = -108.6;
@@ -25,7 +25,7 @@ export const PART10 = [
   sh(478.0, 479.3, 14, (c, t, u) => duo(t, c, u, "medusa", (s, z) => cam(c, u, [MX + .6, MY - 3.4, z + 1.55], [MX, MY, z + 1.5], [MX + .5, MY - 3.1, z + 1.55], [MX, MY, z + 1.52]), { rz: 10, face: { ...L5(t, 478.13, 479), eyebrows_left_up: 1 } })),
   sh(479.3, 483.2, 12, (c, t, u) => SN(t, c, u, { K: t < 481 ? 0 : .4 }, {})),
   // the white fingertip
-  sh(483.2, 486.0, 28, (c, t, u) => { const s = E10(t); tower(s, LEAN); const [a, h] = stoned(s, t); cam(c, u, [h[0] + 20, h[1] - 23, h[2] + 1], [h[0] - 1, h[1], h[2] - 5], [h[0] + 9, h[1] - 11, h[2] + 1.5], [h[0], h[1], h[2] - .8]); return s; }),
+  sh(483.2, 486.0, 28, (c, t, u) => { const s = E10(t); tower(s, LEAN); const [a, h] = stoned(s, t), k = ease(t, 483.4, 485.3); move(s, "lamp", { at: [h[0] + 4, h[1] - 9, h[2] + 4], to: h, e: 900, s: 1.6, col: [1, .90, .78] }); cam(c, k, [h[0] + 20, h[1] - 23, h[2] + 1], [h[0] - 1, h[1], h[2] - 5], [h[0] + 6.6, h[1] - 8.4, h[2] + 1.6], [h[0] - .3, h[1], h[2] - .7]); return s; }),
   sh(486.0, 489.3, 34, (c, t, u) => { const s = E10(t); tower(s, LEAN); stoned(s, t); kids(s, LEAN, { rz: -50, pose: "stand" }); cam(c, u, [-26, -122, 12], [-76, -68, 26], [-30, -118, 11], [-77, -68, 28]); return s; }),
   sh(489.3, 492.0, 13, (c, t, u) => duo(t, c, u, "medusa", (s, z) => cam(c, u, [MX + .9, MY - 3.6, z + 1.55], [MX, MY, z + 1.5], [MX + .6, MY - 3.0, z + 1.55], [MX, MY, z + 1.52]), { rz: 10, face: { eyebrows_left_inner_up: u, eyebrows_right_inner_up: u, mouth_open: .15 * u }, look: [0, .2 * u] })),
   // what she never did: the stones behind her
