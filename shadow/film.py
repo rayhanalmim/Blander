@@ -73,6 +73,7 @@ def frame(i):
     for s in p.get("shades", []):
         q = dict(head=sd["head"], obj=sd["obj"]); li = s["light"]; li = ("dir", li[1:]) if li[0] == "dir" else tuple(li); li = li if isinstance(li[0], str) else Vector(li); st.shade(fm, q, s["id"], li, s["wall"], s["box"], s["crown"], s["px"], s["soft"], s["wob"], t, op=s["op"], long=s.get("long"))
     P_.get("move", lambda *a: None)(p, t, d, C, hd)
+    if p.get("king"): import king6; king6.make(p, C, t, tn, W / H)   # only for the picture on YouTube
     clocks(t); sc.view_settings.exposure = P_.get("ev", .15) + p.get("ev", 0.); sc.render.use_motion_blur = False; sc.cycles.seed = i; sc.frame_set(10); return t, d
 def lids(a, k):   # we look with his eyes: two lids open
     if k >= .999: return a

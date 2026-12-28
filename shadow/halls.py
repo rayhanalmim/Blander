@@ -65,7 +65,7 @@ def halllight(p, t):   # changes from picture to picture
     if on > .02:
         area("great", (0, 0, 13.5), (0, 0, 0), 5.0, (.84, .92, 1.), 2100 * on, spread=math.radians(62)); p.get("noshaft") or shaft((0, 0, 13.6), 3.6, 5.2, 13.4, (.72, .85, 1.), .17 * on)
         for a in np.arange(0, TAU, TAU / 6): area("rim", (15 * math.cos(a), 15 * math.sin(a), 8.6), (0, 0, 0), 3., (.40, .62, 1.), 70 * on)
-    if p.get("wash"): [area("wash", (sx * 9, 6.5, .6), (sx * 2.5, 18, 8), 3., (1., .16, .05), 5200 * p["wash"], spread=math.radians(120)) for sx in (-1, 1)]   # the cover: the wall glows behind the shadow
+    if p.get("wash"): [area("wash", (sx * 9, 6.5, .6), (sx * 2.5, 18, 8), 3., tuple(p.get("washc", (1., .16, .05))), 5200 * p["wash"], spread=math.radians(120)) for sx in (-1, 1)]   # the cover: the wall glows behind the shadow
     s = p.get("side", 0.)
     if s: area("side", (6.5, -12.5, 3.4), (0, 2, 1.2), 1.2, (1., .46, .20), 640 * s, spread=math.radians(80)); area("side2", (-9., -9, 7), (0, 0, 0), 3., (.35, .52, 1.), 620 * s)
 RNG = np.random.default_rng(51); RING = []

@@ -3,6 +3,9 @@
 ## Title
 What If Area 51 Was Protecting the World From You?
 
+## Picture (thumbnail)
+Upload `channel/cover-3.jpg`.
+
 ## Description
 What if you woke up inside Area 51... and a hundred guards were kneeling in front of you?
 
