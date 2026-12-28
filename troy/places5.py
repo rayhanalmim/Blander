@@ -106,6 +106,7 @@ def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, 
     FOLKHEAD.clear()
     for id, ps, x, y, z, rz, o in p.get("folk", []):
         z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z
+        os.environ.get("ZLOG") and print("ZLOG", id, x, y, round(z, 2), flush=True)
         if o.get("stone"): stoneman(id, ps, x, y, z, rz); FOLKHEAD[id] = Vector((x, y, z + 1.6)); continue
         M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
 FOLKHEAD = {}
@@ -119,7 +120,8 @@ def stoneman(id, ps, x, y, z, rz):   # one of the people as a gray statue
     col = stamp6(id, POSES[ps[0]](ps[1] if len(ps) > 1 else 0.), f"{ps[0]}_st"); M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z")
     for o in col.objects:
         q = bpy.data.objects.new("stoneman", o.data.copy()); bpy.context.scene.collection.objects.link(q); q.matrix_world = M @ o.matrix_world; q.data.materials.clear(); q.data.materials.append(m_stoneman()); [setattr(s_, "link", "OBJECT") or setattr(s_, "material", m_stoneman()) for s_ in q.material_slots]
-def fishon(b, M, t): H = M @ b.hd if hasattr(b.hd, "translation") else M @ Matrix.Translation((0, 0, 1.7)); fish(Matrix.Translation(H.translation + Vector((0, 0, .34))) @ Matrix.Rotation(M.to_euler().z + .5 + .2 * math.sin(t * 9), 4, "Z") @ Matrix.Scale(.30, 4), t)
+def fishon(b, M, t):
+    from cast5 import fish; H = M @ b.hd if hasattr(b.hd, "translation") else M @ Matrix.Translation((0, 0, 1.7)); fish(Matrix.Translation(H.translation + Vector((0, 0, .34))) @ Matrix.Rotation(M.to_euler().z + .5 + .2 * math.sin(t * 9), 4, "Z") @ Matrix.Scale(.30, 4), t)
 FLY = dict(hl=hand(.52, -.1, 1.22, (.8, -.2, .6), (0, -1, 0), .1), hr=hand(-.50, .05, 1.28, (-.8, 0, .6), (0, -1, 0), .1), fl=(.22, -.10, .10), fr=(-.20, .16, .16), nod=-12); LAUGH = dict(lean=-14, nod=-22, hl=hand(.06, -.20, .84, (-.8, -.3, 0), (0, 1, 0), .4), hr=hand(-.06, -.20, .80, (.8, -.3, 0), (0, 1, 0), .4)); ORDER = dict(hr=dict(hand(-.26, -.44, 1.10, (-.15, -1, .15), (0, 0, -1), .9), point=1), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=4, twist=8); ARMSUP = dict(hl=hand(.30, -.04, 1.40, (.2, 0, 1), (0, -1, 0), .15), hr=hand(-.30, -.04, 1.40, (-.2, 0, 1), (0, -1, 0), .15), nod=-10); CALM = dict(hl=hand(.05, -.17, .72, (-.8, -.2, -.3), (0, 1, 0), .4), hr=hand(-.05, -.18, .74, (.8, -.2, -.3), (0, 1, 0), .4))
 SHIELDY = dict(hl=hand(.12, -.26, .94, (-.9, -.2, .2), (0, 1, 0), .8), hr=hand(-.10, -.25, .90, (.9, -.2, .2), (0, 1, 0), .8))
 HEART = dict(hl=hand(.02, -.17, 1.0, (-.8, .1, .3), (0, 1, 0), .25), hr=hand(-.30, -.20, .92, (-.6, -.6, .2), (0, .2, 1), .2), nod=6, tilt=8); WIDE = dict(hl=hand(.44, -.20, 1.02, (.8, -.5, .3), (0, -.4, 1), .15), hr=hand(-.44, -.20, 1.02, (-.8, -.5, .3), (0, -.4, 1), .15), nod=-6, lean=-3)
@@ -162,6 +164,7 @@ def troy_move(p, t, d, C, hd):
     tod = p.get("tod", "day"); p["ev"] = p.get("ev", 0.) + sk.SKY5[tod][12]; q = dict(p.get("sea") or {}); BODY[0] = Body([o for o in d.get("wex") or () if not any(m.material and any(k in m.material.name for k in ("silk", "c0141f")) for m in o.material_slots)]) if (any(len(q) < 9 for q in p.get("army", ())) or p.get("m_threads") or any(q[6].get("on") for q in p.get("folk", ()))) else None
     if q: at = C.translation; f = -Vector(C.col[2][:3]); sea6(t, tuple(at), (f.x, f.y), beach=q.get("beach", True), rings=[tuple(r) for r in q.get("rings", ())], ways=[tuple(r) for r in q.get("ways", ())])
     flour(p.get("flour", 0.)); folk5(p, t, C)
+    if os.environ.get("ZLOG") and BODY[0]: print("ZLOG body", [(x_, [round(BODY[0].z(x_, y_, 60), 1) for y_ in (-283, -280, -277, -274, -271)]) for x_ in range(-30, 40, 3)], flush=True)
     for id, ps, k, g, x, y, rz, hi, *r in p.get("army", ()):   # hi: he stands on what is under this height; or r = (z, tilt, roll): he flies
         o = who6(soldier(id, ps, k, g), x, y, z=r[0] if r else BODY[0].z(x, y, hi) - .03, rz=rz)
         if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
@@ -173,9 +176,9 @@ def troy_move(p, t, d, C, hd):
     if dict(p.get("v") or {}).get("city", 1): p["m_shut"] = p.get("m_shut") or [["k", float(dict(p.get("v") or {}).get("shut", -1.))]]; p["m_tower"] = p.get("m_tower") or [["lean", 7.]]; p["m_mills"] = p.get("m_mills") or [["speed", .35]]
     for k in MOVE:
         if p.get("m_" + k): MOVE[k]({**dict(p["m_" + k])}, t, d, C)
-    p.get("cows") and cows(p["cows"], t); p.get("puffs") and puff7(p["puffs"], t)
+    p.get("cows") and cows(p["cows"], t); p.get("puffs") and puff7(p["puffs"], t, tod)
     s = p.get("star", "wexby"); c_ = bpy.context.scene.camera.data
-    if s in FOLKHEAD and s != "wexby": q_ = FOLKHEAD[s] - C.translation; c_.dof.use_dof = True; c_.dof.focus_object = None; c_.dof.focus_distance = max(.3, -(C.inverted() @ FOLKHEAD[s]).z); c_.dof.aperture_fstop = p.get("f") or 2.8
+    if s in FOLKHEAD and s != "wexby": q_ = FOLKHEAD[s] - C.translation; c_.dof.use_dof = True; c_.dof.focus_object = None; c_.dof.focus_distance = max(.3, (C.to_quaternion() @ Vector((0, 0, -1))).dot(q_)); c_.dof.aperture_fstop = p.get("f") or 2.8
     beauty(C, FOLKHEAD.get(s, hd) if s != "wexby" else hd, p, tod, only=d.get("wex") if s == "wexby" else None); sk.air5(Matrix.Translation(C.translation) @ C.to_quaternion().to_matrix().to_4x4(), tod, p.get("haze", 1.))
 def boat7(q, t, d, C):   # his own small boat, blue, with his name. s: metres long
     M = hmat(q); L = q.get("L", 74.)
