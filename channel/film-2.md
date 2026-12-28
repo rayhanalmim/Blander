@@ -3,6 +3,9 @@
 ## Title
 What If Every Hiccup Threw You 2x Farther?
 
+## Picture (thumbnail)
+Upload `channel/cover-2.jpg`.
+
 ## Description
 What if every hiccup threw you forward... and every jump was twice as long as the last one?
 
@@ -27,6 +30,8 @@ A farmer in America had the hiccups from 1922 to 1990: https://www.guinnessworld
 The farthest machine people ever built: https://en.wikipedia.org/wiki/Voyager_1
 How big is the universe we can see: https://www.pbs.org/wgbh/nova/article/how-large-is-the-observable-universe
 A scare is an old folk cure. If hiccups last for more than two days, ask a doctor.
+
+Earth maps: NASA Earth Observatory (Blue Marble, Black Marble)
 
 Music by Kevin MacLeod (incompetech.com): "Floating Cities", "Local Forecast - Elevator", "Local Forecast - Slower", "Long Note Two", "Ethereal Relaxation", "Despair and Triumph", "Dreamy Flashback"
 Licensed under Creative Commons: By Attribution 4.0 License

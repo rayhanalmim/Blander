@@ -80,6 +80,7 @@ def frame(i):
         fw = -Vector(C.col[2][:3]); rt = Vector(C.col[0][:3]); up = Vector(C.col[1][:3]); moving(p, UP @ mat4(d["cam"]["m"]), tn, W / H, t)
         f = hd if hd is not None else (heads[-1][0] if heads else Vector((.1, 0, 1.08))); side = -1 if pl == "hole" and p.get("hx", 1) < -.1 else 1
         for j, ((a, b, c), col, w, sz) in enumerate(LIGHT[pl]): area(f"l{j}", f + rt * a * side + up * b - fw * c, f - up * (.25 if j else 0), sz, col, w * (.38 if p.get("pov") and pl == "earth2" else 1.))
+        if pl == "cover": [setattr(bpy.data.objects[k], "visible_glossy", False) for k in ("l0", "l3") if k in bpy.data.objects]; cam.data.dof.aperture_fstop = 22.   # no lamps in his eyes, and the Earth is sharp
         body = Vector((0 if p.get("nob") else f.x * .5, 0, .74)); b = p.get("bub") or [1.22, .8 if pl != "edge" else 3.]
         if (d["head"] or p.get("nob")) and pl != "clouds" and b[1] > .01: bubble(body if len(b) < 3 else Vector((f.x * .5, 0, b[2])), b[0], round(b[1], 1))
         if d["head"] and pl != "clouds" and b[1] > .01 and dist < 9:   # dust and crumbs of the cafe still hang in his air
@@ -95,6 +96,10 @@ def frame(i):
     if k:   # coffee that is not in a cup any more
         rg = np.random.default_rng(6); a = t - (9.91 if t < 20 else 47.3 if t < 50 else 58.37); m = once("drops", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.16, .055, .015, 1), Roughness=.08, Coat_Weight=1.)))(N("coffee")))
         for j in range(16): v = rg.normal(size=3); r = .010 + .030 * rg.random() ** 2; q = Vector((-.05, -.40, .84)) + Vector(v) * (.05 + (.16 if k == 1 else .10) * (1 - math.exp(-a * 1.6)) + .02 * a) + Vector((0, 0, (.10 if k == 1 else .22) * a * rg.random())); o = ball("drop", q, r, m, 24); w = .22 * math.sin(a * (9 + 5 * rg.random()) + j); o.scale = (1 + w, 1 - w * .5, 1 - w * .5)
+    for L in p.get("splash", []):   # only for the picture on YouTube: coffee flies out of the cup in one long wobbly string. Points as in the shot list: x, y, z, thick
+        mb = bpy.data.metaballs.new("splash"); mb.resolution = mb.render_resolution = .006; mb.threshold = .35; o = bpy.data.objects.new("splash", mb); sc.collection.objects.link(o)
+        for x, y, z, r in L: e = mb.elements.new(); e.co = (x, -z, y); e.radius = r * 1.75; e.stiffness = 2.
+        bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); bpy.data.metaballs.remove(mb); me.materials.clear(); me.materials.append(once("coffeefly", lambda: (lambda n: n.end(n("BsdfPrincipled", Base_Color=(.105, .030, .007, 1), Roughness=.10, Coat_Weight=1., Subsurface_Weight=.15, Subsurface_Radius=(.9, .3, .1), Subsurface_Scale=.02)))(N("coffeefly")))); [setattr(f, "use_smooth", True) for f in me.polygons]; sc.collection.objects.link(bpy.data.objects.new("splash", me))
     clocks(t)
     sc.render.use_motion_blur = False; sc.cycles.seed = i; sc.frame_set(10); return t, d
 def last(raw, fn, d, i):   # the last touch, then the words on top: they stay sharp

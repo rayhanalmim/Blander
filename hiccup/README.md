@@ -25,3 +25,6 @@ Ctrl+C stops it. The same command goes on where it stopped. It prints the hours 
 - Do not record voices and do not use ElevenLabs. All sound is ready in `hiccup/story.mp3`.
 - Do not change the story or the look. Report errors with the end of the `.log` file in the output folder.
 - Never put a key or a password into the repo.
+
+## The picture on YouTube
+Ready to upload: `channel/cover-2.jpg` (1920x1080). To make it again: `node cine/dump.js ../hiccup/cover OUT 1`, then `python hiccup/film.py OUT PICS 1920 1080 96 0/1 -`.
