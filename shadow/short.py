@@ -22,14 +22,14 @@ def words():   # the words of the captions, 3 or 4 at a time, at the time of the
     return L
 if X and X[0] == "film":
     from PIL import Image, ImageDraw, ImageFont
-    W = words(); f = ImageFont.truetype(glob.glob(f"{R}/toon/fonts/fredoka*")[0], int(WI * .098)); d0 = tempfile.mkdtemp(dir=OUT); k = WI / 1080
+    W = words(); f = ImageFont.truetype(glob.glob(f"{R}/toon/fonts/fredoka*")[0], int(WI * .115)); d0 = tempfile.mkdtemp(dir=OUT); k = WI / 1080
     for i, t in enumerate(T):
         im = Image.open(f"{OUT}/pics/{round(float(t) * 24):06d}.jpg").convert("RGB"); s = next((w for a, b, w in W if a <= i / FPS < b + .08), None)
         if s:
-            d = ImageDraw.Draw(im); w = s.split(); L = [s] if d.textlength(s, font=f) < WI * .86 else [" ".join(w[:(len(w) + 1) // 2]), " ".join(w[(len(w) + 1) // 2:])]
-            for j, l in enumerate(L): d.text((WI / 2, HE * .70 + (j - (len(L) - 1) / 2) * WI * .115), l, font=f, anchor="mm", fill="#ffffff", stroke_width=int(12 * k), stroke_fill="#0b0a18")
+            d = ImageDraw.Draw(im); w = s.split(); L = [s] if d.textlength(s, font=f) < WI * .88 else [" ".join(w[:(len(w) + 1) // 2]), " ".join(w[(len(w) + 1) // 2:])]
+            for j, l in enumerate(L): d.text((WI / 2, HE * .70 + (j - (len(L) - 1) / 2) * WI * .132), l, font=f, anchor="mm", fill="#ffffff", stroke_width=int(12 * k), stroke_fill="#0b0a18")
         im.save(f"{d0}/{i:05d}.jpg", quality=95)
-    fc = "".join(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(CUT)) + f"[a0]afade=t=in:d=.03,afade=t=out:st={CUT[0][1] - CUT[0][0] - .12}:d=.12[b0];[a1]afade=t=in:d=.05,afade=t=out:st={CUT[1][1] - CUT[1][0] - .5}:d=.5[b1];[b0][b1]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5[a]"
+    fc = "".join(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(CUT)) + f"[a0]afade=t=in:d=0.03,afade=t=out:st={CUT[0][1] - CUT[0][0] - .12:.3f}:d=0.12[b0];[a1]afade=t=in:d=0.05,afade=t=out:st={CUT[1][1] - CUT[1][0] - .5:.3f}:d=0.5[b1];[b0][b1]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{d0}/%05d.jpg", "-i", f"{H}/story.mp3", "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", X[1]], check=True); [os.remove(p) for p in glob.glob(d0 + "/*")]; os.rmdir(d0); print("done", X[1], round(LEN, 2), "s"); sys.exit()
 if X and X[0] == "words": print(LEN, *words(), sep="\n"); sys.exit()
 os.makedirs(OUT, exist_ok=True); need = [t for t in T if not os.path.exists(f"{OUT}/dump/{t}.json")]
