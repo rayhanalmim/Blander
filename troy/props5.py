@@ -17,14 +17,14 @@ def hmat(q):   # q: at (x y z metres), rz, rx, ry (degrees), s: size
     x, y, z = q["at"]; R = lambda a, e: Matrix.Rotation(math.radians(q.get(a, 0.)), 4, e); M = Matrix.Translation((x, y, z)) @ R("rz", "Z") @ R("rx", "X") @ R("ry", "Y") @ Matrix.Scale(q.get("s", 1.), 4)
     return Matrix(q["m"]) if q.get("m") else M
 def horse7(q, t, d, C):   # the horse in one of its states. door 0 / 1, eye: green light inside
-    M = hmat(q); dr = q.get("door", 0.); k = round(dr * 6) / 6; use(("horse", k), lambda: horse(Matrix.Identity(4), k), M, "horse7"); lit = q.get("lit", 0.)
+    M = hmat(q); dr = q.get("door", 0.); k = round(dr * 6) / 6; g = q["at"][2] < 7.; use(("horse", k, g), lambda: horse(Matrix.Identity(4), k, pull=g), M, "horse7"); lit = q.get("lit", 0.)
     if lit: l = bpy.data.lights.new("hlamp", "POINT"); l.color = q.get("col", (1., .62, .28)); l.energy = 260 * lit; l.shadow_soft_size = .15; o = bpy.data.objects.new("hlamp", l); bpy.context.scene.collection.objects.link(o); o.location = M @ Vector((-.5, -.2, 5.2))
 # ---------- a big old sail lies over the horse
 def cloth7(q, t, d, C):   # k: 0 it lies there .. 1 it is pulled up and away (to: where the hand holds it)
     M = hmat(q); k = q.get("k", 0.); key = "horsebvh"
     n = 230; X, Y = np.meshgrid(np.linspace(-5.6, 5.6, n), np.linspace(-8.6, 6.8, n), indexing="ij"); hx, hy = 11.2 / (n - 1), 15.4 / (n - 1)
     if key not in PROTO:   # the cloth lies on the real horse: ears, neck, back and wheels can be seen under it
-        b0 = set(bpy.data.objects); horse(Matrix.Identity(4), 0.); bpy.context.view_layer.update(); H = np.full((n, n), -.0); from mathutils.bvhtree import BVHTree
+        b0 = set(bpy.data.objects); horse(Matrix.Identity(4), 0., pull=False); bpy.context.view_layer.update(); H = np.full((n, n), -.0); from mathutils.bvhtree import BVHTree
         for o in [o for o in bpy.data.objects if o not in b0]:
             if o.type != "MESH": continue
             m = o.matrix_world; me = o.data; V_ = [m @ v.co for v in me.vertices]; bv = BVHTree.FromPolygons(V_, [tuple(f.vertices) for f in me.polygons])
@@ -45,6 +45,11 @@ def m_cover():   # heavy brown sail cloth with patches
     def f():
         n = N("cover7"); u = uvc(n); x, y, _ = n.xyz(u); p = n.obj(); a = n("TexNoise", Vector=n.scale(p, .5), Scale=1., Detail=8., Roughness=.65).outputs[0]; w = n("TexWave", Vector=n.scale(u, (150., 0, 0)), Scale=1.).outputs[1]; w2 = n("TexWave", Vector=n.scale(u, (0., 180., 0)), Scale=1.).outputs[1]; br = n("TexBrick", {"offset": .4}, Vector=n.scale(u, 7.), Color1=lin("#a98255"), Color2=lin("#c9a878"), Mortar=lin("#6a4c2c"), Scale=1., Mortar_Size=.012, Brick_Width=1.1, Row_Height=.8).outputs; c = n.mix(n.math("MULTIPLY", n.rng(a, .4, .7), .5), br["Color"], lin("#7d5f3c")); return fin(n, n("BsdfPrincipled", Base_Color=c, Roughness=.92, Sheen_Weight=.3, Normal=n("Bump", Strength=.5, Distance=.03, Height=n.math("ADD", n.math("MULTIPLY", n.math("ADD", w, w2), .2), n.math("MULTIPLY", br["Fac"], .8)))))
     return once("cover7", f)
+def pocket7(q, t, d, C):   # the edge of Wexby's breast pocket, a man can stand in it
+    def make():
+        wl = once("pocketwool", lambda: (lambda n: fin(n, n("BsdfPrincipled", Base_Color=lin("#101119"), Roughness=.8, Sheen_Weight=.5, Normal=n("Bump", Strength=.9, Distance=.03, Height=n.math("ADD", n("TexWave", Vector=n.scale(n.obj(), (5., 5., 5.)), Scale=1., Distortion=.3).outputs[1], n("TexNoise", Vector=n.scale(n.obj(), 30.), Scale=1., Detail=4.).outputs[0])))))(N("pocketwool"))); u, v = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(0, 1, 16), indexing="ij"); P = np.stack([u * 2.1, -.42 - .16 * np.cos(u * math.pi / 2) + .30 * np.abs(u) ** 6 * 1.4, -.45 + v * 1.40 + .10 * (1 - u ** 2) * v], -1); i = (np.arange(59)[:, None] * 16 + np.arange(15)[None]).ravel(); o = mesh("pocket", P.reshape(-1, 3), F=np.stack([i, i + 16, i + 17, i + 1], 1), mat=wl, smooth=True); m = o.modifiers.new("s", "SOLIDIFY"); m.thickness = .16; m = o.modifiers.new("b", "SUBSURF"); m.levels = m.render_levels = 1
+        for v_, r in ((.985, .045), (.80, .016)): z = -.45 + v_ * 1.40; tube([(a * 2.1, -.42 - .16 * math.cos(a * math.pi / 2) + .42 * abs(a) ** 6 - (.10 if r < .03 else .02), z + .10 * (1 - a * a) * v_) for a in np.linspace(-.99, .99, 40)], r, plain_("#6d7196", .4), 8, "welt")
+    use("pocket", make, hmat(q), "pocket")
 # ---------- a cow
 def cow_f(k, graze=0., ph_=0.):
     st = [math.sin(ph_ + a) for a in (0, math.pi, math.pi * .9, -.1)]

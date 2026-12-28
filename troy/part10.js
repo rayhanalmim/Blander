@@ -20,10 +20,10 @@ export const PART10 = [
   sh(463.05, 466.7, 30, (c, t, u) => { const s = E10(t, { star: "medusa" }, { gate: 1 }), k = (t - 463.05) * 5.2, x = -2 - k * .9, y = -102 - k * .30; med10(s, t, { x, y, rz: -72, pose: ["run", ((t * 1.7) % 1 * 8 | 0) / 8], face: CL, wind: [0, .5] }); tower(s, LEAN); stoned(s, t); cam(c, u, [x + 5, y - 11, 4.4], [x - 3, y + 1, 4.4], [x + 5, y - 10.5, 4.4], [x - 5, y + 1, 5.6]); return s; }),
   sh(466.7, 469.75, 22, (c, t, u) => duo(t, c, u, "cass", (s, z) => cam(c, u, [MX + .2, MY - 5.0, z + 1.6], [MX + 1.3, MY - .2, z + 1.35], [MX + .4, MY - 4.5, z + 1.6], [MX + 1.3, MY - .2, z + 1.38]), { face: L5(t, 468.88, 469.6, SORRY), pose: "scared" }, { face: L5(t, 466.81, 468.6) })),
   sh(469.75, 473.1, 16, (c, t, u) => duo(t, c, u, "cass", (s, z) => cam(c, u, [CXX - 1.5, CYY - 3.4, z + 1.6], [CXX, CYY, z + 1.42], [CXX - 1.2, CYY - 2.9, z + 1.6], [CXX, CYY, z + 1.46]), {}, { rz: -20, face: L5(t, 469.8, 472.8, SORRY), look: [t < 471 ? 0 : -.3, t < 471 ? 0 : .3] })),
-  sh(473.1, 475.65, 12, (c, t, u) => SN(t, c, u, { K: talk(t) })),
-  sh(475.65, 478.0, 13, (c, t, u) => SN(t, c, u, { L: t < 477 ? talk(t) : 0 }, { face: t > 477.2 ? { ...L5(t, 477.21, 477.6), eyebrows_left_up: .8, eyebrows_right_up: .8 } : {} })),
+  sh(473.1, 475.65, 9, (c, t, u) => SN(t, c, u, { K: talk(t) })),
+  sh(475.65, 478.0, 10, (c, t, u) => SN(t, c, u, { L: t < 477 ? talk(t) : 0 }, { face: t > 477.2 ? { ...L5(t, 477.21, 477.6), eyebrows_left_up: .8, eyebrows_right_up: .8 } : {} })),
   sh(478.0, 479.3, 14, (c, t, u) => duo(t, c, u, "medusa", (s, z) => cam(c, u, [MX + .6, MY - 3.4, z + 1.55], [MX, MY, z + 1.5], [MX + .5, MY - 3.1, z + 1.55], [MX, MY, z + 1.52]), { rz: 10, face: { ...L5(t, 478.13, 479), eyebrows_left_up: 1 } })),
-  sh(479.3, 483.2, 11, (c, t, u) => SN(t, c, u, { K: t < 481 ? 0 : .4 }, {})),
+  sh(479.3, 483.2, 9, (c, t, u) => SN(t, c, u, { K: t < 481 ? 0 : .4 }, {})),
   // the white fingertip
   sh(483.2, 486.0, 28, (c, t, u) => { const s = E10(t); tower(s, LEAN); const [a, h] = stoned(s, t); cam(c, u, [h[0] + 20, h[1] - 23, h[2] + 1], [h[0] - 1, h[1], h[2] - 5], [h[0] + 9, h[1] - 11, h[2] + 1.5], [h[0], h[1], h[2] - .8]); return s; }),
   sh(486.0, 489.3, 34, (c, t, u) => { const s = E10(t); tower(s, LEAN); stoned(s, t); kids(s, LEAN, { rz: -50, pose: "stand" }); cam(c, u, [-26, -122, 12], [-76, -72, 28], [-30, -118, 11], [-77, -73, 30]); return s; }),

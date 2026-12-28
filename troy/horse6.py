@@ -128,7 +128,7 @@ def platform6(mb, br, rope):
     w_ = wood5("#5a3a22"); k = Kit(Matrix()); [k.box((q * 1.30 - .16, -3.65, .82), (q * 1.30 + .16, 3.6, 1.17), w_) for q in (-1, 1)]; [k.box((-1.78, y - .15, .74), (1.78, y + .15, .96), w_) for y in (-2.35, 2.35)]; [k.box((q * 1.76 - .05, -3.62, 1.02), (q * 1.76 + .05, 3.58, 1.36), w_) for q in (-1, 1)]; k.box((-1.78, -3.68, 1.02), (1.78, -3.58, 1.36), w_); k.end(.03)
     for s_ in (-1, 1): [(lambda o: setattr(o, "matrix_world", Matrix.Translation((s_ * 1.82, y, 1.19)) @ Matrix.Diagonal((.035, .13, .13, 1))))(ball("boss", (0, 0, 0), 1., br, 16)) for y in np.linspace(-3.3, 3.3, 12)]; tube([(s_ * 1.76, -3.66, 1.38), (s_ * 1.76, 3.6, 1.38)], .03, br, 8, "edge")
     for y in (-2.35, 2.35): cyl((-1.98, y, .97), (1.98, y, .97), .095, br, None, 18)
-    for s_ in (-1, 1): tube(cv([(s_ * 1.30, -3.68, 1.0), (s_ * 1.05, -4.4, .55), (s_ * .6, -5.4, .08), (s_ * .5, -7.4, .055)], 26), .06, rope, 8, "pull"); tube([(s_ * 1.30 + .17 * math.cos(a), -3.72, 1.0 + .17 * math.sin(a)) for a in np.linspace(0, TAU, 20)], .04, br, 8, "eyelet")
+    for s_ in (-1, 1): tube([(s_ * 1.30 + .17 * math.cos(a), -3.72, 1.0 + .17 * math.sin(a)) for a in np.linspace(0, TAU, 20)], .04, br, 8, "eyelet")
 def m_old6b(): return m_board()
 def oval6(off, n=64, k=1.):   # the edge of the small door on the skin
     out = []
@@ -140,8 +140,9 @@ def doorboards6():
     for z in (4.45, 5.5): tube([tuple(on6(torso_f, (3., y, z), (-1, 0, 0), .10)) for y in np.linspace(-.55, .86, 12)], .05, br, 8, "hinge"); [ball("hn", tuple(on6(torso_f, (3., y, z), (-1, 0, 0), .15)), .04, br, 8) for y in (-.4, 0, .4)]
     p = on6(torso_f, (3., -.58, 4.98), (-1, 0, 0), .12); tube([tuple(p + (.06 * math.sin(q), 0, .16 * math.cos(q))) for q in np.linspace(0, math.pi, 12)], .025, br, 8, "grip")
 def inner6(): inner(); P, F = fastskin(lambda p: torso_f(p) + .13, (-1.75, -3.65, 3.2), (1.75, 3.55, 6.9), 90); F = clay.tris(F); F = F[~indoor6(P[F].mean(1))]; mesh("hinner", P, tri=F[:, ::-1], mat=wood5("#6a4526"), smooth=True)
-def horse(M, door=0., roll=0., lit=0., col=(.25, 1., .45), name="horse"):   # the same words as in horse5.py
-    L = []; put_ = lambda me, m, nm: L.append(o := bpy.data.objects.new(nm, me)) or (bpy.context.scene.collection.objects.link(o), setattr(o, "matrix_world", M @ m)); put_(shape("horsebody6", horsebody6), Matrix(), name); [put_(shape("wheel5", wheel5), Matrix.Translation((s_ * 1.80, y, .97)) @ Matrix.Rotation(roll / .97, 4, "X"), "hwheel") for s_ in (-1, 1) for y in (-2.35, 2.35)]
+def pull6(): [tube(cv([(s_ * 1.30, -3.68, 1.0), (s_ * 1.05, -4.4, .55), (s_ * .6, -5.4, .08), (s_ * .5, -7.4, .055)], 26), .06, rope5(), 8, "pull") for s_ in (-1, 1)]   # the two ropes they pull it with
+def horse(M, door=0., roll=0., lit=0., col=(.25, 1., .45), name="horse", pull=True):   # the same words as in horse5.py
+    L = []; put_ = lambda me, m, nm: L.append(o := bpy.data.objects.new(nm, me)) or (bpy.context.scene.collection.objects.link(o), setattr(o, "matrix_world", M @ m)); put_(shape("horsebody6", horsebody6), Matrix(), name); pull and put_(shape("pull6", pull6), Matrix(), "hpull"); [put_(shape("wheel5", wheel5), Matrix.Translation((s_ * 1.80, y, .97)) @ Matrix.Rotation(roll / .97, 4, "X"), "hwheel") for s_ in (-1, 1) for y in (-2.35, 2.35)]
     h = Vector(on6(torso_f, (3., .88, 4.98), (-1, 0, 0), .02)); put_(shape("horsedoor6", doorboards6), Matrix.Translation(h) @ Matrix.Rotation(math.radians(118 * door), 4, "Z") @ Matrix.Translation(-h), "hdoor"); put_(shape("horsein6", inner6), Matrix(), "hin")
     if lit > 0: l = bpy.data.lights.new("hlamp", "POINT"); l.color = col; l.energy = 260 * lit * M.to_scale()[0] ** 2; l.shadow_soft_size = .15 * M.to_scale()[0]; o = bpy.data.objects.new("hlamp", l); bpy.context.scene.collection.objects.link(o); o.location = M @ Vector((-.5, -.2, 5.2)); L.append(o)
     return L
