@@ -25,10 +25,11 @@ def pic(q, t, d, C):
     if n:   # glowing sparks that fly up: soft little streaks, none on a face
         L = []
         for _ in range(n):
-            x, y, z = rg.uniform(-1.05, 1.05), rg.uniform(-1, 1), rg.uniform(2., 12); a = rg.normal(.5, .45); l = z * .0042 * rg.uniform(.5, 1.9) ; c = rg.uniform(.25, .55)
+            x, y, z = rg.uniform(-1.05, 1.05), rg.uniform(-1, 1), rg.uniform(2., 12); a = rg.normal(.5, .45); l = z * .0034 * rg.uniform(.4, 1.) ** 1.5 * 1.7; c = rg.uniform(.16, .34)
             if any(abs(x - X) < w_ and abs(y - Y) < h_ for X, Y, w_, h_ in q.get("nospark", ())): continue
-            u = rt * math.sin(a) + up * math.cos(a); v = rt * math.cos(a) - up * math.sin(a); L.append((view(x, y, z), v * l * .42, u * l * rg.uniform(.8, 2.4), (1., c, .08)))
-        cards("spark5", blob(1.6), L, 9.)
+            u = rt * math.sin(a) + up * math.cos(a); v = rt * math.cos(a) - up * math.sin(a); L.append((view(x, y, z), v * l * .42, u * l * rg.uniform(.6, 1.9), int(c > .25)))
+        for g, c in ((0, "#ff4a08"), (1, "#ff8a14")):   # solid embers: a light that adds itself to the bright sky would turn white
+            Q_ = [k for k in L if k[3] == g]; Q_ and mesh("ember5", [tuple(p + v * math.cos(TAU * m / 10) + u * math.sin(TAU * m / 10)) for p, v, u, _ in Q_ for m in range(10)], F=[tuple(range(10 * i, 10 * i + 10)) for i in range(len(Q_))], mat=m_glow(c, q.get("sparkk", 1.5)), smooth=False)
 def warhorse(M, C, burn=1., smoke=1.):   # what makes the wooden horse a monster: burning eyes under golden brows, a golden plate on its face, spikes in the mane, hot smoke
     import horse6 as h6; F0 = C.translation; W = C.to_quaternion().to_matrix(); rt, up = W.col[0].normalized(), W.col[1].normalized(); s = M.to_scale()[0]; dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); I = M.inverted()
     def skin(sd, y, z, off=0.):

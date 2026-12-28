@@ -29,7 +29,7 @@ The set-up is the same as in `shadow/README.md` (part "Once"), and after it `pyt
 
 Good to know: people, houses and ships are calculated once and kept in the folder `troy5` of the temp folder (about 4 GB): the first run is slow at the start. In the small tests the heaviest picture needed 3.2 GB for the drawing itself and about 10 GB of normal memory. If the card says "out of memory": `export CINE_TEX=1024` and start again. `FILM_STAT=1` prints what is heavy in a picture. One worker only on a 6 GB card.
 
-The cover: `channel/cover-5.jpg` (1920x1080). To make it again: `export FILM_PLACES=places5 PYTHONPATH=$PWD/troy:$PWD/pyramid`, `node cine/dump.js ../troy/cover OUT 1`, `python shadow/film.py OUT PICS 1920 1080 80 0/1 -`, `python tools/grade.py PICS/000024.jpg channel/cover-5.jpg .45 1.2`. Its place is `pic5.py` (the war horse with burning eyes, the fire in the city). It needs about 9 GB of memory.
+The cover: `channel/cover-5.jpg` (1920x1080). To make it again: `export FILM_PLACES=places5 PYTHONPATH=$PWD/troy:$PWD/pyramid`, `node cine/dump.js ../troy/cover OUT 1`, `python shadow/film.py OUT PICS 1920 1080 80 0/1 -`, `python tools/grade.py PICS/000024.jpg channel/cover-5.jpg .38 1.2`. Its place is `pic5.py` (the war horse with burning eyes, the fire in the city). It needs about 9 GB of memory.
 
 **Voices are recorded and approved in text. Do not record again.** All words are clear (the "Neigh" of the king was taken again once, with the OK of the owner: `raw/12A1`).
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.
