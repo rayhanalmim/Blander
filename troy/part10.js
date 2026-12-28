@@ -30,5 +30,5 @@ export const PART10 = [
   sh(489.3, 492.0, 13, (c, t, u) => duo(t, c, u, "medusa", (s, z) => cam(c, u, [MX + .9, MY - 3.6, z + 1.55], [MX, MY, z + 1.5], [MX + .6, MY - 3.0, z + 1.55], [MX, MY, z + 1.52]), { rz: 10, face: { eyebrows_left_inner_up: u, eyebrows_right_inner_up: u, mouth_open: .15 * u }, look: [0, .2 * u] })),
   // what she never did: the stones behind her
   sh(492.0, 495.0, 32, (c, t, u) => { const s = D_(t, { nokey: 1 }); cam(c, u, [0, 40, 60], [-168, 318, 50], [-10, 70, 62], [-168, 318, 52]); return s; }),
-  sh(495.0, 498.29, 30, (c, t, u) => duo(t, c, u, "medusa", (s, z) => { tower(s, LEAN); stoned(s, t); cam(c, u, [MX + 6, MY - 9, z + 1.1], [MX - 4, MY + 8, z + 13], [MX + 7, MY - 10.5, z + 1.1], [MX - 4, MY + 8, z + 15]); }, { rz: 150 }, { rz: 170 })),
+  sh(495.0, 498.29, 30, (c, t, u) => duo(t, c, u, "medusa", (s, z) => { tower(s, LEAN); stoned(s, t); cam(c, u, [MX + 6, MY - 9, z + 1.1], [MX - 3.4, MY + 8, z + 7.5], [MX + 7, MY - 10.5, z + 1.1], [MX - 3.4, MY + 8, z + 9]); }, { rz: 150 }, { rz: 170 })),
 ];
