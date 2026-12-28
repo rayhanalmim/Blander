@@ -1,7 +1,7 @@
 // Film 5, part 10 (448.4 to 498.3 s): one white fingertip, and the thing Kevin saw
 import * as Q from "./kit.js"; import { L5, SM, SLY, SORRY } from "./part3.js"; import { TW, tower, kids } from "./part4.js"; import { D_, steed8, king8, QZ } from "./part8.js"; import { lane, ROWS, holder, LEAN, HX9, HY9, HOLD } from "./part9.js"; import { talk } from "./part6.js"; const { K, troy, giant, cam, folk, crowd, fx, sea, sh, pose, gz, move, hp, list, army, rnd, V, lerp, clamp, seg, ease, shake } = Q;
-export const TIPV = Q.lp(HX9, HY9, 128, [-72.15, -61.4, 30.85]);   // the end of the first finger of his right hand when he holds the tower (looked up in the shape)
-export const stoned = (s, t, o = {}) => { const a = holder(s, t, { tie: Q.tie4(446.2), ...o }), h = hp(a, TIPV); fx(s, { stone: 90, tie: 90, tip: [h[0], h[1], h[2], 1.0], inv: 1, ...(o.fx ?? {}) }); return [a, h]; };
+export const TIPV = Q.lp(HX9, HY9, 128, [-70.80, -61.50, 31.15]);   // the end of the first finger of his right hand when he holds the tower (looked up in the shape)
+export const stoned = (s, t, o = {}) => { const a = holder(s, t, { tie: Q.tie4(446.2), ...o }), h = hp(a, TIPV); fx(s, { stone: 90, tie: 90, tip: [h[0], h[1], h[2], .85], inv: 1, ...(o.fx ?? {}) }); return [a, h]; };
 const both = s => { tower(s, LEAN); };
 // Medusa has run to his feet, before the wall; Cassandra waits there
 export const MX = -66, MY = -108, MZ = () => gz(MX, MY), CXX = -63.6, CYY = -108.6;
