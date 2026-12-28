@@ -20,6 +20,15 @@ State: script version 3 approved, voices recorded, sound finished. All 255 shots
 | `models.txt` | The scanned models this film needs (polyhaven.com, CC0): `python hiccup/get_models.py FOLDER/ph 1k` and the names of this list |
 | `shots.js`, `captions.py`, `make.py` | The same as in film 4 |
 
+## Make the film on the computer with the graphics card
+The set-up is the same as in `shadow/README.md` (part "Once"), and after it `python hiccup/get_models.py C:/film2/ph 1k` with the names of `troy/models.txt`. Then, in Git Bash:
+1. `export HIC_DATA=C:/film2`
+2. Measure first: `python troy/make.py C:/film5/test 1920 1080 48 24 OPTIX 565 566` (the square with many people, the heaviest place), the same with `541 542` (seven giants) and `589 590` (night sea). Look at the pictures and tell the owner the hours BEFORE the full run. The film has about 14,330 pictures.
+3. Only after the owner says yes: `python troy/make.py C:/film5/full 1920 1080 48 24 OPTIX`. Ctrl+C stops it, the same command goes on.
+4. Film with sound: `python troy/make.py C:/film5/full 1920 1080 48 24 film C:/film5/film5.mp4`
+
+Good to know: people, houses and ships are calculated once and kept in the folder `troy5` of the temp folder (about 4 GB): the first run is slow at the start. In the small tests the heaviest picture needed 3.2 GB for the drawing itself and about 10 GB of normal memory. If the card says "out of memory": `export CINE_TEX=1024` and start again. `FILM_STAT=1` prints what is heavy in a picture. One worker only on a 6 GB card.
+
 **Voices are recorded and approved in text. Do not record again.** All words are clear (the "Neigh" of the king was taken again once, with the OK of the owner: `raw/12A1`).
 Music for `sound.py`: get the files from incompetech.com, name them `m_<title without spaces and signs>.mp3`.
 
