@@ -45,8 +45,14 @@ def grown(P, cut=None, look=(0., 0.), hair=True):   # hair, beard, brows and the
     if "beard" in P["stands"]: lay_hair(P, P["stands"]["beard"], m, .0085, "beard6", M)
     brows(q, T, m, M, **L["brow"]); return M
 SKIRTN = {}
+def facewords(face, id, t):   # short words for the face, and everybody blinks now and then
+    f = dict(face or {}); c = f.pop("eyes_closed", 0); d = f.pop("mouth_corner_depressor", 0)
+    if d: f["mouth_depression"] = d
+    a = (t + sum(map(ord, id)) * .37) % 3.9; c = max(c, 1 - abs(a - .08) / .08 if a < .16 else 0)
+    if c > .02: f["eye_left_closure"] = f["eye_right_closure"] = c
+    return f
 def fig6(id, M=Matrix.Identity(4), pose=None, face=None, t=0., look=(0., 0.), **more):   # one person, dressed, in one moment
-    P = make(id, face); P["id"] = id; P["rig"].matrix_world = Matrix.Identity(4); b = Person(); b.pose = pose or {}; b.t = t; b.M = Matrix.Identity(4); b.J = pose6(P, b.pose); b.P = P; b.w = {**WEAR[id], **more}; b.arm = b.J["arm"]; b.H_ = {1: b.J["HL"], -1: b.J["HR"]}; r = P["rig"].data.bones; b.zneck = r["neck01"].head_local.z; b.zsh = r["upperarm01.L"].head_local.z; b.zhip = r["upperleg01.L"].head_local.z; b.zbelt = b.zhip + .13 * b.zhip / .92; b.xsh = r["upperarm01.L"].head_local.x
+    P = make(id, facewords(face, id, t)); P["id"] = id; P["rig"].matrix_world = Matrix.Identity(4); b = Person(); b.pose = pose or {}; b.t = t; b.M = Matrix.Identity(4); b.J = pose6(P, b.pose); b.P = P; b.w = {**WEAR[id], **more}; b.arm = b.J["arm"]; b.H_ = {1: b.J["HL"], -1: b.J["HR"]}; r = P["rig"].data.bones; b.zneck = r["neck01"].head_local.z; b.zsh = r["upperarm01.L"].head_local.z; b.zhip = r["upperleg01.L"].head_local.z; b.zbelt = b.zhip + .13 * b.zhip / .92; b.xsh = r["upperarm01.L"].head_local.x
     n0 = set(bpy.data.objects); "wear" in P or b.w["cut"](b, P); [setattr(o, "hide_render", False) for o in P["all"]]; bpy.context.view_layer.update(); b.bv = b.bvt = bvh(P["wear"]["under"] if "under" in P["wear"] else P["body"]); b.hd = grown(P, b.w.get("hairtop"), look, not b.w.get("nohair")); b.head6 = headspace(b, b.hd); b.w["wear"](b, b.w, t)
     new = [o for o in bpy.data.objects if o not in n0 and o not in P["all"] and o.parent is None]   # everything that was made for this moment goes to its place in the world
     P["rig"].matrix_world = M

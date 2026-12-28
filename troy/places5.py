@@ -131,6 +131,7 @@ SCARE = dict(hl=hand(.10, -.22, 1.24, (-.4, -.1, 1), (0, 1, 0), .15), hr=hand(-.
 MIRR = dict(hl=hand(.17, -.34, 1.12, (-.85, -.2, .3), (0, -1, 0), .8), hr=hand(-.14, -.33, 1.08, (.85, -.2, .3), (0, -1, 0), .8), sup=12); BOWP = dict(lean=38, nod=22, hl=hand(.12, -.42, .46, (0, -.3, -1), (-1, 0, 0), .5), hr=hand(-.12, -.42, .46, (0, -.3, -1), (1, 0, 0), .5))
 KNOCK = dict(hr=hand(-.22, -.42, 1.42, (.0, -.5, .8), (0, -1, 0), .95), hl=hand(.20, -.05, .74, (-.5, .2, -.6), (-1, 0, 0), .7), lean=6, nod=-8)
 POSES = dict(knock=lambda k: KNOCK, mirror=lambda k: MIRR, bow=lambda k: BOWP, scared=lambda k: SCARE, wave=lambda k: WAVE, shout=lambda k: SHOUT, heart=lambda k: HEART, wide=lambda k: WIDE, polish=polish5, fly=lambda k: FLY, laugh=lambda k: LAUGH, order=lambda k: ORDER, armsup=lambda k: ARMSUP, calm=lambda k: CALM, shield=lambda k: SHIELDY, stand=lambda k: {}, walk=walk5, run=run5, talk=lambda k: TALKP, carry=lambda k: CARRY, point=lambda k: POINTP, up=lambda k: LOOKUP, sit=lambda k: SITTING)
+[CROWDP.setdefault(k_, f_) for k_, f_ in POSES.items()]   # the crowd can do all of this too
 # ---------- things that touch the giant: people on his chest, threads over his body
 from mathutils.bvhtree import BVHTree
 class Body:   # his skin and clothes of this moment, to stand on

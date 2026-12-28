@@ -1,5 +1,6 @@
 """The city of Troy in film 5, all our own: lime-white houses with golden roofs, wall, towers, gate with the balcony of the king,
 palace, the old leaning tower, windmills, market. One unit is one metre. Houses are built once and used many times."""
+from mathutils import noise as mn_
 from land5 import *
 from world import Kit, tiles
 from PIL import Image, ImageDraw
@@ -263,6 +264,11 @@ def palace():
     for q in (-1, 1): [copy(tree(k, j % 3), (X + q * (9.2 + .8 * (j % 2)), y, float(gz5(X + q * 9.2, y)) - .1), j * 50, sz, "garden") for j, (y, k, sz) in enumerate([(-34 + 3.3 * i, ("bush", "olive", "bush", "cypress")[i % 4], (1.5, .55, 1.4, .6)[i % 4]) for i in range(13)])]
     for q in (-1, 1): copy(shape("wtower0", lambda: walltower(0)), (X + q * 24, Y + 13, g - 9.5), 0, .95, "ptower"); copy(shape("bigban", lambda: banner5(w=3.4, h=9.4, k=2)), (X + q * 17.4, Y - 13.95, z1 - .2), 0, .62, "ban")
 # ---------- the old leaning tower
+def stone_(a, b, mat, rg, name="stone"):   # one old stone: round edges, bumps, broken corners
+    a, b = np.array(a, float), np.array(b, float); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=7, use_grid_fill=True); c, h = (a + b) / 2, (b - a) / 2; sd = Vector(rg.uniform(-50, 50, 3)); r = .10 / h
+    for v in bm.verts:
+        q = np.array(v.co); e = np.maximum(np.abs(q) - (1 - r), 0) / r; L = np.linalg.norm(e); q = np.where(e > 0, np.sign(q) * ((1 - r) + r * e / max(L, 1.)), q); p = Vector(c + q * h); k = mn_.fractal((p + sd) * 1.7, 1., 2., 4); p += Vector(q).normalized() * (.045 * k - .05 * max(0., k - .35) * 2); v.co = p
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat); [setattr(f, "use_smooth", True) for f in me.polygons]; o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def oldtower():   # stands at 0. Older than everything: grey-gold stone, cracks, plants, a broken crown and wooden props
     w = m_ash("old_stone_wall", .20, "#ffe9c6", 1.5, .8, True, .55); tr = m_ash("castle_brick_02_white", .22, "#f2dcb4", 1.1, .9, True, .3); H = 33.; prof = [(5.9, -4), (5.5, 1.2), (5.0, 1.5), (4.75, 12), (4.95, 12.1), (4.95, 12.9), (4.6, 13.), (4.35, 23), (4.6, 23.1), (4.6, 23.9), (4.3, 24.), (4.2, 30.4), (5.2, 31.8), (5.2, 33.), (4.5, 33.), (4.5, 32.), (0, 32.)]
     turn5((0, 0, 0), prof, w, 64); bk = plain_("#100d0b", .95); rg = rgf(77)
@@ -270,7 +276,13 @@ def oldtower():   # stands at 0. Older than everything: grey-gold stone, cracks,
         a = i * 51; z = 3.5 + i * 1.62; r = 4.95 - .022 * z; M = Matrix.Rotation(math.radians(a), 4, "Z"); o = box_((-.34, -r - .10, z), (.34, -r + .6, z + 1.35), bk, .02); o.matrix_world = M @ o.matrix_world; [setattr(o, "matrix_world", M @ o.matrix_world) for o in (box_((-.62, -r - .22, z + 1.35), (.62, -r + .4, z + 1.66), tr, .05), box_((-.55, -r - .24, z - .22), (.55, -r + .4, z), tr, .05))]
     for i in range(16):
         if i in (3, 4, 9): continue
-        o = box_((-.62, -5.25, 32.9), (.62, -4.45, 32.9 + (1.5 if i % 5 else .8)), tr, .10); o.matrix_world = Matrix.Rotation(TAU * i / 16, 4, "Z") @ Matrix.Rotation(rg.uniform(-.03, .03), 4, "Y") @ o.matrix_world
+        R_ = Matrix.Rotation(TAU * i / 16, 4, "Z") @ Matrix.Rotation(rg.uniform(-.03, .03), 4, "Y"); z = 32.95; C_ = rg.uniform(.42, .58, 4 if i % 5 else 2)   # each tooth is built of old stones, no two are the same
+        for j, h in enumerate(C_):
+            w_ = .70 - .05 * j; cut = rg.uniform(-.25, .25) if j % 2 == 0 else 9; X_ = [(-w_, cut - .015), (cut + .015, w_)] if abs(cut) < 1 else [(-w_, w_)]
+            for x0, x1 in X_:
+                if j == len(C_) - 1 and rg.random() < .25: continue
+                o = stone_((x0, -5.27 + rg.uniform(0, .07), z), (x1, -4.43 - rg.uniform(0, .07), z + h - .012), w, rg); o.matrix_world = R_ @ o.matrix_world
+            z += h
     for a0, z0, n in ((1.2, 5, 16), (3.4, 15, 14), (5.1, 24, 10)):   # cracks
         L = []; a, z = a0, z0
         for _ in range(n): L.append(((4.93 - .0215 * z + .05) * math.cos(a), (4.93 - .0215 * z + .05) * math.sin(a), z)); a += rg.uniform(-.09, .09); z += .55
