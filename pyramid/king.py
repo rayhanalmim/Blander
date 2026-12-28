@@ -59,8 +59,10 @@ def collar(P, big=1., belt=True):   # a wide collar that lies on the shoulders, 
     for j in range(k):
         v = j / (k - 1); ra = (.070 + .118 * v) * s
         for i in range(m + 1):
-            a = TAU * i / m; c = n + rt * (ra * 1.12 * math.sin(a)) + fw * (ra * .92 * math.cos(a) + .022 * s) - Vector((0, 0, 1)) * (.050 * s * (.5 + .5 * math.cos(a))); C0[j, i] = c; U.append((i / m, v)); h = T_.ray_cast(c + Vector((0, 0, .012 + .05 * v)) * s, Vector((0, 0, -1)), .24 * s)[0]
+            a = TAU * i / m; c = n + rt * (ra * 1.12 * math.sin(a)) + fw * (ra * .92 * math.cos(a) + .022 * s) - Vector((0, 0, 1)) * (.050 * s * (.5 + .5 * math.cos(a))); C0[j, i] = c; U.append((i / m, v)); hi_ = .09 if BOYBELT and P["c"]["age"] < .3 else 0.; h = T_.ray_cast(c + Vector((0, 0, .012 + .05 * v + hi_)) * s, Vector((0, 0, -1)), (.24 + hi_) * s)[0]
             if h is not None: D[j, i] = c.z - h.z
+    if BOYBELT and P["c"]["age"] < .3:   # past the edge of his chest the collar hangs down, it never stands out like a plate
+        for j in range(1, k): l = D[j - 1] + .024 * s; D[j] = np.where(np.isnan(D[j]) | (D[j] > l), np.where(np.isnan(D[j - 1]), D[j], l), D[j])
     for j in range(k): q = np.isnan(D[j]); D[j][q] = np.interp(np.flatnonzero(q), np.flatnonzero(~q), D[j][~q]) if (~q).any() else .05 * s
     E_ = D.copy()
     for _ in range(12): E_[:, 1:-1] = np.minimum(D[:, 1:-1] + .004 * s, (E_[:, :-2] + E_[:, 2:] + 2 * E_[:, 1:-1]) / 4); E_[:, 0] = E_[:, -1] = (E_[:, 1] + E_[:, -2]) / 2; E_[1:-1] = np.minimum(D[1:-1] + .004 * s, (E_[:-2] + E_[2:] + 2 * E_[1:-1]) / 4)
