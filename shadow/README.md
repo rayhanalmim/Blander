@@ -31,3 +31,10 @@ Ctrl+C stops it. The same command goes on where it stopped. It prints the hours 
 - `film.py` draws. The places are in `halls.py`, `places3.py`, `deep.py`, `oldcity.py`, `lantern.py`, `dark4.py`, `desert.py`, `city3.py`, `sea3.py`, `hall2.py` (the machines of the hall), `cells.py` (rooms behind the corridor windows), `city4.py` (lantern city from above), `base5.py` (the desert base and the land around the city), `beach.py` (the beach and all clouds), `rich.py` (beams, pipes, galleries, stone work and other rich details for the halls), `wild.py` (red rock mountains, evening sky, dust and plants of the desert); people, metal, the living shadow and the small sun are in `stage.py`.
 - After a change of the shots: `python shadow/shots.py`. After a change of the words: `python shadow/captions.py`.
 - The cover is ready: `channel/cover-3.jpg` (1920x1080). To make it again: `export HIC_PLAIN=1`, `node cine/dump.js ../shadow/cover OUT 1`, `python shadow/film.py OUT PICS 1920 1080 72 0/1 -`, `python tools/grade.py PICS/000024.jpg channel/cover-3.jpg .45 1.25`.
+
+## The Short (9:16, 19.7 seconds)
+Needs the set-up above. 472 pictures. It can stop (Ctrl+C) and go on with the same command. Only after the owner says yes; measure the seconds for one picture first and tell the owner the time.
+`python shadow/short.py C:/film3/short 1080 1920 48 24 OPTIX`
+Then join pictures, voice and words: `python shadow/short.py C:/film3/short 1080 1920 48 24 film C:/film3/short.mp4`
+The cut and the words are in `short.py`, the tall cameras in `short.js`. No new voice.
+Title: "Why is it called Area 51? #WhatIf #Shorts". Related video: film 3. Post it when film 3 is online.
