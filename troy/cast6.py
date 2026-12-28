@@ -144,7 +144,7 @@ def wear_soldier(b, w, t):
     wear_arm(b, w, t); g = b.pose.get("gear", "both")
     if g in ("both", "spear"): c5.spear5(b, -1, 2.35)
     if g in ("both", "shield"): s, e, h = b.J["arm"][1]; shield(Matrix.Translation(e.lerp(h, .75) + V3(.03, -.085, 0)) @ Matrix.Rotation(math.radians(b.pose.get("srz", 18)), 4, "Z"), True, .42)
-    if g == "mirror": shield(Matrix.Translation(b.J["arm"][1][2].lerp(b.J["arm"][-1][2], .5) + V3(0, -.07, .03)) @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Rotation(math.radians(-b.pose.get("sup", 0)), 4, "X"), True, .44)
+    if g == "mirror": shield(Matrix.Translation(b.J["arm"][1][2].lerp(b.J["arm"][-1][2], .5) + V3(0, -.17 if b.pose.get("sup") else -.07, -.06 if b.pose.get("sup") else .03)) @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Rotation(math.radians(-b.pose.get("sup", 0)), 4, "X"), True, .44, grips=not b.pose.get("sup"))   # sup: he holds the mirror in front of him, the hands are behind it
 def cut_tunic(b, P): under(b, P, b.w["c"], -.06, .09 * b.w.get("k", 1.), .012, .010)
 def wear_tunic(b, w, t):
     k = w.get("k", 1.); sandals(b, b.P, lea6(), 1); m = m_cloth5(w["c"], w.get("trim", "#f1e3c0"), int(18 * k), (.84, .96)); skirt6(b, b.zbelt, w.get("hem", .50) * k, m, "tunic", flare=.09, off=.010, t=t, pleat=.013 * k, n=22, k_hip=.012 * k, wind=b.pose.get("wind", (0, 0))); [sleeve6(b, sd, m_cloth5(w["c"], w.get("trim", "#f1e3c0"), 8, (.80, .95)), w.get("sl", .75), .072 * k, .100 * k) for sd in (1, -1)]; belt6(b, b.zbelt + .004, .034 * k, lea6(), .012); w.get("over") and w["over"](b, w, t); rim(b.P, b.P["wear"]["under"], .0036, m_cloth5(w.get("trim", "#f1e3c0")), "collar", lambda c: c.z > b.zneck - .16 and abs(c.x) < .08)

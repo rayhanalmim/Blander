@@ -112,10 +112,16 @@ def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, 
         M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
 FOLKHEAD = {}
 hv = lambda e: {k: tuple(q) if isinstance(q, list) else q for k, q in e.items()} if isinstance(e, dict) else tuple(e) if isinstance(e, list) else e
-def greeneyes():   # her two eyes, seen in a mirror
-    g = m_glow("#3dff8c", 5.); dk = plain_("#04140a", .1)
-    for s_ in (-1, 1): a = ball("ge", (0, 0, 0), 1., g, 20); a.matrix_world = Matrix.Translation((s_ * .115, EYEAT[1], EYEAT[2])) @ Matrix.Rotation(s_ * -.16, 4, "Y") @ Matrix.Diagonal((.074, .010, .034, 1)); b = ball("gp", (0, 0, 0), 1., dk, 14); b.matrix_world = Matrix.Translation((s_ * .115, EYEAT[1] - .006, EYEAT[2])) @ Matrix.Diagonal((.012, .010, .030, 1))
-EYEAT = (0, -.44, 1.10)   # the middle of the mirror in front of a soldier
+def greeneyes():   # her two eyes, seen in a mirror: her skin round them, green light, a small line for the pupil
+    g = m_glow("#3dff8c", 5.); dk = plain_("#04140a", .1); ln = plain_("#12201a", .6)
+    for s_ in (-1, 1):
+        a = ball("ge", (0, 0, 0), 1., g, 20); a.matrix_world = Matrix.Translation((s_ * .125, 0, 0)) @ Matrix.Rotation(s_ * -.16, 4, "Y") @ Matrix.Diagonal((.080, .008, .034, 1)); b = ball("gp", (0, 0, 0), 1., dk, 14); b.matrix_world = Matrix.Translation((s_ * .125, -.006, 0)) @ Matrix.Diagonal((.012, .008, .031, 1))
+        tube([(s_ * .125 + .092 * math.cos(q), -.003, -s_ * .16 * -.092 * math.cos(q) + .044 * math.sin(q)) for q in np.linspace(.05, math.pi - .05, 18)], [.004 + .006 * math.sin(q) for q in np.linspace(.05, math.pi - .05, 18)], ln, 8, "lid")
+def eyeplace(col):   # the middle of the mirror in front of this soldier
+    if col.name not in EYEAT:
+        q = next(o for o in col.objects if o.type == "MESH" and any(m and m.name.startswith("mirror5") for m in [*o.data.materials, *[x.material for x in o.material_slots]])); P = [q.matrix_world @ Vector(c) for c in q.bound_box]; a, b = [Vector(f(p[i] for p in P) for i in range(3)) for f in (min, max)]; EYEAT[col.name] = Vector(((a.x + b.x) / 2, a.y - .012, (a.z + b.z) / 2 + .06))
+    return EYEAT[col.name]
+EYEAT = {}
 def m_stoneman(): return once("stoneman", lambda: (lambda n: (lambda a, b: n.end(n("BsdfPrincipled", Base_Color=n.mix(a, lin("#77776f"), lin("#b4b1a6")), Roughness=.9, Normal=n("Bump", Strength=.6, Distance=.006, Height=b))))(n("TexNoise", Vector=n.scale(n.obj(), 6.), Scale=1., Detail=8.).outputs[0], n("TexNoise", Vector=n.scale(n.obj(), 60.), Scale=1., Detail=8.).outputs[0]))(N("stoneman")))
 def stoneman(id, ps, x, y, z, rz):   # one of the people as a gray statue
     col = stamp6(id, POSES[ps[0]](ps[1] if len(ps) > 1 else 0.), f"{ps[0]}_st"); M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z")
@@ -170,7 +176,7 @@ def troy_move(p, t, d, C, hd):
     for id, ps, k, g, x, y, rz, hi, *r in p.get("army", ()):   # hi: he stands on what is under this height; or r = (z, tilt, roll): he flies
         o = who6(soldier(id, ps, k, g), x, y, z=r[0] if r else BODY[0].z(x, y, hi) - .03, rz=rz)
         if len(r) > 1: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .9)) @ Matrix.Rotation(math.radians(r[1]), 4, "X") @ Matrix.Rotation(math.radians(r[2] if len(r) > 2 else 0), 4, "Y") @ Matrix.Translation((0, 0, -.9))
-        if g == "mirror" and p.get("greens"): e_ = copy(shape("geyes5", greeneyes), (0, 0, 0), 0, 1., "geyes"); e_.matrix_world = o.matrix_world
+        if g == "mirror" and p.get("greens"): e_ = copy(shape("geyes5", greeneyes), (0, 0, 0), 0, 1., "geyes"); e_.matrix_world = o.matrix_world @ Matrix.Translation(eyeplace(soldier(id, ps, k, g)))
     for x, y, z, rz in p.get("shields", ()): copy(shape("shieldlie", lambda: shield(Matrix.Translation((0, 0, .06)) @ Matrix.Rotation(math.radians(90), 4, "X"), True, .42)), (x, y, z), rz * 7., 1., "shieldlie")
     p.get("crowd") and crowd6([tuple(c[:4]) for c in p["crowd"]], p.get("crowdpose"), t); sway6(t)
     for i, k, pz, _, gt, *r in p.get("hillsup", ()):   # the seven: number, how far up, places of the hands, time, height, look, place
