@@ -72,7 +72,8 @@ Made with ElevenLabs on the owner's paid Starter plan. ElevenLabs says all paid 
 | All voices (Callum, Will, Teddy Twinkle, Bob Velvet, Harry) | Our own ElevenLabs account, model Eleven v4 (paid plan, 27 December 2026) | Commercial use included in the paid plan |
 | All sound effects, also the cat | Made in code, `pyramid/sound.py` | Our own |
 | Music: "Ibn Al-Noor", "Tabuk", "March of the Spoons", "Zanzibar", "The Other Side of the Door", "The Chamber", "Curse of the Scarab", "Arcadia", "Frozen Star", "Second Coming - no percussion", "Promises to Keep", "Impending Boom", "Relent", "The Escalation", "Procession of the King", "Dreamy Flashback" | Kevin MacLeod, incompetech.com (licence read from the site's own list, 27 December 2026) | CC BY 4.0, credit needed in the video description, text in `pyramid/README.md` |
-| The head, the hair and the face of the boy king | Made in code, `pyramid/boy.py` | Our own |
+| The boy king: his head and skin | MakeHuman / MPFB (hm08 body, skin young_caucasian_male2) | CC0 |
+| The boy king: his hair, plait, brows, eyes, colours and collar | Made in code, `pyramid/boy6.py`, `troy/real5.py`, `pyramid/king.py` | Our own |
 | Biscuit the cat, the snake, the elephants, the giant statues, the wall paintings, the river, boats, bus, the mask, the collar, the pyramid, door, hut, palms, city, columns, coins, jar, sand clock, notes and drawings | Made in code: `pyramid/clay.py`, `cat.py`, `snake.py`, `king.py`, `giza.py`, `inside.py`, `around.py`, `mural.py`, `elephant.py` | Our own. The signs on the walls are our own drawings, no real old text |
 | The face of the golden mask (`pyramid/face.npz`) | Cut from a MakeHuman / MPFB head, then made into gold in code (`pyramid/pharaoh.py`) | CC0. No real mask or king is copied |
 | Bodies, clothes, hair, skins of the boy and the people | MakeHuman / MPFB asset packs, the same as in film 2 and 3 | CC0 |
