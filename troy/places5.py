@@ -222,5 +222,6 @@ def ships7(q, t, d, C):   # ships that move: [number, x, y, turned, sail 0..1, p
 def lines7(q, t, d, C):   # tight or loose ropes: [x y z], [x y z], how much it hangs, thick
     for a, b, sag, r in q["L"]: a, b = A(a), A(b); tube([tuple(a + (b - a) * u - A((0, 0, 1)) * sag * 4 * u * (1 - u) + A((0, 0, 1)) * .05 * math.sin(u * 40 + t * 30) * (sag < .5)) for u in np.linspace(0, 1, 40)], r, rope5(), 6, "line")
 MOVE = dict(lamp=lamp7, seat=seat7, pocket=pocket7, medium=medium7, fire=fire7, shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
+MOVE["pic"] = lambda *a: __import__("pic5").pic(*a)   # only the picture on YouTube
 def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}
