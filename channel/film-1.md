@@ -47,3 +47,8 @@ Upload `captions/deleted-day.srt` (English).
 what if, what if stories, animated story, wexby, what if wexby, what if you were trapped, deleted day, trapped for 1000 years, 1000 years, frozen in time, time stopped, stuck in time, trapped in time, what if animation, fantasy story, animated what if, 3d animated story
 
 The chapter times come from the subtitles. Not made for kids.
+
+## Shorts
+1. 0:00 to 0:14 of the film. Title: "Everyone skipped Friday. Except him. #WhatIf #Shorts". Picture: `channel/short-1.jpg` (1080x1920). To make it again: `node cine/dump.js ../film/short1 OUT 1`, `python cine/film.py OUT PICS 1080 1920 48 0/1 -`, `python tools/grade.py PICS/000024.jpg G.jpg .30 1.15`, `python tools/words.py G.jpg channel/short-1.jpg "1 SECOND|LEFT!" 205 540 330 4`.
+2. 0:32 to 0:51. Title: "He found a note in his own handwriting #WhatIf #Shorts".
+3. 4:01 to 4:47, the secret room (not made yet).
