@@ -37,7 +37,7 @@ def run(g):
                 gz = g["PLACES"]["troy"]["make"].__globals__["stand5"]
                 for c in q["folk"]: c[5] or (c[4] is not None and c[4] > gz(c[2], c[3]) + 1.5) or test(c[0], q, c[2], c[3], float(gz(c[2], c[3])) if c[4] is None else c[4], .6, .05)
                 for c in q["crowd"]: test("crowd", q, c[0], c[1], float(gz(c[0], c[1])), .6, .06)
-                for c in q["army"]: (c[4] or 0) > 20 or test("army", q, c[2], c[3], c[5] if c[5] is not None else float(gz(c[2], c[3])), .6, .06)
+                for c in q["army"]: c[1] == "fly" or (c[4] or 0) > 20 or (c[5] is not None and c[5] < -.5) or test("army", q, c[2], c[3], c[5] if c[5] is not None else float(gz(c[2], c[3])), .6, .06)
             else:
                 dn = g["PLACES"]["giza"]["make"].__globals__["dune"]
                 for c in q["herd"]: test("herd", q, c[2], c[3], float(dn(c[2], c[3])), .5, .05)
@@ -45,4 +45,4 @@ def run(g):
     print("CHECKED", n, "feet and people,", len(bad), "not on the ground")
     G = collections.OrderedDict()
     for t, pl, who, e, k in bad: G.setdefault((pl, who.split(" (")[0], k), []).append((t, e))
-    for k, v in G.items(): print("BAD", k, len(v), v[:7])
+    for k, v in G.items(): c = collections.Counter(int(t) for t, _ in v); print("BAD", k, len(v), v[:7], "seconds:", dict(c.most_common(12)))
