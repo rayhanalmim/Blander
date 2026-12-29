@@ -5,8 +5,11 @@ Films 1 to 3 are finished and stay as they are. Every new film must follow these
 ## 1. Walking
 - Never bend the legs by hand. Use `step(x, k)`, `run(x, k)`, `arrive(x, X, k, stand)` from `toon/move.js` (Wexby) and `life.gait` from `toon/life.py` (the people in Blender).
 - `x` is the way he has really gone, not the time. So the foot that stands never slides.
-- No picture of a walk with fewer than 16 steps in one round.
+- He always moves in the direction he looks: `way(x, z, ry, w)`. Never slide him sideways or backwards.
+- A turn or a side step on the spot: `man(s, t, { at, ry, from: { at, ry }, k })`, k from 0 to 1. He lifts his feet; he never turns like on ice.
+- No picture of a walk with fewer than 12 steps in one round (8 for people who are very far away).
 - Test: `node tools/walkcheck.js` (foot slides, foot under the floor, leg too long). See it: `tools/walkscene.js`.
+- Test a film: `node tools/feet.js ../pyramid/scenes L.json 1 0/1 slide 6 34 181.5` (seconds of the shots where somebody walks), then `python3 tools/slide.py L.json`. Every line must say `good`.
 
 ## 2. Feet on the ground
 - Wexby: give the film a height function (`FILM.ground` in `pyramid/kit.js`, `under` in `troy/kit.js`). Each foot then stands on the ground under it.

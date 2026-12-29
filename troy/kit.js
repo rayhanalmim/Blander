@@ -9,7 +9,7 @@ export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v: { ...v, t
 K4.FILM.lips = LIPS24;
 const under = (x, z) => gz(x * K, -z * K) / K - .25 / K;   // the ground under each of his feet
 // Wexby. x, y in metres, dir: 0 he looks to the sea (-y), 90 to +x ...; foot: height of his feet (null: on the ground)
-export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ground: o.z === undefined ? under : null, air: o.z !== undefined, ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
+export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ground: o.z === undefined ? under : null, air: o.z !== undefined, ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir), ...(o.from ? { from: { at: m(o.from[0], o.from[1], gz(o.from[0], o.from[1]) - .25), ry: deg(o.from[2] ?? dir), p: o.from[3] } } : {}) });   // from: [x, y, dir] and k: he goes there with small steps
 const up_ = (a, b) => { const d = Math.max(0, gz(a[0], a[1]) + .85 - a[2]); return [[a[0], a[1], a[2] + d], [b[0], b[1], b[2] + d]]; };   // the eye never sinks into the ground: then the whole look goes up
 export const cam = (c, u, a, b, a2, b2, roll) => { const [p, q] = up_(a, b), [p2, q2] = up_(a2 ?? a, b2 ?? b); return K4.go(c, u, m(...p), m(...q), m(...p2), m(...q2), roll); };
 export const folk = (s, id, pose, x, y, rz = 0, o = {}) => (s.post.folk ??= []).push([id, Array.isArray(pose) ? pose : [pose], x, y, o.z ?? null, rz, o]);

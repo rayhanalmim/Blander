@@ -1,6 +1,6 @@
 // Film 4: tools for every shot. The places, the boy, Biscuit and the snake are made in Blender (pyramid/*.py). Here are Wexby, the camera, the words.
 import * as K from "../shadow/kit.js"; import { V, THREE } from "../shadow/kit.js"; export * from "../shadow/kit.js";
-import { tieUp } from "../toon/rig.js"; import { stepReal, runReal, arrive, eyesAt, lidAt, headAt, lipsAt, ground } from "../toon/move.js"; import { LIPS24 } from "./lips.js"; export { arrive, ground };
+import { tieUp } from "../toon/rig.js"; import { stepReal, runReal, arrive, eyesAt, lidAt, headAt, lipsAt, ground, shift, way } from "../toon/move.js"; import { LIPS24 } from "./lips.js"; export { arrive, ground, way };
 // His tie always floats, and it shows what he feels. feel: { up: 0..1 scared, straight up; sad: 0..1 it sinks on his chest; to: V (body space) with k: 0..1 it points at a danger }. side: 1 or -1, on which side of his head it flies (never over his face)
 const STR = [[0, .290, .100], [.030, .262, .165], [.140, .290, .200], [.245, .400, .140], [.282, .580, .080], [.284, .780, .045], [.280, .970, .025], [.280, 1.150, .015]], LOW = [[0, .290, .100], [.020, .262, .170], [.052, .228, .200], [.078, .172, .216], [.092, .112, .216], [.100, .050, .206], [.103, -.010, .192], [.104, -.070, .180]], NECK4 = [[0, .290, .100], [.030, .262, .165], [.115, .272, .225], [.200, .300, .235]];
 const mixP = (a, b, k) => a.map((p, i) => p.map((v, j) => K.lerp(v, b[i][j], k)));
@@ -19,6 +19,7 @@ export const FILM = { lips: LIPS24, ground: null };   // film 5 puts its own thi
 export const says = (t, a, b, m = "flat") => { if (t < a - .25 || t > b + .35) return m; const q = lipsAt(FILM.lips, t, "W"); if (!q) return m; const o = Math.round(q[0] * 9), r = Math.round(q[1] * 6) * 1.5 | 0; return o < 1 ? m : `say:${o}:${r}`; };
 export const lipOpen = (t, who = "BMYACGKRLDSU") => (lipsAt(FILM.lips, t, who)?.[0] ?? 0);   // how far the mouth of the one who speaks now is open: 0..1
 export const man = (s, t, o = {}) => {
+  if (o.from) { const q = shift({ at: o.from.at ?? o.at ?? V(0, 0, 0), ry: o.from.ry ?? o.ry ?? 0, p: o.from.p }, { at: o.at ?? V(0, 0, 0), ry: o.ry ?? 0, p: o.to }, o.k ?? 1, o.p ?? K.pose()); o = { ...o, ...q, from: null }; }   // from: he turns or steps to this place with small steps, k: how far (0..1)
   const base = { lid: .72, ...o.face }, sd = o.seed ?? 3, live = o.live ?? (o.noblink ? 0 : 1), e = eyesAt(t, sd), h = headAt(t, sd), sp_ = lipsAt(FILM.lips, t, "W")?.[0] ?? 0, talk = String(base.mouth).startsWith("say:") ? sp_ : 0, lk = base.look ?? [0, 0], up = base.lid * (live ? lidAt(t + (o.bs ?? 0), sd) : 1);
   const gaze = o.gaze ?? [clampK(e[0] * live + lk[0] * 3), clampK(e[1] * live + lk[1] * 3)], w = .5 + .5 * Math.sin(t * 1.1 + 1), face = { ...base, fine: 1, gaze: gaze.map(x => Math.round(x * 12) / 12), lid: Math.max(0, up + (up > .3 ? .07 * gaze[1] : 0)), brow: (base.brow ?? .275) + live * (.012 * w + .030 * talk + .018 * Math.max(0, gaze[1])), angle: (base.angle ?? -.02) - live * .05 * talk };
   if (face.angle < 0 && base.slant === undefined) face.slant = (base.angle ?? -.02) * .7;
