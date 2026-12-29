@@ -2,7 +2,7 @@
 from giza import *; import giza, around as ar, elephant as E, snake as sn, stage as st
 import people as pp, world as wd
 def herd(L):   # many people. L: [who, pose, x, y, turn, size, step 0..1]
-    for id, ps, x, y, rz, s, k in L: copy(st.press(id, ps, round(k * 8) / 8)[0], (x, y, float(dune(x, y))), rz, s, "herd")
+    for id, ps, x, y, rz, s, k in L: copy(st.press(id, ps, round(k * 16) / 16)[0], (x, y, float(dune(x, y))), rz, s, "herd")
 def spear():   # what a soldier of old times has with him: a spear and a big round-topped shield
     wd_ = pbr("weathered_brown_planks", 1., "#8a5a35", .9, .95, (.4, .8), .4, .005); gd = m_gold(.25); cyl((-.42, -.12, 0), (-.42, -.12, 2.35), .018, wd_, seg=8); cyl((-.42, -.12, 2.33), (-.42, -.12, 2.62), .045, gd, .002, 8)
     P = [(-.26, .55), (.26, .55), (.26, 1.25)] + [(.26 * math.cos(a), 1.25 + .26 * math.sin(a)) for a in np.linspace(.2, math.pi - .2, 9)] + [(-.26, 1.25)]; n = len(P); hide = plain_("#c8862c", .7); mesh("shield", [(x + .10, -.36, z) for x, z in P] + [(x + .10, -.31, z) for x, z in P], F=[tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))], mat=hide, smooth=False); cord([(x + .10, -.36, z) for x, z in P + P[:1]], .018, gd, "srim"); ball("sb", (.10, -.37, 1.05), .08, gd, 20).scale = (1, .4, 1)
@@ -10,7 +10,7 @@ def army(x0=0, y0=0, rows=6, cols=22, k=0., rz=0., gap=(2.3, 2.6), flee=0.):   #
     a = math.radians(rz); rg = np.random.default_rng(3); sp_ = shape("spear", spear)
     for j in range(rows):
         for i in range(cols):
-            x, y = (i - (cols - 1) / 2) * gap[0] + rg.uniform(-.2, .2), j * gap[1] + rg.uniform(-.2, .2); X, Y = x0 + x * math.cos(a) - y * math.sin(a), y0 + x * math.sin(a) + y * math.cos(a); at = (X, Y, float(dune(X, Y))); q = (k + rg.random() * .15) % 1 if k else 0.; me = st.press("soldier", ("run" if flee else "walk") if k else "stand", round(q * 8) / 8)[0]; copy(me, at, rz, rg.uniform(.96, 1.05), "army"); flee or copy(sp_, at, rz, 1., "spear")
+            x, y = (i - (cols - 1) / 2) * gap[0] + rg.uniform(-.2, .2), j * gap[1] + rg.uniform(-.2, .2); X, Y = x0 + x * math.cos(a) - y * math.sin(a), y0 + x * math.sin(a) + y * math.cos(a); at = (X, Y, float(dune(X, Y))); q = (k + rg.random() * .15) % 1 if k else 0.; me = st.press("soldier", ("run" if flee else "walk") if k else "stand", round(q * 16) / 16)[0]; copy(me, at, rz, rg.uniform(.96, 1.05), "army"); flee or copy(sp_, at, rz, 1., "spear")
 def elephants(L, t=0.):   # L: [x, y, z above the sand, turn, size, trunk 0 or 1]
     for i, (x, y, z, rz, s, up) in enumerate(L): E.elephant((x, y, (float(dune(x, y)) if z >= 0 else 0) + abs(z)), rz, s, up)
 def oldbus(k=1.):   # the same bus after a thousand years: rust, holes instead of glass, sand in it, one side deep in the ground

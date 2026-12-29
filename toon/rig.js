@@ -17,7 +17,7 @@ export const tieUp = (t, a = 1) => [[0, .290, .100], [.030, .262, .165], [.115, 
 const roundCurl = c => Array.isArray(c) ? c.map(x => Math.round(x * 8) / 8) : Math.round(c * 8) / 8;
 export function actor(look = "wexby", own) {   // own: a name for a second figure with the same look, so the two do not share parts
   const g = new THREE.Group(); g.actorLook = look; let last = "";
-  g.set = (pose, o = {}) => { const f = { ...LOOKS[look].face, ...o.face }; for (const k of ["lid", "slant", "angle", "brow"]) if (f[k] !== undefined) f[k] = Math.round(f[k] * 20) / 20; if (f.look) f.look = f.look.map(x => Math.round(x * 50) / 50);
+  g.set = (pose, o = {}) => { const f = { ...LOOKS[look].face, ...o.face }; for (const k of ["lid", "slant", "angle", "brow"]) if (f[k] !== undefined) f[k] = f.fine ? Math.round(f[k] * 50) / 50 : Math.round(f[k] * 20) / 20; if (f.look) f.look = f.look.map(x => Math.round(x * 50) / 50);
     const H = { ...LOOKS[look], own, pose: { ...pose, hands: pose.hands.map(h => ({ ...h, curl: roundCurl(h.curl) })) }, face: f, tie: o.tie, vq: o.vq ?? 1 }, key = JSON.stringify([H.pose, f, H.tie, H.vq]); if (key === last && g.body.head.parent === g.body) return g.body; last = key;
     if (g.body) { g.body.children.forEach(c => { if (c.isMesh) c.geometry.dispose(); }); g.remove(g.body); } g.body = hero(H); g.add(g.body); if (o.hold) { const h = g.body.hands[o.hand ?? 0]; o.hold.position.copy(h.grip); o.hold.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(h.x, h.d), h.x, h.d)); g.body.add(o.hold); } g.updateMatrixWorld(true); return g.body; };
   return g;

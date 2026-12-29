@@ -31,10 +31,34 @@ PLACES = {"giza": dict(make=giza_make, move=giza_move, look="High Contrast", ev=
 import inside
 PLACES["hall"] = dict(make=inside.hall_make, move=inside.hall_move, look="High Contrast", ev=-.12)
 PLACES["clock"] = dict(make=inside.clock_make, move=inside.clock_move, look="High Contrast", ev=.02)
-import king as K, people as pp, more
+import king as K, people as pp, more, world as wd, stage as st, sys, os, math
 NEWBOY = os.environ.get("BOY6", "1") != "0"   # BOY6=0: the old, simple boy
 if NEWBOY: import boy6; K.kidhead = boy6.kidhead; K.drape = boy6.drape; K.BOYBELT = True   # the boy with a real face
 from mathutils import Vector as Vec
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "toon")); import life
+def gaitpose(P, k, g, lean, run=0):   # a real step: heel, flat foot, toes; hips and shoulders turn against each other
+    q = life.gait(k % 1, g); a = q["arm"]; pp.turn(P, "spine03", lean, -9 * a * (1.6 if run else 1), 0); pp.turn(P, "head", -lean * .8, 4 * a, 0)
+    for sd, m in (("R", -1), ("L", 1)):
+        z, y, pit = q[sd]; u, l = life.knee(z, y - (q["hips"] - .02)); pp.leg(P, sd, (.045 * m, -u[0] / .405, u[1] / .405), (.01 * m, -l[0] / .4, l[1] / .4)); c, s_ = math.cos(pit + .27), math.sin(pit + .27); pp.aim(P, f"foot.{sd}", (.08 * m, -c, -s_))
+        w = a * m   # 1: this arm is in front
+        if run: pp.arm(P, sd, (.24 * m, .25 - .62 * w, -1), (-.20 * m, -1, .30 + .55 * w), None, 65)
+        else: pp.arm(P, sd, (.20 * m, .06 - .40 * w, -1), (.04 * m, -.34 - .38 * w, -1), None, 32)
+class Live:   # small movements on top of every pose: the head follows the eyes, the chest breathes, lids blink, brows move when they speak
+    def face(s, md, id, t):
+        m = dict(md)
+        if id == "boy": return m   # his face lives in boy6.py
+        n = life.num(id); c = max(m.get("eye_left_closure", 0), 1 - life.lid(t, n)); e = life.eyes(t, n); w = .3 * m.get("mouth_open", 0) + .14 * max(0, e[1])
+        if c > .02: m["eye_left_closure"] = m["eye_right_closure"] = c
+        if w > .02: m["eyebrows_left_up"] = m.get("eyebrows_left_up", 0) + w; m["eyebrows_right_up"] = m.get("eyebrows_right_up", 0) + w * .8
+        return m
+    def body(s, P, id, t):
+        n = life.num(id) if id != "boy" else 5; h = life.head(t, n); r = math.radians; B = P["rig"].pose.bones
+        for b, v in (("head", (-2.2 * h[1] + .8 * math.sin(t * 1.3 + n), 5 * h[0], 1.2 * math.sin(t * .8 + n))), ("spine03", (.7 * math.sin(t * 1.9 + n), 1.2 * math.sin(t * .6 + n), .6 * math.sin(t * .7 + n)))):
+            q = B[b]; e = q.rotation_euler.copy() if q.rotation_mode == "XYZ" else None
+            if e is None: q.rotation_mode = "XYZ"; e = (0, 0, 0)
+            q.rotation_euler = [e[i] + r(v[i]) for i in range(3)]
+st.LIVE[0] = Live()
+wd.POSE["walk"] = lambda P, k: gaitpose(P, k, life.WALK(1.), 3); wd.POSE["run"] = lambda P, k: gaitpose(P, k, life.RUN(1.55), 12, 1)
 def note_at(q): z = Vec(q["n"]); y = Vec(q["up"]); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); return Matrix(((x.x, y.x, z.x, q["at"][0]), (x.y, y.y, z.y, q["at"][1]), (x.z, y.z, z.z, q["at"][2]), (0, 0, 0, 1)))
 _things = things
 def things(p, t, C):   # also the notes, and what the people wear

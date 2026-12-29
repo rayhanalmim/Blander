@@ -36,6 +36,7 @@ def p_shy(P, k): legs(P, .05); two(P, (.26, -.10, -1), (-.42, -.65, -.70), (-.5,
 def p_step(P, k): pp.leg(P, "L", (.10, -.25 * (1 - k), -1), (.02, .1, -1)); pp.leg(P, "R", (-.10, .30 * k, -1), (-.02, .25 * k, -1)); two(P, (.34, .05, -1), (.05, -.45, -1), None, 50); pp.turn(P, "spine03", -6 * k, 0, 0)
 def p_hold(P, k): legs(P, .05); pp.arm(P, "L", (.55, -.30, .15), (.10, -.45, .85), (.1, -.3, .9), 60); pp.arm(P, "R", (-.26, .02, -1), (-.12, -.22, -1), None, 25); pp.turn(P, "head", -24, 0, 0)   # a child that holds a sleeve and looks up
 wd.POSE.update({n[2:]: f for n, f in list(globals().items()) if n.startswith("p_")})
+LIVE = [None]   # film 4 and later: a function (person, t, id) that lets a posed person live
 # ---- many people: one person is dressed, posed and pressed into one shape, then only copies are placed
 HERD = {}
 def press(id, ps, k=0., mask=None, sub=True, **mood):   # returns a shape with all paints

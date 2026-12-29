@@ -42,3 +42,7 @@ Edited for this video. Licensed under Creative Commons: By Attribution 4.0
 https://creativecommons.org/licenses/by/4.0/
 ```
 Upload as "not made for kids" (reason in `docs/ideas-video-5.md`).
+
+## Walking, feet and faces
+
+The rules and the tests are in `toon/PEOPLE.md`. `lips.js` (made by `tools/lips.py`) moves the mouths with the voice. Run the test of the feet after every change of a shot or of the ground.

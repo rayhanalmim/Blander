@@ -1,7 +1,7 @@
 // Film 5, part 3 (93.5 to 118 s): the friendly king
 import * as Q from "./kit.js"; const { troy, giant, cam, folk, crowd, fx, sea, sh, pose, HARD, WOW, SMILE, SCARED, KIND, SAD, gz, move, hp, list, army, rnd, V, lerp, clamp, seg, ease, says, mir, shake, cap, FL, SIT, mix } = Q;
 export const BZ = 13.7, KX = -1.3, KY = -101.6, QX = 2.3, QY = -101.4;   // the balcony: the king, Cassandra
-export const L5 = (t, a, b, o = {}) => ({ ...o, mouth_open: t > a && t < b ? .14 + .34 * Math.abs(Math.sin(t * 9.5)) * (.6 + .4 * Math.sin(t * 3.7)) : 0 });
+export const L5 = (t, a, b, o = {}) => ({ ...o, mouth_open: t > a - .1 && t < b + .3 ? .55 * Q.lipOpen(t) : 0 });
 export const SM = { mouth_corner_puller: .8 }, SLY = { mouth_corner_puller: .55, eyebrows_left_up: .7 }, SORRY = { eyebrows_left_inner_up: 1, eyebrows_right_inner_up: 1 };
 export const king = (s, pose, o = {}) => folk(s, "king", pose, o.x ?? KX, o.y ?? KY, o.rz ?? 0, { z: o.z ?? BZ, face: o.face ?? SM, look: o.look ?? [0, .1], ...(o.p ? { pose: o.p } : {}) });
 export const cassB = (s, o = {}) => folk(s, "cass", o.pose ?? "calm", o.x ?? QX, o.y ?? QY, o.rz ?? 0, { z: o.z ?? BZ, face: o.face ?? {}, look: o.look ?? [0, .1] });

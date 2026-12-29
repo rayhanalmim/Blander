@@ -50,14 +50,22 @@ def grown(P, cut=None, look=(0., 0.), hair=True):   # hair, beard, brows and the
     if "beard" in P["stands"]: S, w = thin(P["stands"]["beard"]); lay_hair(P, S, m, .0085 * w, "beard6", M)
     brows(q, T, m, M, **L["brow"]); return M
 SKIRTN = {}
-def facewords(face, id, t):   # short words for the face, and everybody blinks now and then
-    f = dict(face or {}); c = f.pop("eyes_closed", 0); d = f.pop("mouth_corner_depressor", 0)
+def facewords(face, id, t):   # short words for the face, and everybody blinks like we do (toon/life.py)
+    f = dict(face or {}); c = f.pop("eyes_closed", 0); d = f.pop("mouth_corner_depressor", 0); n = life.num(id)
     if d: f["mouth_depression"] = d
-    a = (t + sum(map(ord, id)) * .37) % 3.9; c = max(c, 1 - abs(a - .08) / .08 if a < .16 else 0)
+    if t != .3: c = max(c, 1 - life.lid(t, n))   # .3: a person of the crowd, made once: his eyes stay open
     if c > .02: f["eye_left_closure"] = f["eye_right_closure"] = c
+    e, o = life.eyes(t, n), f.get("mouth_open", 0); w = .10 * max(0, math.sin(t * .9 + n)) + .16 * max(0, e[1]) + .30 * o   # the brows live too, and go up on a strong word
+    for q in ("left", "right"): f[f"eyebrows_{q}_up"] = min(1.1, f.get(f"eyebrows_{q}_up", 0) + w * (1 if q == "left" else .8))
     return f
+def living(pose, look, id, t, talk=0.):   # small movements of the head, the chest and the eyes, on top of what the shot asks for
+    n = life.num(id); h, e = life.head(t, n), life.eyes(t, n); p = dict(pose or {}); p["turn"] = p.get("turn", 0.) + 4.5 * h[0]; p["nod"] = p.get("nod", 0.) - 2.2 * h[1] + .8 * math.sin(t * 1.3 + n); p["tilt"] = p.get("tilt", 0.) + 1.2 * math.sin(t * .8 + n * 2); p["side"] = p.get("side", 0.) + .7 * math.sin(t * .7 + n); p["breath"] = p.get("breath", 0.) + .8 * math.sin(t * 1.9 + n)
+    for a, c in (("hl", 1.), ("hr", 2.3)):   # the hands: they breathe with him, and a free hand beats with the words
+        h = p.get(a)
+        if isinstance(h, dict) and "at" in h: x, y, z = h["at"]; f = 1. if abs(x) > .24 else .25; p[a] = {**h, "at": (x + .008 * math.sin(t * 1.2 + n + c), y + .006 * math.sin(t * .9 + c) - .030 * f * talk, z + .009 * math.sin(t * 1.7 + n + c) + f * (.045 * talk + .022 * math.sin(t * 3.1 + c) * min(1., 3 * talk)))}
+    return p, (look[0] + 9 * e[0], look[1] + 6 * e[1])
 def fig6(id, M=Matrix.Identity(4), pose=None, face=None, t=0., look=(0., 0.), **more):   # one person, dressed, in one moment
-    P = make(id, facewords(face, id, t)); P["id"] = id; P["rig"].matrix_world = Matrix.Identity(4); b = Person(); b.pose = pose or {}; b.t = t; b.M = Matrix.Identity(4); b.J = pose6(P, b.pose); b.P = P; b.w = {**WEAR[id], **more}; b.arm = b.J["arm"]; b.H_ = {1: b.J["HL"], -1: b.J["HR"]}; r = P["rig"].data.bones; b.zneck = r["neck01"].head_local.z; b.zsh = r["upperarm01.L"].head_local.z; b.zhip = r["upperleg01.L"].head_local.z; b.zbelt = b.zhip + .13 * b.zhip / .92; b.xsh = r["upperarm01.L"].head_local.x
+    pose, look = living(pose, look, id, t, (face or {}).get("mouth_open", 0.)); P = make(id, facewords(face, id, t)); P["id"] = id; P["rig"].matrix_world = Matrix.Identity(4); b = Person(); b.pose = pose or {}; b.t = t; b.M = Matrix.Identity(4); b.J = pose6(P, b.pose); b.P = P; b.w = {**WEAR[id], **more}; b.arm = b.J["arm"]; b.H_ = {1: b.J["HL"], -1: b.J["HR"]}; r = P["rig"].data.bones; b.zneck = r["neck01"].head_local.z; b.zsh = r["upperarm01.L"].head_local.z; b.zhip = r["upperleg01.L"].head_local.z; b.zbelt = b.zhip + .13 * b.zhip / .92; b.xsh = r["upperarm01.L"].head_local.x
     n0 = set(bpy.data.objects); "wear" in P or b.w["cut"](b, P); [setattr(o, "hide_render", False) for o in P["all"]]; bpy.context.view_layer.update(); b.bv = b.bvt = bvh(P["wear"]["under"] if "under" in P["wear"] else P["body"]); b.hd = grown(P, b.w.get("hairtop"), look, not b.w.get("nohair")); b.head6 = headspace(b, b.hd); b.w["wear"](b, b.w, t)
     new = [o for o in bpy.data.objects if o not in n0 and o not in P["all"] and o.parent is None]   # everything that was made for this moment goes to its place in the world
     P["rig"].matrix_world = M

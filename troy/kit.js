@@ -1,12 +1,15 @@
 // Film 5: tools for every shot. All places are written in metres of Blender (x right, y away from the sea, z up); Wexby is 50 m tall there: K metres are one Wexby unit.
-import * as K4 from "../pyramid/kit.js"; import { V, THREE } from "../pyramid/kit.js"; export * from "../pyramid/kit.js"; import { GZ } from "./ground.js";
+import * as K4 from "../pyramid/kit.js"; import { V, THREE } from "../pyramid/kit.js"; export * from "../pyramid/kit.js"; import { GZ, GF } from "./ground.js"; import { LIPS24 } from "./lips.js";
 export const K = 28.57, m = (x, y, z) => V(x / K, z / K, -y / K);   // a point in metres
-export const gz = (x, y) => { const u = Math.max(0, Math.min(GZ.nx - 1.001, (x - GZ.x0) / GZ.s)), v = Math.max(0, Math.min(GZ.ny - 1.001, (y - GZ.y0) / GZ.s)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, z = (a, b) => GZ.z[b * GZ.nx + a] / 100; return (z(i, j) * (1 - f) + z(i + 1, j) * f) * (1 - g) + (z(i, j + 1) * (1 - f) + z(i + 1, j + 1) * f) * g; };
+const grid = (G, x, y) => { const u = Math.max(0, Math.min(G.nx - 1.001, (x - G.x0) / G.s)), v = Math.max(0, Math.min(G.ny - 1.001, (y - G.y0) / G.s)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, z = (a, b) => G.z[b * G.nx + a] / 100; return (z(i, j) * (1 - f) + z(i + 1, j) * f) * (1 - g) + (z(i, j + 1) * (1 - f) + z(i + 1, j + 1) * f) * g; };
+export const gz = (x, y) => grid(x > GF.x0 && x < -GF.x0 && y > GF.y0 && y < GF.y0 + (GF.ny - 1) * GF.s ? GF : GZ, x, y);   // the height of the ground
 export const deg = a => a * Math.PI / 180;
 export const TOD = { now: "day" };
 export const troy = (t, o = {}, v = {}) => K4.sp("troy", t, { ...o, v: { ...v, tod: o.tod ?? "day" } });   // v: how the world is built (city, horse, grass, ships), o: what changes in every picture
+K4.FILM.lips = LIPS24;
+const under = (x, z) => gz(x * K, -z * K) / K - .25 / K;   // the ground under each of his feet
 // Wexby. x, y in metres, dir: 0 he looks to the sea (-y), 90 to +x ...; foot: height of his feet (null: on the ground)
-export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
+export const giant = (s, t, x, y, dir = 0, o = {}) => K4.man(s, t, { ground: o.z === undefined ? under : null, air: o.z !== undefined, ...o, at: m(x, y, o.z ?? gz(x, y) - .25), ry: deg(dir) });
 const up_ = (a, b) => { const d = Math.max(0, gz(a[0], a[1]) + .85 - a[2]); return [[a[0], a[1], a[2] + d], [b[0], b[1], b[2] + d]]; };   // the eye never sinks into the ground: then the whole look goes up
 export const cam = (c, u, a, b, a2, b2, roll) => { const [p, q] = up_(a, b), [p2, q2] = up_(a2 ?? a, b2 ?? b); return K4.go(c, u, m(...p), m(...q), m(...p2), m(...q2), roll); };
 export const folk = (s, id, pose, x, y, rz = 0, o = {}) => (s.post.folk ??= []).push([id, Array.isArray(pose) ? pose : [pose], x, y, o.z ?? null, rz, o]);

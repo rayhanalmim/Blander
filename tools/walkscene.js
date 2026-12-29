@@ -1,0 +1,9 @@
+// A stage to look at the walk: 0-4 s from the side, 4-8 s from the front, 8-11 s the run. Old walk (left or far) and new walk together.
+import { sh, sp, look, V, step as oldStep, run as oldRun, man as oldMan, pose } from "../shadow/kit.js"; import { stepReal, runReal, arrive } from "../toon/move.js"; import * as THREE from "three"; import { actor } from "../toon/rig.js"; import { people } from "../film/props.js"; import { add, toon } from "../toon/kit.js";
+people.two ??= actor("wexby", "two"); const FLOOR = (() => { const g = new THREE.Group(); add(g, new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), toon("#cbb58c"), 0); for (let i = -40; i < 40; i++) add(g, new THREE.PlaneGeometry(.03, 80).rotateX(-Math.PI / 2).translate(i * .5, .002, 0), toon("#6b5a3c"), 0); return g; })();
+const two = (s, t, o) => oldMan(s, t, { ...o, id: "two" });
+export const SHOTS = [
+  sh(0, 4, 34, (c, t) => { const s = sp("none", t), x = t * 1.1; s.add(FLOOR); oldMan(s, t, { at: V(x - .75, 0, 0), ry: Math.PI / 2, p: oldStep(x, .9), band: 0 }); two(s, t, { at: V(x + .75, 0, 0), ry: Math.PI / 2, p: stepReal(x, .9) }); look(c, V(x, 1.2, 4.6), V(x, .92, 0)); return s; }),
+  sh(4, 8, 30, (c, t) => { const s = sp("none", t), x = (t - 4) * 1.1; s.add(FLOOR); oldMan(s, t, { at: V(-.6, 0, x), ry: 0, p: oldStep(x, .9), band: 0 }); two(s, t, { at: V(.6, 0, x), ry: 0, p: stepReal(x, .9) }); look(c, V(0, 1.1, x + 5.0), V(0, .95, x)); return s; }),
+  sh(8, 11, 34, (c, t) => { const s = sp("none", t), x = (t - 8) * 4.2; s.add(FLOOR); oldMan(s, t, { at: V(x - .75, 0, 0), ry: Math.PI / 2, p: oldRun(x), band: 0 }); two(s, t, { at: V(x + .75, 0, 0), ry: Math.PI / 2, p: runReal(x) }); look(c, V(x, 1.2, 4.6), V(x, .92, 0)); return s; }),
+  sh(11, 14, 34, (c, t) => { const s = sp("none", t), x = Math.min(1.7, (t - 11) * .9); s.add(FLOOR); two(s, t, { at: V(x, 0, 0), ry: Math.PI / 2, p: arrive(x, 1.7, .8, pose()) }); look(c, V(1.2, 1.4, 4.4), V(1.2, .85, 0)); return s; })];

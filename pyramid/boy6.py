@@ -44,7 +44,7 @@ def kidhead(P, md, t, face=True, look=(0., 0.)):
     flat_robe(P)
     if "hair6" not in P:
         keep = [b.matrix_basis.copy() for b in r.pose.bones]; W = r.matrix_world.copy(); pp.mood(P, {}); bpy.context.view_layer.update(); X, T = evald(P["body"]); M = headframe(P); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; P["hair6"] = keptS("boyhair10", lambda: grow(q, T, scalp(q, **LOOK["line"]), fringe(), 46000, 1300, 14, 4, clump=.72, wild=.05)); skin5(P, **LOOK["skin"]); eyes5(P, *LOOK["eye"]); blush(P)
-    k = {a.replace("_", "-"): v for a, v in md.items()}; b = (t * .37 + .15) % 1; bl = math.exp(-((b - .5) / .022) ** 2)
+    k = {a.replace("_", "-"): v for a, v in md.items()}; import life; bl = 1 - life.lid(t, 5); e = life.eyes(t, 5); look = (look[0] + 9 * e[0], look[1] + 6 * e[1]); k["eyebrows-left-up"] = min(1.1, k.get("eyebrows-left-up", 0) + .30 * k.get("mouth-open", 0) + .14 * max(0, e[1])); k["eyebrows-right-up"] = min(1.1, k.get("eyebrows-right-up", 0) + .24 * k.get("mouth-open", 0) + .14 * max(0, e[1]))
     if bl > .05: k["eye-left-closure"] = k["eye-right-closure"] = max(bl, k.get("eye-left-closure", 0))
     pp.mood(P, k); bpy.context.view_layer.update(); M = headframe(P); m = m_strand(*LOOK["hair"]); lay_hair(P, P["hair6"], m, .0095, "hair6", M); X, T = evald(P["body"]); q = tohead(X, M); near = (np.abs(q) < 6).all(1); T = T[near[T].all(1)]; face and brows(q, T, m, M, **LOOK["brow"]); gaze(P, look, M); face and plait(M, m)
 def plait(M, m):   # the thin plait of a royal child, of real hair, with golden rings and a loose end

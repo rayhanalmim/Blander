@@ -51,7 +51,7 @@ def paved(y0=-70., y1=47., w=4.6):   # the way to the door: worn slabs, sand bet
         while x < w - .3: a = min(rg.uniform(1.2, 2.4), w - x); rg.random() < .06 or (C.append((x + a / 2, y + d / 2, -.20 + rg.uniform(-.018, .012))), H_.append((a / 2 - .035, d / 2 - .035, .20)), K_.append((LIME * .52 + WARM * .40) * rg.uniform(.75, 1.12))); x += a
         y += d
     for s in (-1, 1):
-        for yy in np.arange(y0, y1, 2.2): C.append((s * (w + .28), yy + 1.1, -.12 + rg.uniform(-.03, .03))); H_.append((.24, 1.05, .30)); K_.append(LIME * .6 * rg.uniform(.85, 1.1))
+        for yy in np.arange(y0, y1, 2.2): C.append((s * (w + .28), yy + 1.1, -.292 + rg.uniform(-.03, .03) * .3)); H_.append((.24, 1.05, .30)); K_.append(LIME * .6 * rg.uniform(.85, 1.1))
     bricks(C, H_, K_, m_block("sandstone_cracks", .35, .8), rg.uniform(-.6, .6, len(C)), "paved", .03)
 def flag(x, y, z0, z1, w, col, seed=0):   # a long flag on the high pole
     n, m = 40, 10; P, U = [], []
@@ -80,11 +80,11 @@ def ground_():   # small things that make the ground real: dry grass, pebbles, b
     pt = pbr("clay_plaster", 1.2, "#b8683c", 1., 1., (.5, .8), .4, .01)
     for k in range(26):
         x, y = rg.choice((-1, 1)) * rg.uniform(5.2, 10), rg.uniform(-6, 30); a0 = rg.uniform(0, TAU); q = rg.uniform(.10, .2); m = 7; P = [(x + q * (1 + .15 * j) * math.cos(a0 + i * .16), y + q * (1 + .15 * j) * math.sin(a0 + i * .16), Z(x, y) + .01 + .05 * j + .02 * math.sin(i)) for j in (0, 1) for i in range(m)]; o = mesh("shard", P, F=[(i, i + 1, m + i + 1, m + i) for i in range(m - 1)], mat=pt, smooth=True); u = o.modifiers.new("s", "SOLIDIFY"); u.thickness = .012
-    P, F = [], []   # tongues of sand that the wind has pushed over the slabs
+    P, F = [], []   # tongues of sand that the wind has pushed over the slabs: thin, or they hide the feet
     for k in range(16):
         s = rg.choice((-1, 1)); y = rg.uniform(-20, 44); L, w, h = rg.uniform(1.6, 4.2), rg.uniform(.8, 2.6), rg.uniform(.05, .14); n = 18; b = len(P)
         for i in range(n):
-            for j in range(n): u, v = i / (n - 1) * 2 - 1, j / (n - 1) * 2 - 1; e = max(0, 1 - (u * u + v * v)); P.append((s * (4.9 - L * .35) + u * L, y + v * w + .25 * u * u, -.03 + (h + .03) * e ** .8 * (1 + .25 * math.sin(u * 5 + v * 3 + k))))
+            for j in range(n): u, v = i / (n - 1) * 2 - 1, j / (n - 1) * 2 - 1; e = max(0, 1 - (u * u + v * v)); P.append((s * (4.9 - L * .35) + u * L, y + v * w + .25 * u * u, -.03 + (.036 + .05 * (h - .05)) * e ** .8 * (1 + .12 * math.sin(u * 5 + v * 3 + k))))
         F += [(b + i * n + j, b + i * n + j + 1, b + (i + 1) * n + j + 1, b + (i + 1) * n + j) for i in range(n - 1) for j in range(n - 1)]
     mesh("drift", P, F=F, mat=m_sandw(), smooth=True); [copy(shape(f"palm{i % 3}", lambda i=i: palm(i % 3)), (x, y, Z(x, y) - .1), 70 * i, 1., "palm") for i, (x, y) in enumerate(((-17.5, -7.5), (-21, -14), (-16.5, 1.5), (23, 3), (30, 9)))]
 # ---- the river

@@ -65,19 +65,19 @@ def ready():   # every person of these pictures is made first, while the world i
     READY.append(1); ids, st_, cr = {}, {}, {}
     for i in getattr(mn, "todo", range(len(mn.fm.ts))):
         q = mn.fm.frame(i)["post"]; t = mn.fm.ts[i]
-        for id, ps, k, g, *_ in q.get("army", ()): st_[(id, ps, round(k, 2), g)] = 1
+        for id, ps, k, g, *_ in q.get("army", ()): st_[(id, ps, round(k, 3), g)] = 1
         for c in q.get("crowd", ()): cr[crowdman(int(c[3]), q.get("crowdpose"), t, get=False)] = 1
         for f in q.get("folk", ()):
             if f[6].get("stone"): st_[(f[0], f[1][0], 0., "stone")] = 1
             else: ids[f[0]] = 1
-    v_ = [(FOLK6[i % 10], *crowdman(i, get=False)[1:]) for i in range(16)]; cr.update({c: 1 for c in v_ if c[1] != "walk"}); has = lambda id, key: os.path.exists(os.path.join(CACHE, f"p6_{id}_{key}.blend"))
+    v_ = [(FOLK6[i % 10], *crowdman(i, get=False)[1:]) for i in range(16)]; cr.update({c: 1 for c in v_ if c[1] != "walk"}); has = lambda id, key: os.path.exists(os.path.join(CACHE, pfile(id, key) + ".blend"))
     for id, ps, k in cr:
-        key = f"{ps}{float(k) if ps == 'walk' else k}"; has(id, key) or print("person", id, key, flush=True) or stamp6(id, CROWDP[ps](k), key, {"mouth-corner-puller": .5})
+        key = ckey(ps, k); has(id, key) or print("person", id, key, flush=True) or stamp6(id, CROWDP[ps](k), key, {"mouth-corner-puller": .5})
     for id, ps, k, g in st_:
         if g == "stone": has(id, ps + "_st") or stamp6(id, POSES[ps](0.), ps + "_st")
         else: has(id, f"{ps}{k}{g}") or print("person", id, ps, k, g, flush=True) or soldier(id, ps, k, g)
     for id in ids: P = make(id); pp.show(P, False); print("person", id, mn.mem(), flush=True)
-    [crowdman(FOLK6.index(id), ps, 0.) if ps not in ("walk", "run") else stamp6(id, CROWDP[ps](k), f"{ps}{float(k)}") for id, ps, k in cr]; [soldier(id, ps, k, g) for id, ps, k, g in st_ if g != "stone"]   # from the disk into the memory
+    [crowdman(FOLK6.index(id), ps, 0.) if ps not in ("walk", "run") else stamp6(id, CROWDP[ps](k), ckey(ps, k)) for id, ps, k in cr]; [soldier(id, ps, k, g) for id, ps, k, g in st_ if g != "stone"]   # from the disk into the memory
     things = {k[2:] for i in getattr(mn, "todo", range(len(mn.fm.ts))) for k, e in mn.fm.frame(i)["post"].items() if k.startswith("m_") and e}; vs = [dict(mn.fm.frame(i)["post"].get("v") or {}) for i in getattr(mn, "todo", range(len(mn.fm.ts)))]; b0 = set(bpy.data.objects)   # big things too
     ("horse" in things or any(v.get("horse") for v in vs)) and horse(Matrix.Identity(4), 0.); "boat" in things and boat7(dict(at=(0, 0, 0)), 0., None, None); "medium" in things and medium7(dict(at=(0, 0, 0)), 0., None, None); "table" in things and tables(dict(at=(0, 0, 0)), 0., None, None); "fingers" in things and fingers7(dict(at=(0, 0, 0)), 0., None, None)
     for i in getattr(mn, "todo", range(len(mn.fm.ts))):
@@ -106,7 +106,7 @@ EXTRA = dict(beach=x_beach)
 def folk5(p, t, C):   # the main people, with real faces. each: id, pose, x, y, z (None: on the ground), rz, o(ptions)
     FOLKHEAD.clear()
     for id, ps, x, y, z, rz, o in p.get("folk", []):
-        z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else float(gz5(x, y)) if z is None else z
+        z = BODY[0].z(x, y, o["on"]) - .03 if o.get("on") else stand5(x, y) if z is None else z
         os.environ.get("ZLOG") and print("ZLOG", id, x, y, round(z, 2), flush=True)
         if o.get("stone"): stoneman(id, ps, x, y, z, rz); FOLKHEAD[id] = Vector((x, y, z + 1.6)); continue
         M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(o.get("s", 1.), 4); HK[0] = hairs(id, x, y, z + 1.6); b = fig6(id, M, {**POSES.get(ps[0], lambda k: {})(ps[1] if len(ps) > 1 else 0.), **{k: hv(e) for k, e in (o.get("pose") or {}).items()}}, o.get("face") or {}, t, tuple(o.get("look", (0., 0.))), **(o.get("more") or {})); o.get("fish") and fishon(b, M, t); FOLKHEAD[id] = M @ b.hd.translation if hasattr(b.hd, "translation") else M.translation + Vector((0, 0, 1.6))
@@ -164,7 +164,7 @@ class Body:   # his skin and clothes of this moment, to stand on
             if k: v = np.empty(k * 3, np.float32); me.vertices.foreach_get("co", v); m = np.array(e.matrix_world); V.append(v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]); me.calc_loop_triangles(); f = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", f); F.append(f.reshape(-1, 3) + n); n += k
             e.to_mesh_clear()
         s.V = np.concatenate(V) if V else np.zeros((0, 3)); s.t = BVHTree.FromPolygons(s.V.tolist(), np.concatenate(F).tolist()) if V else None
-    def z(s, x, y, hi=400., lo=None): h = s.t.ray_cast(Vector((x, y, hi)), Vector((0, 0, -1))) if s.t else (None,); return max(float(gz5(x, y)), h[0].z) if h[0] is not None else float(gz5(x, y))
+    def z(s, x, y, hi=400., lo=None): h = s.t.ray_cast(Vector((x, y, hi)), Vector((0, 0, -1))) if s.t else (None,); return max(stand5(x, y), h[0].z) if h[0] is not None else stand5(x, y)
     def near(s, q): h = s.t.find_nearest(Vector(q)); return h[0], h[1]
 BODY = [None]
 def threads(q, t, d, C):   # q: dict(a: [x, y] and b: [x, y] the line of his body, w: half width where the pegs stand, n: how many, up: 0 tied .. 1 broken)
@@ -223,5 +223,5 @@ def lines7(q, t, d, C):   # tight or loose ropes: [x y z], [x y z], how much it 
     for a, b, sag, r in q["L"]: a, b = A(a), A(b); tube([tuple(a + (b - a) * u - A((0, 0, 1)) * sag * 4 * u * (1 - u) + A((0, 0, 1)) * .05 * math.sin(u * 40 + t * 30) * (sag < .5)) for u in np.linspace(0, 1, 40)], r, rope5(), 6, "line")
 MOVE = dict(lamp=lamp7, seat=seat7, pocket=pocket7, medium=medium7, fire=fire7, shut=lambda q, t, d, C: shutnow(q.get('k', 0.)), threads=threads, ships=ships7, lines=lines7, boat=boat7, gate=lambda q, t, d, C: gatedoors(q.get("k", 0.)), horse=horse7, cloth=cloth7, table=tables, fingers=fingers7, drops=drops7, mills=lambda q, t, d, C: mills(q.get("t", t), q.get("speed", .35)), tower=lambda q, t, d, C: tower(q.get("lean", 6.), q.get("az", 218.), q.get("drop", 0.)))
 MOVE["pic"] = lambda *a: __import__("pic5").pic(*a)   # only the picture on YouTube
-def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 2)}{gear}")
+def soldier(id, ps, k, gear): return stamp6(id, {**POSES[ps](k), "gear": gear}, f"{ps}{round(k, 3)}{gear}")
 PLACES = {"troy": dict(make=troy_make, move=troy_move, look="High Contrast", ev=0.)}

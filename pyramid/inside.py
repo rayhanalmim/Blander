@@ -39,7 +39,7 @@ def hallwalls(y0, y1, me=0):   # painted from the floor to the ceiling. Night bl
             a, b = y0 + i * w, y0 + (i + 1) * w; q = m_paint(mural.wall(24, 15.4, 20 + (i + (s > 0)) % 3 + 10 * me, 2600, 4, MINE if me else OLD, "hall"), "#e6c794", gold=1., dark=.44); quad([(-13, a, 0), (-13, b, 0), (-13, b, 15.4), (-13, a, 15.4)] if s < 0 else [(13, b, 0), (13, a, 0), (13, a, 15.4), (13, b, 15.4)], q)
     ce = m_paint(mural.ceiling(), "#c9a878", gold=1.)
     for x0, x1 in ((-13, -2.2), (2.2, 13)): mesh("ceil", [(x0, y0, 16.98), (x0, y1, 16.98), (x1, y1, 16.98), (x1, y0, 16.98)], F=[(0, 1, 2, 3)], uv=[(0, 0), (0, (y1 - y0) / 7), (1.54, (y1 - y0) / 7), (1.54, 0)], mat=ce, smooth=False)
-    n = int((y1 - y0) / .5); P = [(x, y0 + .5 * i, .02 + .006 * math.sin(i * 1.3 + x)) for i in range(n) for x in (-1.7, -.6, .6, 1.7)]; mesh("carpet", P, F=[(4 * i + j, 4 * i + j + 1, 4 * i + j + 5, 4 * i + j + 4) for i in range(n - 1) for j in range(3)], uv=[(i * .5 / 5.1, (x + 1.7) / 3.4) for i in range(n) for x in (-1.7, -.6, .6, 1.7)], mat=ar.m_rug(), smooth=True)
+    n = int((y1 - y0) / .5); P = [(x, y0 + .5 * i, .008 + .004 * math.sin(i * 1.3 + x)) for i in range(n) for x in (-1.7, -.6, .6, 1.7)]; mesh("carpet", P, F=[(4 * i + j, 4 * i + j + 1, 4 * i + j + 5, 4 * i + j + 4) for i in range(n - 1) for j in range(3)], uv=[(i * .5 / 5.1, (x + 1.7) / 3.4) for i in range(n) for x in (-1.7, -.6, .6, 1.7)], mat=ar.m_rug(), smooth=True)
 def drape(x, y, w=3., h=13., col="#123f7a", side=1):   # a heavy curtain with a golden edge, tied to one side
     n, m = 40, 44; P = []
     for i in range(n):

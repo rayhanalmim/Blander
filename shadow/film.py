@@ -49,7 +49,7 @@ def land_(P, y):   # the lowest point of the body touches the ground, also when 
     if lo < 1e8: P["rig"].location.z += y - lo
 def cast(p, t):   # everybody but Wexby: who is in the picture, where, and how
     on = set()
-    for id, x, z, rz, ps, k, md, y in p.get("cast", []): on.add(id); land_(wd.folk(id, (x, -z, y), rz, None, wd.POSE[ps], md.pop("size", 1.), k, **md), y)
+    for id, x, z, rz, ps, k, md, y in p.get("cast", []): on.add(id); md = st.LIVE[0].face(md, id, t) if st.LIVE[0] else md; P = wd.folk(id, (x, -z, y), rz, None, wd.POSE[ps], md.pop("size", 1.), k, **md); st.LIVE[0] and st.LIVE[0].body(P, id, t); land_(P, y)
     for id, P in pp.ALL.items():
         if id not in on and P["on"]: pp.show(P, False)
     bpy.context.view_layer.update(); return [((lambda r: r.matrix_world @ r.pose.bones["head"].head)(pp.ALL[i]["rig"]) + Vector((0, 0, .13)), i) for i in on]
@@ -90,6 +90,7 @@ def last(raw, fn, d, i):   # the last touch, then the words on top: they stay sh
         m = o["mat"]
         if m.get("ov") and "png" in m and os.path.exists(m["png"]): b = np.asarray(Image.open(m["png"]).convert("RGBA").resize((W, H), Image.LANCZOS), np.float32) / 255; a = np.clip(a, 0, 1) * (1 - b[..., 3:]) + b[..., :3] * b[..., 3:]
     Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(fn + ".tmp.jpg", quality=95); os.replace(fn + ".tmp.jpg", fn); os.remove(raw)
+if __name__ == "__main__" and os.environ.get("FILM_FEET"): sys.path.insert(0, os.path.join(HERE, "..", "tools")); import feet; feet.run(globals()); os._exit(0)   # only measures the feet
 if __name__ == "__main__":
     from concurrent.futures import ThreadPoolExecutor; pool = ThreadPoolExecutor(1); jobs = []; made = 0; more = int(os.environ.get("CINE_MORE", 0))
     todo = [i for i in range(len(fm.ts)) if i % PART[1] == PART[0] and not (ONLY and min(abs(fm.ts[i] - x) for x in ONLY) > .021)]

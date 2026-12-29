@@ -55,6 +55,17 @@ def grid1(lo, c0, c1, hi, st, g=1.10):   # fine in the middle, wide outside
 BEACH = 47.   # how wide the sand is
 def landmesh(city=True):
     X, Y = np.meshgrid(grid1(-2600, -230, 230, 2600, 2.0), grid1(-420, -330, 120, 3000, 2.0), indexing="ij"); Z = gz5(X, Y); far = ease_((np.hypot(X, Y) - 480) / 500); Z = Z + far * (40 * noise2(X, Y, 260., 7) + 26 * noise2(X, Y, 95., 8) + 30) * ease_((Y - SHORE - 40) / 200); m, n = X.shape; i0 = (np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]).ravel(); o = mesh("land", np.stack([X, Y, Z], -1).reshape(-1, 3), F=np.stack([i0, i0 + n, i0 + n + 1, i0 + 1], 1), mat=m_land(), smooth=True); q = Y - shore(X); r = np.hypot(X, Y); w = wallr(np.arctan2(Y, X)); sand = ease_((BEACH + 9 * noise2(X, Y, 14., 3) - q) / 12.); C = np.stack([sand, road5(X, Y) * (r > w), ease_((w + 3 - r) / 2.) * (1. if city else 0.)], -1).reshape(-1, 3); color(o, C); a = o.data.attributes.new("f", "FLOAT", "POINT"); a.data.foreach_set("value", fields(X, Y).ravel().astype(np.float32)); return o
+FOOT = {}
+def stand5(x, y):   # where a shoe really stands: on the finished land, the square and its steps (gz5 is the wish, the mesh is a little different)
+    L = [o for o in bpy.data.objects if o.type == "MESH" and o.name.split(".")[0] in ("land", "square5", "kerb") and o.users_scene]; k = tuple(o.as_pointer() for o in L)
+    if not L or L[0].name.split(".")[0] == "none": return float(gz5(x, y))
+    if FOOT.get("k") != k:
+        from mathutils.bvhtree import BVHTree
+        V, F = [], []
+        for o in L:
+            P = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", P); P = P.reshape(-1, 3); g = (np.abs(P[:, 0]) < 420) & (P[:, 1] > -420) & (P[:, 1] < 330); q = [tuple(p.vertices) for p in o.data.polygons if g[p.vertices[0]]]; b = len(V); M = o.matrix_world; V += [M @ Vector(p) for p in P]; F += [tuple(b + i for i in f) for f in q]
+        FOOT.update(k=k, t=BVHTree.FromPolygons(V, F))
+    h = FOOT["t"].ray_cast(Vector((x, y, float(gz5(x, y)) + 1.2)), Vector((0, 0, -1)), 6.); return h[0].z if h[0] is not None else float(gz5(x, y))
 # ---------- trees with real leaves
 def m_leaf5(c1, c2): return once(("leaf5", c1, c2), lambda: (lambda n: (lambda a, r: fin(n, n("MixShader", i0=.30, i1=n("BsdfPrincipled", Base_Color=n.mix(a, lin(c1), lin(c2)), Roughness=.55, Sheen_Weight=.15), i2=n("BsdfTranslucent", Color=n.mix(a, lin(c1), n.scale(lin(c2)[:3], 1.4))))))(n("SeparateColor", i0=n("Attribute", {"attribute_name": "c"}).outputs["Color"]).outputs[0], 0))(N("leaf5")))
 def cards5(C_, N_, s, mat, seed=1, long_=1., name="leaves5"):   # one small bent leaf for every point

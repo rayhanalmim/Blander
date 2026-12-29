@@ -67,14 +67,15 @@ def light6(col):   # makes a stored person light: thin hair, and every picture o
         for n in m.node_tree.nodes:
             if n.type == "TEX_IMAGE" and n.image and n.image.filepath: i = n.image; n.image = SEEN.setdefault((bpy.path.abspath(i.filepath), i.colorspace_settings.name), i); n.image.use_fake_user = True
     return col
+def pfile(id, key): return f"p6_{id}_{key}" + ("_g2" if key.startswith(("walk", "run")) else "")   # g2: the real walk
 def stamp6(id, pose, key, face=None, **more):   # one person in one pose, kept as a group that can be used many times
     k = (id, key)
     if k in _CP: return _CP[k]
-    nm = f"p6_{id}_{key}"; pt = os.path.join(CACHE, nm + ".blend")
+    nm = pfile(id, key); pt = os.path.join(CACHE, nm + ".blend")
     if os.path.exists(pt) and not more:   # calculated before: take it from the disk
         with bpy.data.libraries.load(pt) as (a, b_): b_.collections = [nm]
         _CP[k] = light6(b_.collections[0]); return _CP[k]
-    b0 = {o for o in bpy.data.objects}; b = fig6(id, Matrix.Identity(4), pose, face or {}, .3, (0., 0.), **more); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); col = bpy.data.collections.new(f"p6_{id}_{key}"); mine = {o for o in bpy.data.objects if o not in b0} | set(b.P["all"])
+    b0 = {o for o in bpy.data.objects}; b = fig6(id, Matrix.Identity(4), pose, face or {}, .3, (0., 0.), **more); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); col = bpy.data.collections.new(pfile(id, key)); mine = {o for o in bpy.data.objects if o not in b0} | set(b.P["all"])
     for o in mine:
         if o.hide_render or o.type not in ("MESH", "CURVES"): continue
         e = o.evaluated_get(dg)
@@ -107,13 +108,14 @@ def vary(col):   # every man of the crowd wears his own colours, with older, pal
                 done[m.name] = q.name
             sl.material = bpy.data.materials[done[m.name]]
     return col
-def who6(col, x, y, z=None, rz=0., s=1.): o = bpy.data.objects.new("man6", None); o.instance_type = "COLLECTION"; o.instance_collection = col; bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x, y, float(gz5(x, y)) + .02 if z is None else z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(s, 4); return o
+def who6(col, x, y, z=None, rz=0., s=1.): o = bpy.data.objects.new("man6", None); o.instance_type = "COLLECTION"; o.instance_collection = col; bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x, y, stand5(x, y) if z is None else z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(s, 4); return o
 TALKP = dict(hl=hand(.22, -.26, .92, (.1, -.9, .35), (0, .2, 1), .25), hr=hand(-.16, -.10, .74, (.5, -.5, -.2), (0, 1, 0), .4), twist=6, turn=10); CARRY = dict(hl=hand(.13, -.27, .80, (-.6, -.7, 0), (0, 0, 1), .5), hr=hand(-.13, -.27, .80, (.6, -.7, 0), (0, 0, 1), .5), lean=-4); POINTP = dict(hr=dict(hand(-.30, -.36, 1.12, (-.3, -.9, .3), (0, 0, -1), .9), point=1), turn=-8, nod=-10); LOOKUP = dict(nod=-26, hl=hand(.10, -.17, 1.02, (-.5, -.3, .8), (0, 1, 0), .5), turn=4)
 FOLK6 = ("man1", "wom1", "man2", "wom2", "man3", "wom3", "man4", "kid1", "kid2", "kid3")
 CROWDP = {"talk": lambda k: TALKP, "carry": lambda k: CARRY, "stand": lambda k: {}, "point": lambda k: POINTP, "up": lambda k: LOOKUP, "walk": lambda k: walk5(k), "run": lambda k: run5(k)}
+def ckey(ps, k): return ps + str(round(float(k), 3) if ps in ('walk', 'run') else k)   # the name of one step of one pose
 def crowdman(i, pose=None, t=0., poses=("stand", "talk", "carry", "stand", "point"), get=True):   # who is number i, and in which step of his walk is he at this time
-    id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = int(((t * (1.7 if ps == "run" else .95) + i * .37) % 1) * 8) / 8 if ps in ("walk", "run") else 0
-    return stamp6(id, CROWDP[ps](k), f"{ps}{float(k) if ps == 'walk' else k}", {"mouth-corner-puller": .5}) if get else (id, ps, k)
+    id = FOLK6[i % len(FOLK6)]; ps = poses[(i // len(FOLK6) + i) % len(poses)] if pose is None else pose; k = int(((t * (1.7 if ps == "run" else .95) + i * .37) % 1) * 12) / 12 if ps in ("walk", "run") else 0
+    return stamp6(id, CROWDP[ps](k), ckey(ps, k), {"mouth-corner-puller": .5}) if get else (id, ps, k)
 def crowd6(L, pose=None, t=0.):   # L: (x, y, rz, i)
     for x, y, rz, i in L: who6(vary(crowdman(int(i), pose, t)), x, y, rz=rz, s=.96 + .08 * ((i * 37) % 10) / 10)
 def sway6(t):   # nobody stands like a stone: every man of the crowd moves a little

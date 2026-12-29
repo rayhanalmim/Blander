@@ -263,8 +263,11 @@ def place(x, y, z=0., rz=0., s=1.): return Matrix.Translation((x, y, z)) @ Matri
 def hand(x, y, z, d=(0, -1, 0), p=(0, 0, -1), c=.3, pole=None, **k): r = dict(at=(x, y, z), dir=d, palm=p, curl=c, **k); pole and r.update(pole=pole); return r
 def mirror(h): f = lambda v: (-v[0], *v[1:]); return {**h, **{k: f(h[k]) for k in ("at", "dir", "palm", "pole") if k in h}}
 def both(h): return dict(hl=h, hr=mirror(h))   # h: for his left hand (+x)
-def walk5(k, a=.20):   # k: steps (1 = both legs once)
-    w = TAU * k; s, c = math.sin(w), math.cos(w); up = lambda v: .07 * max(0., v); return dict(hip=(0, 0, -.012 + .012 * abs(c)), lean=5, twist=-7 * s, fl=(.075, -a * s, up(c)), fr=(-.075, a * s, up(-c)), pl=22 * max(0, c) - 10 * max(0, s), pr=22 * max(0, -c) - 10 * max(0, -s), hl=hand(.215, .13 * s - .05, .70, (0, -.3, -1), (-1, 0, 0), .5), hr=hand(-.215, -.13 * s - .05, .70, (0, -.3, -1), (1, 0, 0), .5))
-def run5(k): w = TAU * k; s, c = math.sin(w), math.cos(w); return dict(hip=(0, 0, -.02 + .05 * abs(c)), lean=16, twist=-12 * s, fl=(.07, -.30 * s + .03, .16 * max(0., c) + .05 * max(0, -s)), fr=(-.07, .30 * s + .03, .16 * max(0., -c) + .05 * max(0, s)), pl=35 * max(0, c), pr=35 * max(0, -c), hl=hand(.19, .22 * s - .10, .84 - .06 * s, (0, -.8, .5), (-1, 0, 0), .8), hr=hand(-.19, -.22 * s - .10, .84 + .06 * s, (0, -.8, .5), (1, 0, 0), .8), nod=-10)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "toon")); import life
+def gait5(k, g, lean):   # the real walk of toon/life.py, in the measures of this body (its leg is .60 long)
+    q = life.gait(k % 1, g); u = .745; f = {s: ((.072 if s == "L" else -.072), -q[s][0] * u, (q[s][1] - .082) * u) for s in "LR"}; return q, dict(hip=(q["sway"] * u, 0, (q["hips"] - .885) * u), hipt=math.degrees(q["turn"]), lean=lean, twist=-math.degrees(q["turn"]) - 4 * q["arm"], fl=f["L"], fr=f["R"], pl=math.degrees(q["L"][2]), pr=math.degrees(q["R"][2]), pl_=math.degrees(q["L"][2]), pr_=math.degrees(q["R"][2]))
+def walk5(k):   # k: steps (1 = both legs once)
+    q, d = gait5(k, life.WALK(1.), 4); a = q["arm"]; h = lambda s, w: hand(s * (.215 - .02 * max(0, w)), -.05 - .15 * w, .70 + .035 * max(0, w), (-s * .1 * max(0, w), -.25 - .45 * w, -1), (-s, 0, 0), .5); return {**d, "hl": h(1, a), "hr": h(-1, -a)}
+def run5(k): q, d = gait5(k, life.RUN(1.24), 13); a = q["arm"]; h = lambda s, w: hand(s * (.19 - .05 * max(0, w)), -.09 - .20 * w, .85 + .08 * w, (-s * .3 * max(0, w), -.8, .45 + .3 * w), (-s, 0, 0), .8); return {**d, "hl": h(1, a), "hr": h(-1, -a), "nod": -9}
 SITTING = dict(hip=(0, .04, -.36), fl=(.09, -.42, .0), fr=(-.09, -.42, .0), kl=(.1, -.4, 1), kr=(-.1, -.4, 1))
 def talk(t, k=1.): return dict(open=k * (.10 + .34 * abs(math.sin(t * 9.7)) * (.6 + .4 * math.sin(t * 4.1))))
